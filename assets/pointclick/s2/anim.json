@@ -177,9 +177,9 @@
   "n": 20
  },
  "hero_wb": {
-  "fps": 8.0,
-  "n": 8,
-  "stride": 20.0
+  "fps": 12.0,
+  "n": 12,
+  "stride": 13.43
  },
  "hero_wf": {
   "fps": 10.67,
@@ -187,14 +187,14 @@
   "stride": 13.33
  },
  "hero_wl": {
-  "fps": 8.0,
-  "n": 8,
-  "stride": 20.0
+  "fps": 12.0,
+  "n": 12,
+  "stride": 13.53
  },
  "hero_wr": {
-  "fps": 8.0,
-  "n": 8,
-  "stride": 20.0
+  "fps": 12.0,
+  "n": 12,
+  "stride": 13.4
  },
  "house_i": {
   "fps": 8.0,
