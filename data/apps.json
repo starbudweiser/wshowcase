@@ -1098,7 +1098,7 @@
    "demo": "mTAPES",
    "shots": 1,
    "download": true,
-   "version": "1.0.1",
+   "version": "1.2.0",
    "tag": {
     "fr": "Enregistreur d’écran natif qui monte vos démos tout seul, pilotable par IA via MCP.",
     "en": "A native screen recorder that edits your demos for you, drivable by AI through MCP.",
@@ -1107,19 +1107,21 @@
    },
    "features": {
     "fr": [
-     "Enregistre un écran, une fenêtre (même recouverte), une appli ou une zone ; raccourci ⌥⌘R.",
+     "Enregistre un écran, une fenêtre (même recouverte), une appli ou une zone tracée à l’écran ; raccourci ⌥⌘R. Capture simple : un fichier HEVC sans effets dès l’arrêt.",
      "Son du Mac et micro sur des pistes séparées, vitesse normale, gain par piste.",
-     "Finition automatique : zooms sur les actions, temps morts accélérés, curseur lissé, sous-titres, cadre et fond.",
+     "Finition automatique : caméra calme et continue (plus de zoom à chaque clic), temps morts accélérés, curseur lissé, sous-titres, cadre et fond.",
      "Exports GIF (README), MP4 1080p et MP4 vertical (short) ; la vidéo brute n’est jamais modifiée.",
-     "Serveur MCP (10 outils) : une IA filme, annonce ses actions et monte la prise elle-même.",
+     "Serveur MCP (10 outils) : une IA filme, annonce ses actions et monte la prise elle-même, avec un pointeur au geste naturel.",
+     "Bibliothèque de pointeurs : 8 formes, couleur, taille, effet de clic, halo et ombre.",
      "sRGB ou Display P3 de bout en bout ; mise à jour automatique ; 4 langues."
     ],
     "en": [
-     "Records a screen, a window (even covered), an app or a zone; shortcut ⌥⌘R.",
+     "Records a screen, a window (even covered), an app or a zone drawn on screen; shortcut ⌥⌘R. Simple capture: one HEVC file with no effects as soon as you stop.",
      "Mac sound and microphone on separate tracks, normal speed, gain per track.",
-     "Automatic finishing: zooms on actions, dead time sped up, smoothed cursor, captions, frame and background.",
+     "Automatic finishing: calm, continuous camera (no more zoom on every click), dead time sped up, smoothed cursor, captions, frame and background.",
      "Exports GIF (README), 1080p MP4 and vertical MP4 (short); the raw video is never modified.",
-     "MCP server (10 tools): an AI records, announces its actions and edits the take itself.",
+     "MCP server (10 tools): an AI records, announces its actions and edits the take itself, with a natural-looking pointer.",
+     "Pointer library: 8 shapes, color, size, click effect, halo and shadow.",
      "sRGB or Display P3 end to end; automatic updates; 4 languages."
     ]
    },
