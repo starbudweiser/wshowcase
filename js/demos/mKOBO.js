@@ -48,7 +48,7 @@ export function open(app) {
     const list = () => base().filter(b => st.kind === 'all' || b.kind === st.kind);
     const cnt = k => base().filter(b => k === 'all' || b.kind === k).length;
     const kc = b => b.kind === 'audio' ? 'wn' : 'ok';
-    const compat = b => b.kind === 'audio' ? T('Drive · téléphone', 'Drive · phone') : T('Compatible Kobo', 'Kobo compatible');
+    const compat = b => b.kind === 'audio' ? T('Kobo (basique)', 'Kobo (basic)') : T('Compatible Kobo', 'Kobo compatible');
     const KL = { book: T('Livres', 'Books'), comic: T('BD', 'Comics'), audio: 'Audio' };
     const summary = b => (b.sumLang && b.sumLang !== T('fr', 'en')) ? { text: st.orig ? b[b.sumLang] : b[T('fr', 'en')], tr: true } : { text: b[T('fr', 'en')] };
     const toggle = id => { st.sel.has(id) ? st.sel.delete(id) : st.sel.add(id); sfx.tick(); drawMain(); drawInsp(); };
@@ -66,7 +66,7 @@ export function open(app) {
         h('div', { class: 'tk-h' }, T('Langue', 'Language')),
         h('div', { class: 'mk-chips' }, h('button', { class: 'tk-pill' + (!st.langs.size ? ' on' : ''), onclick: () => { st.langs.clear(); sfx.tick(); draw(); } }, T('Toutes les langues', 'All languages')),
           ...[['fr', T('Français', 'French')], ['en', T('Anglais', 'English')], ['es', T('Espagnol', 'Spanish')], ['it', T('Italien', 'Italian')]].map(([c, l]) => h('button', { class: 'tk-pill' + (st.langs.has(c) ? ' on' : ''), onclick: () => { st.langs.has(c) ? st.langs.delete(c) : st.langs.add(c); sfx.tick(); draw(); } }, (st.langs.has(c) ? '✓ ' : '') + l))),
-        h('p', { class: 'mk-note' }, T('La Kobo ne lit que les livres audio de sa boutique : les MP3 gratuits sont copiés sur Google Drive, pour ton téléphone.', 'The Kobo only plays audiobooks from its own store: free MP3s are copied to Google Drive, for your phone.')));
+        h('p', { class: 'mk-note' }, T('mKOBO copie les livres audio sur la Kobo au format MP3Z. La liseuse les lit au casque Bluetooth, avec un lecteur simple et non officiel. Éjecte-la pour qu’elle les importe.', 'mKOBO copies audiobooks to the Kobo as MP3Z files. The e-reader plays them over Bluetooth headphones in a basic, unofficial player. Eject it so it imports them.')));
     };
 
     /* ——— galerie ——— */
@@ -97,8 +97,8 @@ export function open(app) {
       const picked = [...st.sel].map(byId).filter(Boolean), au = picked.filter(b => b.kind === 'audio').length;
       const bar_ = h('div', { class: 'mk-send' + (picked.length ? ' on' : '') });
       if (!picked.length) return bar_;
-      const canKobo = st.kobo && au < picked.length;
-      bar_.append(h('b', {}, T(`${picked.length} sélectionné${picked.length > 1 ? 's' : ''}`, `${picked.length} selected`)), h('span', { class: 'tk-dim' }, au ? T(`${au} audio : Drive seulement`, `${au} audio: Drive only`) : ''), h('span', { class: 'tk-sp' }),
+      const canKobo = st.kobo;
+      bar_.append(h('b', {}, T(`${picked.length} sélectionné${picked.length > 1 ? 's' : ''}`, `${picked.length} selected`)), h('span', { class: 'tk-dim' }, au ? T(`dont ${au} audio : lecteur simple de la Kobo`, `${au} audio: basic Kobo player`) : ''), h('span', { class: 'tk-sp' }),
         h('button', { class: 'tk-btn', onclick: () => { st.sel.clear(); sfx.tick(); drawMain(); drawInsp(); } }, T('Vider', 'Clear')),
         h('button', { class: 'tk-btn', onclick: () => send('drive') }, T('Envoyer sur Drive', 'Send to Drive')),
         h('button', { class: 'tk-btn pri', disabled: !canKobo, title: canKobo ? '' : T('Branche la liseuse Kobo en USB', 'Plug in the Kobo over USB'), onclick: () => send('kobo') }, T('Envoyer sur la Kobo', 'Send to the Kobo')));
@@ -106,9 +106,9 @@ export function open(app) {
     };
 
     /* ——— envois ——— */
-    const STG = () => [T('En attente', 'Waiting'), T('Recherche du fichier', 'Resolving'), T('Téléchargement', 'Downloading'), T('Conversion KEPUB', 'KEPUB conversion'), T('Copie', 'Copying'), T('Terminé', 'Done')];
+    const STG = () => [T('En attente', 'Waiting'), T('Recherche du fichier', 'Resolving'), T('Téléchargement', 'Downloading'), T('Conversion', 'Converting'), T('Copie', 'Copying'), T('Terminé', 'Done')];
     const send = dest => {
-      const picked = [...st.sel].map(byId).filter(b => b && (dest === 'drive' || b.kind !== 'audio'));
+      const picked = [...st.sel].map(byId).filter(Boolean);
       if (!picked.length) return;
       st.jobs = st.jobs.filter(j => j.stage < 5);
       picked.forEach(b => st.jobs.push({ b, dest, stage: 0, p: 0 }));
@@ -120,9 +120,9 @@ export function open(app) {
         const step = async (s, ms) => { j.stage = s; j.p = 0; if (st.nav === 'jobs') drawMain(); await wait(reduced() ? 40 : ms); };
         await step(1, 450); j.stage = 2;
         for (let i = 1; i <= 10; i++) { j.p = i / 10; if (st.nav === 'jobs') upd(j); await wait(reduced() ? 10 : 110); }
-        if (j.dest === 'kobo' && j.b.fmt === 'EPUB' && st.kepub) await step(3, 500);
+        if (j.dest === 'kobo' && (j.b.kind === 'audio' || (j.b.fmt === 'EPUB' && st.kepub))) await step(3, 500);
         await step(4, 380); j.stage = 5; j.p = 1;
-        if (j.dest === 'kobo') { st.dev.unshift({ title: j.b.title, author: j.b.author, fmt: j.b.fmt === 'EPUB' && st.kepub ? 'KEPUB' : j.b.fmt, size: j.b.fmt === 'CBZ' ? '4,1 Mo' : '0,6 Mo' }); st.free = Math.max(0, st.free - .004); }
+        if (j.dest === 'kobo') { st.dev.unshift({ title: j.b.title, author: j.b.author, fmt: j.b.kind === 'audio' ? 'MP3Z' : j.b.fmt === 'EPUB' && st.kepub ? 'KEPUB' : j.b.fmt, size: j.b.kind === 'audio' ? '38 Mo' : j.b.fmt === 'CBZ' ? '4,1 Mo' : '0,6 Mo' }); st.free = Math.max(0, st.free - .004); }
         sfx.done(); draw();
       }
       st.run = false;
@@ -131,7 +131,7 @@ export function open(app) {
     const upd = j => { const e = main.querySelector(`[data-j="${st.jobs.indexOf(j)}"] i`); if (e) e.style.width = j.p * 100 + '%'; };
     const drawJobs = () => {
       main.append(h('div', { class: 'mk-tools' }, h('b', { class: 'mk-h' }, T('Envois', 'Sends')), h('span', { class: 'tk-sp' }), h('button', { class: 'tk-btn', onclick: () => { st.jobs = st.jobs.filter(j => j.stage < 5); draw(); } }, T('Effacer les terminés', 'Clear finished'))),
-        h('div', { class: 'tk-scroll mk-gal' }, st.jobs.length ? st.jobs.map((j, i) => h('div', { class: 'mk-job', 'data-j': i }, h('div', { class: 'mk-th', style: { background: grad(j.b) } }), h('div', { class: 'mk-rt' }, h('b', {}, j.b.title), h('span', {}, (j.dest === 'kobo' ? 'Kobo' : 'Google Drive') + ' · ' + STG()[j.stage])),
+        h('div', { class: 'tk-scroll mk-gal' }, st.jobs.length ? st.jobs.map((j, i) => h('div', { class: 'mk-job', 'data-j': i }, h('div', { class: 'mk-th', style: { background: grad(j.b) } }), h('div', { class: 'mk-rt' }, h('b', {}, j.b.title), h('span', {}, j.stage === 5 && j.dest === 'kobo' && j.b.kind === 'audio' ? T('Éjecte la liseuse pour qu’elle importe le livre audio.', 'Eject the e-reader so it imports the audiobook.') : (j.dest === 'kobo' ? 'Kobo' : 'Google Drive') + ' · ' + STG()[j.stage])),
           h('div', { class: 'tk-bar2 mk-pb' }, h('i', { style: { width: j.p * 100 + '%' } })), h('span', { class: 'tk-chip ' + (j.stage === 5 ? 'ok' : 'ac') }, j.stage === 5 ? '✓' : STG()[j.stage]))) : h('p', { class: 'tk-dim mk-empty' }, T('Aucun envoi en cours. Sélectionne des titres dans Découvrir.', 'No sends yet. Select titles in Discover.'))));
     };
     const drawDevice = () => {
