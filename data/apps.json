@@ -1286,6 +1286,40 @@
      "Optional link with wCLAUDE for account-only videos."
     ]
    }
+  },
+  {
+   "id": "mTORRENT",
+   "space": "util",
+   "repo": "mTORRENT",
+   "accent": "#30b0c7",
+   "kind": "app",
+   "desk": false,
+   "demo": "mTORRENT",
+   "shots": 0,
+   "download": true,
+   "version": "1.0.0",
+   "tag": {
+    "fr": "Cherche des torrents sur plusieurs sources, télécharge avec Transmission et convertit vidéos et livres.",
+    "en": "Search several torrent sources, download with Transmission and convert videos and books.",
+    "es": "Busca torrents en varias fuentes, descarga con Transmission y convierte vídeos y libros.",
+    "it": "Cerca torrent su più fonti, scarica con Transmission e converte video e libri."
+   },
+   "features": {
+    "fr": [
+     "Une recherche sur Knaben, Torrent9, The Pirate Bay, YTS et Nyaa, doublons fusionnés.",
+     "Téléchargements avec le moteur Transmission embarqué.",
+     "Portails par catégorie et bandes-annonces des films.",
+     "Conversion MKV vers MP4, livres et BD vers EPUB ou KEPUB, envoi vers Kobo.",
+     "Mise à jour automatique. Mac Apple Silicon sous macOS 27 ou plus récent."
+    ],
+    "en": [
+     "One search across Knaben, Torrent9, The Pirate Bay, YTS and Nyaa, duplicates merged.",
+     "Downloads with the bundled Transmission engine.",
+     "Category portals and movie trailers.",
+     "MKV to MP4, books and comics to EPUB or KEPUB, Kobo transfer.",
+     "Automatic updates. Apple Silicon Mac with macOS 27 or later."
+    ]
+   }
   }
  ]
 }
