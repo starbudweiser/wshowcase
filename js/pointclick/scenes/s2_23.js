@@ -12,20 +12,20 @@ export default {
   persp: [200, 0.62, 268, 0.86], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#fff4e0', k: 0.04 },
   walk: [[[200, 202], [476, 206], [476, 268], [4, 268], [4, 254], [200, 252]]],
-  start: { x: 360, y: 258, dir: 'l' },
+  start: { x: 374, y: 260, dir: 'l' },
   fx: { lights: [{ x: 70, y: 70, r: 90, col: '#fff2c0', a: 0.2, fl: 0 }], flies: [{ rect: [10, 20, 130, 110], n: 0 }] },
   hot: [
-    { id: 's23door', poly: DOOR, at: [404, 214], dir: 'r' }, { id: 'slides23', rect: [252, 118, 340, 138], at: [290, 214] },
+    { id: 's23door', poly: DOOR, at: [374, 224], dir: 'r' }, { id: 'slides23', rect: [252, 118, 340, 138], at: [290, 214] },
     { id: 's23sofa', rect: [0, 125, 195, 250], at: [210, 256] }, { id: 's23window', rect: [0, 0, 130, 120] }
   ],
   preload: ['s2:p_plastic23', 's2:p_picnic23', 's2:p_dexdonuts23', 's2:p_photorow23', 's2:p_slides23'],
   ents: [
     { id: 'room23', spr: 's2:p_plastic23', x: 412, y: 150, bob: -50, scale: 1.0, clip: DOOR, noShadow: true, noLight: true, hot: false, solid: false, visible: false },
-    { id: 'donuts23', spr: 's2:p_donuts23', x: 412, y: 196, scale: 0.22, noShadow: true, hot: true, solid: false, at: [404, 214], visible: false, name: 'n.donuts23' },
-    { id: 'photo23', spr: 's2:p_photo23', x: 263, y: 84, scale: 0.18, noShadow: true, hot: true, solid: false, at: [270, 214], name: 'n.photo23' },
-    { id: 'slidesC', spr: 's2:p_slides23', x: 296, y: 136, scale: 0.18, noShadow: true, hot: false, solid: false, visible: false },
-    { id: 'dexter', spr: 's2:dexter', x: 304, y: 226, hot: true, at: [264, 238], name: 'n.dexter' },
-    { id: 'sister', spr: 's2:sister', x: 218, y: 258, hot: true, at: [262, 260], name: 'n.sister' },
+    { id: 'donuts23', spr: 's2:p_donuts23', x: 412, y: 196, scale: 0.22, noShadow: true, hot: true, solid: false, at: [374, 224], visible: false, name: 'n.donuts23' },
+    { id: 'photo23', spr: 's2:p_photo23', x: 264.5, y: 86, scale: 0.5, noShadow: true, hot: true, solid: false, at: [270, 214], name: 'n.photo23' },
+    { id: 'slidesC', spr: 's2:p_slides23', x: 268, y: 136, scale: 0.18, noShadow: true, hot: false, solid: false, visible: false },
+    { id: 'dexter', spr: 's2:dexter', x: 304, y: 226, hot: true, at: [356, 240], name: 'n.dexter' },
+    { id: 'sister', spr: 's2:sister', x: 196, y: 260, hot: true, at: [248, 264], name: 'n.sister' },
     { id: 'sheo', spr: 's2:sheo', x: 300, y: 240, hot: false, visible: false, aura: { col: '#c77dff', r: 0.6, a: 0.35, wisps: 3 } }
   ],
 
@@ -107,7 +107,7 @@ export default {
       }
       case 'slides23': {   /* des tranches de fromage */
         if (g.flag('slides')) break;
-        const C = g.ent('slidesC'); g.face(296); await zap(g, 296, 128, { from: tip(g), peak: () => { C.visible = true; }, cols: ['#ffd166', '#ffffff'] }); g.chk(); g.set('slides');
+        const C = g.ent('slidesC'); g.face(268); await zap(g, 268, 128, { from: tip(g), peak: () => { C.visible = true; }, cols: ['#ffd166', '#ffffff'] }); g.chk(); g.set('slides');
         g.face(D.x); await g.say('dexter', 'c23.wk.slides'); await g.say('hero', 'c23.wk.slides.hero'); return;
       }
       case 'dexter': await wabSwap(g, D, 's2:p_dexdonuts23', [['hero', 'c23.wk.dexter'], ['sister', 'c23.wk.dexter.sister']], 's23.wk.back', { scale: 0.62 }); return;

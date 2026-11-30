@@ -22,7 +22,7 @@ export default {
   ],
   ents: [
     { id: 'farmer', spr: 'farmer', x: 258, y: 224, hot: true, at: [236, 230] },
-    { id: 'handcart', spr: 'cart', x: CART[0], y: CART[1], hot: true, at: [CART[0] - 34, CART[1] + 10], z: 1 },
+    { id: 'handcart', spr: 'cart', x: CART[0], y: CART[1], hot: true, at: [CART[0] + 38, CART[1] + 10], z: 1 },
     blindEnt(BL)
   ],
 

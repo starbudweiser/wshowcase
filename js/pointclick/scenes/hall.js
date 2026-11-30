@@ -1,6 +1,6 @@
 /* Scène 9 : la longue salle. La compagne « jurée de porter vos fardeaux » bouche la porte ; une enclume lui sera confiée. */
 import { BLINDS, blindEnt, blindEnter, blindTick, blindOn } from './blind.js';
-const BL = BLINDS.hall, DOOR = [362, 172], AWAY = [150, 236];
+const BL = BLINDS.hall, DOOR = [362, 172], AWAY = [404, 240];
 
 export default {
   id: 'hall', interior: true, bg: 'hall.png', persp: [172, 0.75, 268, 1.45],
@@ -23,7 +23,7 @@ export default {
 
   async enter(g) {
     blindEnter(g, BL);
-    if (g.flag('followerGone')) { const f = g.ent('follower'); f.x = AWAY[0]; f.y = AWAY[1]; f.at = [AWAY[0] + 34, AWAY[1] + 8]; }
+    if (g.flag('followerGone')) { const f = g.ent('follower'); f.x = AWAY[0]; f.y = AWAY[1]; f.at = [AWAY[0] - 36, AWAY[1] + 8]; }
   },
   tick(g) {
     blindTick(g, BL);
@@ -66,6 +66,6 @@ export default {
     await g.say('hero', 's9.give1'); g.drop('anvil'); g.sfx('clang'); g.shake(300, 3);
     await g.say('follower', 's9.give2');
     const w = g.walkEnt('follower', AWAY[0], AWAY[1], 22); await g.wait(1200); g.bark('follower', 's9.give3', 2500, true); await w;
-    f.at = [AWAY[0] + 34, AWAY[1] + 8]; g.set('followerGone'); await g.say('hero', 's9.give4');
+    f.at = [AWAY[0] - 36, AWAY[1] + 8]; g.set('followerGone'); await g.say('hero', 's9.give4');
   }
 };

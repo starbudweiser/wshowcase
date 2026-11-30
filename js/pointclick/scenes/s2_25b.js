@@ -11,7 +11,8 @@ export default {
   persp: [184, 0.62, 268, 0.9], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#fff6e0', k: 0.03 },
   walk: [[[4, 198], [150, 186], [176, 190], [176, 216], [356, 216], [356, 188], [476, 194], [476, 268], [4, 268]]],
-  start: { x: 40, y: 248, dir: 'r' },
+  noWalk: [[[0, 184], [30, 186], [72, 196], [92, 208], [112, 226], [134, 250], [134, 270], [0, 270]], [[394, 250], [416, 236], [440, 220], [466, 208], [480, 204], [480, 270], [394, 270]]],   /* plantes de premier plan : on n'y pose pas les pieds */
+  start: { x: 188, y: 250, dir: 'l' },
   fx: { flies: [{ rect: [10, 120, 170, 200], n: 3 }, { rect: [380, 130, 470, 190], n: 3 }] },
   hot: [
     { id: 's25door', rect: [180, 98, 264, 160], at: [222, 196], dir: 'r' },
@@ -23,7 +24,7 @@ export default {
     { id: 'cheeseLast', spr: 's2:i_cheese25', x: 266, y: 212, bob: 33, scale: 0.28, noShadow: true, hot: false, solid: false, visible: false },
     { id: 'eagles25', spr: 's2:p_eagles25', x: 432, y: 112, scale: 0.46, noShadow: true, noLight: true, hot: true, solid: false, at: [420, 214], name: 'n.eagles25' },
     { id: 'helmet25', spr: 's2:p_helmet25', x: 0, y: 0, noShadow: true, hot: false, solid: false, visible: false },
-    { id: 'wizard', spr: 's2:wizard', x: 132, y: 222, flip: true, hot: true, at: [170, 236], block: [20, 6], name: 'n.wizard' },
+    { id: 'wizard', spr: 's2:wizard', x: 124, y: 218, flip: true, hot: true, at: [170, 236], block: [20, 6], name: 'n.wizard' },
     { id: 'halfling', spr: 's2:halfling', x: 398, y: 230, flip: true, hot: true, at: [366, 238], block: [16, 6], name: 'n.halfling' },
     { id: 'sheo', spr: 's2:sheo', x: 300, y: 240, hot: false, visible: false, aura: { col: '#c77dff', r: 0.6, a: 0.35, wisps: 3 } }
   ],

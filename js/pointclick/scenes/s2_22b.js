@@ -18,8 +18,8 @@ export default {
   preload: ['s2:loglady_cheese22', 's2:p_chickens22'],
   ents: [
     { id: 'owls22', spr: 's2:p_owls22', x: 432, y: 44, scale: 0.24, noShadow: true, hot: true, solid: false, at: [420, 232], name: 'n.owls22' },
-    { id: 'recorder22', spr: 's2:p_recorder22', x: 218, y: 142, scale: 0.12, noShadow: true, hot: true, solid: false, at: [230, 236], name: 'n.recorder22' },
-    { id: 'agent', spr: 's2:agent', x: 262, y: 234, hot: true, at: [224, 246], flip: true, name: 'n.agent' },
+    { id: 'recorder22', spr: 's2:p_recorder22', x: 218, y: 142, scale: 0.12, noShadow: true, hot: true, solid: false, at: [174, 250], name: 'n.recorder22' },
+    { id: 'agent', spr: 's2:agent', x: 262, y: 234, hot: true, at: [304, 246], flip: true, name: 'n.agent' },
     { id: 'loglady', spr: 's2:loglady', x: 424, y: 242, hot: true, at: [380, 250], flip: true, name: 'n.loglady' },
     { id: 'sheo', spr: 's2:sheo', x: 300, y: 240, hot: false, visible: false, aura: { col: '#c77dff', r: 0.6, a: 0.35, wisps: 3 } }
   ],

@@ -5,7 +5,7 @@
 import { zap, twinkle, confetti, fireworks } from '../engine/fx2.js';
 import { sheoPops } from './s2_common.js';
 
-const PORT = { x: 420, y: 150, rx: 26, ry: 40 };
+const PORT = { x: 250, y: 132, rx: 26, ry: 40 };
 
 export default {
   id: 's2_28c', hd: true, bg: 's2/d_party28.webp', music: 's2_28_labo', amb: ['party', 0.3], steps: 'dirt',
@@ -22,8 +22,8 @@ export default {
   ents: [
     { id: 'sheo', spr: 's2:sheo', x: 168, y: 238, hot: false, aura: { col: '#c77dff', r: 0.6, a: 0.3, wisps: 3 } },
     /* les invités des autres mondes, venus pour la fondue */
-    { id: 'guest1', spr: 's2:guybrush', x: 54, y: 216, hot: false, ph: 0.7 }, { id: 'guest2', spr: 's2:halfling', x: 104, y: 250, hot: false, ph: 1.4 },
-    { id: 'guest3', spr: 's2:wizard', x: 452, y: 216, flip: true, hot: false, ph: 2.1 }, { id: 'guest4', spr: 's2:charmer', x: 20, y: 240, hot: false, ph: 2.8 },
+    { id: 'guest1', spr: 's2:guybrush', x: 54, y: 216, hot: false, ph: 0.7 }, { id: 'guest2', spr: 's2:halfling', x: 440, y: 258, hot: false, ph: 1.4 },
+    { id: 'guest3', spr: 's2:wizard', x: 102, y: 216, hot: false, ph: 2.1 }, { id: 'guest4', spr: 's2:charmer', x: 20, y: 240, hot: false, ph: 2.8 },
     { id: 'house', spr: 's2:house', x: 520, y: 246, flip: true, hot: false },
     { id: 'turret', spr: 's2:turret', x: PORT.x, y: PORT.y + 34, scale: 0.5, noShadow: true, hot: false, visible: false, clip: null }
   ],

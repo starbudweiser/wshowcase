@@ -11,6 +11,7 @@ export default {
   persp: [120, 0.36, 268, 0.9], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#c9d6ea', k: 0.2 },
   walk: [[[4, 122], [476, 122], [476, 268], [4, 268]]],
+  noWalk: [[[0, 178], [50, 186], [66, 214], [44, 228], [0, 230]]],   /* plantes de premier plan : on n'y pose pas les pieds */
   start: { x: 128, y: 222, dir: 'r' },
   fx: { lights: [], snow: { n: 80 }, steam: [{ x: 76, y: 42, w: 10, rate: 1.2, a: 0.55, col: '#5a5862' }] },
   hot: [

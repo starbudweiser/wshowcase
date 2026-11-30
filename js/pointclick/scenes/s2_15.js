@@ -25,7 +25,7 @@ export default {
     { id: 's15cart', spr: 's2:p_cart15', x: 336, y: 234, kz: 1.2, hot: true, at: [236, 246], block: [92, 7], name: 'n.s15cart' },
     { id: 'doc', spr: 's2:doc', x: 196, y: 228, hot: true, at: [166, 238] },
     { id: 'boy', spr: 's2:boy15', x: 456, y: 218, hot: true, at: [440, 236], flip: false },   /* dégagé de la charrette : aucun membre caché */
-    { id: 'board', spr: 's2:p_board15', x: 466, y: 221, scale: 0.36, hot: true, solid: false, noShadow: false, at: [440, 236] },
+    { id: 'board', spr: 's2:p_board15', x: 462, y: 233, scale: 0.36, hot: true, solid: false, noShadow: false, at: [420, 246] },
     { id: 'photo15', spr: 's2:p_photo15', x: 72, y: 186, z: 40, scale: 0.26, hot: true, solid: false, noShadow: true, at: [64, 220] },
     { id: 'sheo', spr: 's2:sheo', x: 300, y: 240, hot: false, visible: false, aura: { col: '#c77dff', r: 0.6, a: 0.35, wisps: 3 } }
   ],
@@ -69,7 +69,7 @@ export default {
         if (verb === 'look') { await g.say('hero', 'c15.look.tower'); return true; }
         if (verb === 'use' && item === 'cable15') {
           if (!F('cartUp')) { await g.say('hero', 's15.cable.top'); return true; }
-          await g.cut(async () => { g.face(...CLOCK); await zap(g, ...CLOCK, { from: tip(g), cols: ['#ffd27a', '#ffffff', '#9ad8ff'] }); g.chk(); hit(g, ...CLOCK, '#ffd27a'); g.drop('cable15'); g.set('cableOn'); await g.say('hero', 'c15.use.cable'); });
+          await g.cut(async () => { g.face(...CLOCK); await zap(g, ...CLOCK, { from: tip(g), noAim: true, cols: ['#ffd27a', '#ffffff', '#9ad8ff'] }); g.chk(); hit(g, ...CLOCK, '#ffd27a'); g.drop('cable15'); g.set('cableOn'); await g.say('hero', 'c15.use.cable'); });
           return true;
         }
         if (verb === 'use' && item === 'shout') { await g.cut(() => this.storm(g)); return true; }

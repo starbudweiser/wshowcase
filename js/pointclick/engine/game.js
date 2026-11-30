@@ -68,6 +68,7 @@ export class Game {
   async setLang(l, first) {
     this.dict = await loadLang(l); this.T = makeT(this.dict); this.lang = l;
     if (this.titleArt) this.titleArt.setLang(l);
+    if (!first && this.scene && this.scene.hd && this.scene.bgNow) this.applyLook();   /* décor qui porte du texte */
     if (!first) { this.renderPanel(); this.renderLine(); if (this.titleEl) { const ig = this.titleIn; this.showTitle(ig, 'opt'); } }
   }
   img(src) { return this.imgs[src] || (this.imgs[src] = new Promise(res => { const i = new Image(); i.onload = () => { if (src.includes('/s2/') && !src.includes('/s2/90/')) i.dens = 2; this.imgs[src] = i; res(i); }; i.onerror = () => res(null); i.src = src; }).then(i => (this.imgs[src] = i))); }
@@ -132,7 +133,7 @@ export class Game {
     if (name.startsWith('s2a:')) return this.s2low ? `assets/pointclick/s2/90/anim/${name.slice(4)}.png` : `assets/pointclick/s2/anim/${name.slice(4)}.webp`;
     return `assets/pointclick/spr/${SPR[name] || name}.png`;
   }
-  bgPath(sc) { return 'assets/pointclick/' + (sc.hd && this.s2retro ? sc.bg.replace('s2/', 's2/90/').replace(/\.webp$/, '.png') : sc.bg); }
+  bgPath(sc) { const b = (sc.bgNow && this.st && sc.bgNow(this)) || sc.bg; return 'assets/pointclick/' + (sc.hd && this.s2retro ? b.replace('s2/', 's2/90/').replace(/\.webp$/, '.png') : b); }   /* bgNow : décor selon l'état (vitres brisées…), gardé au changement de rendu */
   /* bascule années 90 / 2000 en cours de partie : décor et sprites de la scène rechargés dans l'autre rendu */
   async applyLook() {
     const sc = this.scene; if (!sc || !sc.hd) return;
@@ -296,8 +297,8 @@ export class Game {
   /* chapitres de la saison 2 : ceux de la langue du jeu (17 = Kaamelott en français, Sacré Graal en anglais), puis l'autre version en bonus ;
      ouverts quand atteints (le 11 dès la fin de la saison 1), tous avec ?s2 ; chapitres pas encore construits grisés */
   s2Chapters(rs) {
-    const T = this.T, l = this.lang === 'fr' ? 'fr' : 'en', main = CHAPTERS2.filter(c => !c.lang || c.lang === l), bonus = CHAPTERS2.filter(c => c.lang && c.lang !== l);
-    const open = c => c.built && (s2All() || rs.includes(c.id) || c.id === 's2_11' || (c.bonusOf && rs.includes(c.bonusOf)));
+    const T = this.T, l = this.lang === 'fr' ? 'fr' : 'en', main = CHAPTERS2.filter(c => !c.extra && (!c.lang || c.lang === l)), bonus = CHAPTERS2.filter(c => c.extra || (c.lang && c.lang !== l));
+    const open = c => c.built && (s2All() || rs.includes(c.id) || c.id === 's2_11' || (c.bonusOf && rs.includes(c.bonusOf)) || (c.extra && rs.includes(c.extra)));
     return [...main, ...bonus.map(c => ({ ...c, bonus: true }))].map(c => open(c) ? { id: c.id, label: (c.bonus ? T('ui.bonus') + ' ' : '') + T('ch.' + c.id), go: () => this.startAt(c) } : { id: c.id, label: (c.bonus ? T('ui.bonus') + ' ' : '') + (c.built ? T('ch.' + c.id).replace(/\. .*/, '. ???') : T('ch.' + c.id) + ' ' + T('ui.soon')), locked: true });
   }
   /* musique remplacée le temps d'un gag (le gyrophare qui joue l'air de chez le héros) ; null = retour à celle de la scène */
@@ -344,7 +345,7 @@ export class Game {
 
   /* ───────── parties ───────── */
   async newGame() {
-    this.hideTitle(); clearSave(); this.cancelAll(); this.cutN = 0; this.saveLater = false; this.locked = false; this.sel = null; this.fx = {};
+    this.bonusRun = false; this.hideTitle(); clearSave(); this.cancelAll(); this.cutN = 0; this.saveLater = false; this.locked = false; this.sel = null; this.fx = {};
     this.st = { scene: 'rue', flags: {}, inv: ['lamp'], hero: null }; this.started = true;
     /* intro « Quinze ans plus tard » (intro.js) : aucune scène chargée pendant qu'elle se joue */
     this.scene = null; this.bg = null; this.ents = []; this.hero = null; this.hot = []; this.amb = null; this.night = null; this.ambId = null; snd.ambStop(); this.clearBarks(); this.hushNarr(); this.renderPanel(); this.renderLine();
@@ -359,23 +360,23 @@ export class Game {
   }
   /* sélecteur de scène : repart au début d'un chapitre déjà atteint, avec l'état attendu à son entrée */
   async startAt(ch) {
-    this.hideTitle(); clearSave(); this.cancelAll(); this.cutN = 0; this.saveLater = false; this.locked = false; this.sel = null; this.fx = {};
+    this.hideTitle(); this.bonusRun = !!ch.extra; if (!this.bonusRun) clearSave(); this.cancelAll(); this.cutN = 0; this.saveLater = false; this.locked = false; this.sel = null; this.fx = {};
     this.st = { scene: ch.id, flags: { ...ch.flags }, inv: ['lamp', ...ch.inv.filter(x => x !== 'lamp')], hero: null }; snd.music(snd.musicOn !== false, ch.music || ch.id); this.started = true;
     await this.goScene(ch.id, { intro: true });
   }
   async continueGame() {
     const s = loadSave(); if (!s) return this.newGame();
-    this.hideTitle(); this.cancelAll(); this.cutN = 0; this.saveLater = false; this.locked = false; this.sel = null; this.fx = {}; this.st = { scene: s.scene, flags: s.flags || {}, inv: s.inv || [], hero: s.hero || null }; if (!this.st.inv.includes('lamp')) this.st.inv.unshift('lamp');   /* sauvegardes d'avant le génie */
+    this.bonusRun = false; this.hideTitle(); this.cancelAll(); this.cutN = 0; this.saveLater = false; this.locked = false; this.sel = null; this.fx = {}; this.st = { scene: s.scene, flags: s.flags || {}, inv: s.inv || [], hero: s.hero || null }; if (!this.st.inv.includes('lamp')) this.st.inv.unshift('lamp');   /* sauvegardes d'avant le génie */
     snd.music(snd.musicOn !== false); this.started = true; await this.goScene(s.scene, { restored: true });
   }
   /* jamais de sauvegarde au milieu d'une cinématique (objet retiré, drapeau pas encore posé : partie bloquée après rechargement) : elle attend la fin */
-  save() { if (this.cutN > 0) { this.saveLater = true; return; } if (this.st && this.started) writeSave({ scene: this.st.scene, flags: this.st.flags, inv: this.st.inv, hero: this.hero ? { x: this.hero.x, y: this.hero.y, dir: this.hero.dir } : null }); }
+  save() { if (this.bonusRun) return;   /* bonus : la partie en cours n'est jamais remplacée */ if (this.cutN > 0) { this.saveLater = true; return; } if (this.st && this.started) writeSave({ scene: this.st.scene, flags: this.st.flags, inv: this.st.inv, hero: this.hero ? { x: this.hero.x, y: this.hero.y, dir: this.hero.dir } : null }); }
   async goScene(id, how = {}) {
     const sc = (await import(`../scenes/${id}.js`)).default; this.st.scene = id;
     const bg = await this.casseBg(id, await this.img(this.bgPath(sc))); this.scene = sc; this.bg = bg; this.ambNext = this.now + 4; this.wk = null; this.wkAt = Math.max(this.wkAt ?? 0, this.now + 45); this.night = null; this.sky = sc.interior || sc.hd ? null : buildSky(bg); this.lastMove = this.now;
     if (sc.hd) { await Promise.all([...S2.PRELOAD, ...(sc.preload || []), ...(sc.ents || []).map(e => e.spr)].filter(n => n && /^s2a?:/.test(n)).map(n => Promise.resolve(this.img(this.sprPath(n))).catch(() => {})));
       this.s2ready = {}; S2.lifeBases(sc).forEach(b => this.loadLife(b)); this.startVideos(sc); }
-    this.walk = new Walk(sc.walk.map(p => p.slice()), W, H); this.fgExtra = null;
+    this.walk = new Walk(sc.walk.map(p => p.slice()), W, H, sc.noWalk); this.fgExtra = null;
     this.hot = sc.hot || []; this.amb = makeAmbient(sc.ambient);
     await Promise.all((sc.ambient || []).filter(o => o.type === 'frames' && this.animIdx[o.id]).flatMap(o => Array.from({ length: this.animIdx[o.id].n }, (_, i) => Promise.resolve(this.img(`assets/pointclick/anim/${o.id}_${i}.png`)).catch(() => {}))));
     this.ents = (sc.ents || []).map(e => ({ visible: true, ph: Math.random() * 5, ...e }));
@@ -424,6 +425,52 @@ export class Game {
     if (y !== undefined) { const dy = y - h.y; if (dy < -22 && Math.abs(dx) < Math.abs(dy) * 0.9 && this.spr('hero.bStand')) { h.back = true; return; } }
     if (Math.abs(dx) > 3 || y === undefined) h.dir = dx >= 0 ? 'r' : 'l';
   }
+  /* saison 2 : un personnage vu de profil ou de trois quarts se tourne vers x (miroir selon le côté où regarde son image, S2.FACING) */
+  turnEnt(e, x) { const f = e && this.scene && this.scene.hd && !e.noTurn && !e.isHero && S2.FACING[e.spr]; if (f && Math.abs(x - e.x) > 8) e.flip = (x < e.x) !== (f === 'l'); }
+  /* celui qui parle et celui qui écoute se regardent : le personnage se tourne vers le héros (ou vers e.lookAt), le héros vers lui
+     (sauf s'il est de face ou de dos, position voulue par la scène) */
+  faceOff(e) {
+    const h = this.hero; if (!h || !e || e.isHero || e.visible === false || e.goal) return;
+    const o = e.lookAt && this.ent(e.lookAt); this.turnEnt(e, o && o.visible !== false ? o.x : h.x);
+    if (!o && !h.path.length && !h.front && !h.back && !h.forceSpr && h.visible !== false && Math.abs(e.x - h.x) > 10) h.dir = e.x > h.x ? 'r' : 'l';
+  }
+  /* boîte du dessin réel d'un acteur (transparence exclue), élévation comprise */
+  bodyBox(e) {
+    const im = this.spr(this.frame(e)) || this.spr(e.spr); if (!im) return null; const m = this.mask(im);
+    if (!m.bb) { let x0 = m.w, y0 = m.h, x1 = 0, y1 = 0; for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (m.a[y * m.w + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } m.bb = x1 >= x0 ? [x0, y0, x1 + 1, y1 + 1] : [0, 0, m.w, m.h]; }
+    const s = this.sc(e) / dn(im), [x0, y0, x1, y1] = e.flip ? [m.w - m.bb[2], m.bb[1], m.w - m.bb[0], m.bb[3]] : m.bb, X = e.x - m.w * s / 2, Y = e.y - (e.bob || 0) - (e.float || 0) - m.h * s;
+    return [X + x0 * s, Y + y0 * s, X + x1 * s, Y + y1 * s];
+  }
+  /* pose de tir du Wabbajack : { spr, tip } selon la vue (S2.HERO_WAB), null si la forme du moment n'en a pas */
+  wabPose(h) { if (h.forceSpr) return null; const toon = this.scene.hero2 && !this.toonOff, k = toon ? 'toon' : h.back ? 'b' : h.dir, P = S2.HERO_WAB[k]; return P && this.spr(P.spr) ? P : null; }
+  wabTip() { const h = this.hero, P = this.wabPose(h); if (!P) return (h.wab && h.wab.tip) || [h.x, h.y - 40]; const im = this.spr(P.spr), s = this.persp(h.y), w = iw(im) * s, hh = ih(im) * s, m = P.mirror && h.dir === 'l' ? -1 : 1; return [h.x + (P.tip[0] - 0.5) * w * m, h.y - (1 - P.tip[1]) * hh]; }
+  /* boîte du héros debout en p */
+  heroBox(p) { const im = this.spr(this.heroStand()); if (!im) return [p[0] - 12, p[1] - 60, p[0] + 12, p[1]]; const s = this.persp(p[1]), w = iw(im) * s * 0.4; return [p[0] - w, p[1] - ih(im) * s, p[0] + w, p[1]]; }
+  /* Wabbajack : se placer de côté, à bonne distance, sans rien cacher de la cible (la métamorphose doit se voir) */
+  wabSpot(tg) {
+    const e = tg.isEnt && this.ent(tg.id); if (e && e.isHero) return [e.x, e.y]; const T = (e && this.bodyBox(e)) || tg.rect || (tg.cx !== undefined ? [tg.cx - 14, tg.cy - 14, tg.cx + 14, tg.cy + 14] : null);
+    if (!T || T[2] - T[0] > 150) return this.approach(tg);
+    const h = this.hero, cx = (T[0] + T[2]) / 2, others = this.ents.filter(o => !o.isHero && o !== e && o.visible !== false && o.spr && !o.fly);
+    let best = null, bc = 1e9;
+    for (let y = Math.max(140, h.y - 70); y <= 268; y += 6) for (let x = 24; x <= W - 24; x += 6) {
+      if (!this.walk.inside(x, y)) continue; const b = this.heroBox([x, y]), gap = Math.max(T[0] - b[2], b[0] - T[2]); if (gap < 40 || Math.abs(x - cx) > 240) continue;
+      let c = Math.hypot(x - h.x, (y - h.y) * 1.6) * 0.35 + Math.abs(gap - 66) * 1.3 + Math.abs(y - tg.at[1]) * 0.6; if (c >= bc) continue;
+      for (const o of others) { const [f, ff, fe] = this.cover([x, y], o); c += o.y + (o.z || 0) >= y ? (f * 3 + ff * 2) * 300 : (o.y > y - 14 ? f * 150 : 0) + (o.hot && !o.noHot ? fe * (fe > 0.12 ? 520 : 260) : 0); if (c >= bc) break; }
+      if (c < bc) { bc = c; best = [x, y]; }
+    }
+    return best || this.approach(tg);
+  }
+  /* place libre pour un personnage qui surgit près du héros : sur la zone de marche, sans chevaucher personne */
+  freeSpot(e, side = 0) {
+    const h = this.hero, H = this.heroBox([h.x, h.y]), im = this.spr(e.spr), R = this.ents.filter(o => o !== e && !o.isHero && o.visible !== false && o.spr && !o.fly).map(o => this.bodyBox(o)).filter(Boolean); let best = null, bc = 1e9;
+    for (let y = Math.max(160, h.y - 30); y <= Math.min(264, h.y + 36); y += 6) for (let x = 40; x <= W - 40; x += 6) {
+      const s = e.scale ?? (e.kz || 1) * this.persp(y), w = im ? iw(im) * s * 0.45 : 20, b = [x - w, y - (im ? ih(im) * s : 90), x + w, y], ov = r => Math.max(0, Math.min(b[2], r[2]) - Math.max(b[0], r[0])) * Math.max(0, Math.min(b[3], r[3]) - Math.max(b[1], r[1])) / ((b[2] - b[0]) * (b[3] - b[1]));
+      let c = Math.abs(Math.abs(x - h.x) - 78) + Math.abs(y - h.y) * 1.2 + (this.walk.inside(x, y) ? 0 : 60) + ov(H) * 900 + (side && (x > h.x) !== side > 0 ? 25 : 0); if (c >= bc) continue;
+      for (const r of R) { const o = ov(r); c += o * 700; if (o && r[3] < y && (r[2] - r[0]) * (r[3] - r[1]) < 2600) c += 110 * Math.min(1, o * (b[2] - b[0]) * (b[3] - b[1]) / Math.max(1, (r[2] - r[0]) * (r[3] - r[1])));   /* ni devant un petit objet */ if (c >= bc) break; }
+      if (c < bc) { bc = c; best = [x, y]; }
+    }
+    return best || [h.x + (h.x < 240 ? 80 : -80), h.y];
+  }
   async walkEnt(id, x, y, speed = 40) { const e = this.ent(id); e.goal = [x, y, speed]; await this.until(() => !e.goal); this.chk(); }
   async say(who, key, vars) {
     this.chk(); this.clearBarks(); this.hushNarr();
@@ -432,7 +479,7 @@ export class Game {
     const b = el('div', 'pc-b', text); b.style.color = COLORS[who] || '#fff'; this.ov.append(b); this.bubbles.push(b);
     const env = ENV.has(key);   /* dite à l'envers : sous-titre façon télévision en bas de l'écran, toujours affiché, et le personnage s'anime à l'envers */
     if (env) { b.classList.add('pc-sub'); this.placeBubble(b, W / 2, H - 8); } else { const [ax, ay] = (this.cinePos && this.cinePos[who]) || (e ? this.headPos(e) : [W / 2, 40]); this.placeBubble(b, ax, ay); }
-    if (e) { e.talk = who; e.revLine = env && !e.isHero; }   /* le héros dit sa réplique à l'envers (voix retournée) mais s'anime à l'endroit */
+    if (e) { this.faceOff(e); e.talk = who; e.revLine = env && !e.isHero; }   /* le héros dit sa réplique à l'envers (voix retournée) mais s'anime à l'endroit */
     const au = this.voicePlay(key, key[0] === '=' ? -1 : this.T.idx, who); this.sayAu = au;
     this.skip = false; const t0 = this.now, end = t0 + Math.max(1.7, text.length * 0.06); this.sayT0 = t0;
     const talking = () => au && !au.ended && !au.error && !au.paused && this.voiceOn;
@@ -544,9 +591,9 @@ export class Game {
   }
   async end(pre) { /* fin du jeu : textes `<pre>.title` et `<pre>.sub` */
     if (this.scene && !this.scene.hd) store.set('pc.s1done', true);
-    await this.fade(1, 1200); clearSave(); this.started = false; const d = el('div', 'pc-title socle'), c = el('div', 'pc-card'); const T = this.T;
+    await this.fade(1, 1200); const bonus = this.bonusRun; if (!bonus) clearSave(); this.started = false; const d = el('div', 'pc-title socle'), c = el('div', 'pc-card'); const T = this.T;
     c.append(el('h1', '', T(pre + '.title')), el('p', '', T(pre + '.sub')), el('p', 'pc-fine', T('end.love')));
-    const row = el('div', 'pc-btns'), a = el('button', 'sbtn acc', T('end.again')); a.onclick = () => { d.remove(); this.newGame(); }; row.append(a); c.append(row); d.append(c); this.stage.append(d); this.titleEl = d; snd.jingle();
+    const row = el('div', 'pc-btns'), a = el('button', 'sbtn acc', T(bonus ? 'end.replay' : 'end.again')); a.onclick = () => { d.remove(); bonus ? this.startAt(CHAPTERS2.find(x => x.extra && this.st && this.st.scene.startsWith(x.id)) || CHAPTERS2.find(x => x.extra)) : this.newGame(); }; row.append(a); if (bonus) { const m = el('button', 'sbtn', T('end.menu')); m.onclick = () => { d.remove(); this.titleEl = null; this.bonusRun = false; this.showTitle(); }; row.append(m); } c.append(row); d.append(c); this.stage.append(d); this.titleEl = d; snd.jingle();
   }
 
   /* plein écran (la fenêtre de jeu remplit l'écran, la scène s'agrandit au maximum) et choix de l'agrandisseur d'image */
@@ -578,7 +625,7 @@ export class Game {
     for (const a of this.amb || []) if (a.hit && a.hit(x, y)) return { id: a.id, name: 'n.' + a.id };
     const es = this.ents.filter(e => e.visible !== false && e.hot && !e.noHot).sort((a, b) => b.y - a.y);
     for (const e of es) { const r = e.hit || this.entRect(e); if (r && x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]) return { id: e.id, name: e.name || 'n.' + e.id, at: e.at || [e.x, e.y + 4], isEnt: true, cx: e.x, cy: e.y - 24 }; }
-    for (let i = this.hot.length - 1; i >= 0; i--) { const h = this.hot[i], r = h.rect; if (r ? (x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]) : hitPoly(x, y, h.poly)) return { id: h.id, name: 'n.' + h.id, at: h.at, dir: h.dir, ...this.center(h) }; }
+    for (let i = this.hot.length - 1; i >= 0; i--) { const h = this.hot[i], r = h.rect; if (r ? (x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]) : hitPoly(x, y, h.poly)) return { id: h.id, name: 'n.' + h.id, at: h.at, dir: h.dir, rect: h.rect, ...this.center(h) }; }
     return null;
   }
   entRect(e) { const im = this.spr(e.spr); if (!im) return null; const s = this.sc(e), w = iw(im) * s, h = ih(im) * s; return [e.x - w / 2, e.y - h, e.x + w / 2, e.y]; }
@@ -658,40 +705,43 @@ export class Game {
     if (this.sel === id) return this.setSel(null);
     const it = this.sel; this.setSel(null); this.input(() => this.act('use', { id, name: 'n.' + id, isItem: true }, it));
   }
-  faceTg(tg) { const e = tg.isEnt && this.ent(tg.id); if (e) this.face(e.x, e.y - 24); else if (tg.cx !== undefined) this.face(tg.cx, tg.cy); else if (tg.at) this.face(tg.at[0] + (tg.dir === 'l' ? -9 : 9)); }
+  faceTg(tg) { const e = tg.isEnt && this.ent(tg.id); if (e && e.isHero) { e.back = false; e.front = true; } else if (e) { this.face(e.x, e.y - 24); if (!e.isHero) this.turnEnt(e, this.hero.x); } else if (tg.cx !== undefined) this.face(tg.cx, tg.cy); else if (tg.at) this.face(tg.at[0] + (tg.dir === 'l' ? -9 : 9)); }
   /* masque d'opacité d'une image (mis en cache) */
   mask(im) { const c = this.mcache || (this.mcache = new Map()); let m = c.get(im); if (m) return m;
     const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const x = cv.getContext('2d'); x.drawImage(im, 0, 0);
     const d = x.getImageData(0, 0, im.width, im.height).data, a = new Uint8Array(im.width * im.height); for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3] > 128 ? 1 : 0;
     m = { w: im.width, h: im.height, a }; c.set(im, m); return m; }
   /* part du corps du héros, debout en p, que recouvre le personnage e (au pixel près, d'après la transparence réelle des deux images) */
-  cover(p, e) {   /* -> [part du corps, part des pieds (bas du corps)] */
-    const hi = this.spr(this.heroStand()), ei = this.spr(this.frame(e)) || this.spr(e.spr); if (!hi || !ei) return [0, 0];
+  cover(p, e) {   /* -> [part du corps, part des pieds (bas du corps), part du personnage e que le héros recouvre] */
+    const hi = this.spr(this.heroStand()), ei = this.spr(this.frame(e)) || this.spr(e.spr); if (!hi || !ei) return [0, 0, 0];
     const hs = this.persp(p[1]) / dn(hi), es = this.sc(e) / dn(ei), Hm = this.mask(hi), Em = this.mask(ei);
     const hx0 = p[0] - hi.width * hs / 2, hy0 = p[1] - hi.height * hs, ex0 = e.x - ei.width * es / 2, ey0 = e.y - (e.bob || 0) - ei.height * es, fy = p[1] - hi.height * hs * 0.2;
-    let n = 0, k = 0, nf = 0, kf = 0;
+    if (hx0 > ex0 + ei.width * es || ex0 > hx0 + hi.width * hs || hy0 > e.y || ey0 > p[1]) return [0, 0, 0];
+    let n = 0, k = 0, nf = 0, kf = 0; if (Em.n == null) Em.n = Em.a.reduce((t, v) => t + v, 0);
     for (let y = hy0; y < p[1]; y += 1.5) for (let x = hx0; x < hx0 + hi.width * hs; x += 1.5) {
       const u = Math.floor((x - hx0) / hs), v = Math.floor((y - hy0) / hs); if (!Hm.a[v * Hm.w + u]) continue; n++; const foot = y >= fy; if (foot) nf++;
       let eu = Math.floor((x - ex0) / es); const ev = Math.floor((y - ey0) / es); if (e.flip) eu = Em.w - 1 - eu;
       if (eu >= 0 && ev >= 0 && eu < Em.w && ev < Em.h && Em.a[ev * Em.w + eu]) { k++; if (foot) kf++; } }
-    return [n ? k / n : 0, nf ? kf / nf : 0];
+    return [n ? k / n : 0, nf ? kf / nf : 0, Math.min(1, k * 2.25 / Math.max(4, Em.n * es * es))];
   }
   /* où se placer pour agir : le point prévu, sauf si le héros y serait caché par un personnage (plus bas à l'écran, donc dessiné devant lui)
      ou fondu dans son corps (même profondeur) ; alors le point libre le plus proche, sur la zone de marche */
-  approach(tg) {
+  approach(tg, tol = 0.04) {
     const at = tg.at; if (!at) return at;
     const others = this.ents.filter(e => !e.isHero && e.visible !== false && !e.noHot && e.spr);
     /* gêne visuelle en p : caché par un personnage devant lui (jambes et pieds comptent double), ou fondu dans un personnage juste derrière */
-    const over = p => others.reduce((t, e) => { const [f, ff] = this.cover(p, e); return t + (e.y >= p[1] ? f * 3 + ff * 2 : e.y > p[1] - 20 ? f * 1.5 : 0); }, 0);
-    if (over(at) < 0.04) return at;
+    const tgE = tg.isEnt && this.ent(tg.id), tall = e => { const b = this.bodyBox(e); return b && b[3] - b[1] > 34; }, wide = e => { const b = this.bodyBox(e); return b && b[2] - b[0] > 84; };
+    const over = p => others.reduce((t, e) => { const [f, ff, fe] = this.cover(p, e); if (!f) return t; return t + (e.y + (e.z || 0) >= p[1] ? f * 3 + ff * 2 : (e === tgE && tall(e) && !wide(e) ? f * 4 : e.y > p[1] - 20 ? f * 1.5 : 0) + (e.hot && !e.noHot ? Math.max(0, fe - 0.06) * (tall(e) ? 1.2 : 0.45) : 0)); }, 0);   /* la cible : on lui parle à côté, jamais par-dessus ; ce qui se clique reste visible */
+    if (over(at) < tol) return at;
     let best = at, bc = 600 * over(at);
-    for (let dy = -8; dy <= 12; dy += 4) for (let dx = -72; dx <= 72; dx += 4) { const p = [at[0] + dx, at[1] + dy], d = Math.abs(dx) + Math.abs(dy) * 2; if (d >= bc || p[0] < 10 || p[0] > W - 10 || !this.walk.inside(p[0], p[1])) continue; const c = d + 600 * over(p); if (c < bc) { bc = c; best = p; } }
+    for (let dy = -8; dy <= 12; dy += 4) for (let dx = -84; dx <= 84; dx += 4) { const p = [at[0] + dx, at[1] + dy], d = Math.abs(dx) + Math.abs(dy) * 2; if (d >= bc || p[0] < 26 || p[0] > W - 26 || !this.walk.inside(p[0], p[1])) continue; const c = d + 600 * over(p); if (c < bc) { bc = c; best = p; } }
     return best;
   }
   async act(verb, tg, item) {
+    this.tgAt = tg.isItem ? null : [tg.cx ?? this.hero.x, tg.cy ?? this.hero.y - 40];
     if (!tg.at && !tg.isItem && !tg.isEnt && verb !== 'look' && verb !== 'walk') { const done = this.scene.on && await this.scene.on(this, verb, tg.id, item); if (!done) await this.fallbackFar(verb, tg, item); return; }
-    if (verb === 'walk') { if (!tg.at) { await this.say('hero', 'def.far'); return; } await this.walkTo(...(tg.isEnt ? this.approach(tg) : tg.at));   /* une sortie : on va jusqu'à la porte */ this.faceTg(tg); if (this.scene.on) await this.scene.on(this, 'walk', tg.id); return; }
-    if (verb !== 'look' && !tg.isItem && tg.at) { await this.walkTo(...this.approach(tg)); this.faceTg(tg); if ((verb === 'take' || verb === 'use') && this.spr('hero.sReach') && !this.hero.back) { this.hero.pose = 'hero.sReach'; setTimeout(() => { if (this.hero) this.hero.pose = null; }, 1100); } } else if (verb === 'look' && !tg.isItem) this.faceTg(tg);
+    if (verb === 'walk') { if (!tg.at) { await this.say('hero', 'def.far'); return; } await this.walkTo(...this.approach(tg, tg.isEnt ? 0.04 : 0.3));   /* une sortie : on va jusqu'à la porte, sauf si quelqu'un la cache ou la garde (on s'arrête à côté) */ this.faceTg(tg); if (this.scene.on) await this.scene.on(this, 'walk', tg.id); return; }
+    if (verb !== 'look' && !tg.isItem && tg.at) { await this.walkTo(...(item === 'wabbajack' && this.scene.hd ? this.wabSpot(tg) : this.approach(tg))); this.faceTg(tg); if ((verb === 'take' || verb === 'use') && this.spr('hero.sReach') && !this.hero.back) { this.hero.pose = 'hero.sReach'; setTimeout(() => { if (this.hero) this.hero.pose = null; }, 1100); } } else if (verb === 'look' && !tg.isItem) this.faceTg(tg);
     const sc = this.scene; let done = false;
     if (sc.on) done = await sc.on(this, verb, tg.id, item);
     if (!done) await this.fallback(verb, tg, item);
@@ -768,7 +818,7 @@ export class Game {
           if (walker && d > 0.5) { e.view = e.fixView || this.viewOf(dx, dy); e.vr = Math.abs(dy) / Math.max(0.01, Math.abs(dx)); }
           /* il regarde où il va : profil retourné selon le sens de marche et le côté où regarde son image d'origine (FACE_L) ;
              saison 1 : aussi les personnages à une seule image ; saison 2 : vues gauche et droite dessinées, pas de miroir */
-          if ((walker || !this.scene.hd) && !e.noTurn && d > 0.5 && Math.abs(dx) > 0.3 && e.view !== 'f' && e.view !== 'b') e.flip = (dx < 0) !== FACE_L.has(e.spr);
+          if ((walker || !this.scene.hd) && !e.noTurn && d > 0.5 && Math.abs(dx) > 0.3 && e.view !== 'f' && e.view !== 'b') e.flip = (dx < 0) !== FACE_L.has(e.spr); else if (this.scene.hd && d > 0.5 && Math.abs(dx) > 0.3) this.turnEnt(e, gx);
         }
       } else if (e.goalS0 != null) e.goalS0 = null;
     });
@@ -853,6 +903,7 @@ export class Game {
     if (e.tint) src = S2.tinted(src, e.tint, e.tintK ?? 0.75, scr[1]);   /* couleur imposée (mouton du Wabbajack), luminosité gardée */
     c.save(); c.imageSmoothingEnabled = !low; c.globalAlpha = a;
     if (e.clip) { c.beginPath(); e.clip.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.clip(); }   /* e.clip : visible seulement dans ce polygone (serpents au fond d'une fosse) */
+    if (e.clipY != null) { c.beginPath(); c.rect(0, 0, W, e.clipY); c.clip(); }
     c.translate(low ? Math.round(e.x) : e.x, (low ? Math.round(e.y - (e.bob || 0) - fl) : e.y - (e.bob || 0) - fl));
     if (e.rot) { c.translate(0, -h / 2); c.rotate(e.rot); c.translate(0, h / 2); }
     if (e.flip) c.scale(-1, 1);

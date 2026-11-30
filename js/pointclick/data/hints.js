@@ -1,6 +1,8 @@
 /* Génie des indices : l'étape où le joueur en est, d'après l'état seul (drapeaux, inventaire, scène).
    Chaque étape a trois indices de plus en plus clairs : textes `hint.<étape>.1|2|3` (lang/fr2.js, en2.js).
    Ordre et conditions relevés dans le code des scènes (22/11/2026) ; les aveugles, facultatifs, ne comptent pas. */
+/* « 19 H » : accueil et salle des genoux communiquent, mêmes étapes ; au bloc il ne reste que la sortie */
+const KNEES = [['s2_19h.dossier', g => g.flag('h_deal')], ['s2_19h.ring', g => g.flag('h_ring')], ['s2_19h.guard', g => g.flag('h_guard13')], ['s2_19h.cast', g => g.flag('h_file')], ['s2_19h.gurney', g => g.flag('h_lent')], ['s2_19h.exit', () => false]];
 const STEPS = {
   rue: [['rue.bucket', g => g.flag('bucketTaken')], ['rue.blind', g => g.flag('blind')], ['rue.honey', g => g.flag('honey')],
     ['rue.guard', g => g.flag('guardmoved')], ['rue.exit', () => false]],
@@ -28,6 +30,7 @@ const STEPS = {
   s2_18: [['s2_18.wheel', () => false]],
   s2_18b: [['s2_18b.name', g => g.flag('flight')], ['s2_18b.nothing', () => false]],
   s2_19: [['s2_19.sandwich', () => false]],
+  s2_19h: KNEES, s2_19hb: KNEES, s2_19hc: [['s2_19h.exit', () => false]],
   s2_20: [['s2_20.crouch', g => g.flag('crouched')], ['s2_20.monster', () => false]],
   s2_20b: [['s2_20b.small', g => g.flag('rolls')], ['s2_20b.fridge', () => false]],
   s2_21: [['s2_21.wall', g => g.flag('lights')], ['s2_21.flower', g => g.flag('daffodil')], ['s2_21.girl', () => false]],

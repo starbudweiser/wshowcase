@@ -34,9 +34,9 @@ export default {
     { id: 'cheese21', spr: 's2:i_cheese21', x: FRIDGE[0], y: FRIDGE[1], scale: 0.32, noShadow: true, hot: false, solid: false, visible: false },
     { id: 'waffles21', spr: 's2:p_waffles21', x: 236, y: 196, scale: 0.2, noShadow: true, hot: true, solid: false, at: [270, 214], name: 'n.waffles21' },
     { id: 'walkie21', spr: 's2:p_walkie21', x: 212, y: 190, scale: 0.12, noShadow: true, hot: true, solid: false, at: [268, 216], name: 'n.walkie21' },
-    { id: 'kid', spr: 's2:kid', x: 432, y: 260, hot: true, at: [388, 258], flip: true, name: 'n.kid' },
-    { id: 'girl', spr: 's2:girl', x: 398, y: 232, hot: true, at: [356, 244], flip: true, name: 'n.girl' },
-    { id: 'flower', spr: 's2:flower', x: 286, y: 192, hot: true, at: [262, 236], visible: false, name: 'n.flower' },
+    { id: 'kid', spr: 's2:kid', x: 440, y: 262, hot: true, at: [394, 262], flip: true, name: 'n.kid' },
+    { id: 'girl', spr: 's2:girl', x: 356, y: 222, hot: true, at: [312, 238], flip: true, name: 'n.girl' },
+    { id: 'flower', spr: 's2:flower', x: 286, y: 192, hot: true, at: [236, 246], visible: false, name: 'n.flower' },
     { id: 'sheo', spr: 's2:sheo', x: 300, y: 240, hot: false, visible: false, aura: { col: '#c77dff', r: 0.6, a: 0.35, wisps: 3 } }
   ],
 

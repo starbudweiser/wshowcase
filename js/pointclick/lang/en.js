@@ -13,7 +13,7 @@ export default {
   'ui.new': 'New game', 'ui.continue': 'Continue', 'ui.resume': 'Resume', 'ui.musicOn': 'Music: on', 'ui.musicOff': 'Music: off',
   'ui.inv': 'Satchel (right-click, I)', 'ui.menu': 'Menu (Esc)', 'ui.coin.title': 'The verb coin',
   'ui.coin.tip': 'Click and hold on anything or anyone: the coin opens. Look, Pick up, Talk, Use. Right-click: your satchel.',
-  'end.love': '15 years of Skyrim · 11/11/2011 – 11/11/2026. Thanks for playing.', 'end.again': 'Play again',
+  'end.love': '15 years of Skyrim · 11/11/2011 – 11/11/2026. Thanks for playing.', 'end.again': 'Play again', 'end.menu': 'Menu', 'end.replay': 'Replay the bonus',
   'n.hero': 'myself', 'n.merchant': 'merchant', 'n.honey': 'honey roll', 'n.stall': 'stall', 'n.cart': 'cart', 'n.door': 'door', 'n.sign': 'sign', 'n.inn': 'inn',
   'n.house': 'house', 'n.dragon': 'dragon', 'n.mountain': 'mountain', 'n.mammoth': 'mammoth', 'n.mill': 'sawmill', 'n.bridge': 'bridge', 'n.flowers': 'blue flowers',
   'n.bucket': 'bucket', 'n.guard': 'guard', 'n.hen': 'hen',

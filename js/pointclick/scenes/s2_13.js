@@ -13,18 +13,19 @@ export default {
   persp: [160, 0.33, 268, 0.66], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#fff0c8', k: 0.1 },
   walk: [[[10, 170], [95, 165], [95, 224], [196, 224], [196, 165], [322, 158], [326, 206], [478, 212], [478, 268], [10, 268]]],
+  noWalk: [[[0, 196], [46, 186], [66, 200], [86, 226], [86, 246], [80, 270], [0, 270]], [[396, 234], [430, 220], [440, 208], [480, 190], [480, 270], [396, 270]]],   /* plantes de premier plan : on n'y pose pas les pieds */
   start: { x: 150, y: 248, dir: 'r' },
   /* cascade et soleil carré qui scintillent */
   fx: { glints: [{ rect: [272, 100, 320, 150], n: 10, col: '#e8f6ff', s: 2.2 }], lights: [{ x: 128, y: 27, r: 34, col: '#fff2a0', a: 0.35, fl: 0, breathe: 1.1 }] },
   hot: [
-    { id: 's13tree', rect: [0, 26, 90, 144], at: [70, 200], dir: 'l' }, { id: 's13sun', rect: [110, 10, 146, 42] }, { id: 's13fall', rect: [268, 90, 322, 154] },
+    { id: 's13tree', rect: [0, 26, 90, 144], at: [84, 190], dir: 'l' }, { id: 's13sun', rect: [110, 10, 146, 42] }, { id: 's13fall', rect: [268, 90, 322, 154] },
     { id: 's13dirt', rect: [246, 100, 270, 136] }, { id: 's13well', rect: [99, 160, 191, 219], at: [146, 236] },
     { id: 's13door', rect: [356, 94, 431, 189], at: [394, 214] }
   ],
   preload: ['s2:hero_cube', 's2:p_doorway13', 's2:p_sunround13', 's2:p_puddle13'],
   ents: [
     { id: 'villager', spr: 's2:villager', x: 236, y: 214, hot: true, at: [204, 232] },
-    { id: 'creeper', spr: 's2:creeper', x: 58, y: 230, hot: true, at: [96, 238], rawSpeed: true },
+    { id: 'creeper', spr: 's2:creeper', x: 36, y: 186, hot: true, at: [94, 230], rawSpeed: true },
     { id: 'sheep', spr: 's2:p_sheep13', x: 284, y: 172, scale: 0.48, hot: true, solid: false, flip: true },
     { id: 'bucket13', spr: 's2:i_waterbucket13', x: 116, y: 170, z: 60, scale: 0.4, hot: true, solid: false, noShadow: true, at: [100, 236], name: 'n.waterbucket13' },
     { id: 'doorway', spr: 's2:p_doorway13', x: 394, y: 192, scale: 0.66, hot: false, visible: false, noShadow: true, solid: false },
@@ -96,7 +97,7 @@ export default {
     await g.say('hero', 'c13.use.wood.1'); g.drop('wood13');
     const follow = g.walkEnt('creeper', 362, 204, 34); await g.walkTo(398, 214); g.face(c.x);
     await g.say('creeper', 'c13.use.wood.2'); await follow; g.face(c.x);
-    await g.say('hero', 'c13.use.wood.3'); await g.walkTo(232, 252); g.face(c.x);
+    await g.say('hero', 'c13.use.wood.3'); await g.walkTo(178, 254); g.face(c.x);
     const t0 = g.now; await g.until(() => { const u = (g.now - t0) / 1.4; c.kz = 1 + 0.18 * u + 0.05 * Math.sin(u * 40); c.tint = u > 0.5 && Math.floor(u * 12) % 2 ? '#ffffff' : null; c.tintK = 0.55; return u >= 1; }); g.chk();
     explode(g, 380, 176); c.visible = false; c.hot = false; g.ent('doorway').visible = true; g.set('wallOpen');
     await g.wait(1200); g.ents = g.ents.filter(x => x !== c);
@@ -149,11 +150,11 @@ export default {
 
   /* retour du haut de la tour : la chute, le seau d'eau versé à temps, la flaque */
   async fall(g) {
-    const h = g.hero, P = g.ent('puddle'); h.x = 246; h.y = 254; h.front = true; await g.fade(0, 500);
-    g.cinePos = { hero: [246, 70] };
-    const fly = g.fly(HERO2.f, [246, -90], [246, 254], 1300, 0, 0.4, g.persp(254));
-    await g.wait(550); await g.say('hero', 'c13.use.water.1'); P.visible = true; splash(g, 246, 254);
-    await fly; splash(g, 246, 254); g.shake(300, 2); h.visible = true; g.cinePos = null; g.drop('waterbucket13');
+    const h = g.hero, P = g.ent('puddle'); h.x = P.x = 186; h.y = P.y = 254; h.front = true; await g.fade(0, 500);
+    g.cinePos = { hero: [186, 70] };
+    const fly = g.fly(HERO2.f, [186, -90], [186, 254], 1300, 0, 0.4, g.persp(254));
+    await g.wait(550); await g.say('hero', 'c13.use.water.1'); P.visible = true; splash(g, 186, 254);
+    await fly; splash(g, 186, 254); g.shake(300, 2); h.visible = true; g.cinePos = null; g.drop('waterbucket13');
     await g.say('hero', 'c13.use.water.2');
     await g.say('hero', 'c13.gag'); g.face(g.ent('villager').x); await g.say('villager', 'c13.gag.v'); await g.say('hero', 'c13.gag.hero');
     await g.say('hero', 'c13.end.hero'); await g.say('villager', 'c13.end.villager'); await g.say('narr', 'c13.end.narr');

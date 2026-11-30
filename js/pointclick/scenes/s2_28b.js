@@ -92,7 +92,7 @@ export default {
 
   /* le seau fait des trous dans les murs : bleu ici, orange là-haut */
   async portals(g) {
-    g.face(BLUE.x); g.sfx('whoosh'); await zap(g, BLUE.x, BLUE.y, { from: tip(g), peak: () => g.set('portals'), cols: ['#2a8cff', '#ffffff', '#ff8a1a'] }); g.chk(); twinkle(g, ORANGE.x, ORANGE.y, '#ff8a1a');
+    g.face(BLUE.x); g.sfx('whoosh'); await zap(g, BLUE.x, BLUE.y, { from: tip(g), noAim: true, peak: () => g.set('portals'), cols: ['#2a8cff', '#ffffff', '#ff8a1a'] }); g.chk(); twinkle(g, ORANGE.x, ORANGE.y, '#ff8a1a');
     await g.say('hero', 'c28.use.bucket.wall'); await g.say('hero', 'c28.use.bucket.wall.2'); aiSpot(g); await g.say('ai', 'c28.use.bucket.ai'); await sheoPops(g, 'c28.use.bucket.sheo');
   },
   /* par les portails, jusqu'au gâteau… et retour, gâteau sous le bras */

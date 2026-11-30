@@ -1,12 +1,12 @@
 /* Scène 6 : la maison de la veuve. Le mannequin d'armure bloque la porte et ne bouge que lorsqu'on lui tourne le dos. */
 import { BLINDS, blindEnt, blindEnter, blindTick, blindOn } from './blind.js';
-const BL = BLINDS.house, MAN = [392, 240], AWAY = [146, 250];
+const BL = BLINDS.house, MAN = [392, 240], AWAY = [130, 254];
 
 export default {
   id: 'house', interior: true, bg: 'house.png', persp: [205, 1.1, 268, 1.6],
   walk: [[[122, 268], [146, 222], [200, 208], [340, 208], [404, 226], [432, 268]]],   /* le bord gauche longe l'âtre et le panier à bûches (on ne marche plus dans la cheminée) */
   fg: [],
-  start: { x: 136, y: 258, dir: 'r' },
+  start: { x: 180, y: 258, dir: 'r' },
   hot: [
     { id: 'hhearth', rect: [0, 40, 128, 214], at: [150, 238], dir: 'l' }, { id: 'htable', rect: [138, 138, 202, 202], at: [190, 214] },
     { id: 'hbed', rect: [188, 124, 312, 186], at: [250, 208] }, { id: 'hwindow', rect: [212, 82, 260, 124], at: [236, 208] },
@@ -23,7 +23,7 @@ export default {
 
   async enter(g) {
     blindEnter(g, BL);
-    if (g.flag('armorMoved')) { const m = g.ent('mannequin'); m.x = AWAY[0]; m.y = AWAY[1]; m.at = [AWAY[0] + 40, AWAY[1] + 8]; }
+    if (g.flag('armorMoved')) { const m = g.ent('mannequin'); m.x = AWAY[0]; m.y = AWAY[1]; m.at = [AWAY[0] + 44, AWAY[1] + 8]; }
   },
   tick(g) { blindTick(g, BL); },
 

@@ -5,6 +5,7 @@
 import { zap, fireworks, hit, twinkle, confetti, shout, splinters } from '../engine/fx2.js';
 import { HERO2 } from '../data/sheets_s2.js';
 import { CHAPTERS2 } from './index.js';
+import { tip, mid } from './s2_common.js';
 
 const GAG = [['guybrush', 'c11.gag.1'], ['hero', 'c11.gag.2'], ['guybrush', 'c11.gag.3'], ['hero', 'c11.gag.4'], ['guybrush', 'c11.gag.5'], ['narr', 'c11.gag.6']];
 
@@ -41,10 +42,10 @@ export default {
   ],
   preload: ['s2:i_rootbeer'],
   ents: [
-    { id: 'guybrush', spr: 's2:guybrush', x: 232, y: 212, hot: true, at: [196, 222] },
+    { id: 'guybrush', spr: 's2:guybrush', x: 250, y: 214, hot: true, at: [294, 222] },
     { id: 'swordmaster', spr: 's2:swordmaster', x: 395, y: 188, hot: true, at: [356, 196], flip: true },
     { id: 'parrot', spr: 's2:parrot', x: 350, y: 103, scale: 0.36, hot: true, at: [345, 172], hit: [338, 80, 364, 106], solid: false, noShadow: true },
-    { id: 'statue', spr: 's2:i_statue', x: 201, y: 143, scale: 0.27, hot: true, at: [205, 168], solid: false, noShadow: true },
+    { id: 'statue', spr: 's2:i_statue', x: 201, y: 143, scale: 0.27, hot: true, at: [180, 170], solid: false, noShadow: true },
     { id: 'grog', spr: 's2:i_grog', x: 461, y: 151, z: 60, scale: 0.29, hot: true, at: [430, 214], solid: false, noShadow: true },
     { id: 'lechuck', spr: 's2:lechuck', x: 150, y: 206, hot: false, visible: false, float: 8, alpha: 0.88, at: [196, 214], aura: { col: '#5dffa8', r: 0.62, a: 0.55, wisps: 7 }, noLight: true, light: { col: '#5dffa8', r: 140, k: 0.85 } },
     /* métamorphoses du Wabbajack (cachées) : poulet en caoutchouc à poulie, mammouth à trois têtes */
@@ -70,10 +71,7 @@ export default {
     await g.say('guybrush', 'c11.wake.4'); await g.say('hero', 'c11.wake.5');
   },
 
-  /* main du héros qui tient le Wabbajack : départ de l'arc électrique */
-  tip(g) { const h = g.hero, r = g.entRect(h); if (!r) return [h.x, h.y - 40]; const w = r[2] - r[0], hh = r[3] - r[1]; return [h.x + (h.dir === 'l' ? -0.42 : 0.42) * w, r[1] + hh * 0.42]; },
-  /* centre d'un personnage ou d'un objet, pour l'éclair du Wabbajack */
-  mid(g, e) { const r = g.entRect(e); return r ? [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2 - (e.float || 0)] : [e.x, e.y - 20]; },
+  tip, mid,
 
   async on(g, verb, id, item) {
     const F = k => g.flag(k), e = g.ent(id);
@@ -81,7 +79,7 @@ export default {
     switch (id) {
       case 'guybrush':
         if (verb === 'talk') {
-          if (!F('gagDone')) { g.set('gagDone'); for (const [w, k] of GAG) { if (k === 'c11.gag.4') { g.hero.back = false; g.face(g.hero.x - 40); } await g.say(w, k); if (k === 'c11.gag.4') g.face(e.x); } return true; }
+          if (!F('gagDone')) { g.set('gagDone'); for (const [w, k] of GAG) { if (k === 'c11.gag.4') { g.hero.back = false; g.face(g.hero.x + (e.x > g.hero.x ? -40 : 40)); } await g.say(w, k); if (k === 'c11.gag.4') g.face(e.x); } return true; }
           await g.say('guybrush', F('duelLost') && !F('learned') ? 'c11.duel.hint' : 'c11.wake.4'); return true;
         }
         if (verb === 'look') { await g.say('hero', 'c11.look.apprentice'); return true; }
@@ -138,8 +136,8 @@ export default {
   async wab(g, id) {
     const h = g.hero, e = g.ent(id);
     if (id === 'hero') { await g.say('hero', 'wab.self'); return; }
-    const inv = !e && (g.has(id) || id === 'grog' || id === 'rootbeer'), at = e ? this.mid(g, e) : inv ? [h.x, h.y - 40] : [h.x + (h.dir === 'l' ? -60 : 60), h.y - 60];
-    if (e) g.face(e.x);
+    const inv = !e && (g.has(id) || id === 'grog' || id === 'rootbeer'), at = e ? this.mid(g, e) : inv ? [h.x, h.y - 40] : g.tgAt || [h.x + (h.dir === 'l' ? -60 : 60), h.y - 60];
+    g.face(at[0]);
     const Z = (peak, p = at, o = {}) => zap(g, ...p, { from: this.tip(g), peak, ...o });
     switch (id) {
       case 'grog':
@@ -205,13 +203,13 @@ export default {
     await g.say('lechuck', 'c11.ghost.beer'); const [fx, fy] = this.mid(g, L);
     g.shake(500, 3); await zap(g, fx, fy, { peak: () => { L.visible = false; L.hot = false; }, cols: ['#7dffb6', '#5dffd0', '#ffffff'] }); await fireworks(g, fx, fy + 20, 5); g.set('ghostGone');
     g.sfx('pop'); g.give('cheese_nl'); await g.say('hero', 'c11.ghost.beer.hero'); await g.say('narr', 'c11.ghost.beer.narr');
-    const S = g.ent('sheo'); S.x = Math.max(70, Math.min(420, h.x + (h.x < 240 ? 80 : -80))); S.y = Math.max(190, Math.min(250, h.y)); S.flip = S.x > h.x;
+    const S = g.ent('sheo'); [S.x, S.y] = g.freeSpot(S); S.flip = S.x > h.x;
     await zap(g, S.x, S.y - 45, { peak: () => { S.visible = true; confetti(g, S.x, S.y - 70); }, cols: ['#c77dff', '#ffd166', '#e9a2ff', '#ffffff'] }); g.face(S.x); await g.say('sheo', 'c11.ghost.beer.sheo');
     await g.say('hero', 'c11.end.hero'); await g.say('narr', 'c11.end.narr');
     await g.fade(1, 1200); this.next(g);
   },
   next(g) {
-    const i = CHAPTERS2.findIndex(c => c.id === 's2_11'), nx = CHAPTERS2.slice(i + 1).find(c => c.built && (!c.lang || c.lang === (g.lang === 'fr' ? 'fr' : 'en')));
+    const i = CHAPTERS2.findIndex(c => c.id === 's2_11'), nx = CHAPTERS2.slice(i + 1).find(c => c.built && !c.extra && (!c.lang || c.lang === (g.lang === 'fr' ? 'fr' : 'en')));
     setTimeout(() => (nx ? g.goScene(nx.id, { intro: true }) : g.end('s2end')), 0);
   }
 };

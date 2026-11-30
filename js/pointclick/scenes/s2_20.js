@@ -9,18 +9,19 @@ export default {
   persp: [160, 0.45, 268, 0.85], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#8094c0', k: 0.36 },
   walk: [[[4, 176], [476, 176], [476, 268], [4, 268]]],
-  start: { x: 236, y: 238, dir: 'r' },
+  noWalk: [[[0, 186], [50, 188], [66, 200], [66, 270], [0, 270]], [[384, 250], [420, 240], [480, 236], [480, 270], [384, 270]]],   /* plantes de premier plan : on n'y pose pas les pieds */
+  start: { x: 258, y: 246, dir: 'r' },
   fx: { rain: { n: 150 }, storm: true, lights: [{ x: 362, y: 20, r: 22, col: '#e8f0ff', a: 0.5, fl: 0, breathe: 0.6 }] },
   hot: [
     { id: 's20fence', rect: [160, 60, 470, 160] }, { id: 's20hut', rect: [28, 84, 160, 160], at: [100, 190] }
   ],
   preload: ['s2:chicken20', 's2:hero_crouch20', 's2:mammoth20', 's2:p_garland20', 's2:p_amberfly20'],
   ents: [
-    { id: 'trex', spr: 's2:trex', x: 392, y: 202, scale: 0.98, hot: true, at: [300, 226], block: [50, 10], flip: true, name: 'n.trex' },
-    { id: 'goat20', spr: 's2:p_goat20', x: 206, y: 208, scale: 0.32, hot: true, at: [214, 226], block: [12, 4], name: 'n.goat20' },
+    { id: 'trex', spr: 's2:trex', x: 392, y: 202, scale: 0.98, hot: true, at: [300, 226], block: [50, 10], name: 'n.trex' },
+    { id: 'goat20', spr: 's2:p_goat20', x: 206, y: 208, scale: 0.32, hot: true, at: [244, 230], block: [12, 4], name: 'n.goat20' },
     { id: 'amber20', spr: 's2:p_amber20', x: 132, y: 144, scale: 0.16, noShadow: true, hot: true, solid: false, at: [120, 192], name: 'n.amber20' },
     { id: 'garland20', spr: 's2:p_garland20', x: 312, y: 136, scale: 0.9, noShadow: true, noLight: true, hot: false, solid: false, visible: false },
-    { id: 'paleo', spr: 's2:paleo', x: 150, y: 232, hot: true, at: [190, 240], name: 'n.paleo' },
+    { id: 'paleo', spr: 's2:paleo', x: 96, y: 236, hot: true, at: [140, 244], name: 'n.paleo' },
     { id: 'sheo', spr: 's2:sheo', x: 300, y: 240, hot: false, visible: false, aura: { col: '#c77dff', r: 0.6, a: 0.35, wisps: 3 } }
   ],
 
@@ -94,7 +95,7 @@ export default {
         await g.say('trex', 'c20.use.monster.1'); g.face(P.x); await g.say('paleo', 'c20.use.monster.2'); await g.say('hero', 'c20.use.monster.3');
         await sheoPops(g, 'c20.use.monster.sheo');
         await g.say('hero', 'c20.chase.1'); await g.say('paleo', 'c20.chase.2');
-        g.walkTo(10, 250); const t0 = g.now, x0 = e.x;   /* il file à gauche, la poule le suit */
+        g.walkTo(10, 250); g.walkEnt('paleo', -60, 246, 70).catch(() => {}); const t0 = g.now, x0 = e.x;   /* il file à gauche, la poule le suit */
         await g.until(() => { const u = Math.min(1, (g.now - t0) / 2.2); e.x = x0 - 260 * u; e.bob = Math.abs(Math.sin(u * 18)) * 6; return u >= 1; });
         await g.say('narr', 'c20.chase.narr'); g.set('chase');
         await g.fade(1, 700); setTimeout(() => g.goScene('s2_20b', { intro: true }), 0); return;
@@ -102,8 +103,8 @@ export default {
       case 'goat20': {   /* elle disparaît… et réapparaît sur le toit de l'abri */
         if (g.flag('goatRoof')) break;
         await wabZap(g, e, () => { e.visible = false; }); await g.say('hero', 'c20.wk.goat.1');
-        await zap(g, 96, 82, { peak: () => { Object.assign(e, { x: 96, y: 96, scale: 0.18, noShadow: true, block: null, visible: true }); }, cols: ['#ffffff', '#e8dcc0'] }); g.chk();
-        g.set('goatRoof'); g.face(96); await g.say('hero', 'c20.wk.goat.2'); return;
+        await zap(g, 62, 82, { peak: () => { Object.assign(e, { x: 62, y: 96, scale: 0.18, noShadow: true, block: null, visible: true }); }, cols: ['#ffffff', '#e8dcc0'] }); g.chk();
+        g.set('goatRoof'); g.face(62); await g.say('hero', 'c20.wk.goat.2'); return;
       }
       case 's20fence': {   /* des guirlandes */
         if (g.flag('garland')) break;

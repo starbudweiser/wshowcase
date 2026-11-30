@@ -33,8 +33,25 @@ const WAB = ['#c77dff', '#ffd166', '#7dffb6', '#ff8fd8', '#9ad8ff'];
    que la scène échange les sprites (métamorphose invisible). Couleurs : `o.cols`. */
 export async function zap(g, x, y, o = {}) {
   const P = parts(g), cols = o.cols || WAB, t0 = g.now;
+  const rel = o.from && !o.noAim ? aim(g, x, y) : null;
+  try { return await zapRun(g, x, y, o, P, cols, t0); } finally { if (rel) rel(); }
+}
+/* le héros brandit le Wabbajack pendant le tir (pose S2.HERO_WAB, ou bâton tenu devant lui) ; rend la fonction qui le range */
+function aim(g, x, y) {
+  const h = g.hero; if (!h) return null; if (Math.abs(x - h.x) > 3) h.dir = x > h.x ? 'r' : 'l'; h.front = false;
+  h.wab = { x, y, t: g.now }; h.back = y < h.y - 60 && Math.abs(x - h.x) < 26; const back = h.back;
+  if (!g.wabPose || !g.wabPose(h)) {   /* pas de pose dessinée pour cette forme : le bâton devant lui, pointé vers la cible */
+    const r = g.entRect(h), hh = r ? r[3] - r[1] : 60, d = h.dir === 'l' ? -1 : 1, hx = h.x + d * hh * 0.2, hy = h.y - hh * 0.5, a = Math.atan2(y - hy, x - hx);
+    const e = { id: 'wabheld', spr: 's2:i_wabbajack', x: hx + Math.cos(a) * hh * 0.18, y: h.y + 0.5, scale: hh / 190, noShadow: true, noHot: true, solid: false, visible: true, noLight: true, rot: a + Math.PI / 2 - 0.2 };
+    const im = g.spr(e.spr), ih2 = im ? im.height / (im.dens || 1) * e.scale : 40; e.bob = h.y - hy - Math.sin(a) * hh * 0.18 - ih2 / 2; g.ents.push(e); h.wab.tip = [hx + Math.cos(a) * hh * 0.42, hy + Math.sin(a) * hh * 0.42];
+    return () => { h.wab = null; g.ents = g.ents.filter(o2 => o2 !== e); };
+  }
+  return () => { h.wab = null; if (back) h.back = false; };
+}
+async function zapRun(g, x, y, o, P, cols, t0) {
   g.sfx('whoosh');
-  if (o.from) { P.push({ k: 'bolt', a: o.from, b: [x, y], t: 0, life: 0.32, col: cols[0], seed: 0 }); await g.wait(180); }
+  if (o.from) { await g.wait(260);   /* le geste se voit avant l'éclair */
+    const a = g.hero && g.hero.wab ? g.wabTip() : o.from; P.push({ k: 'flash', x: a[0], y: a[1], t: 0, life: 0.3, r0: 3, r1: 16, col: cols[0] }, { k: 'bolt', a, b: [x, y], t: 0, life: 0.32, col: cols[0], seed: 0 }); await g.wait(180); }
   g.sfx('pop');
   P.push({ k: 'flash', x, y, t: 0, life: 0.35, r0: 6, r1: 46, col: cols[0] }, { k: 'ring', x, y, t: 0, life: 0.5, r0: 4, r1: 42, col: cols[1] }, { k: 'ring', x, y, t: -0.08, life: 0.55, r0: 2, r1: 30, col: cols[2] });
   for (let i = 0; i < 70; i++) { const a = R(0, TAU), v = R(30, 120), sw = R(-3, 3); P.push({ k: 'spark', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 15, sw, g: 50, drag: 1.6, t: 0, life: R(0.5, 1.1), s: R(0.6, 1.6), col: cols[i % cols.length], tw: Math.random() < 0.4 }); }

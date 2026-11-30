@@ -4,7 +4,7 @@
 import { zap, twinkle, shout, splash, confetti, hit } from '../engine/fx2.js';
 import { wabZap, sheoPops, nextChapter, mid, tip } from './s2_common.js';
 
-const CAVE = [440, 176], CRAG = [36, 26];
+const CAVE = [414, 182], CRAG = [36, 26];
 
 export default {
   id: 's2_17gb', hd: true, bg: 's2/d_gorge17.webp', music: 's2_17_table_en', amb: ['forest', 0.35], steps: 'dirt',
@@ -12,7 +12,8 @@ export default {
   light: { tint: '#fff2dc', k: 0.06 },
   /* le pont (en diagonale depuis le premier plan) puis la clairière ; le chevalier noir bouche le bout du pont */
   walk: [[[4, 214], [148, 146], [236, 146], [300, 152], [430, 166], [476, 178], [476, 268], [236, 268], [236, 166], [96, 234], [4, 246]]],
-  start: { x: 96, y: 226, dir: 'r' },
+  noWalk: [[[0, 250], [60, 246], [110, 250], [130, 270], [0, 270]], [[384, 232], [430, 222], [480, 214], [480, 270], [384, 270]]],   /* plantes de premier plan : on n'y pose pas les pieds */
+  start: { x: 116, y: 216, dir: 'r' },
   fx: { lights: [], flies: [{ rect: [240, 150, 470, 250], n: 6, col: '#fff3a0' }] },
   hot: [
     { id: 'cave17', rect: [424, 78, 478, 150], at: CAVE, dir: 'r' }, { id: 's17bones', rect: [300, 132, 422, 186], at: [360, 196] },
@@ -21,8 +22,8 @@ export default {
   ],
   preload: ['s2:p_guard17', 's2:p_dragon17'],
   ents: [
-    { id: 'coconut', spr: 's2:coconut', x: 34, y: 240, hot: true, solid: false, at: [80, 236], name: 'n.coconut' },
-    { id: 'bk', spr: 's2:bk', x: 214, y: 156, hot: true, at: [176, 178], block: [24, 9], flip: true, name: 'n.bk' },
+    { id: 'coconut', spr: 's2:coconut', x: 48, y: 230, hot: true, solid: false, at: [92, 230], name: 'n.coconut' },
+    { id: 'bk', spr: 's2:bk', x: 214, y: 156, hot: true, at: [158, 186], block: [24, 9], flip: true, name: 'n.bk' },
     { id: 'guard17', spr: 's2:p_guard17', x: 266, y: 174, hot: true, at: [246, 192], visible: false, name: 'n.guard17' },
     { id: 'rabbit17', spr: 's2:rabbit17', x: 412, y: 182, hot: true, at: [370, 200], flip: true, name: 'n.rabbit17' },
     { id: 'grail17', spr: 's2:p_grail17', x: 452, y: 148, scale: 0.34, noShadow: true, noLight: true, hot: true, solid: false, at: CAVE, visible: false, name: 'n.grail17', aura: { col: '#ffd166', r: 0.9, a: 0.45, wisps: 4 } },

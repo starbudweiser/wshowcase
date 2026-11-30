@@ -10,13 +10,14 @@ export default {
   /* plein soleil d'après-midi : légère teinte chaude */
   light: { tint: '#ffe2b8', k: 0.14 },
   walk: [[[8, 150], [300, 146], [478, 172], [478, 268], [8, 268]]],
-  start: { x: 150, y: 240, dir: 'r' },
-  hot: [{ id: 's12board', rect: [370, 8, 472, 92] }, { id: 's12hills', rect: [0, 78, 370, 106] }, { id: 's12light', rect: [362, 133, 386, 150], at: [330, 228] }],
+  noWalk: [[[414, 238], [436, 226], [480, 218], [480, 270], [414, 270]], [[0, 172], [34, 178], [54, 200], [54, 214], [0, 220]]],   /* plantes de premier plan : on n'y pose pas les pieds */
+  start: { x: 120, y: 242, dir: 'r' },
+  hot: [{ id: 's12board', rect: [370, 8, 472, 92] }, { id: 's12hills', rect: [0, 78, 370, 106] }, { id: 's12light', rect: [362, 133, 386, 150], at: [344, 248] }],
   preload: ['s2:p_cart12', 's2:max_calm', 's2:sam_wolf'],
   ents: [
-    { id: 's12car', spr: 's2:p_car12', x: 370, y: 214, hot: true, at: [300, 228], block: [96, 8], name: 'n.s12car' },
-    { id: 'max', spr: 's2:max', x: 232, y: 234, hot: true, at: [196, 240] },
-    { id: 'sam', spr: 's2:sam', x: 286, y: 224, hot: true, at: [252, 238] },
+    { id: 's12car', spr: 's2:p_car12', x: 370, y: 214, hot: true, at: [312, 248], block: [96, 8], name: 'n.s12car' },
+    { id: 'max', spr: 's2:max', x: 208, y: 236, hot: true, at: [168, 242] },
+    { id: 'sam', spr: 's2:sam', x: 262, y: 222, hot: true, at: [222, 244] },
     { id: 'sheo', spr: 's2:sheo', x: 300, y: 230, hot: false, visible: false, aura: { col: '#c77dff', r: 0.6, a: 0.35, wisps: 3 } }
   ],
 

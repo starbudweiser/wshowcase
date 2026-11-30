@@ -19,13 +19,13 @@ export default {
   ],
   preload: ['s2:p_board19s', 's2:p_board19l', 's2:p_board19h', 's2:p_sarco19', 's2:hero_nohelm19', 's2:house_wab19', 's2:p_xrayknee19'],
   ents: [
-    { id: 'xray19', spr: 's2:p_xray19', x: 232, y: 112, scale: 0.36, noShadow: true, noLight: true, hot: true, solid: false, at: [236, 226], name: 'n.xray19' },
-    { id: 'board19', spr: 's2:p_board19', x: 270, y: 172, scale: 0.78, hot: true, at: [252, 198], block: [24, 6], name: 'n.board19' },
-    { id: 'mri19', spr: 's2:p_mri19', x: MRI[0], y: MRI[1], scale: 0.82, hot: true, at: [352, 204], block: [52, 9], name: 'n.mri19' },
-    { id: 'helmet19', spr: 's2:p_helmet19', x: 372, y: 182, bob: 36, scale: 0.3, noShadow: true, hot: true, solid: false, at: [352, 204], visible: false, name: 'n.helmet19' },
-    { id: 'sandwich19', spr: 's2:p_sandwich19', x: 452, y: 124, scale: 0.3, noShadow: true, hot: true, solid: false, at: [400, 214], name: 'n.sandwich19' },
-    { id: 'marker19', spr: 's2:i_marker19', x: 430, y: 123, scale: 0.22, noShadow: true, hot: true, solid: false, at: [400, 214], name: 'n.marker19' },
-    { id: 'house', spr: 's2:house', x: 318, y: 238, hot: true, at: [276, 246], flip: true, name: 'n.house' },
+    { id: 'xray19', spr: 's2:p_xray19', x: 232, y: 112, scale: 0.36, noShadow: true, noLight: true, hot: true, solid: false, at: [200, 226], name: 'n.xray19' },
+    { id: 'board19', spr: 's2:p_board19', x: 270, y: 172, scale: 0.78, hot: true, at: [202, 226], block: [24, 6], name: 'n.board19' },
+    { id: 'mri19', spr: 's2:p_mri19', x: MRI[0], y: MRI[1], scale: 0.82, hot: true, at: [380, 214], block: [52, 9], name: 'n.mri19' },
+    { id: 'helmet19', spr: 's2:p_helmet19', x: 372, y: 182, bob: 36, scale: 0.3, noShadow: true, hot: true, solid: false, at: [328, 208], visible: false, name: 'n.helmet19' },
+    { id: 'sandwich19', spr: 's2:p_sandwich19', x: 452, y: 124, scale: 0.3, noShadow: true, hot: true, solid: false, at: [400, 220], name: 'n.sandwich19' },
+    { id: 'marker19', spr: 's2:i_marker19', x: 430, y: 123, scale: 0.22, noShadow: true, hot: true, solid: false, at: [400, 220], name: 'n.marker19' },
+    { id: 'house', spr: 's2:house', x: 322, y: 240, hot: true, at: [280, 248], flip: true, name: 'n.house' },
     { id: 'sheo', spr: 's2:sheo', x: 300, y: 240, hot: false, visible: false, aura: { col: '#c77dff', r: 0.6, a: 0.35, wisps: 3 } }
   ],
 
@@ -101,7 +101,7 @@ export default {
   /* l'IRM : l'aimant arrache le casque ; tête nue pour la première fois. Ça ne résout rien */
   async mri(g) {
     const h = g.hero, Hm = g.ent('helmet19'), H = g.ent('house'); g.face(MRI[0]);
-    await g.walkTo(352, 204); g.sfx('whoosh'); const x0 = h.x, y0 = h.y - 96, t0 = g.now;
+    await g.walkTo(380, 214); g.sfx('whoosh'); const x0 = h.x, y0 = h.y - 96, t0 = g.now;
     Object.assign(Hm, { x: x0, y: 182, bob: 182 - y0 - 8, visible: true }); h.forceSpr = 's2:hero_nohelm19';
     const b0 = Hm.bob; await g.until(() => { const u = Math.min(1, (g.now - t0) / 0.35); Hm.x = x0 + (372 - x0) * u; Hm.bob = b0 + (36 - b0) * u; return u >= 1; });
     hit(g, 372, 140, '#cfe4ff'); g.sfx('clang'); g.set('helmetOff');

@@ -14,7 +14,7 @@ export default {
     { id: 'door', rect: [158, 150, 182, 195], at: [176, 222] },
     { id: 'stall', rect: [4, 138, 128, 262], at: [136, 240], dir: 'l' },
     { id: 'cart', rect: [128, 182, 160, 228], at: [170, 228], dir: 'l' },
-    { id: 'flowers', rect: [372, 222, 480, 268], at: [362, 244] },
+    { id: 'flowers', rect: [372, 222, 480, 268], at: [374, 262] },
     { id: 'bridge', rect: [352, 172, 480, 214], at: [332, 206] },
     { id: 'honey', rect: [88, 190, 124, 208], at: [136, 238], dir: 'l' }
   ],
@@ -49,7 +49,7 @@ export default {
 
   async intro(g, how) {
     const hero = g.hero; if (how && how.intro === 'cart') await this.cartArrival(g);
-    await g.walkTo(240, 262); hero.front = true;
+    await g.walkTo(262, 262); hero.front = true;
     await g.say('hero', 's.intro1'); await g.say('hero', 's.intro2'); await g.say('hero', 's.intro3'); await g.say('hero', 's.intro4'); hero.front = false;
   },
 

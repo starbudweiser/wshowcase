@@ -214,6 +214,13 @@ export default {
   'hint.s2_20b.small.1': 'Those two can read: hiding is useless.', 'hint.s2_20b.small.2': 'Turn them into something harmless. Something sweet, even.', 'hint.s2_20b.small.3': 'Use the Wabbajack on the little monsters.',
   'hint.s2_20b.fridge.1': 'The way is clear.', 'hint.s2_20b.fridge.2': 'A wheel of cheese is kept cold.', 'hint.s2_20b.fridge.3': 'Open the fridge.',
   /* chapter 19: the hospital (interlude) */
+  /* bonus « 19 H » (chapter 19): the hospital with swapped files */
+  'n.hnurse': 'nurse', 'n.hporter': 'porter', 'n.hdesk': 'switchboard operator', 'n.hprof': 'Professor', 'n.hguard13': 'thirteenth guard', 'n.guards19h': 'guards', 'n.stretcher19h': 'stretcher',
+  'n.marker19h': 'marker', 'n.file19h': 'file', 'n.wheel19h': 'cheese wheel', 'n.door19h': 'knee ward', 'n.door19hb': 'reception', 'n.switch19h': 'switchboard', 'n.ladle19h': 'my ladle', 'n.window19h': 'window', 'n.hole19h': 'hole in the ceiling',
+  'look.ladle19h': 'My ladle. It never looked this expensive.', 'look.window19h': 'The car park. No horses. Carts that move on their own.', 'look.window19hb': 'Much better ventilation.',
+  'look.door19hb': 'Reception is on the other side. You can hear the switchboard from here.', 'look.hole19h': 'A giant-shaped hole. He fell a long way, or went up very fast.',
+  's19h.shout.early': 'Nobody asked me to shout. That never stopped me before, but let’s talk first.', 's19h.wheel.wait': 'Not before the signature. I’m a thief, but an administrative one.',
+  's2h.title': '19 H', 's2h.sub': 'Bonus complete. The wheel was made of plaster, so it doesn’t count.',
   'n.house': 'doctor', 'n.board19': 'whiteboard', 'n.mri19': 'MRI scanner', 'n.xray19': 'X-ray', 'n.sandwich19': 'sandwich', 'n.marker19': 'marker', 'n.potion19': 'cure disease potion',
   'n.s19bed': 'bed', 'n.s19desk': 'desk', 'n.helmet19': 'my helmet', 'n.cheese19': 'cheese sandwich',
   'look.s19bed': 'The bed I woke up in. Not a cart. That worries me.', 'look.s19desk': 'A desk, cold coffee, files. And a sandwich that isn’t his.',

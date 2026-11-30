@@ -16,7 +16,7 @@ export default {
   light: { tint: '#ffe2c0', k: 0.06 },
   walk: [[[4, 182], [430, 182], [476, 196], [476, 268], [4, 268]]],
   fg: [{ y: 232, polys: [TABLE] }],
-  start: { x: 300, y: 240, dir: 'l' },
+  start: { x: 330, y: 244, dir: 'l' },
   fx: {
     lights: [{ x: 92, y: 40, r: 70, col: '#ffd890', a: 0.2, fl: 0.03 }, { x: 260, y: 70, r: 60, col: '#ffd890', a: 0.18, fl: 0.03 }, { x: 310, y: 60, r: 60, col: '#ffd890', a: 0.18, fl: 0.03 }],
     steam: [{ x: 398, y: 96, w: 4, rate: 1.4, a: 0.25 }]
@@ -29,7 +29,7 @@ export default {
   ents: [
     { id: 'sofa26', spr: 's2:p_sofa26', x: 158, y: 200, scale: 0.72, hot: true, at: [160, 214], block: [80, 8], name: 'n.sofa26' },
     { id: 'mug26', spr: 's2:p_mug26', x: 200, y: 240, bob: 28, scale: 0.33, noShadow: true, hot: true, at: [262, 232], block: [84, 14], name: 'n.mug26' },
-    { id: 'charmer', spr: 's2:charmer', x: 46, y: 240, hot: true, at: [84, 262], name: 'n.charmer' },
+    { id: 'charmer', spr: 's2:charmer', x: 46, y: 240, hot: true, at: [124, 264], name: 'n.charmer' },
     { id: 'joker', spr: 's2:joker', x: 262, y: 194, hot: true, at: [300, 210], flip: true, name: 'n.joker' },
     { id: 'singer', spr: 's2:singer', x: 396, y: 218, flip: true, hot: true, at: [360, 232], name: 'n.singer' },
     { id: 'nervpaleo', spr: 's2:nervpaleo', x: 168, y: 196, hot: true, at: [262, 232], visible: false, name: 'n.nervpaleo' },

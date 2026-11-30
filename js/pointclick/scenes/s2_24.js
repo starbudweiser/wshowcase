@@ -21,9 +21,9 @@ export default {
     { id: 'morpheus', spr: 's2:morpheus', x: 150, y: 220, hot: true, at: [110, 240], name: 'n.morpheus' },
     { id: 'spoonkid', spr: 's2:spoonkid', x: 262, y: 206, hot: true, at: [246, 226], name: 'n.spoonkid' },
     { id: 'cheese24', spr: 's2:p_cheese24', x: 290, y: 208, scale: 0.26, alpha: 0.55, noShadow: true, hot: true, solid: false, at: [270, 226], name: 'n.cheese24' },
-    { id: 'agentm', spr: 's2:agentm', x: 276, y: 240, hot: true, at: [230, 248], block: [22, 6], flip: true, visible: false, name: 'n.agentm' },
-    { id: 'agentm2', spr: 's2:agentm', x: 312, y: 236, hot: true, at: [230, 248], block: [22, 6], flip: true, visible: false, name: 'n.agentm2', ph: 1.3 },
-    { id: 'agentm3', spr: 's2:agentm', x: 348, y: 244, hot: true, at: [230, 248], block: [22, 6], flip: true, visible: false, name: 'n.agentm3', ph: 2.6 },
+    { id: 'agentm', spr: 's2:agentm', x: 318, y: 246, hot: true, at: [270, 252], block: [22, 6], flip: true, visible: false, name: 'n.agentm' },
+    { id: 'agentm2', spr: 's2:agentm', x: 370, y: 238, hot: true, at: [270, 252], block: [22, 6], flip: true, visible: false, name: 'n.agentm2', ph: 1.3 },
+    { id: 'agentm3', spr: 's2:agentm', x: 424, y: 246, hot: true, at: [270, 252], block: [22, 6], flip: true, visible: false, name: 'n.agentm3', ph: 2.6 },
     { id: 'cat24', spr: 's2:p_cat24', x: -40, y: 258, scale: 0.22, hot: true, solid: false, at: [200, 256], name: 'n.cat24' },
     { id: 'sheo', spr: 's2:sheo', x: 300, y: 240, hot: false, visible: false, aura: { col: '#c77dff', r: 0.6, a: 0.35, wisps: 3 } }
   ],

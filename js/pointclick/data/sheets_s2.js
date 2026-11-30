@@ -7,7 +7,7 @@ export const COLORS = {
   sheo: '#e9a2ff', guybrush: '#ffe9a8', swordmaster: '#ff9a7a', parrot: '#9cf08f', lechuck: '#7dffb6',
   max: '#ffffff', sam: '#c8b48a', villager: '#c9a77a', creeper: '#8de07a', indy: '#e0b070', doc: '#e6f0ff', hat: '#c0a070', potions: '#b8c0d0',
   coconut: '#e0d0a0', ni: '#c8e0a0', blackknight: '#b0b0c0', perceval: '#9fc8ff', arthur: '#ffb070', karadoc: '#ff8a80',
-  barbarian: '#ffb080', luckdragon: '#f4e8ff', house: '#cfe0ff', paleo: '#f0d090', trex: '#a0e070', kid: '#ffd080', girl: '#ffb0c8',
+  barbarian: '#ffb080', luckdragon: '#f4e8ff', house: '#cfe0ff', hnurse: '#ffffff', hporter: '#ff9a9a', hdesk: '#ffe0a0', hprof: '#f0d860', hguard13: '#ffd060', hguards: '#e8c060', paleo: '#f0d090', trex: '#a0e070', kid: '#ffd080', girl: '#ffb0c8',
   flower: '#ff8070', redman: '#ff6060', agent: '#d0d8ff', loglady: '#e0c8a0', dexter: '#ffa070', sister: '#ffc0a0', morpheus: '#90e0a0',
   agentm: '#a0ffb0', spoonkid: '#e0ffe0', wizard: '#e8e8f8', demon: '#ff7040', halfling: '#c0e890', charmer: '#ffd0a0', joker: '#ffe080',
   nervpaleo: '#d0c0ff', singer: '#ffc0e0', madsci: '#b8f0ff', grandson: '#ffe870', bluegenie: '#8fd8ff', ai: '#fff0a0', turret: '#ffffff'
@@ -17,6 +17,7 @@ export const COLORS = {
 export const ITEMS = {
   wabbajack: { spr: 's2:i_wabbajack' },
   cracker: { spr: 's2:i_cracker' }, map: { spr: 's2:i_map' }, grog: { spr: 's2:i_grog' }, rootbeer: { spr: 's2:i_rootbeer' }, cheese_nl: { spr: 's2:i_cheese_nl' },
+  marker19h: { spr: 's2:i_marker19h' }, file19h: { spr: 's2:i_file19h' },
   sweetroll: { spr: 's2:i_sweetroll' }, cheese12: { spr: 's2:i_cheese12' },
   shout: { spr: 's2:i_shout' }, septims: { spr: 's2:i_septims' },
   wood13: { spr: 's2:i_wood13' }, waterbucket13: { spr: 's2:i_waterbucket13' }, cheesecube: { spr: 's2:i_cheesecube' }, idol: { spr: 's2:p_idol14' }, cheese14: { spr: 's2:i_cheese14' }, cable15: { spr: 's2:i_cable15' }, cheese15: { spr: 's2:i_cheese15' }, flower16: { spr: 's2:i_flower16' }, cheese16: { spr: 's2:i_cheese16' }, grail17: { spr: 's2:p_grail17' }, cheese17k: { spr: 's2:i_cheese17k' }, lavender: { spr: 's2:i_lavender17' }, cheese17g: { spr: 's2:i_cheese17g' }, cheese18: { spr: 's2:i_cheese18' }, marker19: { spr: 's2:i_marker19' }, potion19: { spr: 's2:i_potion19' }, cheese19: { spr: 's2:p_sandwich19' }, butterfly20: { spr: 's2:i_butterfly20' }, cheese20: { spr: 's2:i_cheese20' }, cheese21: { spr: 's2:i_cheese21' }, coffee22: { spr: 's2:i_coffee22' }, pie22: { spr: 's2:i_pie22' }, cheese22: { spr: 's2:i_cheese22' }, cheese23: { spr: 's2:i_cheese23' }, cheese24: { spr: 's2:i_cheese24' }, ring25: { spr: 's2:p_ring25' }, cheese25: { spr: 's2:i_cheese25' }, cheese26: { spr: 's2:i_cheese26' }, mug26: { spr: 's2:p_mug26' }, bucket26: { spr: 's2:i_waterbucket13' }, cheese27: { spr: 's2:i_cheese27' }, cheese28: { spr: 's2:p_cheese28' }, portalbucket: { spr: 's2:i_waterbucket13' }
@@ -33,6 +34,7 @@ export function heroFrame2(g, h, moving, s) {
   /* scene.hero2 / heroLife : autre jeu de vues et de boucles (héros en dessin animé du chapitre 27) ; heroMirror : vue tirée
      d'une autre en miroir ({ l: 'r', ql: 'qr' }) ; g.toonOff rend le héros peint un instant */
   const sc = !g.toonOff && g.scene && g.scene.hero2 ? g.scene : null, H2 = sc ? sc.hero2 : HERO2, HL = sc ? sc.heroLife : HERO_LIFE, M = sc && sc.heroMirror;
+  if (h.wab && !moving) { const P = g.wabPose(h); if (P) { h.flip = !!P.mirror && h.dir === 'l'; return P.spr; } }
   if (moving) {
     let v = h.back || h.quarter === 'qb' ? 'b' : h.front ? 'f' : h.dir === 'l' ? 'l' : 'r'; if (M && M[v]) { h.flip = true; v = M[v]; }
     const base = HL.walk[v], A = g.s2anim && g.s2anim[base];
@@ -44,10 +46,21 @@ export function heroFrame2(g, h, moving, s) {
   const f = (h.talk && g.lifeAt(HL.talk[view], g.now)) || g.lifeIdle(HL.idle[view], g.now, 1);   /* parle, sinon repos vivant */
   return f || H2[view];
 }
+/* côté vers lequel regarde l'image d'origine (non retournée) ; absent = de face, jamais retourné. Sert à tourner le personnage vers celui à
+   qui il parle (game.js : turnEnt) et dans le sens de sa marche. */
+export const FACING = {
+  ...Object.fromEntries('guybrush swordmaster sam villager creeper boy15 student16 coconut ni h_guard kid loglady halfling charmer madsci agentm p_boy18 p_cat24 rabbit17 luckdragon p_horses17 p_chicken11'.split(' ').map(n => ['s2:' + n, 'r'])),
+  ...Object.fromEntries('indy potions perceval karadoc h_porter paleo flower agent dexter grandson bluegenie turret parrot trex p_goat20 p_sheep13 sheep13 raptors20 bk owl16 p_car12 p_cart15 p_cart15n p_cart15s p_guard17 h_desk'.split(' ').map(n => ['s2:' + n, 'l']))
+};
+/* poses du tir au Wabbajack : sprite et bout du bâton (fractions de l'image, pieds au milieu du bas) ; secours : le bâton tenu devant lui */
+export const HERO_WAB = { r: { spr: 's2:hero_wab_r', tip: [0.922, 0.109] }, l: { spr: 's2:hero_wab_l', tip: [0.061, 0.134] }, b: { spr: 's2:hero_wab_b', tip: [0.586, 0.04] }, toon: { spr: 's2:toon_wab_r', tip: [0.882, 0.112], mirror: true } };
 /* personnages : sprite de base -> boucles LTX (repos vivant, parole) ; anim.json donne le nombre d'images et la cadence */
 export const LIFE = {
   's2:guybrush': { idle: 'guybrush_i', talk: 'guybrush_t' }, 's2:swordmaster': { idle: 'swordmaster_i', talk: 'swordmaster_t' },
   's2:lechuck': { idle: 'lechuck2_i', talk: 'lechuck2_t' }, 's2:sheo': { idle: 'sheo_i', talk: 'sheo_t' }, 's2:parrot': { idle: 'parrot_i', talk: 'parrot_t' },
+  's2:h_nurse': { idle: 'h_nurse_i', talk: 'h_nurse_t' }, 's2:h_porter': { idle: 'h_porter_i', talk: 'h_porter_t' }, 's2:h_desk': { idle: 'h_desk_i', talk: 'h_desk_t' },
+  's2:h_prof': { idle: 'h_prof_i', talk: 'h_prof_t' }, 's2:h_guard': { idle: 'h_guard_i', talk: 'h_guard_t' }, 's2:p_profchicken19h': { idle: 'h_chicken_i', talk: 'h_chicken_t' },
+  's2:p_gbed19h_a': { idle: 'gbed_a_i' }, 's2:p_gbed19h_b': { idle: 'gbed_b_i' }, 's2:p_gbed19h_c': { idle: 'gbed_c_i' },
   's2:max': { idle: 'max_i', talk: 'max_t' }, 's2:sam': { idle: 'sam_i', talk: 'sam_t' },
   's2:villager': { idle: 'villager_i', talk: 'villager_t' }, 's2:creeper': { idle: 'creeper_i', walk: 'creeper_w' },
   's2:indy': { idle: 'indy_i', talk: 'indy_t' }, 's2:p_snakes14': { idle: 'snakes14_i' },
@@ -58,7 +71,7 @@ export const LIFE = {
   's2:barbarian': { idle: 'barbarian_i', talk: 'barbarian_t' }, 's2:luckdragon': { idle: 'luckdragon_i', talk: 'luckdragon_t' }, 's2:house': { idle: 'house_i', talk: 'house_t' }, 's2:paleo': { idle: 'paleo_i', talk: 'paleo_t' }, 's2:trex': { idle: 'trex_i', talk: 'trex_t' }, 's2:kid': { idle: 'kid_i', talk: 'kid_t' }, 's2:girl': { idle: 'girl_i', talk: 'girl_t' }, 's2:flower': { idle: 'flower_i' }, 's2:redman': { idle: 'redman_i', talk: 'redman_t' }, 's2:loglady': { idle: 'loglady_i', talk: 'loglady_t' }, 's2:agent': { idle: 'agent_i', talk: 'agent_t' }, 's2:dexter': { idle: 'dexter_i', talk: 'dexter_t' }, 's2:sister': { idle: 'sister_i', talk: 'sister_t' }, 's2:morpheus': { idle: 'morph_i', talk: 'morph_t' }, 's2:agentm': { idle: 'agentm_i', talk: 'agentm_t' }, 's2:spoonkid': { idle: 'spoonkid_i' }, 's2:wizard': { idle: 'wizard_i', talk: 'wizard_t' }, 's2:demon': { idle: 'demon_i' }, 's2:halfling': { idle: 'halfling_i', talk: 'halfling_t' }, 's2:charmer': { idle: 'charmer_i', talk: 'charmer_t' }, 's2:joker': { idle: 'joker_i', talk: 'joker_t' }, 's2:nervpaleo': { idle: 'nervpaleo_i', talk: 'nervpaleo_t' }, 's2:singer': { idle: 'singer_i', talk: 'singer_t' }, 's2:madsci': { idle: 'madsci_i', talk: 'madsci_t' }, 's2:grandson': { idle: 'grandson_i', talk: 'grandson_t' }, 's2:bluegenie': { idle: 'bluegenie_i', talk: 'bluegenie_t' }, 's2:turret': { idle: 'turret_i' }
 };
 export const lifeBases = sc => [...new Set([...Object.values(HERO_LIFE).flatMap(o => Object.values(o)), ...(sc.ents || []).flatMap(e => Object.values(LIFE[e.spr] || {}))])];
-export const PRELOAD = [...Object.values(HERO2), ...Object.values(ITEMS).map(i => i.spr)];
+export const PRELOAD = [...Object.values(HERO2), ...Object.values(HERO_WAB).map(p => p.spr), ...Object.values(ITEMS).map(i => i.spr)];
 
 /* ombre de contact (ellipse douce) */
 let shadow = null;

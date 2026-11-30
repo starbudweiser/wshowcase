@@ -17,7 +17,7 @@ export default {
     { id: 'river', rect: [270, 178, 480, 232], at: [338, 222] },
     { id: 'garden', rect: [0, 184, 116, 214], at: [114, 234], dir: 'l' },
     { id: 'signpost', rect: [30, 122, 100, 183], at: [112, 232], dir: 'l' },
-    { id: 'path', rect: [250, 238, 350, 268], at: [266, 262] }   /* sortie à gauche de la vieille femme, pas à travers elle */
+    { id: 'path', rect: [250, 238, 350, 268], at: [304, 262] }   /* sortie à gauche de la vieille femme, pas à travers elle */
   ],
   ambient: [
     { type: 'dragon', mode: 'perch', kind: 'frost', x: 139, y: 61, dir: 1, scale: 0.6 },
@@ -42,7 +42,7 @@ export default {
     blindEnter(g, BL);
     const F = k => g.flag(k);
     if (F('cheese')) g.ents = g.ents.filter(e => e.id !== 'cheese');
-    if (F('onLedge')) { const h = g.hero; h.x = LEDGE.x - 14; h.y = LEDGE.y; h.scale = 0.5; g.addWalk(LEDGE.poly); const hs = g.ent('horse'); hs.x = LEDGE.x + 18; hs.y = LEDGE.y; hs.scale = 0.45; hs.at = [LEDGE.x + 4, LEDGE.y]; }
+    if (F('onLedge')) { const h = g.hero; h.x = LEDGE.x - 22; h.y = LEDGE.y; h.scale = 0.5; g.addWalk(LEDGE.poly); const hs = g.ent('horse'); hs.x = LEDGE.x + 18; hs.y = LEDGE.y; hs.scale = 0.45; hs.at = [LEDGE.x + 4, LEDGE.y]; }
   },
   tick(g) {
     blindTick(g, BL);
@@ -51,7 +51,7 @@ export default {
   },
 
   async intro(g) {
-    await g.fade(0, 900); const h = g.hero; await g.walkTo(152, 244); h.front = true;
+    await g.fade(0, 900); const h = g.hero; await g.walkTo(196, 250); h.front = true;
     await g.say('hero', 's2.intro1'); await g.say('hero', 's2.intro2'); h.front = false;
   },
 
@@ -83,7 +83,7 @@ export default {
         if (verb === 'walk') { if (id === 'cliff') { await g.say('hero', 'use.cliff'); return true; } }
         break;
       case 'path':
-        if (verb === 'walk' || verb === 'use') { if (!F('cheese')) { await g.say('hero', 's2.exit.no'); return true; } await g.cut(async () => { await g.say('hero', 's2.exit.yes'); await g.walkTo(266, 270); await g.fade(1, 900); setTimeout(() => g.goScene('meadow', { intro: true }), 0); }); return true; }
+        if (verb === 'walk' || verb === 'use') { if (!F('cheese')) { await g.say('hero', 's2.exit.no'); return true; } await g.cut(async () => { await g.say('hero', 's2.exit.yes'); await g.walkTo(304, 268); await g.fade(1, 900); setTimeout(() => g.goScene('meadow', { intro: true }), 0); }); return true; }
         break;
     }
     return false;
@@ -107,7 +107,7 @@ export default {
     setTimeout(() => g.sfx('step'), 200); setTimeout(() => g.sfx('step'), 700);
     g.say('rider', 's2.ride4'); await climb; g.sfx('clang');
     g.ents = g.ents.filter(e => e !== r);
-    h.visible = true; h.x = LEDGE.x - 14; h.y = LEDGE.y; h.scale = 0.5; h.dir = 'r'; horse.visible = true; horse.x = LEDGE.x + 18; horse.y = LEDGE.y; horse.scale = 0.45; horse.at = [LEDGE.x + 4, LEDGE.y];
+    h.visible = true; h.x = LEDGE.x - 22; h.y = LEDGE.y; h.scale = 0.5; h.dir = 'r'; horse.visible = true; horse.x = LEDGE.x + 18; horse.y = LEDGE.y; horse.scale = 0.45; horse.at = [LEDGE.x + 4, LEDGE.y];
     g.set('onLedge'); g.addWalk(LEDGE.poly); await g.wait(400); await g.say('hero', 's2.ride5');
   },
   async takeCheese(g) {
@@ -122,8 +122,7 @@ export default {
     h.visible = false; horse.visible = false;
     const r = { id: 'rider', spr: 'horse.ride', x: LEDGE.x - 6, y: LEDGE.y + 18, visible: true, noHot: true, scale: 0.7, rot: UP, flip: true };   /* tête en bas, sabots contre la falaise */ g.ents.push(r);
     g.sfx('whoosh'); g.shake(1800, 1.6); await g.walkEnt('rider', BASE[0] - 6, BASE[1] + 2, 80); g.sfx('clang'); g.shake(300, 3);
-    g.ents = g.ents.filter(e => e !== r); delete h.scale; [h.x, h.y] = g.approach({ at: [BASE[0] - 12, BASE[1] + 14] }); h.visible = true; h.dir = 'l';   /* pas caché derrière la vieille femme */
-    delete horse.scale; horse.x = 252; horse.y = 226; horse.at = [214, 236]; horse.visible = true;
+    g.ents = g.ents.filter(e => e !== r); delete h.scale; delete horse.scale; horse.x = 252; horse.y = 226; horse.at = [214, 236]; horse.visible = true; [h.x, h.y] = g.approach({ at: [BASE[0] - 12, BASE[1] + 14] }); h.visible = true; h.dir = 'l';   /* pas caché derrière la vieille femme */
     g.set('onLedge', false); await g.say('hero', 's2.down1');
   }
 };

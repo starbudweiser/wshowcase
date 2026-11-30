@@ -2,15 +2,16 @@
    (la caméra), une tourelle trop gentille, un cube à cœur. Le tube crache une meule lestée (la dix-huitième, compte Sheogorath) ; posée
    sur le gros bouton, elle tient la porte ouverte. Coordonnées logiques 480 × 270 (décor 960 × 540). */
 import { zap, twinkle, hit } from '../engine/fx2.js';
+import { setBg } from './s2_19h_common.js';
 import { wabZap, wabSwap, sheoPops, mid, tip } from './s2_common.js';
 
-const DOOR = [396, 58, 446, 186], SIGN = [256, 85];
+const SIGN = [256, 85];
 
 /* la caméra du plafond (ou la pomme de terre) parle ; ses bulles partent d'elle */
 export function aiSpot(g) { const A = g.ent('ai28'); if (A) g.cinePos = { ...(g.cinePos || {}), ai: [A.x, A.y - (A.bob || 0) - 24] }; }
 
 export default {
-  id: 's2_28', hd: true, bg: 's2/d_test28.webp', music: 's2_28_labo', amb: ['hall', 0.08], steps: 'stone',
+  id: 's2_28', hd: true, bg: 's2/d_test28.webp', bgNow: g => (g.flag('doorOpen28') || (g.scene && g.scene.sitOpen) ? 's2/d_test28_open.webp' : null), music: 's2_28_labo', amb: ['hall', 0.08], steps: 'stone',
   persp: [176, 0.62, 268, 0.86], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#e8f2ff', k: 0.03 },
   walk: [[[4, 268], [4, 200], [60, 186], [150, 178], [330, 178], [380, 190], [470, 198], [476, 268]]],
@@ -44,13 +45,9 @@ export default {
     await g.say('ai', 'c28.wake.1'); await g.say('hero', 'c28.wake.2'); await g.say('ai', 'c28.wake.3'); await g.say('narr', 'c28.wake.narr'); await g.say('ai', 'c28.wake.4');
   },
 
-  /* la porte ouverte (un passage bleuté) et le numéro de la salle, peint par le moteur */
+  /* le numéro de la salle, peint par le moteur (la porte ouverte est une image entière : bgNow) */
   drawBack(g, c) {
     c.save();
-    if (g.flag('doorOpen28') || this.sitOpen) {
-      const [x0, y0, x1, y1] = DOOR, gr = c.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, '#0d1824'); gr.addColorStop(1, '#2a4a66');
-      c.fillStyle = gr; c.fillRect(x0, y0, x1 - x0, y1 - y0); c.fillStyle = 'rgba(160,210,255,0.18)'; c.fillRect(x0 + 4, y0 + 4, x1 - x0 - 8, 6);
-    }
     c.font = 'bold 22px "Arial Black", Impact, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(40,46,56,0.85)';
     c.fillText(g.flag('sign15') ? '15' : '19', SIGN[0], SIGN[1]); c.restore();
   },
@@ -112,14 +109,15 @@ export default {
   },
   /* assis sur le bouton : ouvert ; debout : fermé */
   async sit(g) {
-    const h = g.hero; h.front = true; g.sfx('click'); this.sitOpen = true; h.bob = -4;
+    const h = g.hero; h.front = true; g.sfx('click'); this.sitOpen = true; await setBg(g, 's2/d_test28_open.webp'); h.bob = -4;
     await g.say('hero', 'c28.use.hero.button'); aiSpot(g); await g.say('ai', 'c28.use.hero.button.ai');
-    h.bob = 0; this.sitOpen = false; g.sfx('clang'); h.front = false;
+    h.bob = 0; this.sitOpen = false; await setBg(g, 's2/d_test28.webp'); g.sfx('clang'); h.front = false;
   },
   /* la meule sur le bouton : la porte reste ouverte, Sheogorath proteste */
   async weigh(g) {
     const C = g.ent('cheese28'); g.drop('cheese28'); Object.assign(C, { visible: true, x: 222, y: 214, bob: 12 }); g.sfx('click');
-    await sheoPops(g, 'c28.use.cheese.button.sheo'); g.set('doorOpen28'); g.sfx('whoosh'); twinkle(g, 421, 120, '#bfe4ff');
+    await g.walkTo(288, 240); g.face(222);   /* il s'écarte : on voit la meule sur le bouton */
+    await sheoPops(g, 'c28.use.cheese.button.sheo'); g.set('doorOpen28'); await setBg(g, 's2/d_test28_open.webp'); g.sfx('whoosh'); twinkle(g, 421, 120, '#bfe4ff');
     aiSpot(g); await g.say('ai', 'c28.use.cheese.button.ai'); await g.say('hero', 'c28.use.cheese.button.hero');
   },
 

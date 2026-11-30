@@ -5,7 +5,7 @@
 import { zap, twinkle, hit, splinters } from '../engine/fx2.js';
 import { wabZap, wabSwap, sheoPops, nextChapter, mid, tip } from './s2_common.js';
 
-const PIT = [[88, 159], [398, 159], [398, 221], [88, 221]];          /* ouverture de la fosse : serpents et saucisses n'apparaissent que dedans */
+const PIT = [[148, 160], [341, 160], [412, 219], [272, 219], [267, 213], [204, 213], [200, 219], [74, 218]];          /* ouverture de la fosse : serpents et saucisses n'apparaissent que dedans */
 const PATH = [[200, 156], [290, 156], [296, 228], [194, 228]];        /* passage à travers la fosse une fois pleine de saucisses */
 const CHEESES = ['cheese_nl', 'cheese12', 'cheesecube'];
 
@@ -70,7 +70,7 @@ export default {
         }
         if (verb === 'use' || verb === 'walk') {
           if (!F('sausages')) { await g.say('hero', 's14.pit.first'); return true; }
-          await g.cut(async () => { await g.walkTo(back ? 244 : 244, back ? 232 : 150); await g.say('hero', 's14.cross'); }); return true;
+          await g.cut(async () => { await g.walkTo(back ? 244 : 284, back ? 232 : 150); await g.say('hero', 's14.cross'); }); return true;
         }
         break;
       case 's14altar': case 'idol':
@@ -110,7 +110,7 @@ export default {
         if (g.flag('sausages')) break;
         await zap(g, 243, 196, { from: tip(g), peak: () => { for (const id2 of ['snakes', 'snakes2']) g.ent(id2).spr = 's2:p_sausages14'; }, cols: ['#ff9a5a', '#ffd166', '#ffffff'] }); g.chk();
         g.set('sausages'); g.addWalk(PATH.map(p => p.slice()));
-        await g.say('hero', 'c14.wab.snakes.1'); await g.walkTo(244, 150); await g.say('indy', 'c14.wab.snakes.2'); await g.say('narr', 'c14.wab.snakes.narr'); return;
+        await g.say('hero', 'c14.wab.snakes.1'); await g.walkTo(244, 152); await g.walkTo(286, 150); await g.say('indy', 'c14.wab.snakes.2'); await g.say('narr', 'c14.wab.snakes.narr'); return;
       }
       case 'boulder': {   /* une meule géante… qui l'écrase quand même */
         if (!g.flag('boulder')) break; const h = g.hero;

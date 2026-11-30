@@ -31,7 +31,7 @@ export default {
       const t = item === 'wabbajack' ? id : item;
       if (t === 's21game') {   /* le héros devient une figurine, niveau un */
         await g.cut(async () => {
-          g.face(160); await zap(g, 160, 196, { from: tip(g), cols: ['#c0c8d0', '#ffffff', '#ffd166'] }); g.chk();
+          g.face(215); await zap(g, 215, 150, { from: tip(g), cols: ['#c0c8d0', '#ffffff', '#ffd166'] }); g.chk();
           await zap(g, h.x, h.y - 40, { peak: () => { h.forceSpr = 's2:hero_fig21'; } }); g.chk();
           await g.say('hero', 'c21.wk.game'); g.face(K.x); await g.say('kid', 'c21.wk.game.kid'); await g.say('hero', 'c21.wk.game.hero');
           await zap(g, h.x, h.y - 40, { peak: () => { h.forceSpr = null; } }); g.chk();

@@ -221,6 +221,13 @@ export default {
   'take.helmet19': 'Je récupère mon casque. Personne n’a rien vu. Personne ne dira rien.', 's19.sandwich.watched': 'Il me surveille. Même en boitant, il voit tout.',
   's19.mri.again': 'Une fois suffit. J’ai encore froid aux oreilles.', 's19.wk.back': 'Et ça redevient comme avant. Ici aussi, le Wabbajack a la magie courte.',
   'hint.s2_19.sandwich.1': 'Le docteur garde son sandwich à l’œil.', 'hint.s2_19.sandwich.2': 'Il faudrait le distraire. Ou le changer, quelques secondes.', 'hint.s2_19.sandwich.3': 'Utilise le Wabbajack sur le docteur, puis prends le sandwich pendant l’alerte.',
+  /* bonus « 19 H » (chapitre 19) : l'hôpital aux dossiers inversés */
+  'n.hnurse': 'infirmier', 'n.hporter': 'brancardier', 'n.hdesk': 'standardiste', 'n.hprof': 'Professeur', 'n.hguard13': 'treizième garde', 'n.guards19h': 'gardes', 'n.stretcher19h': 'brancard',
+  'n.marker19h': 'marqueur', 'n.file19h': 'dossier', 'n.wheel19h': 'meule', 'n.door19h': 'salle des genoux', 'n.door19hb': 'accueil', 'n.switch19h': 'standard', 'n.ladle19h': 'ma louche', 'n.window19h': 'fenêtre', 'n.hole19h': 'trou au plafond',
+  'look.ladle19h': 'Ma louche. Elle n’a jamais eu l’air aussi chère.', 'look.window19h': 'Le parking. Aucun cheval. Des charrettes qui avancent seules.', 'look.window19hb': 'Ça ventile mieux.',
+  'look.door19hb': 'L’accueil est de l’autre côté. On entend le standard d’ici.', 'look.hole19h': 'Un trou en forme de géant. Il a dû tomber de haut, ou monter très vite.',
+  's19h.shout.early': 'Personne ne m’a demandé de crier. Ça n’a jamais suffi à m’arrêter, mais d’abord, parlons.', 's19h.wheel.wait': 'Pas avant la signature. Je suis un voleur, mais un voleur administratif.',
+  's2h.title': '19 H', 's2h.sub': 'Bonus terminé. La meule était en plâtre, elle ne compte pas.',
   /* chapitre 18 : la roue de la douleur, le pays dévoré par le Néant */
   'n.barbarian': 'barbare', 'n.wheel18': 'roue de la douleur', 'n.s18sky': 'ciel', 'n.reader18': 'lecteur', 'n.s18chain': 'chaîne brisée', 'n.s18mountains': 'montagnes',
   'n.luckdragon': 'dragon porte-bonheur', 'n.nothing18': 'Néant', 'n.s18swamp': 'marais de la tristesse', 'n.s18hill': 'colline', 'n.cheese18': 'gruyère',

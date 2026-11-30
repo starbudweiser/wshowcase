@@ -11,7 +11,8 @@ export default {
   persp: [152, 0.45, 268, 0.78], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#fff4dc', k: 0.06, lamps: [{ x: 418, y: 132, r: 90, col: '#ffcf60', k: 0.5 }] },
   walk: [[[4, 188], [276, 188], [300, 172], [360, 158], [432, 152], [470, 166], [476, 268], [4, 268]]],
-  start: { x: 192, y: 254, dir: 'r' },
+  noWalk: [[[0, 186], [82, 184], [92, 198], [72, 212], [110, 222], [112, 234], [124, 262], [124, 270], [0, 270]]],   /* plantes de premier plan : on n'y pose pas les pieds */
+  start: { x: 304, y: 256, dir: 'l' },
   fx: {
     lights: [{ x: 420, y: 132, r: 30, col: '#ffcf60', a: 0.7, fl: 0, breathe: 1.2 }],
     flies: [{ rect: [10, 120, 300, 230], n: 7, col: '#fff3a0' }]
@@ -22,10 +23,10 @@ export default {
   ],
   preload: ['s2:p_spoon17'],
   ents: [
-    { id: 'arthur', spr: 's2:arthur', x: 110, y: 232, hot: true, at: [150, 248], name: 'n.arthur' },
-    { id: 'perceval', spr: 's2:perceval', x: 36, y: 244, hot: true, at: [76, 258], name: 'n.perceval' },
-    { id: 'karadoc', spr: 's2:karadoc', x: 344, y: 184, hot: true, at: [312, 200], name: 'n.karadoc' },
-    { id: 'sword17', spr: 's2:p_sword17', x: 236, y: 226, scale: 0.75, hot: true, at: [196, 238], block: [22, 5], name: 'n.sword17' },
+    { id: 'arthur', spr: 's2:arthur', x: 168, y: 224, hot: true, at: [212, 244], name: 'n.arthur' },
+    { id: 'perceval', spr: 's2:perceval', x: 112, y: 206, hot: true, at: [212, 244], name: 'n.perceval' },
+    { id: 'karadoc', spr: 's2:karadoc', x: 354, y: 184, hot: true, at: [318, 204], name: 'n.karadoc' },
+    { id: 'sword17', spr: 's2:p_sword17', x: 264, y: 228, scale: 0.75, hot: true, at: [222, 246], block: [22, 5], name: 'n.sword17' },
     { id: 'grail17', spr: 's2:p_grail17', x: 420, y: 146, scale: 0.36, noShadow: true, noLight: true, hot: true, solid: false, at: MOUTH, name: 'n.grail17', aura: { col: '#ffd166', r: 0.9, a: 0.45, wisps: 4 } },
     { id: 'sheo', spr: 's2:sheo', x: 300, y: 240, hot: false, visible: false, aura: { col: '#c77dff', r: 0.6, a: 0.35, wisps: 3 } }
   ],
@@ -78,7 +79,7 @@ export default {
     const G = g.ent('grail17'), A = g.ent('arthur'), K = g.ent('karadoc'), P = g.ent('perceval'), h = g.hero;
     await g.walkTo(...MOUTH); g.face(G.x); await g.say('hero', 'c17k.look.grail');
     twinkle(g, G.x, G.y - 10, '#ffd166'); g.sfx('pop'); G.visible = false; this.fx.lights[0].off = true; g.give('grail17');
-    await g.walkTo(250, 236); g.face(A.x);
+    await g.walkTo(308, 238); g.face(A.x);
     await g.say('arthur', 'c17k.gag.1'); await g.say('hero', 'c17k.gag.2'); await g.say('perceval', 'c17k.gag.3'); g.face(K.x); await g.say('karadoc', 'c17k.gag.4');
     g.face(A.x); await g.say('arthur', 'c17k.trade.1'); g.drop('grail17'); twinkle(g, A.x, A.y - 60, '#ffd166'); g.sfx('pop'); g.give('cheese17k');
     await g.say('hero', 'c17k.trade.2'); await g.say('arthur', 'c17k.trade.3'); g.face(K.x); await g.say('karadoc', 'c17k.trade.4'); g.face(P.x); await g.say('perceval', 'c17k.trade.5');

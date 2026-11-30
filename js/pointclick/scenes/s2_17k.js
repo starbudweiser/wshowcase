@@ -11,7 +11,7 @@ export default {
   persp: [186, 0.6, 268, 0.84], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#ffcf9a', k: 0.18, lamps: [{ x: 392, y: 160, r: 170, col: '#ff9a40', k: 0.6 }, { x: 18, y: 50, r: 120, col: '#ffb050', k: 0.45 }, { x: 460, y: 48, r: 110, col: '#ffb050', k: 0.4 }] },
   walk: [[[4, 186], [118, 186], [118, 252], [352, 256], [352, 192], [476, 194], [476, 268], [4, 268]]],
-  start: { x: 236, y: 262, dir: 'l' },
+  start: { x: 192, y: 262, dir: 'l' },
   fx: {
     lights: [{ x: 19, y: 48, r: 22, col: '#ffb050', a: 0.85, fl: 0.3 }, { x: 461, y: 46, r: 22, col: '#ffb050', a: 0.85, fl: 0.3 }, { x: 254, y: 64, r: 14, col: '#ffb050', a: 0.8, fl: 0.3 },
       { x: 338, y: 62, r: 14, col: '#ffb050', a: 0.8, fl: 0.3 }, { x: 400, y: 160, r: 40, col: '#ff8a30', a: 0.7, fl: 0.35 }],
@@ -19,17 +19,17 @@ export default {
   },
   hot: [
     { id: 's17table', poly: [[140, 160], [180, 147], [290, 147], [322, 162], [300, 192], [170, 194]], at: [146, 262], dir: 'r' },
-    { id: 's17door', rect: [86, 72, 134, 172], at: [110, 190], dir: 'l' }, { id: 's17fire', rect: [348, 110, 422, 192], at: [380, 206] },
+    { id: 's17door', rect: [86, 72, 134, 172], at: [110, 190], dir: 'l' }, { id: 's17fire', rect: [348, 110, 422, 192], at: [396, 206] },
     { id: 's17banners', rect: [128, 0, 168, 92] }, { id: 's17banners', rect: [372, 0, 412, 60] }
   ],
   preload: ['s2:p_banquet17', 's2:p_ham17', 's2:p_dicecheese17'],
   ents: [
     { id: 'arthur', spr: 's2:arthur', x: 66, y: 222, hot: true, at: [104, 236], name: 'n.arthur' },
-    { id: 'perceval', spr: 's2:perceval', x: 366, y: 222, hot: true, at: [330, 258], flip: true, name: 'n.perceval' },
-    { id: 'karadoc', spr: 's2:karadoc', x: 452, y: 252, hot: true, at: [400, 262], flip: true, name: 'n.karadoc' },
-    { id: 'dice17', spr: 's2:p_dice17', x: 268, y: 168, scale: 0.55, noShadow: true, hot: true, solid: false, at: [270, 258], name: 'n.dice17' },
+    { id: 'perceval', spr: 's2:perceval', x: 342, y: 222, hot: true, at: [300, 260], flip: true, name: 'n.perceval' },
+    { id: 'karadoc', spr: 's2:karadoc', x: 444, y: 252, hot: true, at: [392, 262], flip: true, name: 'n.karadoc' },
+    { id: 'dice17', spr: 's2:p_dice17', x: 268, y: 168, scale: 0.55, noShadow: true, hot: true, solid: false, at: [236, 258], name: 'n.dice17' },
     { id: 'banquet', spr: 's2:p_banquet17', x: TABLE[0], y: TABLE[1], scale: 1.12, noShadow: true, hot: false, solid: false, visible: false },
-    { id: 'roll17', spr: 's2:i_sweetroll', x: 424, y: 89, scale: 0.4, noShadow: true, hot: true, solid: false, at: [424, 206], name: 'n.sweetroll' },
+    { id: 'roll17', spr: 's2:i_sweetroll', x: 424, y: 89, scale: 0.4, noShadow: true, hot: true, solid: false, at: [388, 206], name: 'n.sweetroll' },
     { id: 'sheo', spr: 's2:sheo', x: 300, y: 240, hot: false, visible: false, aura: { col: '#c77dff', r: 0.6, a: 0.35, wisps: 3 } }
   ],
 

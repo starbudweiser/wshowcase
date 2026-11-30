@@ -32,9 +32,9 @@ export default {
   ],
   preload: ['s2:bucket16', 's2:hero_sort16', 's2:chicken16', 's2:p_fcheese16', 's2:p_candle16'],
   ents: [
-    { id: 'stool16', spr: 's2:p_stool16', x: STOOL[0], y: STOOL[1], hot: true, at: [214, 214], block: [12, 4], name: 'n.stool16' },
-    { id: 'hat', spr: 's2:hat16', x: STOOL[0], y: STOOL[1] + 0.5, bob: 24, noShadow: true, hot: true, at: [214, 214], solid: false, name: 'n.hat16' },
-    { id: 'owl16', spr: 's2:owl16', x: 324, y: 194, hot: true, at: [286, 226], block: [10, 4], name: 'n.owl16' },
+    { id: 'stool16', spr: 's2:p_stool16', x: STOOL[0], y: STOOL[1], hot: true, at: [196, 216], block: [12, 4], name: 'n.stool16' },
+    { id: 'hat', spr: 's2:hat16', x: STOOL[0], y: STOOL[1] + 0.5, bob: 24, noShadow: true, hot: true, at: [196, 216], solid: false, name: 'n.hat16' },
+    { id: 'owl16', spr: 's2:owl16', x: 324, y: 194, hot: true, at: [268, 226], block: [10, 4], name: 'n.owl16' },
     { id: 'sheo', spr: 's2:sheo', x: 300, y: 240, hot: false, visible: false, aura: { col: '#c77dff', r: 0.6, a: 0.35, wisps: 3 } },
     ...CANDLES.map(([x, y, s], i) => ({ id: 'cd' + i, spr: 's2:p_candle16', x, y, scale: s, noShadow: true, noLight: true, hot: false, solid: false, ph: i * 1.7 }))
   ],

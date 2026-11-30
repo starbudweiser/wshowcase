@@ -4,10 +4,10 @@ const inPoly = (x, y, p) => { let r = false; for (let i = 0, j = p.length - 1; i
 export const hitPoly = inPoly;
 
 export class Walk {
-  constructor(polys, w, h) { this.polys = polys; this.gw = Math.ceil(w / C); this.gh = Math.ceil(h / C); this.build(); }
+  constructor(polys, w, h, holes) { this.polys = polys; this.holes = holes || []; this.gw = Math.ceil(w / C); this.gh = Math.ceil(h / C); this.build(); }
   build() {
     this.ok = new Uint8Array(this.gw * this.gh);
-    for (let j = 0; j < this.gh; j++) for (let i = 0; i < this.gw; i++) this.ok[j * this.gw + i] = this.polys.some(p => inPoly(i * C + C / 2, j * C + C / 2, p)) ? 1 : 0;
+    for (let j = 0; j < this.gh; j++) for (let i = 0; i < this.gw; i++) this.ok[j * this.gw + i] = this.polys.some(p => inPoly(i * C + C / 2, j * C + C / 2, p)) && !this.holes.some(p => inPoly(i * C + C / 2, j * C + C / 2, p)) ? 1 : 0;
   }
   add(poly) { this.polys.push(poly); this.build(); }
   free(i, j) { return i >= 0 && j >= 0 && i < this.gw && j < this.gh && this.ok[j * this.gw + i] === 1; }

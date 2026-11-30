@@ -12,16 +12,17 @@ export default {
   persp: [110, 0.32, 268, 0.85], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#fff2dc', k: 0.05 },
   walk: [[[4, 180], [150, 178], [300, 150], [360, 126], [400, 112], [410, 118], [384, 140], [476, 178], [476, 268], [4, 268]]],
-  start: { x: 92, y: 242, dir: 'r' },
+  noWalk: [[[344, 264], [400, 248], [480, 240], [480, 270], [344, 270]]],   /* plantes de premier plan : on n'y pose pas les pieds */
+  start: { x: 78, y: 244, dir: 'r' },
   fx: { lights: [], flies: [{ rect: [0, 150, 300, 260], n: 6, col: '#fff3a0' }] },
   hot: [
-    { id: 's17castle', rect: [104, 46, 208, 96] }, { id: 's17road', rect: [380, 96, 422, 126], at: [398, 118], dir: 'r' }
+    { id: 's17castle', rect: [104, 46, 208, 96] }, { id: 's17road', rect: [380, 96, 422, 126], at: [296, 184], dir: 'r' }
   ],
   preload: ['s2:p_shrub17', 's2:p_topiary17', 's2:p_grenadecheese17', 's2:p_horses17', 's2:p_goat17'],
   ents: [
-    { id: 'coconut', spr: 's2:coconut', x: 200, y: 216, hot: true, at: [160, 230], name: 'n.coconut' },
-    { id: 'ni', spr: 's2:ni', x: 346, y: 152, scale: 0.72, hot: true, at: [300, 176], block: [30, 9], name: 'n.ni' },
-    { id: 'ni2', spr: 's2:ni', x: 392, y: 140, scale: 0.66, hot: true, at: [300, 176], block: [26, 8], flip: true, name: 'n.ni2' },
+    { id: 'coconut', spr: 's2:coconut', x: 176, y: 220, hot: true, at: [130, 232], name: 'n.coconut' },
+    { id: 'ni', spr: 's2:ni', x: 338, y: 152, scale: 0.6, hot: true, at: [300, 176], block: [30, 9], name: 'n.ni' },
+    { id: 'ni2', spr: 's2:ni', x: 406, y: 146, scale: 0.57, hot: true, at: [300, 176], block: [26, 8], flip: true, name: 'n.ni2' },
     { id: 'grenade17', spr: 's2:p_grenade17', x: 440, y: 222, scale: 0.6, hot: true, at: [404, 236], block: [16, 5], name: 'n.grenade17' },
     { id: 'shrub17', spr: 's2:p_shrub17', x: SHRUB[0], y: SHRUB[1], scale: 0.42, hot: true, solid: false, at: [238, 180], visible: false, name: 'n.shrub17' },
     { id: 'horses', spr: 's2:p_horses17', x: 260, y: 222, scale: 0.55, hot: false, solid: false, visible: false },

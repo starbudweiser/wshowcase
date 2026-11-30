@@ -6,7 +6,7 @@ export default {
   id: 'party', bg: 'party.png', persp: [180, 0.62, 268, 1.0],
   walk: [[[24, 268], [26, 246], [150, 246], [160, 254], [322, 254], [332, 246], [456, 240], [458, 268]]],   /* héros entier à l'écran */
   fg: [],
-  start: { x: 60, y: 258, dir: 'r' },
+  start: { x: 122, y: 260, dir: 'r' },
   hot: [
     { id: 'ptable', rect: [158, 178, 332, 252], at: [242, 258] }, { id: 'pcastle', rect: [100, 14, 346, 100] },
     { id: 'plantern', rect: [0, 70, 480, 122] }, { id: 'pfeast', rect: [0, 122, 160, 200] }, { id: 'pfeast', rect: [330, 130, 480, 205] }
@@ -22,7 +22,7 @@ export default {
     { id: 'cake', spr: 'cake', x: CAKE[0], y: CAKE[1], hot: true, at: [CAKE[0], 258], scale: 0.9, z: 2 },
     { id: 'pmerchant', spr: 'merchant', x: 408, y: 246, hot: true, at: [382, 252] },
     { id: 'pguard', spr: 'guard', x: 360, y: 238, hot: true, at: [338, 246] },
-    { id: 'pgiant', spr: 'giant', x: 452, y: 214, scale: 0.58, hot: true, at: [430, 232] },
+    { id: 'pgiant', spr: 'giant', x: 452, y: 214, scale: 0.58, hot: true, at: [318, 262] },
     { id: 'phorseman', spr: 'horseman.pumpkin', x: 52, y: 238, hot: true, at: [86, 250] },
     blindEnt(BL)
   ],
@@ -38,7 +38,7 @@ export default {
   },
 
   async intro(g) {
-    await g.fade(0, 900); await g.walkTo(110, 258); g.hero.front = true;
+    await g.fade(0, 900); await g.walkTo(130, 258); g.hero.front = true;
     await g.say('hero', 's10.intro1'); await g.say('hero', 's10.intro2'); g.hero.front = false;
   },
 

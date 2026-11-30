@@ -8,20 +8,20 @@ const NOTHING = [410, 188];
 const SWAMP = [[0, 100], [60, 98], [120, 104], [160, 110], [182, 122], [186, 146], [160, 162], [100, 172], [0, 178]];
 
 export default {
-  id: 's2_18b', hd: true, bg: 's2/d_nothing.webp', music: 's2_18_barbare', amb: ['swamp', 0.3], steps: 'dirt',
+  id: 's2_18b', hd: true, bg: 's2/d_nothing.webp', bgNow: g => (g.flag('fondue') ? 's2/d_nothing_fondue.webp' : null), music: 's2_18_barbare', amb: ['swamp', 0.3], steps: 'dirt',
   persp: [150, 0.42, 268, 0.88], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#ffe6d0', k: 0.08, lamps: [{ x: 380, y: 60, r: 200, col: '#ffc070', k: 0.35 }] },
   walk: [[[4, 196], [200, 184], [300, 172], [476, 168], [476, 268], [4, 268]]],
+  noWalk: [[[0, 196], [36, 198], [66, 224], [84, 250], [74, 270], [0, 270]], [[340, 256], [480, 246], [480, 270], [340, 270]]],   /* plantes de premier plan : on n'y pose pas les pieds */
   start: { x: 120, y: 236, dir: 'r' },
   fx: { lights: [], glints: [] },
   hot: [
     { id: 's18swamp', poly: SWAMP, at: [150, 200] }, { id: 's18hill', rect: [150, 40, 320, 168] }
   ],
-  preload: ['s2:p_gruyere18', 's2:p_dog18', 's2:p_skydragon18', 's2:p_ride18', 's2:p_fondue18'],
+  preload: ['s2:p_gruyere18', 's2:p_dog18', 's2:p_skydragon18', 's2:p_ride18'],
   ents: [
-    { id: 'nothing18', spr: 's2:p_nothing18', x: NOTHING[0], y: NOTHING[1], scale: 0.8, noShadow: true, noLight: true, hot: true, solid: false, at: [380, 232], name: 'n.nothing18' },
-    { id: 'fondue18', spr: 's2:p_fondue18', x: 104, y: 150, bob: -150, scale: 3.6, alpha: 0.58, clip: SWAMP, noShadow: true, hot: false, solid: false, visible: false },
-    { id: 'luckdragon', spr: 's2:luckdragon', x: 296, y: 226, float: 10, hot: true, at: [236, 236], flip: true, name: 'n.luckdragon' },
+    { id: 'nothing18', spr: 's2:p_nothing18', x: NOTHING[0], y: NOTHING[1], scale: 0.8, noShadow: true, noLight: true, hot: true, solid: false, at: [176, 244], name: 'n.nothing18' },
+    { id: 'luckdragon', spr: 's2:luckdragon', x: 296, y: 226, float: 10, hot: true, at: [192, 240], flip: true, name: 'n.luckdragon' },
     { id: 'skydragon', spr: 's2:p_skydragon18', x: -60, y: 60, scale: 0.42, noShadow: true, hot: false, solid: false, visible: false },
     { id: 'ride', spr: 's2:p_ride18', x: -80, y: 90, scale: 0.6, noShadow: true, hot: false, solid: false, visible: false },
     { id: 'sheo', spr: 's2:sheo', x: 300, y: 240, hot: false, visible: false, aura: { col: '#c77dff', r: 0.6, a: 0.35, wisps: 3 } }
@@ -30,7 +30,6 @@ export default {
   async enter(g, how) {
     const F = k => g.flag(k);
     this.fx.glints = F('fondue') ? [{ rect: [10, 108, 180, 170], n: 14, col: '#ffe08a', s: 1.8, a: 0.9 }] : []; this.fx.steam = F('fondue') ? [{ x: 90, y: 140, w: 70, rate: 2.5, a: 0.3, col: '#ffe9a8' }] : [];
-    if (F('fondue')) g.ent('fondue18').visible = true;
     if (F('flight')) { Object.assign(g.ent('luckdragon'), { x: 250, y: 226 }); g.hero.x = 352; g.hero.y = 236; }
     if (F('gruyere')) Object.assign(g.ent('nothing18'), { spr: 's2:p_gruyere18', spin: false, rot: 0, scale: 1.02 });
     if (how.intro) g.fx.fade = { from: 1, to: 1, t0: g.now, ms: 0.01, a: 1 };
@@ -102,8 +101,8 @@ export default {
       case 'luckdragon': await wabSwap(g, D, 's2:p_dog18', [['luckdragon', 'c18.wk.dragon.1'], ['hero', 'c18.wk.dragon.2']], 's18.wk.back'); return;
       case 's18swamp': {   /* un marais de fondue */
         if (g.flag('fondue')) break;
-        const Fo = g.ent('fondue18'); g.face(120);
-        await zap(g, 120, 140, { from: tip(g), peak: () => { Fo.visible = true; this.fx.glints = [{ rect: [10, 108, 180, 170], n: 14, col: '#ffe08a', s: 1.8, a: 0.9 }]; this.fx.steam = [{ x: 90, y: 140, w: 70, rate: 2.5, a: 0.3, col: '#ffe9a8' }]; }, cols: ['#ffd166', '#ffffff', '#f4b942'] }); g.chk();
+        const im = await g.img(g.bgPath({ hd: true, bg: 's2/d_nothing_fondue.webp' })); g.face(120);
+        await zap(g, 100, 150, { from: tip(g), peak: () => { if (im) g.bg = im; this.fx.glints = [{ rect: [10, 108, 180, 170], n: 14, col: '#ffe08a', s: 1.8, a: 0.9 }]; this.fx.steam = [{ x: 90, y: 140, w: 70, rate: 2.5, a: 0.3, col: '#ffe9a8' }]; }, cols: ['#ffd166', '#ffffff', '#f4b942'] }); g.chk();
         g.set('fondue'); await g.say('hero', 'c18.wk.swamp'); return;
       }
     }

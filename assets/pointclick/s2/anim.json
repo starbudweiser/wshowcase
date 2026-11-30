@@ -104,6 +104,18 @@
   "fps": 8.0,
   "n": 24
  },
+ "gbed_a_i": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "gbed_b_i": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "gbed_c_i": {
+  "fps": 8.0,
+  "n": 24
+ },
  "girl_i": {
   "fps": 8.0,
   "n": 24
@@ -127,6 +139,54 @@
  "guybrush_t": {
   "fps": 7.5,
   "n": 20
+ },
+ "h_chicken_i": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "h_chicken_t": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "h_desk_i": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "h_desk_t": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "h_guard_i": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "h_guard_t": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "h_nurse_i": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "h_nurse_t": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "h_porter_i": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "h_porter_t": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "h_prof_i": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "h_prof_t": {
+  "fps": 8.0,
+  "n": 24
  },
  "halfling_i": {
   "fps": 8.0,

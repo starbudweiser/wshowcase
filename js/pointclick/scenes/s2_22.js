@@ -18,8 +18,8 @@ export default {
     { id: 's22floor', rect: [180, 200, 470, 268] }, { id: 's22lamp', rect: [22, 60, 50, 220] }, { id: 's22lamp', rect: [164, 62, 192, 186] }
   ],
   ents: [
-    { id: 'redman', spr: 's2:redman', x: 236, y: 214, rev: true, hot: true, at: [196, 232], name: 'n.redman' },
-    { id: 'sheo', spr: 's2:sheo', x: 392, y: 224, hot: true, at: [348, 238], flip: true, name: 'n.sheo22', aura: { col: '#c77dff', r: 0.6, a: 0.25, wisps: 2 } }
+    { id: 'redman', spr: 's2:redman', x: 236, y: 214, rev: true, hot: true, at: [186, 234], name: 'n.redman' },
+    { id: 'sheo', spr: 's2:sheo', x: 392, y: 224, hot: true, at: [330, 240], flip: true, name: 'n.sheo22', aura: { col: '#c77dff', r: 0.6, a: 0.25, wisps: 2 } }
   ],
 
   async enter(g, how) {

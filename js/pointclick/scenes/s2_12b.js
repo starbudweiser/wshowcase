@@ -8,7 +8,8 @@ import { wabZap, wabSwap, nextChapter, mid, tip } from './s2_common.js';
 const BALL = (() => { const p = []; for (let i = 0; i <= 24; i++) { const a = Math.PI + (i / 24) * Math.PI; p.push([247 + Math.cos(a) * 54, 66 + Math.sin(a) * 52]); } return [...p, [301, 66], [304, 106], [304, 126], [186, 126], [189, 106], [193, 66]]; })();
 
 export default {
-  id: 's2_12b', hd: true, bg: 's2/d_sammax_b.webp', music: 's2_12_detectives', amb: ['desert', 0.35], steps: 'dirt',
+  id: 's2_12b', hd: true, bg: 's2/d_sammax_b_fr.webp', bgNow: g => `s2/d_sammax_b_${g.lang === 'fr' ? 'fr' : 'en'}.webp`,   /* la pancarte porte son inscription, une image par langue */
+  music: 's2_12_detectives', amb: ['desert', 0.35], steps: 'dirt',
   persp: [135, 0.33, 270, 0.62], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#ffe2b8', k: 0.14 },
   walk: [[[238, 132], [328, 134], [398, 146], [478, 156], [478, 268], [4, 268], [4, 204], [238, 200]]],
@@ -25,7 +26,7 @@ export default {
     { id: 'sam', spr: 's2:sam', x: 300, y: 214, hot: true, at: [262, 226] },
     { id: 'cheesegiant', spr: 's2:p_cheesegiant', x: 302, y: 121, hot: true, at: [318, 150] },   /* à moitié cachée derrière la pelote */
     { id: 'buckets', spr: 's2:p_twinebuckets', x: 246, y: 127, scale: 0.64, visible: false, hot: false, noShadow: true },
-    { id: 'max', spr: 's2:max', x: 350, y: 156, hot: false, visible: false }
+    { id: 'max', spr: 's2:max', x: 390, y: 176, hot: false, visible: false }
   ],
 
   async enter(g, how) {
