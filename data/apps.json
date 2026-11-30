@@ -1320,6 +1320,58 @@
      "Automatic updates. Apple Silicon Mac with macOS 27 or later."
     ]
    }
+  },
+  {
+   "id": "mTHEATER",
+   "space": "util",
+   "repo": "mTHEATER",
+   "accent": "#9c5358",
+   "kind": "app",
+   "desk": false,
+   "demo": "mTHEATER",
+   "shots": 3,
+   "download": true,
+   "version": "1.0.0",
+   "tag": {
+    "fr": "Les sorties de films et de séries et leurs bandes-annonces, dans votre langue.",
+    "en": "Movie and series releases and their trailers, in your language.",
+    "es": "Los estrenos de películas y series y sus tráileres, en tu idioma.",
+    "it": "Le uscite di film e serie con i loro trailer, nella tua lingua."
+   },
+   "features": {
+    "fr": [
+     "Calendriers des films et des séries, en grille d'affiches ou en vue calendrier.",
+     "Fiche complète : synopsis, distribution, photos et dates de sortie par pays.",
+     "Bandes-annonces lues dans l'appli.",
+     "Contenus en français, anglais, italien ou espagnol : affiches et vidéos viennent des portails de la langue choisie.",
+     "Liste « À surveiller » conservée sur votre Mac.",
+     "Mise à jour automatique."
+    ],
+    "en": [
+     "Movie and series calendars, in a poster grid or a calendar view.",
+     "Full sheet: synopsis, cast, photos and release dates by country.",
+     "Trailers play inside the app.",
+     "Content in French, English, Italian or Spanish: posters and videos come from the portals of the chosen language.",
+     "Watchlist kept on your Mac.",
+     "Automatic updates."
+    ],
+    "es": [
+     "Calendarios de películas y series, en cuadrícula de carteles o en vista de calendario.",
+     "Ficha completa: sinopsis, reparto, fotos y fechas de estreno por país.",
+     "Los tráileres se ven dentro de la app.",
+     "Contenidos en francés, inglés, italiano o español: carteles y vídeos proceden de los portales del idioma elegido.",
+     "Lista de seguimiento guardada en tu Mac.",
+     "Actualizaciones automáticas."
+    ],
+    "it": [
+     "Calendari di film e serie, in griglia di locandine o in vista calendario.",
+     "Scheda completa: trama, cast, foto e date di uscita per paese.",
+     "I trailer si guardano dentro l'app.",
+     "Contenuti in francese, inglese, italiano o spagnolo: locandine e video vengono dai portali della lingua scelta.",
+     "Elenco « Da seguire » conservato sul tuo Mac.",
+     "Aggiornamenti automatici."
+    ]
+   }
   }
  ]
 }
