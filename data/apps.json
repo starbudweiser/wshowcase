@@ -131,7 +131,8 @@
       "mSNAP",
       "mTAPES",
       "mSLICE",
-      "mSOUND"
+      "mSOUND",
+      "mETAS"
      ]
     },
     {
@@ -1423,6 +1424,58 @@
      "Contenuti in francese, inglese, italiano o spagnolo: locandine e video vengono dai portali della lingua scelta.",
      "Elenco « Da seguire » conservato sul tuo Mac.",
      "Aggiornamenti automatici."
+    ]
+   }
+  },
+  {
+   "id": "mETAS",
+   "space": "util",
+   "repo": "mETAS",
+   "accent": "#f08a52",
+   "kind": "app",
+   "desk": false,
+   "demo": "mETAS",
+   "shots": 3,
+   "download": true,
+   "version": "1.0.0",
+   "tag": {
+    "fr": "Modifiez les métadonnées de vos vidéos MP4 et M4V : affiche, distribution, chapitres et sous-titres.",
+    "en": "Edit the metadata of your MP4 and M4V videos: cover, cast, chapters and subtitles.",
+    "es": "Edita los metadatos de tus vídeos MP4 y M4V: carátula, reparto, capítulos y subtítulos.",
+    "it": "Modifica i metadati dei tuoi video MP4 e M4V: copertina, cast, capitoli e sottotitoli."
+   },
+   "features": {
+    "fr": [
+     "Titre, distribution, équipe, classement, genre, date de sortie, résumés et affiche, écrits dans le fichier sans réencoder la vidéo ni le son.",
+     "Recherche des informations et des affiches via IMDb, Wikidata et Wikipédia, sans clé. Une clé TMDb est facultative.",
+     "Titre et année tirés du nom de fichier.",
+     "Chapitres importés ou générés et sous-titres .srt intégrés, avec décalage réglable.",
+     "Copie des métadonnées d'un film vers d'autres et écriture de toute la liste d'un coup.",
+     "Mise à jour automatique. Mac à puce Apple avec macOS 14 ou plus récent ; ffmpeg pour les chapitres et les sous-titres."
+    ],
+    "en": [
+     "Title, cast, crew, rating, genre, release date, summaries and cover art, written into the file without re-encoding video or audio.",
+     "Movie details and posters from IMDb, Wikidata and Wikipedia, with no key. A TMDb key is optional.",
+     "Title and year taken from the file name.",
+     "Imported or generated chapters and embedded .srt subtitles, with an adjustable offset.",
+     "Copy metadata from one movie to others and write the whole list at once.",
+     "Automatic updates. Apple Silicon Mac with macOS 14 or later; ffmpeg for chapters and subtitles."
+    ],
+    "es": [
+     "Título, reparto, equipo, calificación, género, fecha de estreno, resúmenes y carátula, escritos en el archivo sin recodificar el vídeo ni el audio.",
+     "Datos y carteles desde IMDb, Wikidata y Wikipedia, sin clave. La clave de TMDb es opcional.",
+     "Título y año extraídos del nombre del archivo.",
+     "Capítulos importados o generados y subtítulos .srt integrados, con desfase ajustable.",
+     "Copia los metadatos de una película a otras y escribe toda la lista de una vez.",
+     "Actualizaciones automáticas. Mac con chip de Apple y macOS 14 o posterior; ffmpeg para capítulos y subtítulos."
+    ],
+    "it": [
+     "Titolo, cast, troupe, classificazione, genere, data di uscita, trame e copertina, scritti nel file senza ricodificare video e audio.",
+     "Informazioni e locandine da IMDb, Wikidata e Wikipedia, senza chiave. La chiave TMDb è facoltativa.",
+     "Titolo e anno ricavati dal nome del file.",
+     "Capitoli importati o generati e sottotitoli .srt incorporati, con sfasamento regolabile.",
+     "Copia i metadati da un film ad altri e scrivi l'intera lista in una volta.",
+     "Aggiornamenti automatici. Mac con chip Apple e macOS 14 o successivo; ffmpeg per capitoli e sottotitoli."
     ]
    }
   }
