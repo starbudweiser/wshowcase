@@ -128,6 +128,7 @@
       "mSTAGRAM",
       "mFONTS",
       "mFRAMES",
+      "mSNAP",
       "mTAPES",
       "mSLICE",
       "mSOUND"
@@ -1216,6 +1217,58 @@
      "One file per piece or one merged file; originals are never modified.",
      "Find tab: scenes, sounds and characters spotted locally with macOS’s built-in models, then turned into pieces.",
      "Finder right-click and an optional AI agent (chat panel or MCP server)."
+    ]
+   }
+  },
+  {
+   "id": "mSNAP",
+   "space": "util",
+   "repo": "mSNAP",
+   "accent": "#f08a52",
+   "kind": "app",
+   "desk": false,
+   "demo": "mSNAP",
+   "shots": 3,
+   "download": true,
+   "version": "1.0.0",
+   "tag": {
+    "fr": "Capturez l'image exacte d'une vidéo et agrandissez-la avec une IA locale.",
+    "en": "Grab the exact frame from a video and upscale it with local AI.",
+    "es": "Captura el fotograma exacto de un vídeo y amplíalo con IA local.",
+    "it": "Cattura il fotogramma esatto di un video e ingrandiscilo con IA locale."
+   },
+   "features": {
+    "fr": [
+     "Vidéos ouvertes depuis le Finder, la photothèque Photos ou un lien HTTP, avec un déplacement image par image.",
+     "Enregistrement en PNG, JPEG, HEIF ou TIFF avec la date EXIF, la date IPTC et la position GPS quand la vidéo les contient.",
+     "Agrandissement 2× ou 4× avec CoreML sur votre Mac, sans débruitage qui lisse les peaux, et comparaison Avant / Après.",
+     "Extraction d'une image toutes les N secondes entre deux repères, GIF animé et MP4 en boucle.",
+     "Rotation et miroir sans réencoder la vidéo, trois dispositions, thèmes sable et sombre.",
+     "Mise à jour automatique. Mac à puce Apple avec macOS 14 ou plus récent."
+    ],
+    "en": [
+     "Open videos from the Finder, your Photos library or an HTTP link, and step frame by frame.",
+     "Save as PNG, JPEG, HEIF or TIFF with the EXIF date, IPTC date and GPS position when the video has them.",
+     "Upscale 2× or 4× with CoreML on your Mac, with no skin-smoothing denoise, and compare before and after.",
+     "Extract one frame every N seconds between two markers, or export an animated GIF or a looping MP4.",
+     "Rotate and flip without re-encoding the video, three layouts, sand and dark themes.",
+     "Automatic updates. Apple Silicon Mac with macOS 14 or later."
+    ],
+    "es": [
+     "Abre vídeos desde el Finder, la fototeca de Fotos o un enlace HTTP y avanza fotograma a fotograma.",
+     "Guarda en PNG, JPEG, HEIF o TIFF con la fecha EXIF, la fecha IPTC y la posición GPS si el vídeo las tiene.",
+     "Amplía 2× o 4× con CoreML en tu Mac, sin un filtro de ruido que alise la piel, y compara el antes y el después.",
+     "Extrae un fotograma cada N segundos entre dos marcas, o exporta un GIF animado o un MP4 en bucle.",
+     "Gira y voltea sin recodificar el vídeo, tres disposiciones, temas arena y oscuro.",
+     "Actualizaciones automáticas. Mac con chip de Apple y macOS 14 o posterior."
+    ],
+    "it": [
+     "Apri video dal Finder, dalla libreria di Foto o da un link HTTP e avanza fotogramma per fotogramma.",
+     "Salva in PNG, JPEG, HEIF o TIFF con data EXIF, data IPTC e posizione GPS quando il video le contiene.",
+     "Ingrandisci 2× o 4× con CoreML sul tuo Mac, senza riduzione del rumore che liscia la pelle, e confronta prima e dopo.",
+     "Estrai un fotogramma ogni N secondi tra due marcatori, oppure esporta una GIF animata o un MP4 in loop.",
+     "Ruota e rifletti senza ricodificare il video, tre disposizioni, temi sabbia e scuro.",
+     "Aggiornamenti automatici. Mac con chip Apple e macOS 14 o successivo."
     ]
    }
   },
