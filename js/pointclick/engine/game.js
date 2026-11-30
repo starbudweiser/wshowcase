@@ -509,7 +509,8 @@ export class Game {
   async card(src, title, o = {}) {
     this.chk(); const lowSrc = src.replace('s2/cards/', 's2/90/cards/').replace(/\.webp$/, '.png'), up = o.upgrade && !this.s2low;
     const [hi, lo] = await Promise.all([this.s2low ? null : this.img(src), this.s2low ? this.img(lowSrc) : null]);
-    const d = el('div', 'pc-s2card'); d.append(el('h2', '', title)); d.onpointerdown = () => { this.skip = true; };
+    const tid = String(o.id || this.st.scene).replace('s2_', ''), tlang = this.lang === 'fr' ? 'fr' : 'en', tim = await this.img(this.s2low ? `assets/pointclick/s2/90/titles/${tlang}_${tid}.png` : `assets/pointclick/s2/titles/${tlang}_${tid}.webp`); this.chk();
+    const d = el('div', 'pc-s2card'); if (tim) d.setAttribute('aria-label', title); else d.append(el('h2', '', title)); d.onpointerdown = () => { this.skip = true; };
     try {
       if (up && hi) {
         await this.cdInstall(); this.cardFx = { im: hi, a: 1, mosaic: 40, ring: this.now }; this.stage.append(d);
@@ -522,6 +523,7 @@ export class Game {
         const t0 = this.now; requestAnimationFrame(() => d.classList.add('on'));
         await this.until(() => { this.cardFx.a = Math.min(1, (this.now - t0) / 0.6); return this.cardFx.a >= 1; }); this.chk();
       }
+      if (tim) this.cardFx.title = { im: tim, t0: this.now, cx: tid === '28' ? 0.79 : 0.5 };   /* 28 : à droite, pour laisser voir la meule */   /* titre dessiné (même lettrage que l'écran titre) : il tombe, rebondit, puis un reflet passe */
       this.skip = false; const t1 = this.now; await this.until(() => this.now - t1 > (up ? 3 : 4.5) || (this.skip && this.now - t1 > 0.6)); this.skip = false; this.chk();
       d.classList.remove('on'); const t2 = this.now; this.fade(0, 800);
       await this.until(() => { this.cardFx.a = Math.max(0, 1 - (this.now - t2) / 0.8); return this.cardFx.a <= 0; });
@@ -560,12 +562,25 @@ export class Game {
       const x = m.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(C.im, 0, 0, w, h);
       c.imageSmoothingEnabled = false; c.drawImage(m, 0, 0, w, h, 0, 0, w * b, h * b);
     } else { c.imageSmoothingEnabled = dn(C.im) > 1; c.drawImage(C.im, 0, 0, W, H); }
+    if (C.title) this.drawCardTitle(c, C.title);
     if (C.ring) {   /* onde de choc lumineuse depuis le centre */
       const u = (this.now - C.ring) / 1.1;
       if (u < 1) { c.globalCompositeOperation = 'lighter'; for (const [k, col] of [[1, '200,235,255'], [0.75, '255,230,170']]) { const r = 10 + u * k * 330; c.strokeStyle = `rgba(${col},${(1 - u) * 0.9})`; c.lineWidth = 14 * (1 - u) + 1; c.beginPath(); c.ellipse(W / 2, H / 2, r, r * 0.62, 0, 0, Math.PI * 2); c.stroke(); }
         c.fillStyle = `rgba(255,255,255,${Math.max(0, 0.7 - u * 1.6)})`; c.fillRect(0, 0, W, H); }
     }
     c.restore();
+  }
+  drawCardTitle(c, L) {
+    const T = this.now - L.t0, im = L.im, w = iw(im), h = ih(im), fall = clamp(T / 0.9, 0, 1), b = 1 - fall, bounce = fall < 1 ? -Math.abs(Math.cos(fall * Math.PI * 2.5)) * b * b * 90 : 0;
+    const low = !(dn(im) > 1), x = Math.round(Math.min(W * L.cx - w / 2, W - 6 - w)), y = Math.round(H - 8 - h), yb = y + (low ? Math.round(bounce) : bounce), a = c.globalAlpha;
+    const gr = c.createLinearGradient(0, y - 30, 0, H); gr.addColorStop(0, 'rgba(6,3,2,0)'); gr.addColorStop(1, 'rgba(6,3,2,0.62)'); c.globalAlpha = a * Math.min(1, T / 0.4); c.fillStyle = gr; c.fillRect(0, y - 30, W, H - y + 30);
+    c.globalAlpha = a * Math.min(1, T / 0.2); c.imageSmoothingEnabled = !low; c.drawImage(im, x, yb, w, h);
+    const p = (T - 1.3) / 1.1; if (p < 0 || p > 1) return;
+    const cv = L.cv || (L.cv = document.createElement('canvas')); if (cv.width !== im.width) { cv.width = im.width; cv.height = im.height; }
+    const s = cv.getContext('2d'); s.globalCompositeOperation = 'source-over'; s.clearRect(0, 0, cv.width, cv.height); s.drawImage(im, 0, 0);
+    s.globalCompositeOperation = 'source-in'; const k = dn(im), sx = -60 * k + p * (cv.width + 120 * k), g = s.createLinearGradient(sx - 30 * k, 0, sx + 30 * k, cv.height * 0.4);
+    g.addColorStop(0, 'rgba(255,255,230,0)'); g.addColorStop(0.5, 'rgba(255,255,230,0.6)'); g.addColorStop(1, 'rgba(255,255,230,0)'); s.fillStyle = g; s.fillRect(0, 0, cv.width, cv.height);
+    c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = a * 0.6; c.drawImage(cv, x, yb, w, h); c.restore();
   }
   /* un aveugle a retrouvé la lumière : compte, toast, succès */
   award(id) { if (award(id)) this.toast(this.T('ach.' + id + '.title'), this.T('ach.' + id + '.text')); }
