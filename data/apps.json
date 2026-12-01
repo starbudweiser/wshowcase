@@ -1231,7 +1231,7 @@
    "demo": "mSNAP",
    "shots": 3,
    "download": true,
-   "version": "1.0.1",
+   "version": "1.0.2",
    "tag": {
     "fr": "Capturez l'image exacte d'une vidéo et agrandissez-la avec une IA locale.",
     "en": "Grab the exact frame from a video and upscale it with local AI.",

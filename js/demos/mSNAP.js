@@ -75,7 +75,7 @@ function build(w) {
     S.menu === id ? h('div', { class: 'msn-pop' }, ...opts.map(([v, l]) => h('button', { type: 'button', onclick: act(() => { set(v); S.menu = null; }) }, h('span', {}, l), v === cur ? '✓' : ''))) : null);
   function top() {
     return h('header', { class: 'msn-top' },
-      h('span', { class: 'msn-name', html: brand('mSNAP', 'var(--ac)') }), h('span', { class: 'msn-badge' }, 'H.264 · 25 fps'),
+      h('span', { class: 'msn-name', html: brand('mSNAP', 'var(--brand)') }), h('span', { class: 'msn-badge' }, 'H.264 · 25 fps'),
       S.rot || S.fh < 0 || S.fv < 0 ? h('span', { class: 'msn-badge acc' }, S.rot + '°') : null,
       btn([ico('folder'), h('span', {}, t('open.file'))], () => (S.sheet = 'finder')),
       btn([ico('photo'), h('span', {}, t('open.photos'))], () => (S.sheet = 'photos')),
