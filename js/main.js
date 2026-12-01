@@ -35,9 +35,16 @@ function parseHash() {
 }
 
 /* ---------- page d'accueil ---------- */
+let pvPick = null;   /* applis du mini-Dock : tirées au hasard à chaque chargement (jamais celles du chargement précédent), gardées au changement de langue */
+function pickPv() {
+  const last = store.get('pvdock', []), pool = S.apps.filter(a => a.download && !last.includes(a.id)).map(a => a.id);
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const ids = pool.slice(0, 2); store.set('pvdock', ids); return ids;
+}
 function buildIntro() {
   const pv = $('#pvscreen'); pv.querySelectorAll('.pvgen').forEach(x => x.remove());
-  const dk = [{ svg: dock.FINDER_SVG }, { id: 'mCLEAN' }, { id: 'mPDF' }, { svg: dock.SETTINGS_SVG }];
+  pvPick = pvPick || pickPv();
+  const dk = [{ svg: dock.FINDER_SVG }, ...pvPick.map(id => ({ id })), { svg: dock.SETTINGS_SVG }];
   pv.prepend(h('div', { class: 'pvwp pvgen' }), h('div', { class: 'pvmb pvgen' }, h('i', { html: APPLE }), h('b', {}, 'Finder'), h('span', {}, '9:41')),
     h('div', { class: 'pvdock pvgen' }, dk.map(a => a.svg ? h('span', { html: a.svg }) : h('img', { src: `assets/icons/${a.id}.png`, alt: '', draggable: 'false' }))));
   $('#intro .eyebrow').textContent = t('l.eyebrow', { n: S.apps.length });
