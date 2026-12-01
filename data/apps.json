@@ -28,7 +28,12 @@
       "mO2FLATTENER",
       "fOMODSIM",
       "mTRANSLATOR"
-     ]
+     ],
+     "color": "#c96f00",
+     "short": {
+      "fr": "Mods",
+      "en": "Mods"
+     }
     },
     {
      "id": "plugins",
@@ -44,7 +49,12 @@
       "mBAE",
       "fCLEANER",
       "fOLDERFUSE"
-     ]
+     ],
+     "color": "#8f3fc9",
+     "short": {
+      "fr": "Plugins",
+      "en": "Plugins"
+     }
     },
     {
      "id": "diag",
@@ -60,7 +70,12 @@
       "kEYKODES",
       "nEXUSWATCH",
       "hERALD"
-     ]
+     ],
+     "color": "#1f8750",
+     "short": {
+      "fr": "Diagnostic",
+      "en": "Diagnostics"
+     }
     }
    ]
   },
@@ -93,7 +108,12 @@
       "mTAB",
       "mPIE",
       "mLINKS"
-     ]
+     ],
+     "color": "#0a6fd6",
+     "short": {
+      "fr": "Système",
+      "en": "System"
+     }
     },
     {
      "id": "files",
@@ -111,7 +131,12 @@
       "qLOOKS",
       "mPDF",
       "mDOWN"
-     ]
+     ],
+     "color": "#c96f00",
+     "short": {
+      "fr": "Fichiers",
+      "en": "Files"
+     }
     },
     {
      "id": "media",
@@ -133,7 +158,12 @@
       "mSLICE",
       "mSOUND",
       "mETAS"
-     ]
+     ],
+     "color": "#8f3fc9",
+     "short": {
+      "fr": "Médias",
+      "en": "Media"
+     }
     },
     {
      "id": "daily",
@@ -150,7 +180,12 @@
       "mPASTE",
       "mPARLE",
       "mKOBO"
-     ]
+     ],
+     "color": "#1f8750",
+     "short": {
+      "fr": "Quotidien",
+      "en": "Daily"
+     }
     },
     {
      "id": "ai",
@@ -163,7 +198,12 @@
      "apps": [
       "mCASTING",
       "mUGGINFACE"
-     ]
+     ],
+     "color": "#c73f37",
+     "short": {
+      "fr": "IA locale",
+      "en": "Local AI"
+     }
     },
     {
      "id": "virt",
@@ -175,7 +215,12 @@
      },
      "apps": [
       "TESSERaCT"
-     ]
+     ],
+     "color": "#4a48b8",
+     "short": {
+      "fr": "Virtuel",
+      "en": "Virtual"
+     }
     }
    ]
   },

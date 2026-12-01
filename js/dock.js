@@ -8,8 +8,22 @@ import { launch, openFinder, openSettings } from './apps.js';
 export const FINDER_SVG = `<svg viewBox="0 0 100 100"><defs><linearGradient id="fg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d7aff"/><stop offset="1" stop-color="#0a84ff"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="url(#fg1)"/><rect x="16" y="22" width="68" height="56" rx="9" fill="#fff"/><path d="M16 31a9 9 0 0 1 9-9h50a9 9 0 0 1 9 9v4H16z" fill="#e4e7ee"/><circle cx="25" cy="28.5" r="2.4" fill="#ff5f57"/><circle cx="33" cy="28.5" r="2.4" fill="#febc2e"/><circle cx="41" cy="28.5" r="2.4" fill="#28c840"/><path d="M28 46l8.5 24L50 52l13.5 18L72 46" fill="none" stroke="url(#fg1)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 export const SETTINGS_SVG = `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="23" fill="#7b818c"/><path d="M45.5,21.4 L46.7,13.1 L53.3,13.1 L54.5,21.4 L60.4,22.9 L65.6,16.4 L71.3,19.7 L68.3,27.5 L72.5,31.7 L80.3,28.7 L83.6,34.4 L77.1,39.6 L78.6,45.5 L86.9,46.7 L86.9,53.3 L78.6,54.5 L77.1,60.4 L83.6,65.6 L80.3,71.3 L72.5,68.3 L68.3,72.5 L71.3,80.3 L65.6,83.6 L60.4,77.1 L54.5,78.6 L53.3,86.9 L46.7,86.9 L45.5,78.6 L39.6,77.1 L34.4,83.6 L28.7,80.3 L31.7,72.5 L27.5,68.3 L19.7,71.3 L16.4,65.6 L22.9,60.4 L21.4,54.5 L13.1,53.3 L13.1,46.7 L21.4,45.5 L22.9,39.6 L16.4,34.4 L19.7,28.7 L27.5,31.7 L31.7,27.5 L28.7,19.7 L34.4,16.4 L39.6,22.9Z" fill="#f4f6f9" stroke="#4a4f58" stroke-opacity=".35" stroke-width="1" stroke-linejoin="round"/><circle cx="50" cy="50" r="14" fill="#7b818c"/><circle cx="50" cy="50" r="10.5" fill="#4a4f58"/></svg>`;
 
+/* symbole de chaque dossier (trait blanc sur la couleur du dossier) */
+const FSYM = {
+  sys: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  files: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  media: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-4 4 3 3-3 4 4"/>',
+  daily: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2 19 19M5 19l1.8-1.8M17.2 6.8 19 5"/>',
+  ai: '<path d="M11 3l1.8 5.4L18 10l-5.2 1.6L11 17l-1.8-5.4L4 10l5.2-1.6zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+  virt: '<path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7zM3.5 7 12 11.5 20.5 7M12 11.5v10"/>',
+  mods: '<path d="M10 4a2 2 0 0 1 4 0v2h4a1 1 0 0 1 1 1v4h-2a2 2 0 0 0 0 4h2v4a1 1 0 0 1-1 1h-4v-2a2 2 0 0 0-4 0v2H6a1 1 0 0 1-1-1v-4h2a2 2 0 0 0 0-4H5V7a1 1 0 0 1 1-1h4z"/>',
+  plugins: '<path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M9 13h6M9 17h6"/>',
+  diag: '<path d="M3 12h4l2.5-7 5 14 2.5-7h4"/>',
+  any: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'
+};
+
 /* ---- Dock refondu : ressorts physiques, les voisins s'écartent au lieu de se chevaucher, dossiers en éventail ---- */
-const BASE = 48, GAIN = 0.7, SIGMA = 56, FOCUS_M = 1.45;
+const BASE = 48, GAIN = 0.7, SIGMA = 56, FOCUS_M = 1.45, PILL = 0.35; /* les pilules de dossier grossissent moins que les icônes */
 const mem = new WeakMap();
 let raf = 0, ptr = null, last = 0, pop = null, over = false;
 const kids = () => [...document.querySelectorAll('#dock .dkt > *')];
@@ -28,7 +42,10 @@ export function renderDock(enter = true) {
   ((sp && sp.folders) || []).forEach(f => {
     const list = f.apps.map(id => mine.find(a => a.id === id)).filter(Boolean); if (!list.length) return; list.forEach(a => seen.add(a.id));
     const label = f.name[lang()] || f.name.en;
-    const b = add('folder:' + f.id, label, h('div', { class: 'fi n' + Math.min(list.length, 4) }, list.slice(0, 4).map(a => h('img', { src: icon(a.id), alt: '', draggable: 'false' }))), () => {});
+    /* pilule de couleur : symbole, nom court et nombre d'applis ; le nom complet reste en info-bulle et en tête du dossier ouvert */
+    const short = (f.short && (f.short[lang()] || f.short.en)) || label;
+    const b = add('folder:' + f.id, label, h('div', { class: 'fp', style: { '--fc': f.color || '#55555f' } },
+      h('i', { html: `<svg viewBox="0 0 24 24" aria-hidden="true">${FSYM[f.id] || FSYM.any}</svg>` }), h('b', {}, short), h('em', {}, String(list.length))), () => {});
     b.classList.add('fold'); b.dataset.apps = list.map(a => a.id).join('|'); b.setAttribute('aria-haspopup', 'dialog');
     b.onclick = e => { bounce(b); pop && pop.dataset.f === f.id ? closePop() : openPop(b, f, label, list, e.detail === 0); };
   });
@@ -69,7 +86,7 @@ function frame(ts) {
     s.v += ((tg - s.m) * 430 - s.v * 27) * dt; s.m += s.v * dt;
     if (Math.abs(tg - s.m) > 0.002 || Math.abs(s.v) > 0.02) moving = true; else { s.m = tg; s.v = 0; }
   });
-  const del = ch.map((b, i) => (isDk(b) ? BASE * (st[i].m - 1) : 0)), total = del.reduce((a, c) => a + c, 0); let acc = 0;
+  const del = ch.map((b, i) => (!isDk(b) ? 0 : b.classList.contains('fold') ? b.offsetWidth * (st[i].m - 1) * PILL : BASE * (st[i].m - 1))), total = del.reduce((a, c) => a + c, 0); let acc = 0;
   ch.forEach((b, i) => {
     const s = st[i]; s.off = acc + del[i] / 2 - total / 2; acc += del[i];
     b.style.transform = s.off ? `translateX(${s.off.toFixed(2)}px)` : '';
