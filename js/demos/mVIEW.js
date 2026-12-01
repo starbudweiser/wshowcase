@@ -134,7 +134,7 @@ function settings(app) {
         check(L('thumbs'), P.thumbs, () => { P.thumbs = !P.thumbs; views.forEach(paint); }), check(L('quit'), P.quit, () => { P.quit = !P.quit; }));
       if (tab === 1) box.append(h('p', {}, L('intro')), h('div', { class: 'mvw-table' }, ...EXTS.map(e => check(h('span', { class: 'mvw-ext' }, h('code', {}, '.' + e), h('em', { class: P.assoc[e].mine ? 'mine' : '' }, P.assoc[e].mine ? 'mVIEW ✓' : L('prevapp'))), P.assoc[e].on, () => { P.assoc[e].on = !P.assoc[e].on; }))),
         h('button', { type: 'button', class: 'mvw-pri', onclick: () => { let n = 0; EXTS.forEach(e => { if (P.assoc[e].on) { P.assoc[e].mine = true; n++; } }); msg = L('done')(n); sfx.tick(); draw(); } }, L('use')), h('small', {}, msg));
-      if (tab === 2) box.append(check(L('upd'), P.auto, () => { P.auto = !P.auto; }, L('hint')), h('button', { type: 'button', class: 'mvw-pri', onclick: () => { msg = L('uptodate').replace('%', app.version || '1.3.0'); sfx.tick(); draw(); } }, L('check')), h('small', {}, msg));
+      if (tab === 2) box.append(check(L('upd'), P.auto, () => { P.auto = !P.auto; }, L('hint')), h('button', { type: 'button', class: 'mvw-pri', onclick: () => { msg = L('uptodate').replace('%', app.version || '1.3.1'); sfx.tick(); draw(); } }, L('check')), h('small', {}, msg));
     }
     draw(); return box;
   } });

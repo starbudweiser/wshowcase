@@ -1,5 +1,5 @@
-/* mVIEW : Flat Mat, sable en clair, sombre mat de l'application, « m » orange. */
-.mvw{--win:#1f1e1c;--chrome:#1f1e1c;--cv:#171614;--t:#f1ede6;--tm:#9a9488;--ctl:#2a2825;--bd:#34312c;--ink:#f1ede6;--onink:#1f1e1c;--ac:#f08a52;display:flex;flex-direction:column;height:100%;overflow:hidden;background:var(--win);color:var(--t);font:12px/16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;outline:none}
+/* mVIEW : Flat Mat, sable en clair, sombre commun de Socle, « m » orange. */
+.mvw{--win:#131316;--chrome:#1c1c1f;--cv:#131316;--t:#f5f5f7;--tm:#98989f;--ctl:#2c2c31;--bd:#303035;--ink:#f5f5f7;--onink:#131316;--ac:#f08a52;display:flex;flex-direction:column;height:100%;overflow:hidden;background:var(--win);color:var(--t);font:12px/16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;outline:none}
 :root[data-theme="light"] .mvw{--win:#ece3d0;--chrome:#f7f1e3;--cv:#e6dcc4;--t:#2b2619;--tm:#5c533d;--ctl:#e1d6bd;--bd:#ddd0b4;--ink:#2b2619;--onink:#f7f1e3;--ac:#d9622b}
 .mvw button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 .mvw-bar{display:flex;align-items:center;gap:10px;height:48px;flex:none;padding:0 10px 0 14px;background:var(--chrome);border-bottom:1px solid var(--bd)}
@@ -10,7 +10,7 @@
 @container (max-width:640px){.mvw-grp:nth-child(3){display:none}.mvw-title{max-width:90px}}
 @container (max-width:470px){.mvw-grp:nth-child(2){display:none}.mvw-title{display:none}}
 .mvw-cv{flex:1;position:relative;overflow:hidden;background:var(--cv);touch-action:none}
-.mvw-cv[data-bg="light"]{background:#e6dcc4}.mvw-cv[data-bg="dark"]{background:#171614}.mvw-cv[data-bg="checker"]{background:repeating-conic-gradient(#d9d9d9 0 25%,#b3b3b3 0 50%) 0 0/20px 20px}
+.mvw-cv[data-bg="light"]{background:#e6dcc4}.mvw-cv[data-bg="dark"]{background:#131316}.mvw-cv[data-bg="checker"]{background:repeating-conic-gradient(#d9d9d9 0 25%,#b3b3b3 0 50%) 0 0/20px 20px}
 .mvw-cv>img{position:absolute;left:50%;top:50%;max-width:none;user-select:none}.mvw-cv.pan{cursor:grab}.mvw-cv.pan:active{cursor:grabbing}
 .mvw-pill{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:5px 14px;border-radius:99px;background:var(--ink);color:var(--onink);font-weight:600;white-space:pre;pointer-events:none}
 .mvw-info{position:absolute;right:12px;top:12px;width:230px;padding:12px;border-radius:12px;background:var(--chrome);border:1px solid var(--bd)}
