@@ -21,7 +21,7 @@ const short = s => `${pad(Math.floor(s / 60))}:${pad(Math.floor(s % 60))}`;
 const zoom = s => 1 + 0.0006 * s * FPS;
 
 function build(w) {
-  const S = { lang: LANGS.includes(lang()) ? lang() : 'en', theme: 'dark', layout: 'studio', drawer: true, grid: false, tab: 'capture',
+  const S = { lang: LANGS.includes(lang()) ? lang() : 'en', theme: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark', layout: 'studio', drawer: true, grid: false, tab: 'capture',
     t: 0, in: 0, out: DUR, playing: false, fmt: 'PNG', q: 95, clip: false, uhd: true, scale: 2, split: false, ratio: 0.55,
     rot: 0, fh: 1, fv: 1, interval: 1, bg: true, prog: 0, job: null, kind: 'gif', fps: 15, loop: true, exif: true, gps: true,
     src: 'finder', shots: [], sheet: null, menu: null };

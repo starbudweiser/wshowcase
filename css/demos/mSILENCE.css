@@ -74,3 +74,16 @@
 .msil-open .msil-bt button.def{background:var(--accent);color:#fff}
 .msil-open .msil-bt button:disabled{opacity:.45}
 @media(prefers-reduced-motion:reduce){.msil-row.fl,.msil-open{animation:none}}
+
+/* ---- clair sable (généré) ---- */
+:root[data-theme="light"] .win.msil-win{background:#f7f1e3;border-color:#d6c9ab}
+:root[data-theme="light"] .msil-tb{background:var(--raised,#f7f1e3);border-bottom:1px solid var(--bd,#d6c9ab)}
+:root[data-theme="light"] .msil-tt{color:#1c180e}
+:root[data-theme="light"] .msil-ic{color:#1c180e}
+:root[data-theme="light"] .msil-ic.exec{background:#e6dcc4;border:1px solid #d6c9ab;color:#5c533d}
+:root[data-theme="light"] .msil-ck i{color:#1c180e}
+:root[data-theme="light"] .msil-open .msil-it.on{color:#1c180e}
+:root[data-theme="light"] .msil-open .msil-it .msil-ic2{color:#1c180e}
+:root[data-theme="light"] .msil-open .msil-bt button.def{color:#1c180e}
+:root[data-theme="light"] .msil{--bg:#ece3d0;--sunk:#e6dcc4;--surf:#f7f1e3;--raised:#f7f1e3;--sel:#dbcdae;--ctl:#e1d6bd;--ctlh:#d8cbae;--bd:#d6c9ab;--ts:#1c180e;--t:#2b2619;--tm:#5c533d;--hover:#e6dbc0;--bds:#e3d9c1;--bdc:#857859;--tsub:#5f553e;--accf:#0369a1;--accfh:#075985;--acct:#035a87;--ok:#276038;--wn:#764b06;--wnbg:#f3e0b4;--wnbd:#a86f1a;--wnsoft:#5e3a05;--dg:#9e2c1b;--off:#c0b08c;color-scheme:light}
+:root[data-theme="light"] .win.msil-win{background:#ece3d0;border-color:#d6c9ab}

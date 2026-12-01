@@ -20,3 +20,18 @@
 .ts-vm .scr{font:12px/1.5 ui-monospace,Menlo,monospace;color:#b5e8c0;padding:14px;height:320px;overflow:auto;white-space:pre-wrap;background:#000}
 .ts-vm .bar{display:flex;gap:8px;padding:10px;background:var(--pn2);align-items:center}
 .ts-pg{display:flex;flex-direction:column;gap:6px;margin-top:6px;max-width:520px}
+
+/* ---- clair sable (généré) ---- */
+:root[data-theme="light"] .ts-side{background:#e6dcc4}
+:root[data-theme="light"] .ts-it i{color:#1c180e}
+:root[data-theme="light"] .ts-it b{color:#1c180e}
+:root[data-theme="light"] .ts-it .st.off{background:#c0b08c}
+:root[data-theme="light"] .ts-drop{border:1.5px dashed #d6c9ab}
+:root[data-theme="light"] .ts-drop:hover{color:#1c180e}
+:root[data-theme="light"] .ts-drop b{color:#1c180e}
+:root[data-theme="light"] .ts-main h2{color:#1c180e}
+:root[data-theme="light"] .ts-fl h4{color:#1c180e}
+:root[data-theme="light"] .ts-sy{background:#f7f1e3}
+:root[data-theme="light"] .ts-sy .t i{color:#1c180e}
+:root[data-theme="light"] .ts-sy .t b{color:#1c180e}
+:root[data-theme="light"] .ts-form .r b{color:#1c180e}

@@ -38,8 +38,9 @@ export function open(app) {
 }
 
 function build(app, w) {
-  const st = { q: '', scope: 'all', langs: new Set(), filter: 'all', sort: 'score', asc: false, sel: null, searching: false, results: [], drawer: false, portals: false, portal: 'Knaben', pscope: 'movies', theme: 'dark', auto: true, upd: 'idle', dl: [] };
+  const st = { q: '', scope: 'all', langs: new Set(), filter: 'all', sort: 'score', asc: false, sel: null, searching: false, results: [], drawer: false, portals: false, portal: 'Knaben', pscope: 'movies', theme: document.documentElement.dataset.theme === 'light' ? 'sand' : 'dark', auto: true, upd: 'idle', dl: [] };
   const root = h('div', { class: 'tk mt' }), side = h('aside', { class: 'mt-side mt-surf' }), top = h('div', { class: 'mt-top' }), card = h('div', { class: 'mt-card' }), catalog = h('aside', { class: 'mt-cat mt-surf' });
+  if (st.theme === 'sand') { root.classList.add('sand'); w.el.classList.add('sand'); }
   const body = h('div', { class: 'mt-body' }, card, catalog);
   const alive = () => root.isConnected;
   const say = text => toast({ icon: icon(app.id), title: 'mTORRENT', body: text });

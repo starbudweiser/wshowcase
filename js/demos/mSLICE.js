@@ -81,10 +81,11 @@ export function open(app) {
   css(CSS);
   return win(app, 1180, 720, w => {
     const files = mkFiles();
-    const st = { f: 0, tab: 'cut', play: 0, zoom: 1, snap: true, hints: true, light: false, silPrev: false, silBusy: -1, agent: false, chat: [], busy: false,
+    const st = { f: 0, tab: 'cut', play: 0, zoom: 1, snap: true, hints: true, light: document.documentElement.dataset.theme === 'light', silPrev: false, silBusy: -1, agent: false, chat: [], busy: false,
       o: { merge: false, pass: true, fmt: 'same', voice: false, voiceReady: 0, sil: false, inten: .5, folder: '', digits: 2, suffix: T('extrait', 'extract'), reveal: false, trash: false, auto: true, more: false } };
     const cur = () => files[st.f];
     const root = h('div', { class: 'tk msl', tabindex: '-1' });
+    if (st.light) root.classList.add('light');
     let raf = 0, last = 0, ro = null, sheet = null;
 
     /* ---------- utilitaires ---------- */
@@ -489,7 +490,7 @@ export function open(app) {
       openSheet(h('div', { class: 'msl-sheet set' }, h('h3', {}, T('Réglages', 'Settings')),
         h('div', { class: 'msl-h2' }, T('Général', 'General')),
         row(T('Langue', 'Language'), h('span', { class: 'tk-dim' }, T('Automatique (langue du Mac)', 'Automatic (Mac language)'))),
-        row(T('Apparence', 'Appearance'), seg2([['auto', 'Auto'], [false, T('Sombre', 'Dark')], [true, T('Clair', 'Light')]], st.light, v => { st.light = v === 'auto' ? matchMedia('(prefers-color-scheme: light)').matches : v; root.classList.toggle('light', st.light); drawStrip(); drawFrame(); settings(); })),
+        row(T('Apparence', 'Appearance'), seg2([['auto', 'Auto'], [false, T('Sombre', 'Dark')], [true, T('Clair', 'Light')]], st.light, v => { st.light = v === 'auto' ? document.documentElement.dataset.theme === 'light' : v; root.classList.toggle('light', st.light); drawStrip(); drawFrame(); settings(); })),
         h('div', { class: 'msl-h2' }, 'Export'),
         row(T('Chiffres de la numérotation', 'Numbering digits'), seg2([[2, '01'], [3, '001']], o.digits, v => { o.digits = v; paintRight(); settings(); })),
         row(T('Nom du fichier fusionné', 'Merged file name'), h('input', { class: 'msl-in r', value: o.suffix, 'aria-label': 'suffix', onkeydown: e => e.stopPropagation(), oninput: e => { o.suffix = e.target.value.trim() || T('extrait', 'extract'); } })),

@@ -17,7 +17,7 @@ export function open(app) {
   css(CSS);
   return win(app, 1060, 700, w => {
     const st = { tgt: 'en', alt: 'fr', fast: 'Apple (local)', qual: 'DeepL', replace: true, hist: true, history: [], key: 'xxxxxxxx-…:fx' };
-    const root = h('div', { class: 'tk' }), doc = h('div', { class: 'mp-doc' }), set = h('div', { class: 'mp-set' });
+    const root = h('div', { class: 'tk t8' }), doc = h('div', { class: 'mp-doc' }), set = h('div', { class: 'mp-set' });
     let bub = null;
     const pick = s => { const to = s.l === st.tgt ? st.alt : st.tgt; return { from: s.l, to, text: s[to] }; };
     const closeB = () => { bub && bub.remove(); bub = null; };
@@ -47,7 +47,7 @@ export function open(app) {
         row(T('Moteur rapide', 'Fast engine'), T('Apple en local d’abord ; en ligne si la langue n’est pas installée', 'Local Apple first; online if the language isn’t installed'), sel('fast', [['Apple (local)', 'Apple (local)'], ['Google', 'Google']])), row(T('Moteur « qualité »', '“Quality” engine'), T('Bouton « Meilleure qualité » de la bulle', 'The bubble’s “Best quality” button'), sel('qual', [['DeepL', 'DeepL'], ['Google', 'Google']])),
         row(T('Clé API DeepL gratuite', 'Free DeepL API key'), T('Stockée dans le Trousseau (500 000 caractères gratuits par mois)', 'Stored in the Keychain (500,000 free characters a month)'), h('input', { class: 'tk-in', value: st.key, 'aria-label': 'key', oninput: e => st.key = e.target.value })), row(T('Raccourci de traduction', 'Translate shortcut'), T('Fonctionne dans toutes les applis', 'Works in every app'), h('span', { class: 'mp-k' }, '⌥T')), row(T('Raccourci de saisie rapide', 'Quick input shortcut'), '', h('span', { class: 'mp-k' }, '⌥⇧T')),
         row(T('Remplacer le texte sur place', 'Replace text in place'), T('Bouton « Remplacer » dans les champs modifiables', '“Replace” button in editable fields'), sw(st.replace, v => st.replace = v)), row(T('Historique des traductions', 'Translation history'), T('Local, effaçable', 'Local, can be cleared'), sw(st.hist, v => { st.hist = v; drawSet(); })));
-      if (st.hist && st.history.length) set.append(h('div', { class: 'tk-h', style: { margin: '10px 4px 2px' } }, T('Historique', 'History')), h('div', { class: 'mp-hist' }, ...st.history.map(([a, b, x, y]) => h('div', { class: 'mp-hi' }, h('span', {}, a.toUpperCase() + ' → ' + b.toUpperCase() + '  '), x, h('br'), h('b', { style: { color: '#fff' } }, y)))), h('button', { class: 'tk-btn sm', style: { alignSelf: 'flex-start' }, onclick: () => { st.history = []; drawSet(); } }, T('Effacer l’historique', 'Clear history')));
+      if (st.hist && st.history.length) set.append(h('div', { class: 'tk-h', style: { margin: '10px 4px 2px' } }, T('Historique', 'History')), h('div', { class: 'mp-hist' }, ...st.history.map(([a, b, x, y]) => h('div', { class: 'mp-hi' }, h('span', {}, a.toUpperCase() + ' → ' + b.toUpperCase() + '  '), x, h('br'), h('b', { style: { color: 'var(--ts)' } }, y)))), h('button', { class: 'tk-btn sm', style: { alignSelf: 'flex-start' }, onclick: () => { st.history = []; drawSet(); } }, T('Effacer l’historique', 'Clear history')));
     };
     drawSet(); root.append(bar(app, w, h('span', { class: 'tk-sp' }), h('span', { class: 'tk-dim' }, '⌥T')), h('div', { class: 'mp-wrap' }, doc, set)); return root;
   });

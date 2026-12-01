@@ -16,3 +16,14 @@
 .mp-bub .ac{display:flex;gap:6px;flex-wrap:wrap}.mp-bub .ac .tk-btn{height:28px;font-size:12px}.mp-bub .x{margin-left:auto;border:0;background:none;color:var(--tm);font-size:15px}
 .mp-sk{height:14px;border-radius:7px;background:linear-gradient(90deg,#3a3a3e,#505055,#3a3a3e);background-size:200% 100%;animation:mpsk 1s infinite}@keyframes mpsk{to{background-position:-200% 0}}
 @media (max-width:900px){.mp-wrap{grid-template-columns:1fr}.mp-doc{border-right:0}}
+
+/* ---- clair sable (généré) ---- */
+:root[data-theme="light"] .mp-doc h3{color:#1c180e}
+:root[data-theme="light"] .mp-ed{background:#e6dcc4}
+:root[data-theme="light"] .mp-qo{color:#1c180e}
+:root[data-theme="light"] .mp-set h3{color:#1c180e}
+:root[data-theme="light"] .mp-set h3 .lc{color:#9e2c1b}
+:root[data-theme="light"] .mp-r b{color:#1c180e}
+:root[data-theme="light"] .mp-bub{background:#e1d6bd;border:1px solid #d6c9ab}
+:root[data-theme="light"] .mp-bub .tx{color:#1c180e}
+:root[data-theme="light"] .mp-sk{background:linear-gradient(90deg,#e1d6bd,#e1d6bd,#e1d6bd)}

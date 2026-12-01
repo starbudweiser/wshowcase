@@ -16,3 +16,13 @@
 .mf-rng{width:90px;accent-color:var(--ac)}
 .mf-drop{border:1.5px dashed #55555a;border-radius:12px;padding:26px;text-align:center;color:var(--tm)}
 @media (max-width:900px){.mf-insp{display:none}}
+
+/* ---- clair sable (généré) ---- */
+:root[data-theme="light"] .mf-c:hover{border-color:#d6c9ab}
+:root[data-theme="light"] .mf-dot{border:1.5px solid #b3a584}
+:root[data-theme="light"] .mf-star{color:#857859}
+:root[data-theme="light"] .mf-star.on{color:#764b06}
+:root[data-theme="light"] .mf-s{color:#1c180e}
+:root[data-theme="light"] .mf-insp h4{color:#1c180e}
+:root[data-theme="light"] .mf-gl{color:#1c180e}
+:root[data-theme="light"] .mf-drop{border:1.5px dashed #d6c9ab}

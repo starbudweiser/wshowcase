@@ -28,7 +28,7 @@ export function open(app) {
     const st = { nav: 'all', q: '', p: 0, custom: '', size: 26, view: 'grid', insp: true, fav: new Set(['Futura', 'Didot']), act: new Set(), rec: [], sel: 'Futura', fs: 'all', fc: 'all', cls: 'all', cache: null };
     const font = n => FONTS.find(f => f.n === n);
     const lib = () => FONTS.filter(f => !f.hid || st.added);
-    const root = h('div', { class: 'tk' }), side = h('aside', { class: 'tk-side' }), main = h('div', { class: 'tk-main' }), insp = h('aside', { class: 'mf-insp' });
+    const root = h('div', { class: 'tk t8' }), side = h('aside', { class: 'tk-side' }), main = h('div', { class: 'tk-main' }), insp = h('aside', { class: 'mf-insp' });
     const text = () => st.custom || PREV()[st.p];
     const list = () => lib().filter(f => {
       if (st.nav === 'fav' && !st.fav.has(f.n)) return false; if (st.nav === 'rec' && !st.rec.includes(f.n)) return false; if (st.nav === 'dup' && !f.dup) return false;

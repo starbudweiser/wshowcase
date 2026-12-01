@@ -16,7 +16,7 @@ export function open(app) {
   css(CSS);
   return win(app, 1160, 700, w => {
     const SYS = SY(), st = { nav: 'disc', f: 'All', machines: [], dl: {}, cr: { os: 'Debian', ram: 4, cpu: 4, disk: 40 }, wait: 0, upd: false };
-    const root = h('div', { class: 'tk' }), side = h('aside', { class: 'ts-side' }), main = h('div', { class: 'ts-main' });
+    const root = h('div', { class: 'tk t8' }), side = h('aside', { class: 'ts-side' }), main = h('div', { class: 'ts-main' });
     const item = (id, ico, c, t, sub, extra) => h('button', { class: 'ts-it' + (st.nav === id ? ' on' : ''), onclick: () => { st.nav = id; sfx.tick(); draw(); } }, h('i', { style: { background: c } }, ico), h('div', {}, h('b', {}, t), h('small', {}, sub)), extra);
     const drawSide = () => {
       side.innerHTML = '';
@@ -51,7 +51,7 @@ export function open(app) {
       mac: () => form(T('Dernier macOS', 'Latest macOS'), T('TESSERaCT récupère l’image de restauration d’Apple et installe un macOS virtuel.', 'TESSERaCT fetches Apple’s restore image and installs a virtual macOS.'), h('div', { class: 'ts-pg' }, h('p', { class: 'tk-dim' }, 'macOS Tahoe 26.2 · 18,4 Go'), st.dl.mac != null ? h('div', { class: 'tk-bar2' }, h('i', { style: { width: st.dl.mac + '%' } })) : null),
         async () => { if (st.dl.mac != null) return; st.dl.mac = 0; for (let p = 0; p <= 100; p += 4) { await wait(reduced() ? 0 : 80); st.dl.mac = p; const b = root.querySelector('.tk-bar2 i'); if (b) b.style.width = p + '%'; if (!root.isConnected) return; } delete st.dl.mac; const m = mk('macOS 26.2', '', '#8e8e93', 'macOS'); sfx.done(); st.nav = 'm:' + m.id; draw(); }, T('Télécharger et installer', 'Download and install')),
       win: () => form('Windows 11', T('Pour processeurs Arm. Fournissez votre image ISO : glissez-la dans la zone en bas à gauche.', 'For Arm processors. Provide your ISO image: drop it in the box at the bottom left.'), h('p', { class: 'tk-dim' }, T('TESSERaCT ne distribue pas Windows : vous devez disposer d’une licence.', 'TESSERaCT does not distribute Windows: you need your own license.')), () => fromImage('windows-11-arm64.iso'), T('Choisir une image ISO…', 'Choose an ISO image…')),
-      tpl: () => form(T('À partir d’un modèle', 'From a template'), T('Dupliquez une machine préparée : outils installés, réglages faits.', 'Duplicate a prepared machine: tools installed, settings done.'), h('div', { class: 'ts-pn', style: { background: '#1d1d1f' } }, ...['Debian + outils de développement', 'Ubuntu Desktop', 'Alpine minimale'].map((t, i) => item('tpl', String.fromCharCode(65 + i), ['#a8133a', '#e95420', '#0d597f'][i], t, T('Modèle', 'Template')))), () => { const m = mk('Debian Dev', 'D', '#a8133a', 'tpl'); sfx.done(); st.nav = 'm:' + m.id; draw(); }, T('Créer depuis le modèle', 'Create from template'))
+      tpl: () => form(T('À partir d’un modèle', 'From a template'), T('Dupliquez une machine préparée : outils installés, réglages faits.', 'Duplicate a prepared machine: tools installed, settings done.'), h('div', { class: 'ts-pn', style: { background: 'var(--pn2)' } }, ...['Debian + outils de développement', 'Ubuntu Desktop', 'Alpine minimale'].map((t, i) => item('tpl', String.fromCharCode(65 + i), ['#a8133a', '#e95420', '#0d597f'][i], t, T('Modèle', 'Template')))), () => { const m = mk('Debian Dev', 'D', '#a8133a', 'tpl'); sfx.done(); st.nav = 'm:' + m.id; draw(); }, T('Créer depuis le modèle', 'Create from template'))
     };
     const machine = id => {
       const m = st.machines.find(x => x.id === id); if (!m) return views.disc();
@@ -62,6 +62,6 @@ export function open(app) {
         h('div', { class: 'ts-vm' }, scr, h('div', { class: 'bar' }, m.on ? h('button', { class: 'tk-btn', onclick: off }, '■ ' + T('Arrêter', 'Stop')) : h('button', { class: 'tk-btn ok', onclick: boot }, '▶ ' + T('Démarrer', 'Start')), h('span', { class: 'tk-sp' }), h('button', { class: 'tk-btn dg', onclick: () => { st.machines.splice(st.machines.indexOf(m), 1); st.nav = 'disc'; sfx.tick(); draw(); } }, T('Supprimer', 'Delete'))))];
     };
     const draw = () => { drawSide(); main.innerHTML = ''; const v = st.nav.startsWith('m:') ? machine(st.nav.slice(2)) : views[st.nav](); main.append(...[].concat(v)); };
-    root.append(bar(app, w), h('div', { class: 'tk-body', style: { background: '#101012' } }, side, main)); draw(); return root;
+    root.append(bar(app, w), h('div', { class: 'tk-body', style: { background: 'var(--deep)' } }, side, main)); draw(); return root;
   });
 }

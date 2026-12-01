@@ -1,6 +1,6 @@
 /* Base commune des démos « Desktop Mac Toolkit » récentes : fenêtre sombre façon macOS (comme les vraies applis), aplats, coins arrondis. */
 .win.tkwin{background:#1b1b1d;border:1px solid #3a3a3c;color:#e8e8ea;border-radius:14px;backdrop-filter:none;-webkit-backdrop-filter:none}
-.tk{position:relative;--bg:#1b1b1d;--pn:#242426;--pn2:#2c2c2e;--pn3:#363639;--bd:#3a3a3c;--t:#e8e8ea;--tm:#9a9aa0;--ac:#0a84ff;--ok:#30d158;--wn:#ff9f0a;--dg:#ff453a;display:flex;flex-direction:column;height:100%;min-height:0;background:var(--bg);color:var(--t);font:13px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif}
+.tk{position:relative;--ts:#fff;--deep:#101012;--bg:#1b1b1d;--pn:#242426;--pn2:#2c2c2e;--pn3:#363639;--bd:#3a3a3c;--t:#e8e8ea;--tm:#9a9aa0;--ac:#0a84ff;--ok:#30d158;--wn:#ff9f0a;--dg:#ff453a;display:flex;flex-direction:column;height:100%;min-height:0;background:var(--bg);color:var(--t);font:13px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif}
 .tk *{box-sizing:border-box}
 .tk-bar{height:46px;flex:none;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid var(--bd);background:var(--bg)}
 .tk-bar>b{font-size:15px;letter-spacing:.02em;color:#fff}.tk-sp{flex:1}
@@ -32,3 +32,18 @@
 .tk-dlg{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:20px;width:min(440px,90%);display:flex;flex-direction:column;gap:12px}
 .tk-dlg h4{margin:0;font-size:15px;color:#fff}.tk-dlg p{margin:0;color:var(--tm)}.tk-dlg .row{display:flex;gap:8px;justify-content:flex-end}
 @media (max-width:780px){.tk-side{width:150px}}
+
+/* ---- clair sable (généré) ---- */
+:root[data-theme="light"] .win.tkwin:has(.t8){background:#f7f1e3;border:1px solid #d6c9ab;color:#1c180e}
+:root[data-theme="light"] .tk.t8 .tk-bar>b{color:#1c180e}
+:root[data-theme="light"] .tk.t8 .tk-btn.dg{background:#f2d5c8;color:#1c180e}
+:root[data-theme="light"] .tk.t8 .tk-ico:hover{color:#1c180e}
+:root[data-theme="light"] .tk.t8 .tk-ico.on{background:#dbcdae;color:#035a87}
+:root[data-theme="light"] .tk.t8 .tk-chip.ac{color:#035a87}
+:root[data-theme="light"] .tk.t8 .tk-wave i{background:#c0b08c}
+:root[data-theme="light"] .tk.t8 .tk-modal{background:rgba(43,38,25,.3)}
+:root[data-theme="light"] .tk.t8 .tk-dlg h4{color:#1c180e}
+:root[data-theme="light"] .tk.t8{--bg:#ece3d0;--pn:#f7f1e3;--pn2:#e6dcc4;--pn3:#e1d6bd;--bd:#d6c9ab;--t:#2b2619;--tm:#5c533d;--ac:#0369a1;--ok:#276038;--wn:#764b06;--dg:#9e2c1b;--ts:#1c180e;--deep:#e6dcc4;color-scheme:light}
+:root[data-theme="light"] .tk.t8 .tk-nav.on{background:#dbcdae;color:#1c180e}
+:root[data-theme="light"] .tk.t8 .tk-ico:hover{background:#e1d6bd;color:#1c180e}
+:root[data-theme="light"] .tk.t8 .tk-sw i{background:#fff}

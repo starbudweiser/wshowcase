@@ -46,7 +46,7 @@ export function open(app) {
     ];
     const wins = ['Safari — mHUB', 'Notes — ' + T('Plan de tournage', 'Shooting plan'), 'Terminal — build', 'Sample App'];
     const st = { mode: 'simple', kind: 'screen', win: 0, zone: null, simple: false, sys: true, mic: false, p3: false, phase: 'idle', t: 0, f: 'all', q: '', sel: 1, n: 4, last: null, defCur: defCur() };
-    const root = h('div', { class: 'tk' }), body = h('div', { style: { display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 } });
+    const root = h('div', { class: 'tk t8' }), body = h('div', { style: { display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 } });
     let iv = 0, pv = 0, mi = 0; const cur = () => takes.find(t => t.id === st.sel);
     const stopAll = () => { clearInterval(iv); clearInterval(pv); clearInterval(mi); };
     w.el.addEventListener('close', stopAll);

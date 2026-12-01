@@ -14,7 +14,7 @@ export function open(app) {
     ];
     const st = { id: 'a2', tool: 'pin', pend: null, hi: null, q: '', play: false, t: 0, sent: false };
     const cur = () => P.find(p => p.id === st.id), cms = () => cur().cm[cur().cur];
-    const root = h('div', { class: 'tk' }), pj = h('section', { class: 'mfr-pj' }), cv = h('section', { class: 'mfr-cv' }), fb = h('aside', { class: 'mfr-fb' });
+    const root = h('div', { class: 'tk t8' }), pj = h('section', { class: 'mfr-pj' }), cv = h('section', { class: 'mfr-cv' }), fb = h('aside', { class: 'mfr-fb' });
     let timer = 0; const stop = () => { clearInterval(timer); st.play = false; };
     const openCount = p => p.cm[p.cur].filter(c => c.st === 'open').length;
     const drawPj = () => {

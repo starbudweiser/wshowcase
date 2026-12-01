@@ -55,3 +55,14 @@
 .mtab-badges em.sp{color:var(--act)}
 .mtab-cap{display:flex;flex-direction:column;align-items:center;gap:2px}.mtab-cap b{color:var(--ts);font-size:14px}.mtab-cap span{color:var(--tu);font-size:11px}
 .mtab-none{padding:30px;color:var(--tm);font-size:14px}
+
+/* ---- clair sable (généré) ---- */
+:root[data-theme="light"] .mtab-seg button.on{color:#1c180e}
+:root[data-theme="light"] .mtab-chk i{border:1.5px solid #b3a584}
+:root[data-theme="light"] .mtab-open{color:#1c180e}
+:root[data-theme="light"] .mtab-open:hover{background:#dbcdae}
+:root[data-theme="light"] .mw{color:#857859}
+:root[data-theme="light"] .mtab-badges em{background:#e1d6bd}
+:root[data-theme="light"] .mtab-win{--bg:#ece3d0;--sunk:#e6dcc4;--surf:#f7f1e3;--raised:#f7f1e3;--sel:#dbcdae;--ctl:#e1d6bd;--ctlh:#d8cbae;--bd:#d6c9ab;--ts:#1c180e;--t:#2b2619;--tm:#5c533d;--tu:#5f553e;--ac:#0369a1;--acf:#0369a1;--act:#035a87}
+:root[data-theme="light"] .mtab-seg button.on,:root[data-theme="light"] .mtab-open,:root[data-theme="light"] .mtab-open:hover{color:#fff}
+:root[data-theme="light"] .mtab-open:hover{background:#075985}

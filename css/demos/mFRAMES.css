@@ -37,3 +37,19 @@
 .mfr-rep{display:flex;align-items:center;gap:6px;margin:10px;padding:6px 6px 6px 12px;border-radius:99px;background:#303034}.mfr-rep input{flex:1;background:none;border:0;outline:0;color:var(--t);font:inherit;min-width:0}.mfr-rep button{width:30px;height:30px;border-radius:50%;border:0;background:var(--ac);color:#fff}
 .mfr-hint{font-size:11.5px;color:#bf5af2;margin:0 12px;min-height:16px}
 @media (max-width:900px){.mfr{grid-template-columns:200px 1fr}.mfr-fb{display:none}}
+
+/* ---- clair sable (généré) ---- */
+:root[data-theme="light"] .mfr{background:#e6dcc4}
+:root[data-theme="light"] .mfr-p i{color:#1c180e}
+:root[data-theme="light"] .mfr-cv{background:#e6dcc4!important}
+:root[data-theme="light"] .mfr-tools{background:#f7f1e3}
+:root[data-theme="light"] .mfr-pl{background:#f7f1e3}
+:root[data-theme="light"] .mfr-pl .tl{background:#e1d6bd}
+:root[data-theme="light"] .mfr-fh{color:#1c180e}
+:root[data-theme="light"] .mfr-fh em{background:#dbcdae;color:#035a87}
+:root[data-theme="light"] .mfr-m .bub{background:#e1d6bd;color:#1c180e}
+:root[data-theme="light"] .mfr-m .meta button{background:#dbcdae;color:#035a87}
+:root[data-theme="light"] .mfr-m .meta .st.open{background:#f3e0b4}
+:root[data-theme="light"] .mfr-m .meta .st.res{background:#d9e6c9}
+:root[data-theme="light"] .mfr-rep{background:#e1d6bd}
+:root[data-theme="light"] .mfr-hint{color:#7a2fa8}

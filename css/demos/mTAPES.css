@@ -56,3 +56,35 @@
 .mtfx.pulse{width:10px;height:10px;background:var(--c);animation:mtq .75s ease-out forwards}@keyframes mtq{0%{opacity:.6}to{width:78px;height:78px;opacity:0}}
 .mtfx.spark{width:0;height:0}.mtfx.spark i{position:absolute;left:-1px;top:-5px;width:2.5px;height:9px;border-radius:2px;background:var(--c);transform:rotate(var(--a)) translateY(-9px);animation:mts .6s ease-out forwards}@keyframes mts{to{transform:rotate(var(--a)) translateY(-27px);opacity:0}}
 @media (max-width:900px){.mt-2{grid-template-columns:200px 1fr}}
+
+/* ---- clair sable (généré) ---- */
+:root[data-theme="light"] .mt-segs{background:#e6dcc4}
+:root[data-theme="light"] .mt-segs button.on{background:#0369a1}
+:root[data-theme="light"] .mt-col h3{color:#1c180e}
+:root[data-theme="light"] .mt-tile{background:#e6dcc4}
+:root[data-theme="light"] .mt-tile:hover{background:#f7f1e3}
+:root[data-theme="light"] .mt-tile.on{background:#f7f1e3;color:#1c180e}
+:root[data-theme="light"] .mt-tile.on .g{color:#1c180e}
+:root[data-theme="light"] .mt-row b{color:#1c180e}
+:root[data-theme="light"] .mt-rec2 i{background:#f7f1e3}
+:root[data-theme="light"] .mt-box{background:#e6dcc4}
+:root[data-theme="light"] .mt-big{color:#1c180e}
+:root[data-theme="light"] .mt-fmt .tk-btn{background:#0369a1}
+:root[data-theme="light"] .mt-top h2{color:#1c180e}
+:root[data-theme="light"] .mt-seg.on{background:#0369a1}
+:root[data-theme="light"] .mt-it b{color:#1c180e}
+:root[data-theme="light"] .mt-ai{background:#dbcdae;color:#035a87}
+:root[data-theme="light"] .mt-det h3{color:#1c180e}
+:root[data-theme="light"] .mt-det h4{color:#1c180e}
+:root[data-theme="light"] .mt-ex .tk-btn{background:#0369a1}
+:root[data-theme="light"] .mt-pb .tl{background:#e1d6bd}
+:root[data-theme="light"] .mt-tb input{background:#e6dcc4;color:#1c180e}
+:root[data-theme="light"] .mt-hd b{color:#1c180e}
+:root[data-theme="light"] .mt-hd button{color:#1c180e}
+:root[data-theme="light"] .mt-live{background:#f2d5c8;border-top:1px solid #c0b08c}
+:root[data-theme="light"] .mt-live b{color:#1c180e}
+:root[data-theme="light"] .mt-sty{background:#e6dcc4}
+:root[data-theme="light"] .mt-sty:hover{background:#f7f1e3}
+:root[data-theme="light"] .mt-sty.on{background:#e1d6bd;color:#1c180e}
+:root[data-theme="light"] .mt-opt{background:#e6dcc4}
+:root[data-theme="light"] .mt-opt button.on{background:#0369a1}

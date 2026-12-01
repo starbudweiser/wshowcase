@@ -198,3 +198,35 @@ button.wc-card:hover{border-color:#0a84ff}
 .wv-it{background:var(--s-surf);border:0;border-radius:4px;padding:0 12px;min-height:40px;font:inherit;color:inherit;text-align:left;width:100%}
 .wv-it:hover{background:var(--s-hover)}.wv-it .ct{flex:1;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wv-it.rd{opacity:.7}
 .wv-needs{margin:0;padding:8px 12px;border-radius:4px;background:#3a2a08;color:#fde68a}.wv-none{margin:0;color:var(--s-tm)}
+
+/* ---- clair sable (généré) ---- */
+:root[data-theme="light"] .wc-tab .fv{color:#1c180e}
+:root[data-theme="light"] .wc-ib:hover:not(:disabled){background:#e1d6bd}
+:root[data-theme="light"] .wc-bub i{color:#1c180e}
+:root[data-theme="light"] .wc-nb:hover:not(:disabled){background:#e1d6bd}
+:root[data-theme="light"] .wc-nb.on{color:#1c180e}
+:root[data-theme="light"] .wc-pop button.row:hover{background:#e1d6bd}
+:root[data-theme="light"] .wc-site nav{color:#857859}
+:root[data-theme="light"] .wc-c p{color:#857859}
+:root[data-theme="light"] .wc-sb{background:#0369a1}
+:root[data-theme="light"] .wc-card span{color:#857859}
+:root[data-theme="light"] .wc-prod ul{color:#857859}
+:root[data-theme="light"] .wc-box label{color:#857859}
+:root[data-theme="light"] .wc-cap button{border:2px solid #b3a584;color:#276038}
+:root[data-theme="light"] .wc-cap small{color:#5c533d}
+:root[data-theme="light"] .wc-tb th{color:#857859}
+:root[data-theme="light"] .wc-tb a{color:#035a87}
+:root[data-theme="light"] .wc-lnk{color:#035a87}
+:root[data-theme="light"] .wc-drop{color:#857859}
+:root[data-theme="light"] .wc-file small{color:#857859}
+:root[data-theme="light"] .wc-pbar i{background:#0369a1}
+:root[data-theme="light"] .wc-qr i{background:#f7f1e3}
+:root[data-theme="light"] .wc-scrim{background:rgba(43,38,25,.3)}
+:root[data-theme="light"] .wc-tab.pin{color:#764b06}
+:root[data-theme="light"] .wc-tab.pin:hover{color:#764b06}
+:root[data-theme="light"] .wc-tab.pin.on{color:#764b06}
+:root[data-theme="light"] .wc-nb.cur{background:#e1d6bd}
+:root[data-theme="light"] .wv-row.on{background:#e1d6bd}
+:root[data-theme="light"] .wv-card .diff span{color:#276038;background:#d9e6c9}
+:root[data-theme="light"] .wv-needs{background:#f3e0b4;color:#764b06}
+:root[data-theme="light"] .wc-root{--s-bg:#ece3d0;--s-sunk:#e6dcc4;--s-surf:#f7f1e3;--s-raised:#f7f1e3;--s-hover:#e6dbc0;--s-ctl:#e1d6bd;--s-bd:#d6c9ab;--s-ts:#1c180e;--s-t:#2b2619;--s-tm:#5c533d;--s-sub:#5f553e;--s-accf:#0369a1;--s-acct:#035a87;--s-ok:#276038;--s-wn:#764b06;--s-dg:#9e2c1b;--s-focus:#0369a1;color-scheme:light}
