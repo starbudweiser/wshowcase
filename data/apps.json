@@ -1478,6 +1478,58 @@
      "Aggiornamenti automatici. Mac con chip Apple e macOS 14 o successivo; ffmpeg per capitoli e sottotitoli."
     ]
    }
+  },
+  {
+   "id": "mSCREENS",
+   "space": "util",
+   "repo": "mSCREENS",
+   "accent": "#f08a52",
+   "kind": "menubar",
+   "desk": false,
+   "demo": "mSCREENS",
+   "shots": 3,
+   "download": true,
+   "version": "1.4.2",
+   "tag": {
+    "fr": "Plusieurs écrans sous contrôle : disposition, profils, image, son et menus.",
+    "en": "Keep several screens in order: arrangement, profiles, picture, sound and menus.",
+    "es": "Varias pantallas bajo control: disposición, perfiles, imagen, sonido y menús.",
+    "it": "Più schermi sotto controllo: disposizione, profili, immagine, audio e menu."
+   },
+   "features": {
+    "fr": [
+     "Disposition des écrans à l'échelle, avec retour automatique au bout de 15 secondes si vous ne la gardez pas.",
+     "Luminosité, contraste, volume et entrée vidéo par DDC/CI, avec un repli logiciel pour les écrans qui ne répondent pas.",
+     "Résolution, fréquence et rotation de chaque écran, enregistrées dans des profils.",
+     "Large + portrait : curseur qui passe à la même hauteur réelle, zones de fenêtres et règles par application.",
+     "Sur macOS 27, resynchronise les menus qui s'ouvrent loin de leur icône ; garde le Dock sur l'écran principal et signale les icônes masquées.",
+     "Mise à jour automatique. macOS 14 ou plus récent ; autorisation Accessibilité pour le curseur, les zones et le Dock."
+    ],
+    "en": [
+     "Screen arrangement drawn to scale, reverted after 15 seconds unless you keep it.",
+     "Brightness, contrast, volume and video input over DDC/CI, with a software fallback for screens that do not answer.",
+     "Resolution, refresh rate and rotation of each screen, saved in profiles.",
+     "Wide and portrait: the pointer crosses at the same physical height, with window zones and per-app rules.",
+     "On macOS 27, resynchronises menus that open far from their icon; keeps the Dock on the main screen and reports hidden icons.",
+     "Automatic updates. macOS 14 or later; Accessibility permission for the pointer, zones and Dock."
+    ],
+    "es": [
+     "Disposición de las pantallas a escala, anulada a los 15 segundos si no la conservas.",
+     "Brillo, contraste, volumen y entrada de vídeo por DDC/CI, con una alternativa por software para las pantallas que no responden.",
+     "Resolución, frecuencia y rotación de cada pantalla, guardadas en perfiles.",
+     "Ancha y vertical: el cursor pasa a la misma altura real, con zonas de ventanas y reglas por aplicación.",
+     "En macOS 27, resincroniza los menús que se abren lejos de su icono; mantiene el Dock en la pantalla principal y avisa de los iconos ocultos.",
+     "Actualizaciones automáticas. macOS 14 o posterior; permiso de Accesibilidad para el cursor, las zonas y el Dock."
+    ],
+    "it": [
+     "Disposizione degli schermi in scala, annullata dopo 15 secondi se non la mantieni.",
+     "Luminosità, contrasto, volume e ingresso video via DDC/CI, con un ripiego software per gli schermi che non rispondono.",
+     "Risoluzione, frequenza e rotazione di ogni schermo, salvate nei profili.",
+     "Largo e verticale: il puntatore passa alla stessa altezza reale, con zone per le finestre e regole per app.",
+     "Su macOS 27 risincronizza i menu che si aprono lontano dalla loro icona; tiene il Dock sullo schermo principale e segnala le icone nascoste.",
+     "Aggiornamenti automatici. macOS 14 o successivo; permesso di Accessibilità per il puntatore, le zone e il Dock."
+    ]
+   }
   }
  ]
 }
