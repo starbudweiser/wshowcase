@@ -33,7 +33,8 @@ const BOOKS = [
 const MORE = ['Germinal|Émile Zola', 'Notre-Dame de Paris|Victor Hugo', 'Les Trois Mousquetaires|Alexandre Dumas', 'Le Rouge et le Noir|Stendhal', 'Salammbô|Gustave Flaubert', 'Carmen|Prosper Mérimée', 'Le Père Goriot|Honoré de Balzac', 'Tartuffe|Molière'];
 const STORE = [['Le Petit Prince', 'Antoine de Saint-Exupéry', '6,99 €'], ['L’Étranger', 'Albert Camus', '7,49 €'], ['Les Fleurs du mal', 'Charles Baudelaire', 'Gratuit', 1], ['Sapiens', 'Yuval Noah Harari', '9,99 €'], ['Dune', 'Frank Herbert', '8,99 €'], ['Germinal', 'Émile Zola', 'Gratuit', 1]];
 const hue = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
-const grad = b => { const x = hue(b.title); return `linear-gradient(155deg,hsl(${x} 55% 38%),hsl(${(x + 48) % 360} 50% 22%))`; };
+const TINTS = ['#2b4c7e', '#0f7c8c', '#f08a24', '#7a3e9d', '#3f8f5a', '#c76b8f', '#5a4632', '#6b5fa8', '#d23c3c', '#4a4a52'];   // couvertures unies, comme l’appli
+const tint = b => TINTS[hue(b.title) % TINTS.length];
 
 export function open(app) {
   css(CSS);
@@ -70,14 +71,14 @@ export function open(app) {
     };
 
     /* ——— galerie ——— */
-    const cover = (b, big) => h('div', { class: 'mk-cv' + (big ? ' big' : ''), style: { background: grad(b) } }, h('span', { class: 'fmt' }, b.fmt), h('b', {}, b.title.replace(/ — .*/, '')), h('small', {}, b.author.split(',')[0]), b.kind === 'audio' ? h('i', { class: 'ph' }, '🎧') : null);
+    const cover = (b, big) => h('div', { class: 'mk-cv' + (big ? ' big' : ''), style: { background: tint(b) } }, h('span', { class: 'fmt' }, b.fmt), h('b', {}, b.title.replace(/ — .*/, '')), h('small', {}, b.author.split(',')[0]), b.kind === 'audio' ? h('i', { class: 'ph' }, '🎧') : null);
     const card = b => { const on = st.sel.has(b.id);
       return h('div', { class: 'mk-card' + (on ? ' on' : ''), onclick: () => toggle(b.id) },
         h('div', { class: 'mk-cw' }, cover(b), h('span', { class: 'mk-ck' + (on ? ' on' : '') }, on ? '✓' : ''), h('button', { class: 'mk-i', title: T('Détails', 'Details'), onclick: e => { e.stopPropagation(); st.insp = b.id; st.orig = false; sfx.tick(); drawInsp(); } }, 'ⓘ')),
         h('div', { class: 'mk-t' }, b.title), h('div', { class: 'mk-a' }, b.author), h('div', { class: 'mk-tags' }, h('span', { class: 'tk-chip ' + kc(b) }, compat(b)), h('span', { class: 'tk-chip' }, b.lang.toUpperCase())));
     };
     const row = b => { const on = st.sel.has(b.id);
-      return h('div', { class: 'mk-row' + (on ? ' on' : ''), onclick: () => toggle(b.id) }, h('span', { class: 'mk-ck' + (on ? ' on' : '') }, on ? '✓' : ''), h('div', { class: 'mk-th', style: { background: grad(b) } }),
+      return h('div', { class: 'mk-row' + (on ? ' on' : ''), onclick: () => toggle(b.id) }, h('span', { class: 'mk-ck' + (on ? ' on' : '') }, on ? '✓' : ''), h('div', { class: 'mk-th', style: { background: tint(b) } }),
         h('div', { class: 'mk-rt' }, h('b', {}, b.title), h('span', {}, b.author + ' · ' + SRC[b.src])), h('span', { class: 'mk-rk' }, KL[b.kind]), h('span', { class: 'mk-rf' }, b.fmt + (b.dur ? ' · ' + b.dur : '')), h('span', { class: 'tk-chip' }, b.lang.toUpperCase()),
         h('span', { class: 'tk-chip ' + kc(b) }, compat(b)), h('button', { class: 'tk-ico', onclick: e => { e.stopPropagation(); st.insp = b.id; st.orig = false; drawInsp(); } }, 'ⓘ'));
     };
@@ -131,14 +132,14 @@ export function open(app) {
     const upd = j => { const e = main.querySelector(`[data-j="${st.jobs.indexOf(j)}"] i`); if (e) e.style.width = j.p * 100 + '%'; };
     const drawJobs = () => {
       main.append(h('div', { class: 'mk-tools' }, h('b', { class: 'mk-h' }, T('Envois', 'Sends')), h('span', { class: 'tk-sp' }), h('button', { class: 'tk-btn', onclick: () => { st.jobs = st.jobs.filter(j => j.stage < 5); draw(); } }, T('Effacer les terminés', 'Clear finished'))),
-        h('div', { class: 'tk-scroll mk-gal' }, st.jobs.length ? st.jobs.map((j, i) => h('div', { class: 'mk-job', 'data-j': i }, h('div', { class: 'mk-th', style: { background: grad(j.b) } }), h('div', { class: 'mk-rt' }, h('b', {}, j.b.title), h('span', {}, j.stage === 5 && j.dest === 'kobo' && j.b.kind === 'audio' ? T('Éjecte la liseuse pour qu’elle importe le livre audio.', 'Eject the e-reader so it imports the audiobook.') : (j.dest === 'kobo' ? 'Kobo' : 'Google Drive') + ' · ' + STG()[j.stage])),
+        h('div', { class: 'tk-scroll mk-gal' }, st.jobs.length ? st.jobs.map((j, i) => h('div', { class: 'mk-job', 'data-j': i }, h('div', { class: 'mk-th', style: { background: tint(j.b) } }), h('div', { class: 'mk-rt' }, h('b', {}, j.b.title), h('span', {}, j.stage === 5 && j.dest === 'kobo' && j.b.kind === 'audio' ? T('Éjecte la liseuse pour qu’elle importe le livre audio.', 'Eject the e-reader so it imports the audiobook.') : (j.dest === 'kobo' ? 'Kobo' : 'Google Drive') + ' · ' + STG()[j.stage])),
           h('div', { class: 'tk-bar2 mk-pb' }, h('i', { style: { width: j.p * 100 + '%' } })), h('span', { class: 'tk-chip ' + (j.stage === 5 ? 'ok' : 'ac') }, j.stage === 5 ? '✓' : STG()[j.stage]))) : h('p', { class: 'tk-dim mk-empty' }, T('Aucun envoi en cours. Sélectionne des titres dans Découvrir.', 'No sends yet. Select titles in Discover.'))));
     };
     const drawDevice = () => {
       main.append(h('div', { class: 'mk-tools' }, h('b', { class: 'mk-h' }, T('Ma liseuse', 'My e-reader'))), h('div', { class: 'tk-scroll mk-gal' },
         st.kobo ? [h('div', { class: 'tk-card mk-dev' }, h('div', {}, h('b', {}, 'Kobo Libra Colour'), h('div', { class: 'tk-dim' }, `USB · N428 · ${T('micrologiciel', 'firmware')} 4.45`)), h('div', { class: 'mk-sp' }, h('div', { class: 'tk-bar2' }, h('i', { style: { width: (100 - st.free / 29 * 100) + '%' } })), h('span', { class: 'tk-dim' }, T(`${st.free.toFixed(1).replace('.', ',')} Go libres sur 29 Go`, `${st.free.toFixed(1)} GB free of 29 GB`))),
           h('button', { class: 'tk-btn', onclick: () => { st.kobo = false; sfx.click(); toast({ icon: icon('mKOBO'), title: 'mKOBO', body: T('Kobo éjectée en toute sécurité.', 'Kobo ejected safely.') }); draw(); } }, T('Éjecter', 'Eject'))),
-          h('div', { class: 'tk-h' }, T('Livres sur la liseuse', 'Books on the e-reader')), h('div', { class: 'mk-list' }, ...st.dev.map(d => h('div', { class: 'mk-row' }, h('div', { class: 'mk-th', style: { background: grad({ title: d.title }) } }), h('div', { class: 'mk-rt' }, h('b', {}, d.title), h('span', {}, d.author)), h('span', { class: 'mk-rf' }, d.fmt), h('span', { class: 'tk-dim' }, d.size))))]
+          h('div', { class: 'tk-h' }, T('Livres sur la liseuse', 'Books on the e-reader')), h('div', { class: 'mk-list' }, ...st.dev.map(d => h('div', { class: 'mk-row' }, h('div', { class: 'mk-th', style: { background: tint({ title: d.title }) } }), h('div', { class: 'mk-rt' }, h('b', {}, d.title), h('span', {}, d.author)), h('span', { class: 'mk-rf' }, d.fmt), h('span', { class: 'tk-dim' }, d.size))))]
           : h('div', { class: 'mk-empty' }, h('p', { class: 'tk-dim' }, T('Kobo débranchée. Branche la liseuse en USB pour voir ses livres.', 'Kobo not connected. Plug the e-reader in over USB to see its books.')), h('button', { class: 'tk-btn pri', onclick: () => { st.kobo = true; sfx.done(); draw(); } }, T('Brancher la Kobo (démo)', 'Connect the Kobo (demo)')))));
     };
 
@@ -164,7 +165,7 @@ export function open(app) {
         st.dl ? h('div', { class: 'mk-call' }, '⬇ ' + T(`${st.dl} enregistré dans Téléchargements`, `${st.dl} saved in Downloads`), h('span', { class: 'tk-sp' }), h('button', { class: 'tk-btn sm pri', onclick: () => { const t = st.dl.replace('.epub', ''); st.dev.unshift({ title: t, author: '', fmt: 'EPUB', size: '0,4 Mo' }); st.dl = null; sfx.done(); toast({ icon: icon('mKOBO'), title: 'mKOBO', body: T('Envoyé sur la Kobo.', 'Sent to the Kobo.') }); drawStore(); draw(); } }, T('Envoyer sur la Kobo', 'Send to the Kobo')), h('button', { class: 'tk-btn sm', onclick: () => { st.dl = null; drawStore(); } }, '✕')) : null,
         h('div', { class: 'mk-page' }, h('div', { class: 'mk-sh' }, h('b', {}, 'Rakuten Kobo'), h('input', { class: 'tk-in', placeholder: T('Rechercher un titre, un auteur…', 'Search a title, an author…'), value: st.sq, oninput: e => { st.sq = e.target.value; clearTimeout(st.t); st.t = setTimeout(() => { const f = dr.querySelector('.mk-sh input'); drawStore(); dr.querySelector('.mk-sh input').focus(); dr.querySelector('.mk-sh input').setSelectionRange(st.sq.length, st.sq.length); }, 350); } })),
           h('div', { class: 'tk-dim mk-res' }, T(`${items.length} résultats`, `${items.length} results`)),
-          ...items.map(x => h('div', { class: 'mk-it' }, h('div', { class: 'mk-th', style: { background: grad({ title: x[0] }) } }), h('div', { class: 'mk-rt' }, h('b', {}, x[0]), h('span', {}, x[1])), h('b', { class: 'mk-pr' }, x[2]),
+          ...items.map(x => h('div', { class: 'mk-it' }, h('div', { class: 'mk-th', style: { background: tint({ title: x[0] }) } }), h('div', { class: 'mk-rt' }, h('b', {}, x[0]), h('span', {}, x[1])), h('b', { class: 'mk-pr' }, x[2]),
             h('button', { class: 'tk-btn sm' + (x[3] ? '' : ' pri'), onclick: () => { if (x[3]) { st.dl = x[0] + '.epub'; sfx.done(); } else { sfx.click(); toast({ icon: icon('mKOBO'), title: 'mKOBO', body: T('Achat simulé : dans l’appli, le livre arrive sur la liseuse par ton compte Kobo (Wi-Fi).', 'Simulated purchase: in the app, the book reaches the reader through your Kobo account (Wi-Fi).') }); } drawStore(); } }, x[3] ? T('Télécharger l’EPUB', 'Download EPUB') : T('Acheter', 'Buy'))))));
     };
 
