@@ -1,6 +1,6 @@
 /* mO2FLATTENER : réplique de l'assembleur d'instance Mod Organizer 2 (Socle : plat, 1 px, rayon 4 px, un seul bouton ambre par écran). */
 .o2f{--x-inset:#1a1a1a;--x-sel:#303030;--x-bc:#707070;--x-bsub:#2e2e2e;--x-cs:#444;--x-csh:#4d4d4d;--x-acc:#0ea5e9;--x-onacc:#082f49;--x-accfh:#075985;--x-act:#fbbf24;--x-acth:#f59e0b;--x-onact:#1a1a1a;--x-okbg:#14391f;--x-oksoft:#86efac;--x-wnbg:#3f2a0c;--x-wnsoft:#fde68a;--x-dgbg:#4a1c1c;--x-dgsoft:#fecaca;--x-scrim:rgba(0,0,0,.75);--x-sunk:var(--s-sunk);color-scheme:dark}
-:root[data-theme="light"] .o2f{--x-inset:#f7f7f7;--x-sel:#e8e8e8;--x-bc:#8a8a8a;--x-bsub:#e5e5e5;--x-cs:#d4d4d4;--x-csh:#c9c9c9;--x-acc:#0284c7;--x-onacc:#fff;--x-okbg:#dcfce7;--x-oksoft:#14532d;--x-wnbg:#fef3c7;--x-wnsoft:#78350f;--x-dgbg:#fee2e2;--x-dgsoft:#7f1d1d;--x-scrim:rgba(17,17,17,.45);color-scheme:light}
+:root[data-theme="light"] .o2f{--x-inset:#efe7d3;--x-sel:#dbcdae;--x-bc:#857859;--x-bsub:#e3d9c1;--x-cs:#d3c5a4;--x-csh:#cdbf9f;--x-acc:#0369a1;--x-onacc:#fff;--x-okbg:#d9e6c9;--x-oksoft:#1f4a2c;--x-wnbg:#f3e0b4;--x-wnsoft:#5e3a05;--x-dgbg:#f2d5c8;--x-dgsoft:#6e1e12;--x-scrim:rgba(43,38,25,.3);color-scheme:light}
 .o2f{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;background:var(--s-bg);color:var(--s-t);font-size:13px;outline:0}
 .o2f *{box-sizing:border-box}
 .o2f button,.o2f select,.o2f input{font-family:inherit}

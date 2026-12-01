@@ -1,8 +1,8 @@
 /* Réplique de mDOWN : design Flat Mat, arrondis doux (valeurs de Theme.swift), sombre par défaut, crème en thème clair. */
 .win.tkwin.mdw{background:#131316;border-color:#303035}
 .md{--bg:#131316;--card:#232327;--ctl:#2c2c31;--line:#303035;--t:#f5f5f7;--t2:#98989f;--acc:#0a84ff;--onacc:#fff;--ok:#30d158;--warn:#ff9f0a;--err:#ff6961;--thumb:#2c2c31;--onthumb:#f5f5f7;--rc:10px;--rk:7px;--rh:6px;background:var(--bg);color:var(--t)}
-html[data-theme=light] .win.tkwin.mdw{background:#f4f1ec;border-color:#e3ddd2}
-html[data-theme=light] .md{--bg:#f4f1ec;--card:#fff;--ctl:#ebe6de;--line:#e3ddd2;--t:#26231e;--t2:#7b756a;--acc:#26231e;--onacc:#f4f1ec;--ok:#2f7d4a;--warn:#a2650f;--err:#c0392b;--thumb:#26231e;--onthumb:#f4f1ec}
+html[data-theme=light] .win.tkwin.mdw{background:#ece3d0;border-color:#d6c9ab}
+html[data-theme=light] .md{--bg:#ece3d0;--card:#f7f1e3;--ctl:#e1d6bd;--line:#d6c9ab;--t:#2b2619;--t2:#5c533d;--acc:#0369a1;--onacc:#fff;--ok:#276038;--warn:#764b06;--err:#9e2c1b;--thumb:#0369a1;--onthumb:#fff}
 .md .tk-bar{height:52px;border:0;background:var(--bg);gap:10px;padding:0 16px}
 .md .tk-bar>b{color:var(--t);font-size:15px;font-weight:700;letter-spacing:0;margin-left:8px}
 .md-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent);flex:none}

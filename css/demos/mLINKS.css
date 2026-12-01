@@ -1,7 +1,7 @@
 /* Démos mLINKS, mBACKUP, mSTICK, qNOTES : briques Socle communes (préfixe mlkx-) puis styles propres à mLINKS (préfixe mlk-). */
 
 /* jaune de « Gérer les liens… » dans le menu (action Socle), plus sombre sur menu clair */
-:root{--mlk-act:#fbbf24}:root[data-theme="light"]{--mlk-act:#b45309}
+:root{--mlk-act:#fbbf24}:root[data-theme="light"]{--mlk-act:#764b06}
 /* ===== Jetons Socle complémentaires (ceux de site.css : --s-*) ===== */
 .mlkx-root{
   --bg:var(--s-bg);--sunk:var(--s-sunk);--surf:var(--s-surf);--raised:var(--s-raised);--hover:var(--s-hover);--ctl:var(--s-ctl);--bd:var(--s-bd);
@@ -11,8 +11,8 @@
   font-size:13px;line-height:1.25;color:var(--t);background:var(--bg);display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;position:relative;overflow:hidden;
 }
 :root[data-theme="light"] .mlkx-root{
-  --sel:#e8e8e8;--ctlh:#d9d9d9;--ctlp:#ccc;--ctls:#d4d4d4;--bsub:#e5e5e5;--bstr:#bdbdbd;--bctl:#8a8a8a;--acc:#0284c7;--onacc:#fff;
-  --okbg:#dcfce7;--oksoft:#14532d;--dgbg:#fee2e2;--dgsoft:#7f1d1d;--dgfill:#fecaca;--wnbg:#fef3c7;--scrim:rgba(17,17,17,.45);
+  --sel:#dbcdae;--ctlh:#d8cbae;--ctlp:#cdbf9f;--ctls:#d3c5a4;--bsub:#e3d9c1;--bstr:#c0b08c;--bctl:#857859;--acc:#0369a1;--onacc:#fff;
+  --okbg:#d9e6c9;--oksoft:#1f4a2c;--dgbg:#f2d5c8;--dgsoft:#6e1e12;--dgfill:#e39a8c;--wnbg:#f3e0b4;--scrim:rgba(43,38,25,.3);
 }
 .mlkx-root *{box-sizing:border-box}
 .win.mlkx-win>.wbody{padding:0}

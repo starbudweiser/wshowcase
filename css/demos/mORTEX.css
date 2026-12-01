@@ -207,6 +207,6 @@
 .mtx-status .sp{flex:1}.mtx-status b{color:var(--s-t);font-weight:600}.mtx-status .ok{color:var(--s-ok)}.mtx-status .wn{color:var(--s-wn)}
 .mtx-ico{flex:none;display:inline-grid;place-items:center}
 
-:root[data-theme="light"] .mtx-it.mac{--c:#b45309;--lc:#b45309}:root[data-theme="light"] .mtx-it.pur{--c:#6d28d9;--lc:#6d28d9}:root[data-theme="light"] .mtx-it.grn{--c:#047857;--lc:#047857}:root[data-theme="light"] .mtx-it.blu{--c:#0369a1;--lc:#0369a1}:root[data-theme="light"] .mtx-it.red{--c:#b91c1c}
+:root[data-theme="light"] .mtx-it.mac{--c:#764b06;--lc:#764b06}:root[data-theme="light"] .mtx-it.pur{--c:#6d28d9;--lc:#6d28d9}:root[data-theme="light"] .mtx-it.grn{--c:#047857;--lc:#047857}:root[data-theme="light"] .mtx-it.blu{--c:#0369a1;--lc:#0369a1}:root[data-theme="light"] .mtx-it.red{--c:#9e2c1b}
 :root[data-theme="light"] .mtx-it.on.mac,:root[data-theme="light"] .mtx-it.on.pur,:root[data-theme="light"] .mtx-it.on.grn,:root[data-theme="light"] .mtx-it.on.blu{--c:#fff;--lc:#fff}
 :root[data-theme="light"] .mtx-sn::before{background:#eab308}
