@@ -8,7 +8,7 @@ import * as spaces from './spaces.js';
 import * as dock from './dock.js';
 import * as menubar from './menubar.js';
 import { initWall, toast, logoSvg } from './system.js';
-import { openSettings, openFinder, launch } from './apps.js';
+import { openFinder, launch } from './apps.js';
 import './spotlight.js';
 import './cc.js';
 /* Le Mac simulé n'ouvre jamais le menu du navigateur (Imprimer, Caster, Inspecter…) : les menus propres au site s'ouvrent seuls, les champs de saisie gardent le menu natif (copier / coller). */
@@ -35,30 +35,18 @@ function parseHash() {
 }
 
 /* ---------- page d'accueil ---------- */
-let pvPick = null;   /* applis du mini-Dock : tirées au hasard à chaque chargement (jamais celles du chargement précédent), gardées au changement de langue */
-function pickPv() {
-  const last = store.get('pvdock', []), pool = S.apps.filter(a => a.download && !last.includes(a.id)).map(a => a.id);
-  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-  const ids = pool.slice(0, 8); store.set('pvdock', ids); return ids;
-}
 function buildIntro() {
   const pv = $('#pvscreen'); pv.querySelectorAll('.pvgen').forEach(x => x.remove());
-  pvPick = pvPick || pickPv();
-  /* mini-Dock cliquable : un clic allume le Mac, puis ouvre la démo de l'appli (Finder et Réglages compris) */
-  const item = (label, content, fn) => h('button', { type: 'button', 'data-label': label, 'aria-label': label, onclick: e => fn(e.currentTarget) }, content);
-  const dk = [item('Finder', h('span', { html: dock.FINDER_SVG }), b => powerOn(null, { from: b })),
-    ...pvPick.map(id => item(id, h('img', { src: `assets/icons/${id}.png`, alt: '', draggable: 'false' }), b => powerOn(S.apps.find(a => a.id === id).space, { app: id, from: b }))),
-    item(t('s.title'), h('span', { html: dock.SETTINGS_SVG }), b => powerOn(null, { settings: true, from: b }))];
+  const dk = [{ svg: dock.FINDER_SVG }, { id: 'mCLEAN' }, { id: 'mPDF' }, { svg: dock.SETTINGS_SVG }];
   pv.prepend(h('div', { class: 'pvwp pvgen' }), h('div', { class: 'pvmb pvgen' }, h('i', { html: APPLE }), h('b', {}, 'Finder'), h('span', {}, '9:41')),
-    h('div', { class: 'pvdock pvgen' }, dk));
+    h('div', { class: 'pvdock pvgen' }, dk.map(a => a.svg ? h('span', { html: a.svg }) : h('img', { src: `assets/icons/${a.id}.png`, alt: '', draggable: 'false' }))));
   $('#intro .eyebrow').textContent = t('l.eyebrow', { n: S.apps.length });
 }
-function powerOn(spaceId, o = {}) {
+function powerOn(spaceId) {
   if (powered) return; powered = true; sfx.unlock();
   const hs = parseHash(); if (spaceId) S.cur = spaceId; else if (hs.space) S.cur = hs.space; else S.cur = 'util';
-  if (o.app) hs.app = o.app; if (o.settings) hs.settings = true;
   /* transition franche : un iris noir jaillit du bouton et couvre la page, puis l'écran de démarrage */
-  const btn = (o.from || $('#cta')).getBoundingClientRect(), bt = $('#boot');
+  const btn = $('#cta').getBoundingClientRect(), bt = $('#boot');
   const ox = Math.round(btn.left + btn.width / 2) + 'px', oy = Math.round(btn.top + btn.height / 2) + 'px';
   $('#mac').hidden = false; $('#mac').classList.add('off');
   $('#boot .blogo').style.opacity = 0; $('#boot .bbar i').style.width = '0%';
@@ -89,7 +77,6 @@ async function arrive(hs) {
   openFinder();
   setTimeout(() => toast({ icon: 'assets/icons/' + (S.cur === 'skyrim' ? 'sKYCRASH' : 'mCLEAN') + '.png', title: t('n.welcome'), body: t('n.body'), onclick: () => hs.app && launch(hs.app) }), 1400);
   if (hs.app) setTimeout(() => launch(hs.app), 900);
-  if (hs.settings) setTimeout(() => openSettings(), 900);
   visited.clear(); visited.add(S.cur);
   if (!hashBound) {
     hashBound = true;
