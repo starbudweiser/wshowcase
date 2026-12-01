@@ -1,0 +1,27 @@
+/* mVIEW : Flat Mat, sable en clair, sombre mat de l'application, « m » orange. */
+.mvw{--win:#1f1e1c;--chrome:#1f1e1c;--cv:#171614;--t:#f1ede6;--tm:#9a9488;--ctl:#2a2825;--bd:#34312c;--ink:#f1ede6;--onink:#1f1e1c;--ac:#f08a52;display:flex;flex-direction:column;height:100%;overflow:hidden;background:var(--win);color:var(--t);font:12px/16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;outline:none}
+:root[data-theme="light"] .mvw{--win:#ece3d0;--chrome:#f7f1e3;--cv:#e6dcc4;--t:#2b2619;--tm:#5c533d;--ctl:#e1d6bd;--bd:#ddd0b4;--ink:#2b2619;--onink:#f7f1e3;--ac:#d9622b}
+.mvw button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+.mvw-bar{display:flex;align-items:center;gap:10px;height:48px;flex:none;padding:0 10px 0 14px;background:var(--chrome);border-bottom:1px solid var(--bd)}
+.mvw-title{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mvw-tools{margin-left:auto;display:flex;gap:6px;flex:none}.mvw-grp{display:flex;padding:2px;border-radius:8px;background:var(--ctl)}
+.mvw .mvw-b{width:28px;height:26px;display:grid;place-items:center;border-radius:6px}.mvw .mvw-b:hover{background:var(--win)}.mvw-b svg{width:16px;height:16px}
+.win.mvw-win{container-type:inline-size}
+@container (max-width:640px){.mvw-grp:nth-child(3){display:none}.mvw-title{max-width:90px}}
+@container (max-width:470px){.mvw-grp:nth-child(2){display:none}.mvw-title{display:none}}
+.mvw-cv{flex:1;position:relative;overflow:hidden;background:var(--cv);touch-action:none}
+.mvw-cv[data-bg="light"]{background:#e6dcc4}.mvw-cv[data-bg="dark"]{background:#171614}.mvw-cv[data-bg="checker"]{background:repeating-conic-gradient(#d9d9d9 0 25%,#b3b3b3 0 50%) 0 0/20px 20px}
+.mvw-cv>img{position:absolute;left:50%;top:50%;max-width:none;user-select:none}.mvw-cv.pan{cursor:grab}.mvw-cv.pan:active{cursor:grabbing}
+.mvw-pill{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:5px 14px;border-radius:99px;background:var(--ink);color:var(--onink);font-weight:600;white-space:pre;pointer-events:none}
+.mvw-info{position:absolute;right:12px;top:12px;width:230px;padding:12px;border-radius:12px;background:var(--chrome);border:1px solid var(--bd)}
+.mvw-info div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.mvw-info span{color:var(--tm)}.mvw-info b{font-weight:600;text-align:right}
+.mvw-strip{display:flex;gap:8px;flex:none;height:70px;padding:6px 8px;overflow-x:auto;background:var(--chrome);border-top:1px solid var(--bd)}
+.mvw-strip[hidden],.mvw-info[hidden]{display:none}
+.mvw .mvw-strip button{flex:none;width:68px;height:58px;border-radius:6px;overflow:hidden;opacity:.75}.mvw .mvw-strip button.on{opacity:1;outline:2px solid var(--ink)}.mvw-strip img{width:100%;height:100%;object-fit:cover;display:block}
+.mvw.mvw-sbox{padding:16px 24px;gap:12px;overflow:auto}.mvw-tabs{display:flex;justify-content:center}
+.mvw-seg{display:inline-flex;gap:2px;padding:2px;border-radius:8px;background:var(--ctl)}.mvw .mvw-seg button{padding:4px 12px;border-radius:6px;font-weight:500}.mvw .mvw-seg button.on{background:var(--ink);color:var(--onink)}
+.mvw-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.mvw-sbox small{color:var(--tm);display:block}.mvw-row small{width:100%;padding-left:24px}.mvw-sbox p{margin:0;color:var(--tm)}
+.mvw .mvw-ck{display:flex;align-items:center;gap:8px;text-align:left}.mvw-ck>i{width:14px;height:14px;flex:none;border-radius:4px;background:var(--ctl);border:1px solid var(--bd)}.mvw-ck.on>i{background:var(--ac);border-color:var(--ac);position:relative}.mvw-ck.on>i::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font:700 10px/1 -apple-system,sans-serif;color:#fff}
+.mvw-table{flex:1;min-height:0;overflow:auto;border:1px solid var(--bd);border-radius:8px;padding:6px 10px}.mvw-table .mvw-row{padding:3px 0}.mvw-table .mvw-ck{width:100%}
+.mvw-ext{display:flex;justify-content:space-between;width:300px}.mvw-ext em{font-style:normal;color:var(--tm)}.mvw-ext em.mine{color:var(--ac);font-weight:600}
+.mvw .mvw-pri{align-self:flex-start;flex:none;padding:6px 14px;border-radius:8px;background:var(--ink);color:var(--onink);font-weight:600}

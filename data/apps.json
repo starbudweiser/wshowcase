@@ -1530,6 +1530,58 @@
      "Aggiornamenti automatici. macOS 14 o successivo; permesso di Accessibilità per il puntatore, le zone e il Dock."
     ]
    }
+  },
+  {
+   "id": "mVIEW",
+   "space": "util",
+   "repo": "mVIEW",
+   "accent": "#f08a52",
+   "kind": "app",
+   "desk": false,
+   "demo": "mVIEW",
+   "shots": 3,
+   "download": true,
+   "version": "1.3.0",
+   "tag": {
+    "fr": "Une visionneuse d'images où chaque photo a sa propre fenêtre.",
+    "en": "An image viewer where every picture gets its own window.",
+    "es": "Un visor de imágenes en el que cada foto tiene su propia ventana.",
+    "it": "Un visualizzatore di immagini in cui ogni foto ha la sua finestra."
+   },
+   "features": {
+    "fr": [
+     "Parcours d'un dossier aux flèches ou avec la barre de vignettes.",
+     "Zoom, position et rotation propres à chaque fenêtre.",
+     "Mosaïque, côte à côte et zoom lié pour comparer des détails.",
+     "GIF et WebP animés, HEIC, RAW, PDF multipage et aperçus Sketch.",
+     "Choix des extensions qui s'ouvrent avec mVIEW au double-clic.",
+     "Mise à jour automatique. macOS 13 ou plus récent, Apple Silicon et Intel."
+    ],
+    "en": [
+     "Browse a folder with the arrow keys or the thumbnail bar.",
+     "Each window keeps its own zoom, position and rotation.",
+     "Tiling, side by side and linked zoom to compare details.",
+     "Animated GIF and WebP, HEIC, RAW, multi-page PDF and Sketch previews.",
+     "Pick which extensions open with mVIEW on double-click.",
+     "Automatic updates. macOS 13 or later, Apple Silicon and Intel."
+    ],
+    "es": [
+     "Recorre una carpeta con las flechas o la barra de miniaturas.",
+     "Cada ventana guarda su zoom, posición y rotación.",
+     "Mosaico, lado a lado y zoom enlazado para comparar detalles.",
+     "GIF y WebP animados, HEIC, RAW, PDF de varias páginas y vistas previas de Sketch.",
+     "Elige qué extensiones se abren con mVIEW al hacer doble clic.",
+     "Actualizaciones automáticas. macOS 13 o posterior, Apple Silicon e Intel."
+    ],
+    "it": [
+     "Sfoglia una cartella con le frecce o la barra delle miniature.",
+     "Ogni finestra conserva zoom, posizione e rotazione.",
+     "Mosaico, affiancamento e zoom collegato per confrontare i dettagli.",
+     "GIF e WebP animate, HEIC, RAW, PDF multipagina e anteprime Sketch.",
+     "Scegli quali estensioni si aprono con mVIEW con un doppio clic.",
+     "Aggiornamenti automatici. macOS 13 o successivo, Apple Silicon e Intel."
+    ]
+   }
   }
  ]
 }
