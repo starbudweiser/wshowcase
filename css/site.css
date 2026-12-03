@@ -52,7 +52,8 @@ a{color:var(--accent)}
 /* bloc d'accueil posé sur le bureau */
 .hero{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(62cqw,92%);box-sizing:border-box;text-align:center;padding:3cqw 4cqw 2.6cqw;border-radius:2.2cqw;background:rgba(12,14,32,.5);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.16);box-shadow:0 2cqw 6cqw rgba(0,0,0,.35);color:#f5f5f7}
 .eyebrow{margin:0;font-size:max(12px,1.25cqw);font-weight:600;color:#ff9f0a}
-.hero h1{margin:.7cqw 0 1.4cqw;font-size:max(26px,4.3cqw);line-height:1.05;letter-spacing:-.035em;font-weight:700;text-wrap:balance;color:#fff}
+.hero h1{margin:.6cqw 0 .55cqw;font-size:max(24px,3.6cqw);line-height:1.06;letter-spacing:-.03em;font-weight:800;text-wrap:balance;color:#fff}
+.hero .hsub{margin:0 0 1.4cqw;font-size:max(16px,2.15cqw);line-height:1.18;letter-spacing:-.02em;font-weight:700}
 .grad{background:linear-gradient(90deg,#4aa8ff,#9a7bff 60%,#e878e0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{margin:0 auto;font-size:max(13px,1.55cqw);line-height:1.4;color:rgba(255,255,255,.82);max-width:46cqw}
 .cta{display:flex;flex-wrap:wrap;gap:.8cqw 2cqw;justify-content:center;align-items:center;margin-top:2.2cqw}

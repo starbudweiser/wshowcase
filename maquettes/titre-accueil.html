@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>wSHOWCASE — Maquettes du titre « MAC APPLICATIONS TOOLKIT »</title>
+<style>
+  :root{--bg:#131316;--surf:#1c1c1f;--ctl:#2c2c31;--bd:#303035;--t:#f5f5f7;--tm:#98989f;--ac:#0a84ff;--warn:#ff9f0a}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--t);font:13px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;display:flex;flex-direction:column}
+  .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;background:var(--surf);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10}
+  .bar h1{margin:0;font-size:13px;font-weight:700;letter-spacing:.2px;margin-right:6px}
+  .tabs{display:flex;gap:4px;padding:3px;border-radius:10px;background:var(--bg);border:1px solid var(--bd);flex-wrap:wrap}
+  .tabs button,.case-btn{border:0;background:none;color:var(--tm);font:inherit;font-weight:600;font-size:12px;padding:6px 12px;border-radius:7px;cursor:pointer;transition:background .14s,color .14s}
+  .tabs button:hover,.case-btn:hover{color:var(--t);background:rgba(255,255,255,.06)}
+  .tabs button.on{background:var(--ac);color:#fff}
+  .bar-r{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .case-btn{background:var(--ctl);color:var(--t);border:1px solid var(--bd)}
+  .case-btn.on{background:#3a3a42;border-color:var(--ac)}
+  .note{padding:8px 18px;font-size:12px;color:var(--tm);background:var(--surf);border-bottom:1px solid var(--bd)}
+  .note b{color:var(--t)}
+
+  .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+  .screen{position:relative;width:min(1180px,100%);aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid #3a3a3c;box-shadow:0 36px 90px rgba(0,0,0,.55);background:url(../assets/wallpapers/aurore_sombre.jpg) center/cover,linear-gradient(135deg,#0b1030,#3a2a6a);container-type:inline-size}
+  .mb{position:absolute;left:0;right:0;top:0;height:3.1cqw;display:flex;align-items:center;gap:1.6cqw;padding:0 1.4cqw;font-size:1.1cqw;color:#f5f5f7;background:rgba(20,20,40,.38);backdrop-filter:blur(8px)}
+  .mb span{margin-left:auto}
+
+  /* Bloc hero fidèle à wSHOWCASE */
+  .wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3cqw}
+  .hero{width:min(64cqw,92%);text-align:center;padding:2.8cqw 3.8cqw 2.4cqw;border-radius:2.2cqw;background:rgba(12,14,32,.52);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.16);box-shadow:0 2cqw 6cqw rgba(0,0,0,.38);color:#f5f5f7}
+  .eyebrow{margin:0;font-size:max(12px,1.2cqw);font-weight:600;color:#ff9f0a}
+  .hero h2{margin:.7cqw 0 1.3cqw;font-size:max(24px,4.1cqw);line-height:1.06;letter-spacing:-.035em;font-weight:700;color:#fff}
+  .grad{background:linear-gradient(90deg,#4aa8ff,#9a7bff 60%,#e878e0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{margin:0 auto;font-size:max(12.5px,1.48cqw);line-height:1.42;color:rgba(255,255,255,.82);max-width:46cqw}
+  .cta{display:flex;flex-wrap:wrap;gap:.8cqw 1.8cqw;justify-content:center;align-items:center;margin-top:2cqw}
+  .pill{border:0;border-radius:999px;background:#0a84ff;color:#fff;font-weight:600;font-size:max(12.5px,1.35cqw);padding:.9cqw 2.1cqw}
+  .lnk{font-size:max(11.5px,1.18cqw);color:#8ec5ff;text-decoration:none}
+  .tip{font-size:max(10px,.92cqw);color:rgba(255,255,255,.58);margin:1.2cqw 0 0}
+
+  /* Propositions */
+  .brand-pill{display:inline-flex;align-items:center;gap:.8cqw;padding:.42cqw 1.15cqw;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:max(11px,1.08cqw);font-weight:700;letter-spacing:.14em;color:#fff;margin-bottom:1.1cqw}
+  .brand-pill i{width:.45cqw;height:.45cqw;border-radius:99px;background:#ff9f0a;display:inline-block}
+  .brand-pill em{font-style:normal;color:#ff9f0a;letter-spacing:0;font-weight:600}
+
+  .brand-ed{margin:0 0 .9cqw;font-size:max(12px,1.32cqw);font-weight:700;letter-spacing:.26em;color:rgba(255,255,255,.92)}
+  .brand-rule{width:4.4cqw;height:1px;margin:0 auto 1cqw;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent)}
+
+  .brand-hero-t{margin:.5cqw 0 .5cqw;font-size:max(26px,3.9cqw);line-height:1.05;letter-spacing:-.03em;font-weight:800;color:#fff}
+  .brand-hero-sub{margin:0 0 1.4cqw;font-size:max(16px,2.2cqw);line-height:1.18;letter-spacing:-.02em;font-weight:700}
+
+  .brand-fronton{margin:0 0 1.5cqw;font-size:max(15px,1.95cqw);font-weight:700;letter-spacing:.28em;color:rgba(255,255,255,.94);text-shadow:0 4px 24px rgba(0,0,0,.55)}
+
+  .brand-lockup{display:inline-flex;align-items:center;gap:.85cqw;margin-bottom:1cqw;padding-bottom:.95cqw;border-bottom:1px solid rgba(255,255,255,.12)}
+  .brand-logo{width:2.1cqw;height:2.1cqw;border-radius:.55cqw;background:linear-gradient(135deg,#0a84ff,#8f5af8);display:grid;place-items:center;font-weight:800;font-size:1.15cqw;color:#fff;flex:none}
+  .brand-lockup-txt{text-align:left}
+  .brand-lockup-txt b{display:block;font-size:max(12px,1.25cqw);letter-spacing:.14em;color:#fff;line-height:1.15}
+  .brand-lockup-txt span{display:block;font-size:max(10px,.95cqw);color:#ff9f0a;font-weight:600;margin-top:.15cqw}
+
+  .mixed .brand-pill,.mixed .brand-ed,.mixed .brand-fronton,.mixed .brand-lockup-txt b{letter-spacing:.03em}
+</style>
+</head>
+<body>
+  <div class="bar">
+    <h1>Maquettes titre d'accueil · wSHOWCASE</h1>
+    <div class="tabs" id="tabs">
+      <button class="on" data-v="A">A · Pilule en tête</button>
+      <button data-v="B">B · Sur-titre éditorial</button>
+      <button data-v="C">C · Titre principal</button>
+      <button data-v="D">D · Fronton sur fond</button>
+      <button data-v="E">E · Bloc marque + logo</button>
+    </div>
+    <div class="bar-r">
+      <button class="case-btn on" id="caseBtn">MAJUSCULES : MAC APPLICATIONS TOOLKIT</button>
+    </div>
+  </div>
+  <div class="note" id="note"></div>
+
+  <div class="stage">
+    <div class="screen" id="screen">
+      <div class="mb"><b></b> <b>Finder</b> <span>9:41</span></div>
+      <div class="wrap" id="wrap"></div>
+    </div>
+  </div>
+
+<script>
+const NOTES = {
+  A: '<b>A · Pilule en tête :</b> réunit le nom de la suite et le compteur « 59 applications pour Mac » dans une pilule discrète en haut de la carte. Garde le slogan intact au centre.',
+  B: '<b>B · Sur-titre éditorial :</b> place le nom en haut de la carte avec un interlettrage large et un fin filet de séparation, façon page produit Apple.',
+  C: '<b>C · Titre principal :</b> met « Mac Applications Toolkit » en titre principal blanc, et passe « Essayez-les ici. Installez-les ensuite. » en sous-titre dégradé.',
+  D: '<b>D · Fronton sur fond :</b> pose le titre directement au-dessus de la carte en verre sur le fond d’écran, sans alourdir l’intérieur du bloc.',
+  E: '<b>E · Bloc marque + logo :</b> associe l’icône de la suite, le titre et le compteur dans un en-tête structuré, séparé du slogan par un trait fin.'
+};
+
+let variant = 'A', upper = true;
+const titleTxt = () => upper ? 'MAC APPLICATIONS TOOLKIT' : 'Mac Applications Toolkit';
+
+function render() {
+  const wrap = document.getElementById('wrap');
+  const scr = document.getElementById('screen');
+  scr.classList.toggle('mixed', !upper);
+  document.getElementById('note').innerHTML = NOTES[variant];
+  const T = titleTxt();
+  const body = `
+    <p class="lead">Un Mac complet dans votre navigateur, avec trois bureaux. Ouvrez une appli, servez-vous-en, puis téléchargez-la si elle vous convient.</p>
+    <div class="cta"><button class="pill">Allumer le Mac</button><a class="lnk" href="javascript:void(0)">Vous venez de skyrimtools.com ? Bureau Skyrim ›</a></div>
+    <p class="tip">Son activé : montez le volume pour le démarrage.</p>`;
+
+  if (variant === 'A') {
+    wrap.innerHTML = `<div class="hero">
+      <div class="brand-pill"><span>${T}</span><i></i><em>59 applications pour Mac</em></div>
+      <h2>Essayez-les ici.<br><span class="grad">Installez-les ensuite.</span></h2>
+      ${body}
+    </div>`;
+  } else if (variant === 'B') {
+    wrap.innerHTML = `<div class="hero">
+      <div class="brand-ed">${T}</div>
+      <div class="brand-rule"></div>
+      <p class="eyebrow">59 applications pour Mac</p>
+      <h2>Essayez-les ici.<br><span class="grad">Installez-les ensuite.</span></h2>
+      ${body}
+    </div>`;
+  } else if (variant === 'C') {
+    wrap.innerHTML = `<div class="hero">
+      <p class="eyebrow">59 applications pour Mac</p>
+      <div class="brand-hero-t">${T}</div>
+      <div class="brand-hero-sub"><span class="grad">Essayez-les ici. Installez-les ensuite.</span></div>
+      ${body}
+    </div>`;
+  } else if (variant === 'D') {
+    wrap.innerHTML = `
+      <div class="brand-fronton">${T}</div>
+      <div class="hero">
+        <p class="eyebrow">59 applications pour Mac</p>
+        <h2>Essayez-les ici.<br><span class="grad">Installez-les ensuite.</span></h2>
+        ${body}
+      </div>`;
+  } else {
+    wrap.innerHTML = `<div class="hero">
+      <div class="brand-lockup">
+        <div class="brand-logo">m</div>
+        <div class="brand-lockup-txt"><b>${T}</b><span>59 applications pour Mac</span></div>
+      </div>
+      <h2>Essayez-les ici.<br><span class="grad">Installez-les ensuite.</span></h2>
+      ${body}
+    </div>`;
+  }
+}
+
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); variant = b.dataset.v; render();
+});
+const cb = document.getElementById('caseBtn');
+cb.onclick = () => {
+  upper = !upper;
+  cb.classList.toggle('on', upper);
+  cb.textContent = upper ? 'MAJUSCULES : MAC APPLICATIONS TOOLKIT' : 'Casse mixte : Mac Applications Toolkit';
+  render();
+};
+render();
+</script>
+</body>
+</html>
