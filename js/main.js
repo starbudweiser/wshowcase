@@ -49,9 +49,44 @@ function buildIntro() {
   const dk = [item('Finder', h('span', { html: dock.FINDER_SVG }), b => powerOn(null, { from: b })),
     ...pvPick.map(id => item(id, h('img', { src: `assets/icons/${id}.png`, alt: '', draggable: 'false' }), b => powerOn(S.apps.find(a => a.id === id).space, { app: id, from: b }))),
     item(t('s.title'), h('span', { html: dock.SETTINGS_SVG }), b => powerOn(null, { settings: true, from: b }))];
-  pv.prepend(h('div', { class: 'pvwp pvgen' }), h('div', { class: 'pvmb pvgen' }, h('i', { html: APPLE }), h('b', {}, 'Finder'), h('span', {}, '9:41')),
-    h('div', { class: 'pvdock pvgen' }, dk));
+  const pvd = h('div', { class: 'pvdock pvgen' }, h('div', { class: 'pvdock-t' }, dk));
+  pv.prepend(h('div', { class: 'pvwp pvgen' }), h('div', { class: 'pvmb pvgen' }, h('i', { html: APPLE }), h('b', {}, 'Finder'), h('span', {}, '9:41')), pvd);
+  wirePvDock(pvd);
   $('#intro .eyebrow').textContent = t('l.eyebrow', { n: S.apps.length });
+}
+/* Loupe à ressorts GPU sur le mini-Dock d'accueil (aucun reflow width/height, aucun saut). */
+function wirePvDock(d) {
+  if (reduced()) return;
+  const btns = [...d.querySelectorAll('button')];
+  const st = btns.map(() => ({ m: 1, v: 0, off: 0 }));
+  let ptr = null, raf = 0, last = 0;
+  const frame = ts => {
+    const dt = Math.min(0.032, (ts - (last || ts)) / 1000); last = ts;
+    const base = btns[0] ? btns[0].offsetWidth : 44, sigma = Math.max(44, base * 1.45);
+    let moving = false;
+    btns.forEach((b, i) => {
+      const s = st[i], r = b.getBoundingClientRect(), rest = r.left + r.width / 2 - s.off;
+      let tg = 1;
+      if (ptr != null) { const dist = Math.abs(ptr - rest); tg = 1 + 0.62 * Math.exp(-(dist * dist) / (2 * sigma * sigma)); }
+      else if (document.activeElement === b) tg = 1.4;
+      s.v += ((tg - s.m) * 420 - s.v * 28) * dt; s.m += s.v * dt;
+      if (Math.abs(tg - s.m) > 0.002 || Math.abs(s.v) > 0.02) moving = true; else { s.m = tg; s.v = 0; }
+    });
+    const del = btns.map((_, i) => base * (st[i].m - 1)), total = del.reduce((a, c) => a + c, 0);
+    let acc = 0;
+    btns.forEach((b, i) => {
+      const s = st[i]; s.off = acc + del[i] / 2 - total / 2; acc += del[i];
+      b.style.transform = s.off ? `translateX(${s.off.toFixed(2)}px)` : '';
+      b.style.setProperty('--m', st[i].m.toFixed(3));
+      b.style.zIndex = Math.round(st[i].m * 100);
+    });
+    d.style.setProperty('--ex', total.toFixed(1) + 'px');
+    if (moving || ptr != null) raf = requestAnimationFrame(frame); else { raf = 0; last = 0; }
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  d.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; ptr = e.clientX; kick(); });
+  d.addEventListener('pointerleave', () => { ptr = null; kick(); });
+  btns.forEach(b => { b.addEventListener('focus', kick); b.addEventListener('blur', kick); });
 }
 function powerOn(spaceId, o = {}) {
   if (powered) return; powered = true; sfx.unlock();
