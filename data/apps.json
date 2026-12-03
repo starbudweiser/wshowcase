@@ -179,7 +179,8 @@
       "mSTICK",
       "mPASTE",
       "mPARLE",
-      "mKOBO"
+      "mKOBO",
+      "mSIGNS"
      ],
      "color": "#1f8750",
      "short": {
@@ -1625,6 +1626,58 @@
      "GIF e WebP animate, HEIC, RAW, PDF multipagina e anteprime Sketch.",
      "Scegli quali estensioni si aprono con mVIEW con un doppio clic.",
      "Aggiornamenti automatici. macOS 13 o successivo, Apple Silicon e Intel."
+    ]
+   }
+  },
+  {
+   "id": "mSIGNS",
+   "space": "util",
+   "repo": "mSIGNS",
+   "accent": "#f25c54",
+   "kind": "app",
+   "desk": false,
+   "demo": "mSIGNS",
+   "shots": 3,
+   "download": true,
+   "version": "1.0.0",
+   "tag": {
+    "fr": "Atelier de signatures mail HTML sur Mac, hors ligne et sans abonnement.",
+    "en": "Offline HTML email signature studio for Mac, with no subscription.",
+    "es": "Estudio de firmas de correo HTML para Mac, sin conexión ni suscripción.",
+    "it": "Studio di firme email HTML per Mac, offline e senza abbonamento."
+   },
+   "features": {
+    "fr": [
+     "30 modèles : 10 classiques, 12 créations graphiques et 8 modèles métiers.",
+     "Import local en lecture seule depuis Apple Mail, mails envoyés, Contacts, vCard ou HTML.",
+     "Cadrage photo à la souris, 6 formes de cadre et centrage visage hors ligne via Apple Vision.",
+     "Studio Plume, Photologo HD et GIF animé de moins de 50 Ko avec aperçu Image 1 Outlook.",
+     "Icônes sociales en PNG Retina 2x pour préserver les couleurs en mode sombre.",
+     "Installation directe dans Apple Mail et export prêt pour 8 clients mail. macOS 15+, Apple Silicon."
+    ],
+    "en": [
+     "30 templates: 10 classics, 12 graphic designs and 8 trade layouts.",
+     "Read-only local import from Apple Mail, Sent messages, Contacts, vCard or HTML.",
+     "Drag to reframe your portrait, 6 frame shapes and offline face centering via Apple Vision.",
+     "Calligraphy studio, HD Photologo and animated GIFs under 50 KB with Outlook Frame 1 preview.",
+     "2x Retina PNG social icons so Dark Mode never inverts their colors.",
+     "Direct Apple Mail installation and ready-to-use export for 8 mail clients. macOS 15+, Apple Silicon."
+    ],
+    "es": [
+     "30 plantillas: 10 clásicas, 12 de diseño gráfico y 8 por oficio.",
+     "Importación local de solo lectura desde Apple Mail, correos enviados, Contactos, vCard o HTML.",
+     "Encuadre manual de foto, 6 formas de marco y centrado facial sin conexión con Apple Vision.",
+     "Estudio de caligrafía, Photologo HD y GIF animado de menos de 50 KB con vista previa del primer fotograma de Outlook.",
+     "Iconos sociales en PNG Retina 2x para que el modo oscuro no invierta los colores.",
+     "Instalación directa en Apple Mail y exportación lista para 8 clientes de correo. macOS 15+, Apple Silicon."
+    ],
+    "it": [
+     "30 modelli: 10 classici, 12 grafici e 8 per professione.",
+     "Importazione locale in sola lettura da Apple Mail, messaggi inviati, Contatti, vCard o HTML.",
+     "Inquadratura manuale della foto, 6 forme di cornice e centraggio volto offline con Apple Vision.",
+     "Studio calligrafia, Photologo HD e GIF animate sotto i 50 KB con anteprima del primo fotogramma di Outlook.",
+     "Icone social in PNG Retina 2x per evitare inversioni di colore in modalità scura.",
+     "Installazione diretta in Apple Mail ed esportazione pronta per 8 client di posta. macOS 15+, Apple Silicon."
     ]
    }
   }
