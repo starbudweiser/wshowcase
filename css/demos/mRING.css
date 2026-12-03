@@ -1,0 +1,96 @@
+/* mRING : Flat Round Design, sombre commun (#131316) et clair sable (#ece3d0, accent sable-orange #c2641a), lettre « m » orange (#ff6b35). */
+.mrg{--win:#131316;--card:#1c1c1f;--surf:#232327;--ctl:rgba(255,255,255,.08);--ctlh:rgba(255,255,255,.14);--bd:rgba(255,255,255,.09);--t:#f5f5f7;--tm:#98989f;--ac:#0a84ff;--ok:#30d158;--brand:#ff6b35;--ink:#0c0c0e;--ring-bg:#1c1c20;--ring-sub:#232329;--ring-bd:rgba(255,255,255,.1);--ring-hub:#151518;display:flex;flex-direction:column;height:100%;overflow:hidden;background:var(--win);color:var(--t);font:12px/16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;outline:none;user-select:none}
+:root[data-theme="light"] .mrg{--win:#ece3d0;--card:#f7f1e3;--surf:#efe6d4;--ctl:#e1d6bd;--ctlh:#d6c8a8;--bd:#d6c9ab;--t:#2b2619;--tm:#5c533d;--ac:#c2641a;--ok:#276038;--brand:#c2641a;--ink:#e5dac2;--ring-bg:#f7f1e3;--ring-sub:#efe6d4;--ring-bd:#d2c4a6;--ring-hub:#faf5ea}
+.mrg *{box-sizing:border-box}
+.mrg button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+
+/* Barre de titre */
+.mrg-bar{display:flex;align-items:center;gap:10px;height:44px;flex:none;padding:0 12px;background:var(--win);border-bottom:1px solid var(--bd)}
+.mrg-brand{font:800 13.5px/1 -apple-system,sans-serif;letter-spacing:.1px;display:inline-flex;align-items:baseline}
+.mrg-brand b{color:var(--brand);font-weight:800}
+.mrg-pill{padding:3px 9px;border-radius:99px;background:var(--ctl);color:var(--tm);font-size:11px;font-weight:600;white-space:nowrap}
+.mrg-bar-r{margin-left:auto;display:flex;align-items:center;gap:6px}
+.mrg .mrg-btn{height:28px;padding:0 11px;border-radius:8px;background:var(--ctl);font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;transition:background .12s,filter .12s}
+.mrg .mrg-btn:hover{background:var(--ctlh)}
+.mrg .mrg-btn.pri{background:var(--ac);color:#fff}
+.mrg .mrg-btn.pri:hover{filter:brightness(1.08)}
+.mrg .mrg-btn.ic{width:28px;padding:0;justify-content:center}
+
+/* Corps 2 colonnes */
+.mrg-body{flex:1;min-height:0;display:flex;gap:8px;padding:8px}
+.mrg-side{width:248px;flex:none;display:flex;flex-direction:column;gap:10px;padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--bd);overflow-y:auto}
+.mrg-sec{display:flex;flex-direction:column;gap:5px}
+.mrg-lbl{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--tm)}
+
+/* Liste fichiers Finder simulés */
+.mrg-files{display:flex;flex-direction:column;gap:4px}
+.mrg .mrg-file{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:var(--surf);border:1px solid var(--bd);text-align:left;transition:background .12s,border-color .12s}
+.mrg .mrg-file:hover{background:var(--ctl)}
+.mrg .mrg-file.on{border-color:var(--ac);background:var(--ctl)}
+.mrg-fbadge{width:26px;height:26px;border-radius:7px;flex:none;display:grid;place-items:center;font:800 9px/1 -apple-system,sans-serif;color:#fff;letter-spacing:.2px}
+.mrg-fmeta{min-width:0;flex:1}
+.mrg-fname{font-size:11.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrg-fsub{font-size:10px;color:var(--tm);margin-top:1px}
+.mrg-ftag{font-size:9px;font-weight:700;padding:2px 6px;border-radius:99px;background:var(--ctl);color:var(--tm);flex:none}
+.mrg-file.on .mrg-ftag{background:var(--ac);color:#fff}
+
+/* Grilles de choix */
+.mrg-grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.mrg-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.mrg .mrg-chip{height:26px;padding:0 7px;border-radius:7px;background:var(--ctl);font-size:10.5px;font-weight:600;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .12s,color .12s}
+.mrg .mrg-chip:hover{background:var(--ctlh)}
+.mrg .mrg-chip.on{background:var(--ac);color:#fff}
+
+/* Zone principale */
+.mrg-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--bd)}
+.mrg-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mrg-hint{font-size:11px;color:var(--tm)}
+.mrg-hint b{color:var(--t);font-weight:650}
+
+/* Scène centrale */
+.mrg-stage{flex:1;min-height:0;position:relative;border-radius:10px;background:var(--ink);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mrg-wheel-wrap{position:relative;width:390px;height:390px;display:flex;align-items:center;justify-content:center}
+.mrg-svg{width:390px;height:390px;overflow:visible}
+
+/* Animations chorégraphiées pétale par pétale */
+.mrg-petal-g{transform-box:view-box;transform-origin:195px 195px;cursor:pointer}
+.mrg-petal-g path,.mrg-petal-g circle{transition:fill .12s,stroke .12s,filter .12s}
+.mrg-sub-g{transform-box:view-box;transform-origin:195px 195px;cursor:pointer;animation:mrgSubIn .16s cubic-bezier(.22,1,.36,1) both}
+.mrg-hub-g{transform-box:view-box;transform-origin:195px 195px}
+
+@keyframes mrgCascade{from{opacity:0;transform:scale(.62) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(0deg)}}
+@keyframes mrgBloom{from{opacity:0;transform:scale(.38)}to{opacity:1;transform:scale(1)}}
+@keyframes mrgWave{from{opacity:0;transform:scale(.74) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes mrgIris{from{opacity:0;transform:scale(.5) rotate(26deg)}to{opacity:1;transform:scale(1) rotate(0deg)}}
+@keyframes mrgSnap{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+@keyframes mrgHubIn{from{opacity:0;transform:scale(.76)}to{opacity:1;transform:scale(1)}}
+@keyframes mrgSubIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+
+.mrg-anim-cascade .mrg-petal-g{animation:mrgCascade .26s cubic-bezier(.22,1,.36,1) both}
+.mrg-anim-bloom .mrg-petal-g{animation:mrgBloom .28s cubic-bezier(.18,1.15,.32,1) both}
+.mrg-anim-wave .mrg-petal-g{animation:mrgWave .26s cubic-bezier(.22,1,.36,1) both}
+.mrg-anim-iris .mrg-petal-g{animation:mrgIris .3s cubic-bezier(.22,1,.36,1) both}
+.mrg-anim-snap .mrg-petal-g{animation:mrgSnap .14s ease-out both}
+.mrg-wheel-open .mrg-hub-g{animation:mrgHubIn .2s cubic-bezier(.22,1,.36,1) both}
+
+/* Menu contextuel macOS simulé (fichier non-média ou ⌘ + clic droit) */
+.mrg-ctx{width:236px;padding:6px;border-radius:11px;background:var(--card);border:1px solid var(--bd);box-shadow:0 16px 40px rgba(0,0,0,.38);display:flex;flex-direction:column;gap:2px;animation:mrgSnap .14s ease-out}
+.mrg-ctx-hd{padding:4px 9px 6px;font-size:10.5px;color:var(--tm);border-bottom:1px solid var(--bd);margin-bottom:3px;display:flex;align-items:center;justify-content:space-between}
+.mrg-ctx-hd b{color:var(--t);font-weight:700}
+.mrg-ctx-item{padding:5px 9px;border-radius:6px;font-size:11.5px;display:flex;align-items:center;justify-content:space-between;color:var(--t)}
+.mrg-ctx-item:hover{background:var(--ac);color:#fff}
+.mrg-ctx-sep{height:1px;background:var(--bd);margin:3px 6px}
+.mrg-ctx-note{padding:6px 9px;border-radius:7px;background:var(--surf);font-size:10.5px;color:var(--tm);line-height:1.35;margin-top:4px}
+.mrg-ctx-note b{color:var(--brand)}
+
+/* Barre basse : historique des conversions */
+.mrg-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;border-radius:9px;background:var(--surf);border:1px solid var(--bd);min-height:34px}
+.mrg-hist{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;font-size:11px;color:var(--tm)}
+.mrg-hist-dot{width:7px;height:7px;border-radius:99px;background:var(--ok);flex:none}
+.mrg-hist-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrg-hist-txt b{color:var(--t);font-weight:650}
+.mrg-saved{padding:3px 8px;border-radius:99px;background:var(--ctl);font-size:10.5px;font-weight:700;color:var(--ok);white-space:nowrap;flex:none}
+
+.win.mrg-win{container-type:inline-size}
+@container (max-width:740px){.mrg-side{width:206px}.mrg-pill{display:none}.mrg-wheel-wrap,.mrg-svg{width:330px;height:330px}}
+@container (max-width:580px){.mrg-body{flex-direction:column}.mrg-side{width:100%;max-height:175px}}

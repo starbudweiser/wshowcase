@@ -1685,6 +1685,58 @@
      "Installazione diretta in Apple Mail ed esportazione pronta per 8 client di posta. macOS 15+, Apple Silicon."
     ]
    }
+  },
+  {
+   "id": "mRING",
+   "space": "util",
+   "repo": "mRING",
+   "accent": "#ff6b35",
+   "kind": "menubar",
+   "desk": false,
+   "demo": "mRING",
+   "shots": 2,
+   "download": true,
+   "version": "1.0.0",
+   "tag": {
+    "fr": "Convertisseur radial au clic droit dans le Finder : images, RAW vers DNG, vidéos et sons, 100 % local.",
+    "en": "Radial file converter on Finder right-click: images, RAW to DNG, videos and audio, 100% local.",
+    "es": "Conversor radial con clic derecho en el Finder: imágenes, RAW a DNG, vídeos y audio, 100 % local.",
+    "it": "Convertitore radiale con clic destro nel Finder: immagini, RAW in DNG, video e audio, 100% locale."
+   },
+   "features": {
+    "fr": [
+     "Clic droit natif dans le Finder et sur le Bureau : détecte images, RAW, vidéos et sons en moins d’1 ms.",
+     "Laisse le menu contextuel macOS intact sur les dossiers, documents, sélections mixtes ou avec ⌘ + clic droit.",
+     "Second anneau radial déplié au survol avec estimation du poids final au centre ; le fichier d’origine n’est jamais écrasé.",
+     "Conversion locale : ImageIO, CoreImage, Vision OCR, RAW vers DNG sans perte, VideoToolbox H.264/HEVC/ProRes et audio.",
+     "4 skins flat, 5 palettes couleur, 2 dispositions de texte (courbé ou horizontal) et 5 animations chorégraphiées.",
+     "6 packs de recettes, dossiers surveillés automatiques et 4 langues (FR, EN, ES, IT). macOS 15+, Apple Silicon."
+    ],
+    "en": [
+     "Native right-click in Finder and on the Desktop: detects images, RAW, video and audio in under 1 ms.",
+     "Leaves the standard macOS contextual menu untouched on folders, documents, mixed selections or with ⌘ + right-click.",
+     "Second radial ring unfolds on hover with live output size estimate in the hub; source files are never overwritten.",
+     "Local conversion: ImageIO, CoreImage, Vision OCR, lossless RAW to DNG, VideoToolbox H.264/HEVC/ProRes and audio.",
+     "4 flat skins, 5 color palettes, 2 label layouts (curved or horizontal) and 5 choreographed opening animations.",
+     "6 preset packs, automatic watched folders and 4 languages (FR, EN, ES, IT). macOS 15+, Apple Silicon."
+    ],
+    "es": [
+     "Clic derecho nativo en el Finder y el Escritorio: detecta imágenes, RAW, vídeo y audio en menos de 1 ms.",
+     "Conserva el menú contextual de macOS en carpetas, documentos, selecciones mixtas o con ⌘ + clic derecho.",
+     "Segundo anillo radial al pasar el puntero con peso estimado en el centro; el archivo original nunca se sobrescribe.",
+     "Conversión local: ImageIO, CoreImage, Vision OCR, RAW a DNG sin pérdida, VideoToolbox H.264/HEVC/ProRes y audio.",
+     "4 skins flat, 5 paletas de color, 2 modos de texto (curvado u horizontal) y 5 animaciones coreografiadas.",
+     "6 packs de recetas, carpetas vigiladas automáticas y 4 idiomas (FR, EN, ES, IT). macOS 15+, Apple Silicon."
+    ],
+    "it": [
+     "Clic destro nativo nel Finder e sulla Scrivania: riconosce immagini, RAW, video e audio in meno di 1 ms.",
+     "Lascia intatto il menu contestuale di macOS su cartelle, documenti, selezioni miste o con ⌘ + clic destro.",
+     "Secondo anello radiale al passaggio del mouse con stima del peso al centro; il file originale non viene mai sovrascritto.",
+     "Conversione locale: ImageIO, CoreImage, Vision OCR, RAW in DNG senza perdita, VideoToolbox H.264/HEVC/ProRes e audio.",
+     "4 skin flat, 5 palette di colori, 2 disposizioni del testo (curvo o orizzontale) e 5 animazioni coreografate.",
+     "6 pack di ricette, cartelle monitorate automatiche e 4 lingue (FR, EN, ES, IT). macOS 15+, Apple Silicon."
+    ]
+   }
   }
  ]
 }
