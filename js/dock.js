@@ -22,8 +22,19 @@ const FSYM = {
   any: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'
 };
 
+/* icône de dossier macOS plate aux couleurs du dossier + symbole blanc centré */
+function folderSvg(id, color) {
+  const sym = FSYM[id] || FSYM.any;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M12 24a10 10 0 0 1 10-10h21a9 9 0 0 1 6.8 3.1l5.2 6H78a10 10 0 0 1 10 10v44a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10z" fill="${color}" filter="brightness(.78)"/>
+    <path d="M12 35a9 9 0 0 1 9-9h58a9 9 0 0 1 9 9v42a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10z" fill="${color}"/>
+    <rect x="12" y="26" width="76" height="3" rx="1.5" fill="#fff" fill-opacity=".22"/>
+    <g transform="translate(32 40) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${sym}</g>
+  </svg>`;
+}
+
 /* ---- Dock refondu : ressorts physiques, les voisins s'écartent au lieu de se chevaucher, dossiers en éventail ---- */
-const BASE = 48, GAIN = 0.7, SIGMA = 56, FOCUS_M = 1.45, PILL = 0.35; /* les pilules de dossier grossissent moins que les icônes */
+const BASE = 48, GAIN = 0.7, SIGMA = 56, FOCUS_M = 1.45;
 const mem = new WeakMap();
 let raf = 0, ptr = null, last = 0, pop = null, over = false;
 const kids = () => [...document.querySelectorAll('#dock .dkt > *')];
@@ -36,20 +47,21 @@ export function renderDock(enter = true) {
     const b = h('button', { class: 'dk', 'data-app': key, 'data-label': label, 'aria-label': label, onclick: () => { bounce(b); fn(); } }, content, h('i', { class: 'dot' }));
     track.append(b); return b;
   };
-  const mine = S.apps.filter(a => a.space === S.cur), sp = S.spaces.find(x => x.id === S.cur), seen = new Set();
+  const mine = S.apps.filter(a => a.space === S.cur), sp = S.spaces.find(x => x.id === S.cur);
+  const folders = (sp && sp.folders) || [];
   add('finder', 'Finder', h('div', { class: 'svg', html: FINDER_SVG }), () => openFinder());
-  mine.filter(a => a.hub).forEach(a => { seen.add(a.id); add(a.id, a.id, h('img', { src: icon(a.id), alt: '', draggable: 'false' }), () => launch(a.id)); });
-  ((sp && sp.folders) || []).forEach(f => {
-    const list = f.apps.map(id => mine.find(a => a.id === id)).filter(Boolean); if (!list.length) return; list.forEach(a => seen.add(a.id));
-    const label = f.name[lang()] || f.name.en;
-    /* pilule de couleur : symbole, nom court et nombre d'applis ; le nom complet reste en info-bulle et en tête du dossier ouvert */
-    const short = (f.short && (f.short[lang()] || f.short.en)) || label;
-    const b = add('folder:' + f.id, label, h('div', { class: 'fp', style: { '--fc': f.color || '#55555f' } },
-      h('i', { html: `<svg viewBox="0 0 24 24" aria-hidden="true">${FSYM[f.id] || FSYM.any}</svg>` }), h('b', {}, short), h('em', {}, String(list.length))), () => {});
-    b.classList.add('fold'); b.dataset.apps = list.map(a => a.id).join('|'); b.setAttribute('aria-haspopup', 'dialog');
-    b.onclick = e => { bounce(b); pop && pop.dataset.f === f.id ? closePop() : openPop(b, f, label, list, e.detail === 0); };
-  });
-  mine.filter(a => !seen.has(a.id)).forEach(a => add(a.id, a.id, h('img', { src: icon(a.id), alt: '', draggable: 'false' }), () => launch(a.id)));
+  if (folders.length) {
+    folders.forEach(f => {
+      const list = f.apps.map(id => mine.find(a => a.id === id)).filter(Boolean); if (!list.length) return;
+      const label = f.name[lang()] || f.name.en;
+      const b = add('folder:' + f.id, `${label} (${list.length})`,
+        h('div', { class: 'svg fico', html: folderSvg(f.id, f.color || '#55555f') }), () => {});
+      b.classList.add('fold'); b.dataset.apps = list.map(a => a.id).join('|'); b.setAttribute('aria-haspopup', 'dialog');
+      b.onclick = e => { bounce(b); pop && pop.dataset.f === f.id ? closePop() : openPop(b, f, label, list, e.detail === 0); };
+    });
+  } else {
+    mine.forEach(a => add(a.id, a.id, h('img', { src: icon(a.id), alt: '', draggable: 'false' }), () => launch(a.id)));
+  }
   track.append(h('i', { class: 'sep' }));
   add('settings', t('s.title'), h('div', { class: 'svg', html: SETTINGS_SVG }), () => openSettings());
   refresh();
@@ -86,7 +98,7 @@ function frame(ts) {
     s.v += ((tg - s.m) * 430 - s.v * 27) * dt; s.m += s.v * dt;
     if (Math.abs(tg - s.m) > 0.002 || Math.abs(s.v) > 0.02) moving = true; else { s.m = tg; s.v = 0; }
   });
-  const del = ch.map((b, i) => (!isDk(b) ? 0 : b.classList.contains('fold') ? b.offsetWidth * (st[i].m - 1) * PILL : BASE * (st[i].m - 1))), total = del.reduce((a, c) => a + c, 0); let acc = 0;
+  const del = ch.map((b, i) => (!isDk(b) ? 0 : BASE * (st[i].m - 1))), total = del.reduce((a, c) => a + c, 0); let acc = 0;
   ch.forEach((b, i) => {
     const s = st[i]; s.off = acc + del[i] / 2 - total / 2; acc += del[i];
     b.style.transform = s.off ? `translateX(${s.off.toFixed(2)}px)` : '';

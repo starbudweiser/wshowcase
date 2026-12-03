@@ -101,10 +101,12 @@
       "it": "Sistema e barra dei menu"
      },
      "apps": [
+      "mHUB",
       "mCLEAN",
       "mSILENCE",
       "mDESK",
       "mSPACES",
+      "mSCREENS",
       "mTAB",
       "mPIE",
       "mLINKS"
@@ -130,7 +132,8 @@
       "mCLOUD",
       "qLOOKS",
       "mPDF",
-      "mDOWN"
+      "mDOWN",
+      "mTORRENT"
      ],
      "color": "#c96f00",
      "short": {
@@ -157,7 +160,9 @@
       "mTAPES",
       "mSLICE",
       "mSOUND",
-      "mETAS"
+      "mETAS",
+      "mTHEATER",
+      "mVIEW"
      ],
      "color": "#8f3fc9",
      "short": {

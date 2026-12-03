@@ -59,6 +59,10 @@ export function open(o = {}) {
         clearInterval(w.timer);
         const keepQ = root.querySelector('.fsearch input');
         const hadFocus = keepQ && document.activeElement === keepQ;
+        const oldStrip = soft ? root.querySelector('.strip') : null;
+        const prevStripX = oldStrip ? oldStrip.scrollLeft : 0;
+        const oldList = soft ? root.querySelector('.icv,.lst') : null;
+        const prevListY = oldList ? oldList.scrollTop : 0;
         root.innerHTML = '';
         /* barre d'outils */
         const seg = h('div', { class: 'seg', role: 'tablist' }, ['icons', 'list', 'gallery'].map(v => h('button', { class: VIEW === v ? 'on' : '', role: 'tab', 'aria-selected': VIEW === v, onclick: () => setView(v) }, t('f.' + v))));
@@ -93,6 +97,10 @@ export function open(o = {}) {
         }
         root.append(main);
         root.append(renderInsp(app, launchSel));
+        if (soft) {
+          const ns = root.querySelector('.strip'); if (ns) ns.scrollLeft = prevStripX;
+          const nl = root.querySelector('.icv,.lst'); if (nl) nl.scrollTop = prevListY;
+        }
         if (hadFocus) { const i = root.querySelector('.fsearch input'); i.focus({ preventScroll: true }); i.setSelectionRange(i.value.length, i.value.length); }
       };
       /* flèches et Entrée : actives dès que ce Finder est la fenêtre active (pas besoin de cliquer dedans d'abord) */
