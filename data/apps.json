@@ -162,7 +162,9 @@
       "mSOUND",
       "mETAS",
       "mTHEATER",
-      "mVIEW"
+      "mVIEW",
+      "mTALKIE",
+      "mKVMP4"
      ],
      "color": "#8f3fc9",
      "short": {
@@ -256,7 +258,7 @@
    "demo": "mORTEX",
    "shots": 3,
    "download": true,
-   "version": "2.0.3",
+   "version": "2.0.4",
    "tag": {
     "fr": "Le gestionnaire de mods, version Mac.",
     "en": "The mod manager, Mac edition.",
@@ -274,7 +276,7 @@
    "demo": "mABBAJACK",
    "shots": 3,
    "download": true,
-   "version": "2.0.4",
+   "version": "2.0.6",
    "tag": {
     "fr": "Installez des listes de mods Wabbajack sur Mac.",
     "en": "Install Wabbajack mod lists on Mac.",
@@ -292,7 +294,7 @@
    "demo": "mTRANSLATOR",
    "shots": 3,
    "download": true,
-   "version": "2.0.0",
+   "version": "2.0.1",
    "tag": {
     "fr": "Traduisez les mods Bethesda, natif sur macOS.",
     "en": "Translate Bethesda mods, native on macOS.",
@@ -310,7 +312,7 @@
    "demo": "sKYCRASH",
    "shots": 3,
    "download": true,
-   "version": "2.2.2",
+   "version": "2.2.4",
    "tag": {
     "fr": "Analyse vos crash logs Skyrim et désigne le coupable.",
     "en": "Reads your Skyrim crash logs and names the culprit.",
@@ -328,7 +330,7 @@
    "demo": "nEXUSWATCH",
    "shots": 3,
    "download": true,
-   "version": "2.0.1",
+   "version": "2.0.2",
    "tag": {
     "fr": "Surveille vos pages Nexus Mods et ordonne les bugs en plan de travail.",
     "en": "Watches your Nexus Mods pages and turns bug reports into a plan.",
@@ -346,7 +348,7 @@
    "demo": "eSLIFY",
    "shots": 3,
    "download": true,
-   "version": "2.0.0",
+   "version": "2.0.2",
    "tag": {
     "fr": "Passe les plugins en ESL, seulement quand c'est sans risque.",
     "en": "Flags plugins as ESL, only when it is safe.",
@@ -364,7 +366,7 @@
    "demo": "fCLEANER",
    "shots": 3,
    "download": true,
-   "version": "2.0.0",
+   "version": "2.0.2",
    "tag": {
     "fr": "Nettoie les résidus d'une installation de mods aplatie.",
     "en": "Cleans the leftovers of a flattened mod setup.",
@@ -382,7 +384,7 @@
    "demo": "fOLDERFUSE",
    "shots": 3,
    "download": true,
-   "version": "2.0.0",
+   "version": "2.0.1",
    "tag": {
     "fr": "Fusionne un dossier dans un autre, comme sous Windows.",
     "en": "Merges one folder into another, the Windows way.",
@@ -400,7 +402,7 @@
    "demo": "fOMODSIM",
    "shots": 3,
    "download": true,
-   "version": "2.0.0",
+   "version": "2.0.2",
    "tag": {
     "fr": "Parcourez un installateur FOMOD et prévisualisez le résultat.",
     "en": "Walk through a FOMOD installer and preview the result.",
@@ -418,7 +420,7 @@
    "demo": "kEYKODES",
    "shots": 3,
    "download": true,
-   "version": "2.0.0",
+   "version": "2.0.2",
    "tag": {
     "fr": "Les codes de touches DirectInput et ImGui pour vos .ini.",
     "en": "DirectInput and ImGui key codes for your .ini files.",
@@ -436,7 +438,7 @@
    "demo": "mBAE",
    "shots": 3,
    "download": true,
-   "version": "2.0.0",
+   "version": "2.0.2",
    "tag": {
     "fr": "Ouvre et extrait les archives .bsa et .ba2.",
     "en": "Opens and extracts .bsa and .ba2 archives.",
@@ -454,7 +456,7 @@
    "demo": "mO2FLATTENER",
    "shots": 3,
    "download": true,
-   "version": "2.0.1",
+   "version": "2.0.3",
    "tag": {
     "fr": "Transforme une instance Mod Organizer 2 en dossier prêt à jouer.",
     "en": "Turns a Mod Organizer 2 instance into a ready-to-play folder.",
@@ -472,7 +474,7 @@
    "demo": "pLUGINSLENS",
    "shots": 3,
    "download": true,
-   "version": "2.0.1",
+   "version": "2.0.3",
    "tag": {
     "fr": "Éditeur de plugins .esp, .esm et .esl : parcourir, comparer, modifier.",
     "en": "Plugin editor for .esp, .esm and .esl: browse, compare, edit.",
@@ -508,7 +510,7 @@
    "demo": "csSETTINGS",
    "shots": 3,
    "download": true,
-   "version": "2.0.0",
+   "version": "2.0.1",
    "tag": {
     "fr": "Parcourez, appliquez, sauvegardez et restaurez vos presets Community Shaders.",
     "en": "Browse, apply, back up and restore Community Shaders presets.",
@@ -526,7 +528,7 @@
    "demo": "mCLEAN",
    "shots": 0,
    "download": true,
-   "version": "1.4.0",
+   "version": "1.4.1",
    "tag": {
     "fr": "La mémoire dans la barre des menus, libérée en un clic.",
     "en": "Your memory in the menu bar, freed in one click.",
@@ -544,7 +546,7 @@
    "demo": "hdCLEANER",
    "shots": 0,
    "download": true,
-   "version": "1.7.3",
+   "version": "1.9.2",
    "tag": {
     "fr": "Repère les déchets du disque et supprime ce que vous cochez.",
     "en": "Finds junk on your disk and removes what you tick.",
@@ -562,7 +564,7 @@
    "demo": "mSILENCE",
    "shots": 0,
    "download": true,
-   "version": "1.0.0",
+   "version": "1.0.1",
    "tag": {
     "fr": "Pare-feu par appli et moniteur réseau.",
     "en": "Per-app firewall and network monitor.",
@@ -598,7 +600,7 @@
    "demo": "mSPACES",
    "shots": 0,
    "download": true,
-   "version": "1.0.3",
+   "version": "1.0.4",
    "tag": {
     "fr": "Sépare les icônes de la barre des menus en groupes.",
     "en": "Splits your menu bar icons into groups.",
@@ -616,7 +618,7 @@
    "demo": "mLINKS",
    "shots": 0,
    "download": true,
-   "version": "1.1.5",
+   "version": "1.1.6",
    "tag": {
     "fr": "Applis, dossiers, fichiers et sites à portée d'un raccourci.",
     "en": "Apps, folders, files and web addresses one shortcut away.",
@@ -634,7 +636,7 @@
    "demo": "ARCHiVES",
    "shots": 0,
    "download": true,
-   "version": "1.0.2",
+   "version": "1.0.3",
    "tag": {
     "fr": "Extrait et compresse les archives, intégré au Finder.",
     "en": "Extracts and compresses archives, built into the Finder.",
@@ -652,7 +654,7 @@
    "demo": "mBACKUP",
    "shots": 0,
    "download": true,
-   "version": "1.1.0",
+   "version": "1.1.3",
    "tag": {
     "fr": "Copies miroir planifiées de vos dossiers.",
     "en": "Scheduled mirror copies of your folders.",
@@ -688,7 +690,7 @@
    "demo": "wCLAUDE",
    "shots": 0,
    "download": true,
-   "version": "1.4.2",
+   "version": "1.4.3",
    "tag": {
     "fr": "Un navigateur que l'IA pilote pour vous.",
     "en": "A browser your AI agent can drive.",
@@ -706,7 +708,7 @@
    "demo": "MiCONE",
    "shots": 0,
    "download": true,
-   "version": "2.1.0",
+   "version": "2.2.4",
    "tag": {
     "fr": "Transforme n'importe quelle image en icône macOS.",
     "en": "Turns any image into a macOS icon.",
@@ -724,7 +726,7 @@
    "demo": "iCONIQ",
    "shots": 0,
    "download": true,
-   "version": "1.1.2",
+   "version": "1.1.5",
    "tag": {
     "fr": "Votre bibliothèque d'icônes personnelle.",
     "en": "Your personal icon library.",
@@ -760,7 +762,7 @@
    "demo": "mSTAGRAM",
    "shots": 0,
    "download": true,
-   "version": "1.1.0",
+   "version": "1.1.1",
    "tag": {
     "fr": "Instagram en version téléphone, dans un iPhone sur votre Mac.",
     "en": "Instagram's phone version, in an iPhone window on your Mac.",
@@ -778,7 +780,7 @@
    "demo": "mSTICK",
    "shots": 0,
    "download": true,
-   "version": "1.1.2",
+   "version": "1.1.3",
    "tag": {
     "fr": "Vos pense-bêtes toujours sous les yeux.",
     "en": "Your sticky notes, always in sight.",
@@ -796,7 +798,7 @@
    "demo": "qNOTES",
    "shots": 0,
    "download": true,
-   "version": "1.0.1",
+   "version": "1.0.5",
    "tag": {
     "fr": "Notes riches, rapides, toujours à portée de main.",
     "en": "Rich notes, quick and always at hand.",
@@ -872,7 +874,7 @@
    "demo": "engine",
    "shots": 0,
    "download": true,
-   "version": "1.0.10",
+   "version": "1.0.13",
    "tag": {
     "fr": "Vos clouds comme des disques dans le Finder.",
     "en": "Your clouds as drives in the Finder.",
@@ -890,7 +892,7 @@
    "demo": "mPDF",
    "shots": 3,
    "download": true,
-   "version": "1.1.11",
+   "version": "1.1.12",
    "tag": {
     "fr": "Un lecteur et éditeur PDF rapide et léger, pour lire d'abord et remplir vite.",
     "en": "A fast, lightweight PDF reader and editor, for reading first and filling in fast.",
@@ -908,7 +910,7 @@
    "demo": "mPIE",
    "shots": 4,
    "download": true,
-   "version": "1.0.3",
+   "version": "1.0.4",
    "tag": {
     "fr": "Un menu circulaire sous le pointeur pour lancer, basculer et piloter vos applis et votre musique.",
     "en": "A ring menu under your pointer to launch, switch and control your apps and music.",
@@ -962,7 +964,7 @@
    "demo": "mHUB",
    "shots": 1,
    "download": true,
-   "version": "1.3.3",
+   "version": "1.3.5",
    "hub": true,
    "tag": {
     "fr": "Le hub du Desktop Mac Toolkit : installe, met à jour et lance toutes les applis depuis une seule icône.",
@@ -997,7 +999,7 @@
    "demo": "mFONTS",
    "shots": 1,
    "download": true,
-   "version": "1.9.0",
+   "version": "1.10.2",
    "tag": {
     "fr": "Gestionnaire de polices : bibliothèques, collections, activation à la demande, aperçu en direct.",
     "en": "Font manager: libraries, collections, on-demand activation, live preview.",
@@ -1016,7 +1018,7 @@
    "demo": "mFRAMES",
    "shots": 2,
    "download": true,
-   "version": "1.4.2",
+   "version": "1.5.2",
    "tag": {
     "fr": "Review et annotation en direct avec un client : vidéo, images, PDF, chiffré de bout en bout.",
     "en": "Live review and annotation with a client: video, images, PDF, end-to-end encrypted.",
@@ -1056,7 +1058,7 @@
    "demo": "mCASTING",
    "shots": 0,
    "download": true,
-   "version": "2.4.9",
+   "version": "2.7.3",
    "tag": {
     "fr": "Casting de voix IA en local : bibliothèque, clonage, distribution par projet, serveur MCP.",
     "en": "Local AI voice casting: voice library, cloning, per-project casting, MCP server.",
@@ -1096,7 +1098,7 @@
    "demo": "mUGGINFACE",
    "shots": 1,
    "download": true,
-   "version": "1.0.13",
+   "version": "1.0.14",
    "tag": {
     "fr": "Les meilleurs modèles d'IA de Hugging Face, adaptés à votre Mac, avec veille des nouveautés.",
     "en": "The best Hugging Face AI models, matched to your Mac, with constant monitoring of new releases.",
@@ -1115,7 +1117,7 @@
    "demo": "mPARLE",
    "shots": 2,
    "download": true,
-   "version": "1.0.3",
+   "version": "1.0.4",
    "tag": {
     "fr": "Traduction rapide de tout texte sélectionné : Apple Translation hors ligne, DeepL, Google ou IA locale.",
     "en": "Fast translation of any selected text: offline Apple Translation, DeepL, Google or local AI.",
@@ -1133,7 +1135,7 @@
    "demo": "mPASTE",
    "shots": 1,
    "download": true,
-   "version": "1.0.3",
+   "version": "1.0.5",
    "tag": {
     "fr": "⌘V colle en texte brut partout et retire les paramètres de suivi des liens.",
     "en": "⌘V pastes as plain text everywhere and strips tracking parameters from links.",
@@ -1151,7 +1153,7 @@
    "demo": "mTAPES",
    "shots": 1,
    "download": true,
-   "version": "1.2.0",
+   "version": "1.2.1",
    "tag": {
     "fr": "Enregistreur d’écran natif qui monte vos démos tout seul, pilotable par IA via MCP.",
     "en": "A native screen recorder that edits your demos for you, drivable by AI through MCP.",
@@ -1246,7 +1248,7 @@
    "demo": "mSLICE",
    "shots": 1,
    "download": true,
-   "version": "1.20.2",
+   "version": "1.25.3",
    "tag": {
     "fr": "Coupe des morceaux dans tes vidéos et fichiers audio avec les touches I et O, et les exporte sans recompression, en une fraction de seconde.",
     "en": "Cut pieces out of video and audio files with the I and O keys, and export them without re-encoding in a fraction of a second.",
@@ -1334,7 +1336,7 @@
    "demo": "mSOUND",
    "shots": 1,
    "download": true,
-   "version": "1.3.1",
+   "version": "1.3.6",
    "tag": {
     "fr": "Convertit tes fichiers audio d’un clic droit dans le Finder, et les coupe et retouche dans un éditeur de forme d’onde.",
     "en": "Convert audio files with a right-click in the Finder, and cut and edit them in a waveform editor.",
@@ -1368,7 +1370,7 @@
    "demo": "mDOWN",
    "shots": 1,
    "download": true,
-   "version": "1.0.4",
+   "version": "1.1.5",
    "tag": {
     "fr": "Télécharge les vidéos et sons des pages web depuis la barre des menus, avec un moteur yt-dlp qui se met à jour tout seul.",
     "en": "Download videos and audio from web pages from the menu bar, with a yt-dlp engine that updates itself.",
@@ -1402,7 +1404,7 @@
    "demo": "mTORRENT",
    "shots": 0,
    "download": true,
-   "version": "1.0.0",
+   "version": "1.0.2",
    "tag": {
     "fr": "Cherche des torrents sur plusieurs sources, télécharge avec Transmission et convertit vidéos et livres.",
     "en": "Search several torrent sources, download with Transmission and convert videos and books.",
@@ -1436,7 +1438,7 @@
    "demo": "mTHEATER",
    "shots": 3,
    "download": true,
-   "version": "1.0.0",
+   "version": "1.0.1",
    "tag": {
     "fr": "Les sorties de films et de séries et leurs bandes-annonces, dans votre langue.",
     "en": "Movie and series releases and their trailers, in your language.",
@@ -1488,7 +1490,7 @@
    "demo": "mETAS",
    "shots": 3,
    "download": true,
-   "version": "1.0.0",
+   "version": "1.0.1",
    "tag": {
     "fr": "Modifiez les métadonnées de vos vidéos MP4 et M4V : affiche, distribution, chapitres et sous-titres.",
     "en": "Edit the metadata of your MP4 and M4V videos: cover, cast, chapters and subtitles.",
@@ -1531,6 +1533,58 @@
    }
   },
   {
+   "id": "mKVMP4",
+   "space": "util",
+   "repo": "mKVMP4",
+   "accent": "#0d9488",
+   "kind": "app",
+   "desk": false,
+   "demo": "mKVMP4",
+   "shots": 3,
+   "download": true,
+   "version": "1.0.1",
+   "tag": {
+    "fr": "Convertit vos fichiers MKV en MP4 sans réencoder la vidéo, avec une file d'attente qui accepte des dossiers entiers.",
+    "en": "Converts your MKV files to MP4 without re-encoding the video, with a queue that takes whole folders.",
+    "es": "Convierte tus archivos MKV a MP4 sin recodificar el vídeo, con una cola que acepta carpetas enteras.",
+    "it": "Converte i tuoi file MKV in MP4 senza ricodificare il video, con una coda che accetta cartelle intere."
+   },
+   "features": {
+    "fr": [
+     "La piste vidéo est copiée telle quelle dans le MP4. La qualité reste celle de la source et la conversion est rapide.",
+     "Une file d'attente pour des centaines de fichiers : déposez des fichiers ou des dossiers entiers, lancez jusqu'à huit conversions à la fois, mettez en pause, reprenez ou arrêtez.",
+     "Le mode Rapide copie les formats audio que les lecteurs MP4 gèrent bien et convertit les autres (DTS, TrueHD, PCM, FLAC, Vorbis, Opus) en AAC.",
+     "Le mode Compatibilité parfaite convertit tout l'audio en AAC, ajoute une piste stéréo aux pistes 5.1 et place l'index au début du fichier.",
+     "Les sous-titres texte vont dans le MP4 ou dans des fichiers .SRT. Chapitres, langues et dates des fichiers sont gardés.",
+     "Vos MKV ne sont jamais modifiés et un MP4 existant n'est jamais écrasé. Mac à puce Apple avec macOS 14 ou plus récent."
+    ],
+    "en": [
+     "The video track is copied into the MP4 as is, so quality is exactly that of the source and conversion is fast.",
+     "A queue for hundreds of files: drop files or whole folders, run up to eight conversions at once, pause, resume or stop.",
+     "Fast mode copies the audio formats MP4 players handle well and converts the others (DTS, TrueHD, PCM, FLAC, Vorbis, Opus) to AAC.",
+     "Maximum compatibility mode converts all audio to AAC, adds a stereo track to 5.1 tracks and puts the index at the start of the file.",
+     "Text subtitles go inside the MP4 or into .SRT files. Chapters, languages and file dates are kept.",
+     "Your MKV files are never modified and an existing MP4 is never overwritten. Apple Silicon Mac with macOS 14 or later."
+    ],
+    "es": [
+     "La pista de vídeo se copia tal cual en el MP4: la calidad es la del original y la conversión es rápida.",
+     "Una cola para cientos de archivos: suelta archivos o carpetas enteras, lanza hasta ocho conversiones a la vez, pausa, reanuda o detén.",
+     "El modo Rápido copia los formatos de audio que los reproductores MP4 leen bien y convierte los demás (DTS, TrueHD, PCM, FLAC, Vorbis, Opus) a AAC.",
+     "El modo Máxima compatibilidad convierte todo el audio a AAC, añade una pista estéreo a las pistas 5.1 y coloca el índice al principio del archivo.",
+     "Los subtítulos de texto van dentro del MP4 o en archivos .SRT. Se conservan capítulos, idiomas y fechas de los archivos.",
+     "Tus MKV nunca se modifican y un MP4 existente nunca se sobrescribe. Mac con chip de Apple y macOS 14 o posterior."
+    ],
+    "it": [
+     "La traccia video viene copiata così com'è nel MP4: la qualità resta quella della sorgente e la conversione è rapida.",
+     "Una coda per centinaia di file: trascina file o cartelle intere, avvia fino a otto conversioni insieme, metti in pausa, riprendi o ferma.",
+     "La modalità Veloce copia i formati audio che i lettori MP4 gestiscono bene e converte gli altri (DTS, TrueHD, PCM, FLAC, Vorbis, Opus) in AAC.",
+     "La modalità Massima compatibilità converte tutto l'audio in AAC, aggiunge una traccia stereo alle tracce 5.1 e mette l'indice all'inizio del file.",
+     "I sottotitoli di testo vanno nel MP4 o in file .SRT. Capitoli, lingue e date dei file vengono mantenuti.",
+     "I tuoi MKV non vengono mai modificati e un MP4 esistente non viene mai sovrascritto. Mac con chip Apple e macOS 14 o successivo."
+    ]
+   }
+  },
+  {
    "id": "mSCREENS",
    "space": "util",
    "repo": "mSCREENS",
@@ -1540,7 +1594,7 @@
    "demo": "mSCREENS",
    "shots": 3,
    "download": true,
-   "version": "1.4.2",
+   "version": "1.4.3",
    "tag": {
     "fr": "Plusieurs écrans sous contrôle : disposition, profils, image, son et menus.",
     "en": "Keep several screens in order: arrangement, profiles, picture, sound and menus.",
@@ -1696,7 +1750,7 @@
    "demo": "mRING",
    "shots": 2,
    "download": true,
-   "version": "1.0.0",
+   "version": "1.1.0",
    "tag": {
     "fr": "Convertisseur radial au clic droit dans le Finder : images, RAW vers DNG, vidéos et sons, 100 % local.",
     "en": "Radial file converter on Finder right-click: images, RAW to DNG, videos and audio, 100% local.",
@@ -1735,6 +1789,54 @@
      "Conversione locale: ImageIO, CoreImage, Vision OCR, RAW in DNG senza perdita, VideoToolbox H.264/HEVC/ProRes e audio.",
      "4 skin flat, 5 palette di colori, 2 disposizioni del testo (curvo o orizzontale) e 5 animazioni coreografate.",
      "6 pack di ricette, cartelle monitorate automatiche e 4 lingue (FR, EN, ES, IT). macOS 15+, Apple Silicon."
+    ]
+   }
+  },
+  {
+   "id": "mTALKIE",
+   "space": "util",
+   "repo": "mTALKIE",
+   "accent": "#22c55e",
+   "kind": "app",
+   "desk": false,
+   "demo": "mTALKIE",
+   "shots": 3,
+   "download": true,
+   "version": "2.2.2",
+   "tag": {
+    "fr": "Extrait, écoute et exporte les répliques vocales des jeux d’aventure classiques, avec leur texte, en WAV, AIFF ou FLAC.",
+    "en": "Extract, play and export the voice lines of classic adventure games, with their text, as WAV, AIFF or FLAC.",
+    "es": "Extrae, escucha y exporta las réplicas habladas de las aventuras gráficas clásicas, con su texto, en WAV, AIFF o FLAC.",
+    "it": "Estrae, ascolta ed esporta le battute parlate delle avventure grafiche classiche, con il loro testo, in WAV, AIFF o FLAC."
+   },
+   "features": {
+    "fr": [
+     "Déposez un fichier de voix, le jeu ou son dossier : LucasArts (SCUMM, iMUSE, GrimE), Sierra, Broken Sword, Thimbleweed Park, Doom, Duke Nukem 3D…",
+     "Une liste rapide de milliers de répliques : texte prononcé, forme d’onde, durée et décalage dans le fichier d’origine.",
+     "Filtre par mot, numéro, décalage ou durée (« > 3 »), écoute par double-clic ou Espace.",
+     "Export de tout ou de la sélection en WAV 8 bits identique à l’original, AIFF ou FLAC, avec modèle de nom de fichier.",
+     "Envoi à mCASTING d’une voix à cloner ou des répliques vers sa base. Les fichiers d’origine ne sont jamais modifiés."
+    ],
+    "en": [
+     "Drop a voice file, the game or its folder: LucasArts (SCUMM, iMUSE, GrimE), Sierra, Broken Sword, Thimbleweed Park, Doom, Duke Nukem 3D…",
+     "A fast list of thousands of lines: spoken text, waveform, length and offset in the original file.",
+     "Filter by word, number, offset or length (“> 3”), play with a double-click or Space.",
+     "Export everything or the selection as 8-bit WAV identical to the original, AIFF or FLAC, with a file name pattern.",
+     "Send a voice to clone, or lines for its database, to mCASTING. Original files are never modified."
+    ],
+    "es": [
+     "Suelte un archivo de voz, el juego o su carpeta: LucasArts (SCUMM, iMUSE, GrimE), Sierra, Broken Sword, Thimbleweed Park, Doom, Duke Nukem 3D…",
+     "Una lista rápida de miles de réplicas: texto hablado, forma de onda, duración y posición en el archivo original.",
+     "Filtro por palabra, número, posición o duración («> 3»), escucha con doble clic o Espacio.",
+     "Exporta todo o la selección en WAV de 8 bits idéntico al original, AIFF o FLAC, con patrón de nombre de archivo.",
+     "Envía a mCASTING una voz para clonar o réplicas para su base. Los archivos originales nunca se modifican."
+    ],
+    "it": [
+     "Trascina un file di voci, il gioco o la sua cartella: LucasArts (SCUMM, iMUSE, GrimE), Sierra, Broken Sword, Thimbleweed Park, Doom, Duke Nukem 3D…",
+     "Un elenco veloce di migliaia di battute: testo parlato, forma d’onda, durata e posizione nel file originale.",
+     "Filtro per parola, numero, posizione o durata («> 3»), ascolto con doppio clic o Spazio.",
+     "Esporta tutto o la selezione in WAV a 8 bit identico all’originale, AIFF o FLAC, con modello di nome file.",
+     "Invia a mCASTING una voce da clonare o battute per il suo archivio. I file originali non vengono mai modificati."
     ]
    }
   }
