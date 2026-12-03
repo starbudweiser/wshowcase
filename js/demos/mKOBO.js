@@ -1,4 +1,4 @@
-/* Réplique interactive de mKOBO : trouver des livres, BD et livres audio gratuits et légaux, les envoyer sur la liseuse Kobo ou dans Google Drive.
+/* Réplique interactive de mKOBO : trouver des livres, BD et livres audio gratuits et légaux, les envoyer sur la liseuse Kobo, la tablette Huion Note E ou dans Google Drive.
    Recherche, filtres (type, langue, sources), vignettes / liste, sélection, envois animés (téléchargement, KEPUB, copie), « Ma liseuse », fiche avec résumé traduit,
    boutique Kobo dans un tiroir (Trousseau, téléchargement) et réglages. Catalogue d'exemple : rien n'est téléchargé ni envoyé. */
 import { css, h, T, win, bar, sw, dialog, toast, icon, sfx, wait, reduced } from './tk.js';
@@ -40,7 +40,7 @@ export function open(app) {
   css(CSS);
   return win(app, 1120, 720, w => {
     const st = { nav: 'disc', q: '', kind: 'all', view: 'grid', langs: new Set(['fr', 'en']), srcs: new Set(Object.keys(SRC)), sel: new Set(), insp: null, kobo: true, jobs: [], dev: [{ title: 'Candide, ou l’optimisme', author: 'Voltaire', fmt: 'EPUB', size: '0,3 Mo' }, { title: 'Walden', author: 'Henry David Thoreau', fmt: 'EPUB', size: '0,5 Mo' }],
-      more: 0, store: false, orig: false, free: 28.8, run: false, kepub: true, byAuthor: true, eject: false, login: false, dl: null, sq: '' };
+      more: 0, store: false, orig: false, free: 28.8, run: false, kepub: true, byAuthor: true, eject: false, login: false, dl: null, sq: '', tab: false, tdev: [] };
     const root = h('div', { class: 'tk mk' }), side = h('aside', { class: 'tk-side mk-side' }), main = h('div', { class: 'tk-main mk-main' }), insp = h('aside', { class: 'mk-insp' });
     const all = () => [...BOOKS, ...MORE.slice(0, st.more).map((m, i) => B(100 + i, m.split('|')[0], m.split('|')[1], 'book', 'fr', 'gut', { pop: 2, fr: 'Classique du domaine public.', en: 'Public-domain classic.' }))];
     const byId = id => all().find(b => b.id === id);
@@ -58,7 +58,7 @@ export function open(app) {
     const drawSide = () => {
       side.innerHTML = '';
       const nav = (id, g, l, n) => h('button', { class: 'tk-nav' + (st.nav === id ? ' on' : ''), onclick: () => { st.nav = id; sfx.tick(); draw(); } }, h('span', { class: 'g' }, g), l, n ? h('em', {}, String(n)) : null);
-      side.append(nav('disc', '⌕', T('Découvrir', 'Discover')), nav('dev', '▥', T('Ma liseuse', 'My e-reader'), st.kobo ? st.dev.length : 0), nav('jobs', '↗', T('Envois', 'Sends'), st.jobs.length),
+      side.append(nav('disc', '⌕', T('Découvrir', 'Discover')), nav('dev', '▥', T('Mes appareils', 'My devices'), (st.kobo ? st.dev.length : 0) + (st.tab ? st.tdev.length : 0)), nav('jobs', '↗', T('Envois', 'Sends'), st.jobs.length),
         h('div', { class: 'tk-h' }, T('Bibliothèques gratuites', 'Free libraries')),
         h('div', { class: 'mk-srcs' }, ...Object.entries(SRC).map(([k, n]) => h('label', { class: 'mk-src' }, h('input', { type: 'checkbox', checked: st.srcs.has(k), onchange: e => { e.target.checked ? st.srcs.add(k) : st.srcs.delete(k); sfx.tick(); draw(); } }), h('span', {}, n), h('em', {}, String(all().filter(b => b.src === k && match(b) && (st.langs.size === 0 || st.langs.has(b.lang))).length))))),
         h('div', { class: 'tk-h' }, T('Boutique officielle', 'Official store')),
@@ -98,11 +98,12 @@ export function open(app) {
       const picked = [...st.sel].map(byId).filter(Boolean), au = picked.filter(b => b.kind === 'audio').length;
       const bar_ = h('div', { class: 'mk-send' + (picked.length ? ' on' : '') });
       if (!picked.length) return bar_;
-      const canKobo = st.kobo;
-      bar_.append(h('b', {}, T(`${picked.length} sélectionné${picked.length > 1 ? 's' : ''}`, `${picked.length} selected`)), h('span', { class: 'tk-dim' }, au ? T(`dont ${au} audio : lecteur simple de la Kobo`, `${au} audio: basic Kobo player`) : ''), h('span', { class: 'tk-sp' }),
+      bar_.append(...[h('b', {}, T(`${picked.length} sélectionné${picked.length > 1 ? 's' : ''}`, `${picked.length} selected`)), h('span', { class: 'tk-dim' }, au && (st.kobo || !st.tab) ? T(`dont ${au} audio : lecteur simple de la Kobo`, `${au} audio: basic Kobo player`) : ''), h('span', { class: 'tk-sp' }),
         h('button', { class: 'tk-btn', onclick: () => { st.sel.clear(); sfx.tick(); drawMain(); drawInsp(); } }, T('Vider', 'Clear')),
         h('button', { class: 'tk-btn', onclick: () => send('drive') }, T('Envoyer sur Drive', 'Send to Drive')),
-        h('button', { class: 'tk-btn pri', disabled: !canKobo, title: canKobo ? '' : T('Branche la liseuse Kobo en USB', 'Plug in the Kobo over USB'), onclick: () => send('kobo') }, T('Envoyer sur la Kobo', 'Send to the Kobo')));
+        st.kobo ? h('button', { class: 'tk-btn pri', onclick: () => send('kobo') }, T('Envoyer sur la Kobo', 'Send to the Kobo')) : null,
+        st.tab ? h('button', { class: 'tk-btn pri', onclick: () => send('tablet') }, T('Envoyer à la tablette', 'Send to the tablet')) : null,
+        !st.kobo && !st.tab ? h('button', { class: 'tk-btn pri', disabled: true }, T('Aucun appareil branché', 'No device connected')) : null].filter(Boolean));
       return bar_;
     };
 
@@ -124,6 +125,7 @@ export function open(app) {
         if (j.dest === 'kobo' && (j.b.kind === 'audio' || (j.b.fmt === 'EPUB' && st.kepub))) await step(3, 500);
         await step(4, 380); j.stage = 5; j.p = 1;
         if (j.dest === 'kobo') { st.dev.unshift({ title: j.b.title, author: j.b.author, fmt: j.b.kind === 'audio' ? 'MP3Z' : j.b.fmt === 'EPUB' && st.kepub ? 'KEPUB' : j.b.fmt, size: j.b.kind === 'audio' ? '38 Mo' : j.b.fmt === 'CBZ' ? '4,1 Mo' : '0,6 Mo' }); st.free = Math.max(0, st.free - .004); }
+        if (j.dest === 'tablet') st.tdev.unshift({ title: j.b.title, author: j.b.author, fmt: j.b.kind === 'audio' ? 'MP3' : j.b.fmt, size: j.b.kind === 'audio' ? '38 Mo' : j.b.fmt === 'CBZ' ? '4,1 Mo' : '0,6 Mo' });
         sfx.done(); draw();
       }
       st.run = false;
@@ -132,15 +134,21 @@ export function open(app) {
     const upd = j => { const e = main.querySelector(`[data-j="${st.jobs.indexOf(j)}"] i`); if (e) e.style.width = j.p * 100 + '%'; };
     const drawJobs = () => {
       main.append(h('div', { class: 'mk-tools' }, h('b', { class: 'mk-h' }, T('Envois', 'Sends')), h('span', { class: 'tk-sp' }), h('button', { class: 'tk-btn', onclick: () => { st.jobs = st.jobs.filter(j => j.stage < 5); draw(); } }, T('Effacer les terminés', 'Clear finished'))),
-        h('div', { class: 'tk-scroll mk-gal' }, st.jobs.length ? st.jobs.map((j, i) => h('div', { class: 'mk-job', 'data-j': i }, h('div', { class: 'mk-th', style: { background: tint(j.b) } }), h('div', { class: 'mk-rt' }, h('b', {}, j.b.title), h('span', {}, j.stage === 5 && j.dest === 'kobo' && j.b.kind === 'audio' ? T('Éjecte la liseuse pour qu’elle importe le livre audio.', 'Eject the e-reader so it imports the audiobook.') : (j.dest === 'kobo' ? 'Kobo' : 'Google Drive') + ' · ' + STG()[j.stage])),
+        h('div', { class: 'tk-scroll mk-gal' }, st.jobs.length ? st.jobs.map((j, i) => h('div', { class: 'mk-job', 'data-j': i }, h('div', { class: 'mk-th', style: { background: tint(j.b) } }), h('div', { class: 'mk-rt' }, h('b', {}, j.b.title), h('span', {}, j.stage === 5 && j.dest === 'kobo' && j.b.kind === 'audio' ? T('Éjecte la liseuse pour qu’elle importe le livre audio.', 'Eject the e-reader so it imports the audiobook.') : (j.dest === 'kobo' ? 'Kobo' : j.dest === 'tablet' ? T('Tablette', 'Tablet') : 'Google Drive') + ' · ' + STG()[j.stage])),
           h('div', { class: 'tk-bar2 mk-pb' }, h('i', { style: { width: j.p * 100 + '%' } })), h('span', { class: 'tk-chip ' + (j.stage === 5 ? 'ok' : 'ac') }, j.stage === 5 ? '✓' : STG()[j.stage]))) : h('p', { class: 'tk-dim mk-empty' }, T('Aucun envoi en cours. Sélectionne des titres dans Découvrir.', 'No sends yet. Select titles in Discover.'))));
     };
+    const books = (title, list) => [h('div', { class: 'tk-h' }, title), h('div', { class: 'mk-list' }, ...(list.length ? list.map(d => h('div', { class: 'mk-row' }, h('div', { class: 'mk-th', style: { background: tint({ title: d.title }) } }), h('div', { class: 'mk-rt' }, h('b', {}, d.title), h('span', {}, d.author)), h('span', { class: 'mk-rf' }, d.fmt), h('span', { class: 'tk-dim' }, d.size))) : [h('p', { class: 'tk-dim' }, T('Rien pour le moment.', 'Nothing yet.'))]))];
     const drawDevice = () => {
-      main.append(h('div', { class: 'mk-tools' }, h('b', { class: 'mk-h' }, T('Ma liseuse', 'My e-reader'))), h('div', { class: 'tk-scroll mk-gal' },
-        st.kobo ? [h('div', { class: 'tk-card mk-dev' }, h('div', {}, h('b', {}, 'Kobo Libra Colour'), h('div', { class: 'tk-dim' }, `USB · N428 · ${T('micrologiciel', 'firmware')} 4.45`)), h('div', { class: 'mk-sp' }, h('div', { class: 'tk-bar2' }, h('i', { style: { width: (100 - st.free / 29 * 100) + '%' } })), h('span', { class: 'tk-dim' }, T(`${st.free.toFixed(1).replace('.', ',')} Go libres sur 29 Go`, `${st.free.toFixed(1)} GB free of 29 GB`))),
-          h('button', { class: 'tk-btn', onclick: () => { st.kobo = false; sfx.click(); toast({ icon: icon('mKOBO'), title: 'mKOBO', body: T('Kobo éjectée en toute sécurité.', 'Kobo ejected safely.') }); draw(); } }, T('Éjecter', 'Eject'))),
-          h('div', { class: 'tk-h' }, T('Livres sur la liseuse', 'Books on the e-reader')), h('div', { class: 'mk-list' }, ...st.dev.map(d => h('div', { class: 'mk-row' }, h('div', { class: 'mk-th', style: { background: tint({ title: d.title }) } }), h('div', { class: 'mk-rt' }, h('b', {}, d.title), h('span', {}, d.author)), h('span', { class: 'mk-rf' }, d.fmt), h('span', { class: 'tk-dim' }, d.size))))]
-          : h('div', { class: 'mk-empty' }, h('p', { class: 'tk-dim' }, T('Kobo débranchée. Branche la liseuse en USB pour voir ses livres.', 'Kobo not connected. Plug the e-reader in over USB to see its books.')), h('button', { class: 'tk-btn pri', onclick: () => { st.kobo = true; sfx.done(); draw(); } }, T('Brancher la Kobo (démo)', 'Connect the Kobo (demo)')))));
+      const plug = (label, on) => h('button', { class: 'tk-btn pri', onclick: () => { on(); sfx.done(); draw(); } }, label);
+      const kobo = st.kobo ? [h('div', { class: 'tk-card mk-dev' }, h('div', {}, h('b', {}, 'Kobo Libra Colour'), h('div', { class: 'tk-dim' }, `USB · N428 · ${T('micrologiciel', 'firmware')} 4.45`)), h('div', { class: 'mk-sp' }, h('div', { class: 'tk-bar2' }, h('i', { style: { width: (100 - st.free / 29 * 100) + '%' } })), h('span', { class: 'tk-dim' }, T(`${st.free.toFixed(1).replace('.', ',')} Go libres sur 29 Go`, `${st.free.toFixed(1)} GB free of 29 GB`))),
+        h('button', { class: 'tk-btn', onclick: () => { st.kobo = false; sfx.click(); toast({ icon: icon('mKOBO'), title: 'mKOBO', body: T('Kobo éjectée en toute sécurité.', 'Kobo ejected safely.') }); draw(); } }, T('Éjecter', 'Eject'))),
+        ...books(T('Livres sur la liseuse', 'Books on the e-reader'), st.dev)]
+        : [h('div', { class: 'mk-empty' }, h('p', { class: 'tk-dim' }, T('Kobo débranchée. Branche la liseuse en USB pour voir ses livres.', 'Kobo not connected. Plug the e-reader in over USB to see its books.')), plug(T('Brancher la Kobo (démo)', 'Connect the Kobo (demo)'), () => { st.kobo = true; }))];
+      const tablet = st.tab ? [h('div', { class: 'tk-card mk-dev' }, h('div', {}, h('b', {}, 'Huion Note E'), h('div', { class: 'tk-dim' }, T('Branchée en USB', 'Connected over USB'))), h('div', { class: 'mk-sp' }, h('div', { class: 'tk-bar2' }, h('i', { style: { width: '25%' } })), h('span', { class: 'tk-dim' }, T('96 Go libres sur 128 Go', '96 GB free of 128 GB'))),
+        h('button', { class: 'tk-btn', onclick: () => { st.tab = false; sfx.click(); draw(); } }, T('Débrancher', 'Unplug'))),
+        ...books(T('Sur la tablette', 'On the tablet'), st.tdev)]
+        : [h('div', { class: 'mk-empty' }, h('p', { class: 'tk-dim' }, T('Huion Note E : branche-la en USB et choisis « Transfert de fichiers ».', 'Huion Note E: plug it in over USB and choose “File transfer”.')), plug(T('Brancher la Note E (démo)', 'Connect the Note E (demo)'), () => { st.tab = true; }))];
+      main.append(h('div', { class: 'mk-tools' }, h('b', { class: 'mk-h' }, T('Mes appareils', 'My devices'))), h('div', { class: 'tk-scroll mk-gal' }, ...kobo, ...tablet));
     };
 
     /* ——— fiche ——— */
@@ -172,10 +180,11 @@ export function open(app) {
     /* ——— barre du haut et réglages ——— */
     const q = h('input', { class: 'tk-in mk-q', type: 'search', placeholder: T('Titre, auteur, série…', 'Title, author, series…'), 'aria-label': 'search', oninput: e => { st.q = e.target.value; if (st.nav !== 'disc') st.nav = 'disc'; draw(); } });
     const pills = h('span', { class: 'mk-pills' });
-    const drawPills = () => { pills.innerHTML = ''; pills.append(h('button', { class: 'mk-pill', onclick: () => { st.kobo = !st.kobo; sfx.click(); draw(); } }, h('i', { class: st.kobo ? 'ok' : '' }), st.kobo ? 'Kobo Libra Colour' : T('Kobo débranchée', 'Kobo not connected'), st.kobo ? h('small', {}, `USB · ${st.free.toFixed(1).replace('.', ',')} ${T('Go libres', 'GB free')}`) : null),
-      h('button', { class: 'mk-pill', onclick: () => toast({ icon: icon('mKOBO'), title: 'mKOBO', body: T('Dossier Google Drive : Mon Drive › Livres', 'Google Drive folder: My Drive › Books') }) }, '☁ ' + T('Dossier Drive', 'Drive folder')),
+    const drawPills = () => { pills.innerHTML = ''; if (st.kobo || !st.tab) pills.append(h('button', { class: 'mk-pill', onclick: () => { st.kobo = !st.kobo; sfx.click(); draw(); } }, h('i', { class: st.kobo ? 'ok' : '' }), st.kobo ? 'Kobo Libra Colour' : T('Kobo débranchée', 'Kobo not connected'), st.kobo ? h('small', {}, `USB · ${st.free.toFixed(1).replace('.', ',')} ${T('Go libres', 'GB free')}`) : null));
+      if (st.tab) pills.append(h('button', { class: 'mk-pill', onclick: () => { st.nav = 'dev'; sfx.tick(); draw(); } }, h('i', { class: 'ok' }), 'Huion Note E'));
+      pills.append(h('button', { class: 'mk-pill', onclick: () => toast({ icon: icon('mKOBO'), title: 'mKOBO', body: T('Dossier Google Drive : Mon Drive › Livres', 'Google Drive folder: My Drive › Books') }) }, '☁ ' + T('Dossier Drive', 'Drive folder')),
       h('button', { class: 'tk-ico', title: T('Réglages', 'Settings'), onclick: settings }, '⚙')); };
-    const settings = () => { const r = (l, on, k) => h('div', { class: 'mk-set' }, h('span', {}, l), sw(on, v => { st[k] = v; })); dialog(root, T('Réglages', 'Settings'), h('div', { class: 'mk-sets' }, r(T('Classer par auteur', 'Sort by author'), st.byAuthor, 'byAuthor'), r(T('Convertir en KEPUB (affichage plus fluide)', 'Convert to KEPUB (smoother display)'), st.kepub, 'kepub'), r(T('Éjecter la liseuse après l’envoi', 'Eject the e-reader after sending'), st.eject, 'eject'), h('p', { class: 'tk-dim' }, T('Dossier sur la liseuse : mKOBO · Mise à jour automatique : activée', 'Folder on the e-reader: mKOBO · Automatic updates: on'))), [T('Fermer', 'Close'), 'pri']); };
+    const settings = () => { const r = (l, on, k) => h('div', { class: 'mk-set' }, h('span', {}, l), sw(on, v => { st[k] = v; })); dialog(root, T('Réglages', 'Settings'), h('div', { class: 'mk-sets' }, r(T('Classer par auteur', 'Sort by author'), st.byAuthor, 'byAuthor'), r(T('Convertir en KEPUB (affichage plus fluide)', 'Convert to KEPUB (smoother display)'), st.kepub, 'kepub'), r(T('Éjecter la liseuse après l’envoi', 'Eject the e-reader after sending'), st.eject, 'eject'), h('p', { class: 'tk-dim' }, T('Dossier sur la liseuse et la tablette : mKOBO · Mise à jour automatique : activée', 'Folder on the e-reader and the tablet: mKOBO · Automatic updates: on'))), [T('Fermer', 'Close'), 'pri']); };
     const draw = () => { drawPills(); drawSide(); drawMain(); drawInsp(); };
     main.append(); root.append(bar(app, w, q, h('span', { class: 'tk-sp' }), pills), h('div', { class: 'tk-body' }, side, main, insp), dr, tab);
     draw(); drawStore(); return root;
