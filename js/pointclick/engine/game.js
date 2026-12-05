@@ -20,6 +20,7 @@ import { playIntro, preloadIntro } from './intro.js';
 import { TitleArt, buildMenu } from './title.js';
 import { rubLamp } from './genie.js';
 import { lofi } from './lofi.js';
+import { NarrFace } from './narrface.js';   /* visage du narrateur, en haut à gauche quand il parle */
 import { updateFx2, drawFx2, drawFxBack, twinkle, shout } from './fx2.js';
 import { drawLightFx } from './lightfx.js';   /* lumière tramée (rendus 90 et 2000), réglages : data/lightfx.js */
 import * as SH from '../data/sheets.js';
@@ -181,7 +182,7 @@ export class Game {
     const r = this.root; r.innerHTML = ''; r.classList.add('pc');
     this.stage = el('div', 'pc-stage'); this.view = this.stage;
     this.cv = el('canvas'); this.cv.width = W; this.cv.height = H; this.ctx = this.cv.getContext('2d'); this.ctx.imageSmoothingEnabled = false; this.k = 1;
-    this.ov = el('div', 'pc-ov'); this.askEl = el('div', 'pc-ask');
+    this.ov = el('div', 'pc-ov'); this.askEl = el('div', 'pc-ask'); this.nface = new NarrFace(this); this.nface.preload();
     this.out = el('canvas', 'pc-out'); this.scaler = Scaler.create(this.cv, this.out); this.filter = store.get('pc.filter', 'sharp'); if (this.scaler) { this.scaler.mode = this.filter; this.cv.classList.add('pc-src'); }
     this.ambient = el('canvas', 'pc-ambient'); this.ambient.width = 48; this.ambient.height = 27; this.actx = this.ambient.getContext('2d'); this.ambT = 0;
     /* canvas d'interface à la résolution du jeu (pièce des verbes, anneau de l'appui long), au-dessus du tiroir */
@@ -242,7 +243,7 @@ export class Game {
     }
   }
   toggleInv(open = !this.invOpen) {
-    if (open === this.invOpen) return; this.invOpen = open; snd.click();
+    if (open === this.invOpen) return; this.invOpen = open; this.root.classList.toggle('pc-inv-open', open); snd.click();
     this.drawer.classList.toggle('open', open); this.bagBtn.classList.toggle('on', open); if (!open) this.hoverItem = null; this.renderLine();
   }
   /* objet tenu : le curseur devient l'objet ; null = le reposer dans la besace */
@@ -337,8 +338,8 @@ export class Game {
     if (!this.started || this.titleEl || this.locked || this.coinOpen() || this.bubbles.length || this.barks.length || this.hiBusy() || this.lowBusy()) return;
     if (!this.nq.length && this.now - this.lastAct > 45 && this.scene && !this.cineEnd) {   /* jamais de remarque d'attente entre deux cinématiques (elle serait coupée aussitôt) */ this.lastAct = this.now; const k = (this.scene && this.scene.idleKey && this.scene.idleKey(this)) || 'nar.' + this.st.scene + '.idle'; this.narrate(this.idleN++ % 3 === 2 || !this.T.has(k) ? 'nar.idle' : k); }
     const q = this.nq[0]; if (!q || this.now < q.t || (!q.force && this.now - this.lastNarr < 8)) return; this.nq.shift();
-    const text = this.T(q.key), idx = this.T.idx, b = el('div', 'pc-b pc-narr', text); b.style.color = COLORS.narr; this.ov.append(b); this.placeBubble(b, W / 2, 46);
-    this.narr = { b, au: this.voicePlay(q.key, idx), end: this.now + Math.max(3, text.length * 0.065) };
+    const text = this.T(q.key), idx = this.T.idx, b = el('div', 'pc-b pc-narr', text); b.style.color = COLORS.narr; this.ov.append(b);
+    this.narr = { b, au: this.voicePlay(q.key, idx), end: this.now + Math.max(3, text.length * 0.065) }; this.nface.show(b, this.narr.au, q.key, text);
     if (this.narr.au) this.narr.au.addEventListener('loadedmetadata', () => { if (this.narr) this.narr.end = Math.max(this.narr.end, this.now + this.narr.au.duration + 0.3); });
   }
   hideTitle() { if (this.titleEl) { this.titleEl.remove(); this.titleEl = null; } if (this.titleOn) { this.titleOn = false; if (this.titleIn && this.started && this.scene) snd.music(snd.musicOn !== false, this.scene.music || this.scene.id); } }
@@ -478,13 +479,13 @@ export class Game {
     const text = key.startsWith('=') ? key.slice(1) : this.T(key, vars), e = who === 'narr' ? null : this.ent(who);
     const b = el('div', 'pc-b', text); b.style.color = COLORS[who] || '#fff'; this.ov.append(b); this.bubbles.push(b);
     const env = ENV.has(key);   /* dite à l'envers : sous-titre façon télévision en bas de l'écran, toujours affiché, et le personnage s'anime à l'envers */
-    if (env) { b.classList.add('pc-sub'); this.placeBubble(b, W / 2, H - 8); } else { const [ax, ay] = (this.cinePos && this.cinePos[who]) || (e ? this.headPos(e) : [W / 2, 40]); this.placeBubble(b, ax, ay); }
+    if (env) { b.classList.add('pc-sub'); this.placeBubble(b, W / 2, H - 8); } else if (who === 'narr' && !this.cinePos?.narr) b.classList.add('pc-narr'); else { const [ax, ay] = (this.cinePos && this.cinePos[who]) || (e ? this.headPos(e) : [W / 2, 40]); this.placeBubble(b, ax, ay); }
     if (e) { this.faceOff(e); e.talk = who; e.revLine = env && !e.isHero; }   /* le héros dit sa réplique à l'envers (voix retournée) mais s'anime à l'endroit */
-    const au = this.voicePlay(key, key[0] === '=' ? -1 : this.T.idx, who); this.sayAu = au;
+    const au = this.voicePlay(key, key[0] === '=' ? -1 : this.T.idx, who); this.sayAu = au; if (who === 'narr' && !env && !this.cinePos?.narr) { const L = this.now - (this.lastSay?.t ?? -99) < 4 && this.lastSay.who !== 'narr' && this.ent(this.lastSay.who); this.nface.show(b, au, key, text, L ? (L.x < 40 ? 'l' : 'r') : null); }   /* il répond à un personnage : tête tournée vers lui */
     this.skip = false; const t0 = this.now, end = t0 + Math.max(1.7, text.length * 0.06); this.sayT0 = t0;
     const talking = () => au && !au.ended && !au.error && !au.paused && this.voiceOn;
     await this.until(() => (this.now >= end && !talking()) || (this.skip && this.now - t0 > 0.6)); this.skip = false; if (au) au.pause(); this.sayAu = null;
-    b.remove(); this.bubbles = this.bubbles.filter(x => x !== b); if (e) { e.talk = false; e.revLine = false; } this.chk();
+    b.remove(); this.bubbles = this.bubbles.filter(x => x !== b); if (e) { e.talk = false; e.revLine = false; } this.lastSay = { who, t: this.now }; this.chk();
   }
   headPos(e) { const im = this.spr(e.spr), s = this.sc(e); return [e.x, e.y - (e.float || 0) - (im ? ih(im) * s : 40) - 3]; }
   placeBubble(b, x, y) {
@@ -845,7 +846,7 @@ export class Game {
     const s1 = !(this.scene && this.scene.hd);   /* clins d'œil, vitrail et nuit : faits pour la saison 1 */
     if (!this.cine && s1) { updateWinks(this, dt); updateGlass(this, dt); } this.updateAmbience();
     if (this.night) updateNight(this, dt); else if (s1 && this.started && !this.titleEl && this.alive && !this.cine && !this.cineEnd) { if (this.locked || this.bubbles.length || this.barks.length || this.narr) this.lastMove = Math.max(this.lastMove, this.now - IDLE_NIGHT + 25); else if (this.now - this.lastMove > IDLE_NIGHT && !(this.gl && this.gl.run) && document.visibilityState === 'visible' && this.hero) startNight(this); }
-    this.pumpNarr(); this.updateUi();
+    this.pumpNarr(); this.nface.update(); this.updateUi();
     for (let i = this.waiters.length - 1; i >= 0; i--) { const w = this.waiters[i]; if (w.cond()) { this.waiters.splice(i, 1); w.res(); } }
     const f = this.fx.fade; if (f) { const t = clamp((this.now - f.t0) / f.ms, 0, 1); f.a = f.from + (f.to - f.from) * t; if (t >= 1) { f.a = f.to; if (f.to === 0) delete this.fx.fade; } }
   }

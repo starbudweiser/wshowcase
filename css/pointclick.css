@@ -127,3 +127,11 @@
 .pc-cd.suck .pc-cdwin{transform:scale(.02) rotate(540deg);opacity:0;transition:transform .6s cubic-bezier(.6,0,.9,.4),opacity .6s ease-in}
 .pc-cdflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 .pc-cd.flash .pc-cdflash{opacity:1;transition:opacity .15s}
+/* visage du narrateur (narrface.js) : médaillon en haut à gauche (souvent du ciel : il ne cache personne) ; son texte à droite, aligné en haut */
+.pc-nface{position:absolute;left:calc(var(--u)*5px);top:calc(var(--u)*5px);width:calc(var(--u)*56px);height:calc(var(--u)*56px);border-radius:50%;overflow:hidden;opacity:0;transform:translateY(calc(var(--u)*-4px)) scale(.92);transition:opacity .16s,transform .16s;z-index:2;background:#1b1520;box-shadow:0 0 0 calc(var(--u)*1px) #0a080e,0 0 0 calc(var(--u)*2px) #cfe0ff66}
+.pc-nface.show{opacity:1;transform:none}
+.pc-nface canvas{width:100%;height:100%;display:block}
+.pc-nface.s1 canvas{image-rendering:pixelated}
+.pc-nface.s2 canvas{image-rendering:auto}
+.pc-nface.s1{border-radius:0;box-shadow:0 0 0 calc(var(--u)*1px) #0a080e,0 0 0 calc(var(--u)*2px) #8a93b8,0 0 0 calc(var(--u)*3px) #0a080e}
+.pc-b.pc-nb{left:calc(var(--u)*67px) !important;top:calc(var(--u)*7px) !important;bottom:auto;transform:none;text-align:left;max-width:calc(100% - var(--u)*96px)}
