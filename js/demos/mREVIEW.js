@@ -1,7 +1,7 @@
-/* Réplique interactive de mFRAMES : relecture de créations par clients et équipes. Projets par client, versions, repères (pin) et zones sur l'image, lecteur vidéo avec repères horodatés,
+/* Réplique interactive de mREVIEW : relecture de créations par clients et équipes. Projets par client, versions, repères (pin) et zones sur l'image, lecteur vidéo avec repères horodatés,
    fil de commentaires (ouvert / résolu, suppression, réponse), invitation. Tout est en mémoire : rien n'est envoyé. */
 import { css, h, T, win, bar, dialog, toast, icon, sfx, wait, reduced, clamp } from './tk.js';
-const CSS = 'css/demos/mFRAMES.css';
+const CSS = 'css/demos/mREVIEW.css';
 export function open(app) {
   css(CSS);
   return win(app, 1180, 640, w => {
@@ -67,8 +67,8 @@ export function open(app) {
       const mine = L[L.length - 1]; if (p) { mine.k = p.k; } st.pend = null; sfx.tick(); draw();
       wait(reduced() ? 0 : 1600).then(() => { if (!root.isConnected) return; cms().push({ n: nextN(), k: 'msg', t: T('Parfait, merci !', 'Perfect, thanks!'), who: 'Marie', st: 'her' }); sfx.tick(); drawFb(); });
     };
-    const send = () => { sfx.done(); toast({ icon: icon('mFRAMES'), title: 'mFRAMES', body: T(`Feedback envoyé à Marie · ${cur().name} V${cur().cur + 1}.`, `Feedback sent to Marie · ${cur().name} V${cur().cur + 1}.`) }); };
-    const invite = () => dialog(root, T('Inviter', 'Invite'), h('div', {}, h('p', {}, T('Partagez ce lien : votre client commente sans compte.', 'Share this link: your client comments without an account.')), h('input', { class: 'tk-in', style: { width: '100%', marginTop: '10px' }, readonly: true, value: 'https://frames.example/r/aurore-a2-v2' })), [T('Fermer', 'Close')], [T('Copier le lien', 'Copy link'), 'pri', () => toast({ icon: icon('mFRAMES'), title: 'mFRAMES', body: T('Lien copié.', 'Link copied.') })]);
+    const send = () => { sfx.done(); toast({ icon: icon('mREVIEW'), title: 'mREVIEW', body: T(`Feedback envoyé à Marie · ${cur().name} V${cur().cur + 1}.`, `Feedback sent to Marie · ${cur().name} V${cur().cur + 1}.`) }); };
+    const invite = () => dialog(root, T('Inviter', 'Invite'), h('div', {}, h('p', {}, T('Partagez ce lien : votre client commente sans compte.', 'Share this link: your client comments without an account.')), h('input', { class: 'tk-in', style: { width: '100%', marginTop: '10px' }, readonly: true, value: 'https://frames.example/r/aurore-a2-v2' })), [T('Fermer', 'Close')], [T('Copier le lien', 'Copy link'), 'pri', () => toast({ icon: icon('mREVIEW'), title: 'mREVIEW', body: T('Lien copié.', 'Link copied.') })]);
     const newProject = () => { let nm = '', kd = 'img'; const f = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } }, h('input', { class: 'tk-in', placeholder: T('Nom du projet', 'Project name'), oninput: e => nm = e.target.value, 'aria-label': 'name' }), h('select', { class: 'tk-sel', onchange: e => kd = e.target.value, 'aria-label': 'kind' }, h('option', { value: 'img' }, T('Image', 'Image')), h('option', { value: 'vid' }, T('Vidéo', 'Video')), h('option', { value: 'cat' }, 'PDF')));
       dialog(root, T('Nouveau projet', 'New project'), f, [T('Annuler', 'Cancel')], [T('Créer', 'Create'), 'pri', () => { const id = 'n' + Date.now(); P.push({ id, cl: 'Boutique Aurore', name: nm || T('Sans titre', 'Untitled'), kind: kd, c: '#30d158', g: kd === 'vid' ? '▶' : '▣', cur: 0, vs: [''], cm: [[]] }); stop(); st.id = id; st.pend = null; draw(); }]); };
     const draw = () => { drawPj(); drawCv(); drawFb(); };
