@@ -133,7 +133,8 @@
       "qLOOKS",
       "mPDF",
       "mDOWN",
-      "mTORRENT"
+      "mTORRENT",
+      "mINFO"
      ],
      "color": "#c96f00",
      "short": {
@@ -1837,6 +1838,92 @@
      "Filtro per parola, numero, posizione o durata («> 3»), ascolto con doppio clic o Spazio.",
      "Esporta tutto o la selezione in WAV a 8 bit identico all’originale, AIFF o FLAC, con modello di nome file.",
      "Invia a mCASTING una voce da clonare o battute per il suo archivio. I file originali non vengono mai modificati."
+    ]
+   }
+  },
+  {
+   "id": "mTRIM",
+   "space": "util",
+   "repo": "mTRIM",
+   "accent": "#f6b08c",
+   "kind": "app",
+   "desk": false,
+   "demo": "mTRIM",
+   "shots": 0,
+   "download": true,
+   "version": "1.2.0",
+   "tag": {
+    "fr": "Retire les silences, les tics de langage et les prises ratées, puis exporte une timeline prête à monter.",
+    "en": "Removes silences, filler words and bad takes, then exports a timeline ready to edit.",
+    "es": "Quita silencios, muletillas y tomas fallidas, y exporta una línea de tiempo lista para montar.",
+    "it": "Toglie silenzi, intercalari e riprese sbagliate, poi esporta una timeline pronta da montare."
+   },
+   "features": {
+    "fr": [
+     "Silences repérés d'après le bruit de fond, avec des curseurs au résultat immédiat.",
+     "Tics de langage et phrases recommencées détectés par une transcription faite sur le Mac.",
+     "Synchronisation de plusieurs caméras et d'un micro par le son.",
+     "Export pour Final Cut Pro, DaVinci Resolve ou Premiere Pro, ou en vidéo assemblée.",
+     "Les fichiers d'origine ne sont jamais modifiés."
+    ],
+    "en": [
+     "Silences found from the noise floor, with sliders that update instantly.",
+     "Filler words and restarted sentences detected by a transcription done on your Mac.",
+     "Syncs several cameras and a microphone by their sound.",
+     "Exports to Final Cut Pro, DaVinci Resolve or Premiere Pro, or as an assembled video.",
+     "Original files are never modified."
+    ]
+   }
+  },
+  {
+   "id": "mINFO",
+   "space": "util",
+   "repo": "mINFO",
+   "accent": "#0f748c",
+   "kind": "app",
+   "desk": false,
+   "demo": "mINFO",
+   "shots": 0,
+   "download": true,
+   "version": "1.1.0",
+   "tag": {
+    "fr": "Affiche les caractéristiques techniques d'une vidéo, d'un son ou d'une image : codecs, définition, cadence, pistes.",
+    "en": "Shows the technical details of a video, audio or image file: codecs, resolution, frame rate, tracks.",
+    "es": "Muestra los datos técnicos de un vídeo, un audio o una imagen: códecs, resolución, fotogramas por segundo y pistas.",
+    "it": "Mostra i dati tecnici di un video, un audio o un'immagine: codec, risoluzione, frequenza dei fotogrammi, tracce."
+   },
+   "features": {
+    "fr": [
+     "Trois vues : Essentiel avec une carte par piste, Complet avec les propriétés étendues, Brut avec la sortie texte de MediaInfo.",
+     "Les cadences variables (VFR) et les profils HDR (HDR10, HLG, Dolby Vision) sont signalés dès l'ouverture.",
+     "Comparaison de deux fichiers côte à côte, avec les différences mises en évidence et l'écart de taille.",
+     "Export en résumé court, TXT, JSON ou Markdown, et commande « Inspecter avec mINFO » au clic droit dans le Finder.",
+     "Police très lisible, taille du texte et taille de l'interface réglables. Français, anglais, espagnol et italien.",
+     "Vos fichiers sont seulement lus."
+    ],
+    "en": [
+     "Three views: Essential with one card per track, Complete with the extended properties, Raw with MediaInfo's text output.",
+     "Variable frame rates (VFR) and HDR profiles (HDR10, HLG, Dolby Vision) are flagged as soon as the file opens.",
+     "Compare two files side by side, with the differences highlighted and the size gap.",
+     "Export a short summary, TXT, JSON or Markdown, and right-click a file in Finder to inspect it with mINFO.",
+     "Highly legible font, adjustable text size and interface size. French, English, Spanish and Italian.",
+     "Your files are only read."
+    ],
+    "es": [
+     "Tres vistas: Esencial con una tarjeta por pista, Completa con las propiedades ampliadas y En bruto con la salida de texto de MediaInfo.",
+     "Las cadencias variables (VFR) y los perfiles HDR (HDR10, HLG, Dolby Vision) se señalan al abrir el archivo.",
+     "Compara dos archivos lado a lado, con las diferencias resaltadas y la diferencia de tamaño.",
+     "Exporta un resumen corto, TXT, JSON o Markdown, e inspecciona un archivo con mINFO desde el clic derecho en el Finder.",
+     "Fuente muy legible, tamaño del texto y de la interfaz ajustables. Francés, inglés, español e italiano.",
+     "Tus archivos solo se leen."
+    ],
+    "it": [
+     "Tre viste: Essenziale con una scheda per traccia, Completa con le proprietà estese e Grezza con l'output testuale di MediaInfo.",
+     "Le frequenze variabili (VFR) e i profili HDR (HDR10, HLG, Dolby Vision) vengono segnalati all'apertura.",
+     "Confronto di due file affiancati, con le differenze evidenziate e lo scarto di dimensione.",
+     "Esporta un riepilogo breve, TXT, JSON o Markdown, e ispeziona un file con mINFO dal clic destro nel Finder.",
+     "Carattere ad alta leggibilità, dimensione del testo e dell'interfaccia regolabili. Francese, inglese, spagnolo e italiano.",
+     "I tuoi file vengono solo letti."
     ]
    }
   }
