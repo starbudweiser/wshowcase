@@ -53,3 +53,4 @@
 :root[data-theme="light"] .mfr-m .meta .st.res{background:#d9e6c9}
 :root[data-theme="light"] .mfr-rep{background:#e1d6bd}
 :root[data-theme="light"] .mfr-hint{color:#7a2fa8}
+.mfr-art .wave{position:absolute;inset:0;background:#131316;display:flex;align-items:center;gap:2px;padding:0 4px;pointer-events:none}.mfr-art .wave s{flex:1;border-radius:2px;background:#55555c;text-decoration:none}.mfr-art .wave s.on{background:#b57aa8}

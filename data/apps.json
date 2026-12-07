@@ -1018,20 +1018,20 @@
    "demo": "mREVIEW",
    "shots": 2,
    "download": true,
-   "version": "1.5.2",
+   "version": "1.7.0",
    "tag": {
-    "fr": "Review et annotation en direct avec un client : vidéo, images, PDF, chiffré de bout en bout.",
-    "en": "Live review and annotation with a client: video, images, PDF, end-to-end encrypted.",
-    "es": "Revisión y anotación en directo con un cliente: vídeo, imágenes, PDF, cifrado de extremo a extremo.",
-    "it": "Revisione e annotazione in diretta con un cliente: video, immagini, PDF, cifratura end-to-end."
+    "fr": "Review et annotation en direct avec un client : vidéo, audio, images, PDF, chiffré de bout en bout.",
+    "en": "Live review and annotation with a client: video, audio, images, PDF, end-to-end encrypted.",
+    "es": "Revisión y anotación en directo con un cliente: vídeo, audio, imágenes, PDF, cifrado de extremo a extremo.",
+    "it": "Revisione e annotazione in diretta con un cliente: video, audio, immagini, PDF, cifratura end-to-end."
    },
    "featured": true,
    "features": {
     "fr": [
      "Review en direct : le prestataire invite son client par code, QR code ou lien ; annotations, réponses et « Suivez-moi » circulent en pair-à-pair, chiffrés de bout en bout.",
      "Client sans installation : un simple lien ouvre la review dans n’importe quel navigateur ; le secret ne quitte jamais le lien.",
-     "Vidéo, images, PDF, PSD et AI : proxys légers, originaux jamais envoyés, reprise des transferts et vérification d’empreinte.",
-     "Épingles et zones sur l’image, sur une image de la vidéo ou une page de PDF ; réponses en bulles, statut ouvert / résolu.",
+     "Vidéo, audio, images, PDF, PSD et AI : proxys légers, originaux jamais envoyés, reprise des transferts et vérification d’empreinte.",
+     "Épingles et zones sur l’image, sur une image de la vidéo ou une page de PDF, y compris dans le navigateur ; sur un son, un clic marque un instant et un glissé un passage ; réponses en bulles, statut ouvert / résolu.",
      "Copie locale du client : il continue hors ligne, tout se resynchronise au retour, sans perte ni doublon.",
      "Réseau à votre main : local, adresse directe (UPnP, STUN), relais auto-hébergé, proxy HTTP / SOCKS5.",
      "DaVinci Resolve, After Effects, Premiere Pro : les retours deviennent des marqueurs ; exports EDL, FCPXML, CSV."
@@ -1039,8 +1039,8 @@
     "en": [
      "Live review: the provider invites the client by code, QR code or link; annotations, replies and “Follow me” travel peer to peer, end-to-end encrypted.",
      "No install for the client: a plain link opens the review in any browser; the secret never leaves the link.",
-     "Video, images, PDF, PSD and AI: light proxies, originals never sent, resumable transfers with hash checks.",
-     "Pins and zones on the image, on a video frame or a PDF page; threaded replies, open / resolved status.",
+     "Video, audio, images, PDF, PSD and AI: light proxies, originals never sent, resumable transfers with hash checks.",
+     "Pins and zones on the image, on a video frame or a PDF page, in the browser too; on audio, a click marks a moment and a drag marks a passage; threaded replies, open / resolved status.",
      "Client-side local copy: keep reviewing offline, everything resyncs on return with no loss or duplicates.",
      "Your network, your rules: local, direct address (UPnP, STUN), self-hosted relay, HTTP / SOCKS5 proxy.",
      "DaVinci Resolve, After Effects, Premiere Pro: feedback becomes markers; EDL, FCPXML, CSV exports."
