@@ -54,3 +54,21 @@
 :root[data-theme="light"] .mfr-rep{background:#e1d6bd}
 :root[data-theme="light"] .mfr-hint{color:#7a2fa8}
 .mfr-art .wave{position:absolute;inset:0;background:#131316;display:flex;align-items:center;gap:2px;padding:0 4px;pointer-events:none}.mfr-art .wave s{flex:1;border-radius:2px;background:#55555c;text-decoration:none}.mfr-art .wave s.on{background:#b57aa8}
+
+/* ---- couleurs et formes de l'application (mREVIEW 1.7) ---- */
+.mfr{--ac:#0369a1;--pn:#1c1c1f;--pn2:#232327;--pn3:#2c2c31;background:#131316}
+.mfr>section,.mfr>aside{border-radius:12px}.mfr-cv{background:#131316!important}
+.mfr-tools{border-radius:12px;align-items:center}.mfr-tools button{border-radius:9px}.mfr-tools button.on{background:#0369a1}.mfr-tools em{width:1px;height:18px;background:#4a4a4e}.mfr-tools span{font-size:12px;color:var(--tm);padding:0 4px;white-space:nowrap}
+.mfr-new .tk-btn{border-radius:9px;background:#fbbf24;color:#1c180e;font-weight:600}
+.mfr-fh .tk-btn{border-radius:9px;background:#276038;color:#fff}
+.mfr-rep{border-radius:12px}.mfr-rep button{border-radius:9px;background:#0369a1}.mfr-rep button.mic{background:#3a3a3f;font-size:12px}
+.mfr-pl,.mfr-m .bub{border-radius:12px}.mfr-pl .ct .play{border-radius:10px;background:#0369a1}.mfr-m.me .bub{background:#0369a1}
+.mfr-head{display:flex;align-items:center;gap:8px;margin-left:10px;min-width:0}.mfr-head .nav{display:flex;border-radius:9px;background:var(--pn2,#232327)}.mfr-head .nav button{width:28px;height:28px;border:0;background:none;color:inherit;font-size:16px}.mfr-head .nav button:disabled{opacity:.3}
+.mfr-head .cap{display:flex;align-items:center;gap:8px;padding:3px 12px 3px 5px;border-radius:9px;background:var(--pn2,#232327);min-width:0}.mfr-head .cap i{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-style:normal;color:#fff;font-size:11px}.mfr-head .cap b{display:block;font-size:12px;line-height:1.2;white-space:nowrap}.mfr-head .cap small{display:block;font-size:10.5px;opacity:.65;line-height:1.2}
+.mfr-art.pg1 .cat{grid-template-columns:1fr}.mfr-art.pg2 .cat{grid-template-columns:2fr 1fr}.mfr-art.pg3 .cat{grid-template-columns:1fr 1fr 1fr}
+@media (max-width:900px){.mfr-head .cap{display:none}}
+:root[data-theme="light"] .mfr{--pn:#f7f1e3;--pn2:#efe7d3;--pn3:#e1d6bd;background:#ece3d0}
+:root[data-theme="light"] .mfr-cv{background:#e1d6bd!important}
+:root[data-theme="light"] .mfr-head .nav,:root[data-theme="light"] .mfr-head .cap{background:#f7f1e3}
+:root[data-theme="light"] .mfr-tools em{background:#cfc2a3}:root[data-theme="light"] .mfr-rep button.mic{background:#cfc2a3}:root[data-theme="light"] .mfr-m.me .bub{background:#0369a1;color:#fff}
+.mfr .mfr-fh .tk-btn.pri{background:#276038;color:#fff}.tk:has(.mfr) .tk-btn.pri{background:#0369a1;color:#fff}.tk:has(.mfr) .mfr-fh .tk-btn.pri{background:#276038}
