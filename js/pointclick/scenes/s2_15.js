@@ -3,7 +3,7 @@
    le clocher à la verticale ; le câble accroché à l'aiguille, le Cri de tempête appelle la foudre, la charrette disparaît dans deux
    traînées de feu et revient fumante. Coordonnées logiques 480 × 270 (décor 960 × 540). */
 import { zap, twinkle, lightning, fireTrails, hit } from '../engine/fx2.js';
-import { wabZap, wabSwap, sheoPops, nextChapter, mid, tip } from './s2_common.js';
+import { wabZap, wabSwap, sheoPops, nextChapter, mid, tip, wakeIn } from './s2_common.js';
 
 const CLOCK = [277, 35];
 
@@ -20,7 +20,7 @@ export default {
     { id: 's15bench', rect: [32, 172, 97, 210], at: [64, 220] }, { id: 's15lamp', rect: [100, 80, 114, 206], at: [118, 216] },
     { id: 's15shops', rect: [0, 120, 205, 172] }, { id: 's15shops', rect: [372, 100, 480, 190] }
   ],
-  preload: ['s2:p_cart15s', 's2:p_cart15n', 's2:doc_hair', 's2:hero_kid', 's2:hero_bucket'],
+  preload: ['s2:doc_d', 's2:p_cart15s', 's2:p_cart15n', 's2:doc_hair', 's2:hero_kid', 's2:hero_bucket'],
   ents: [
     { id: 's15cart', spr: 's2:p_cart15', x: 336, y: 234, kz: 1.2, hot: true, at: [236, 246], block: [92, 7], name: 'n.s15cart' },
     { id: 'doc', spr: 's2:doc', x: 196, y: 228, hot: true, at: [166, 238] },
@@ -39,9 +39,10 @@ export default {
   },
   async intro(g) {
     g.hero.front = true;
+    const up = await wakeIn(g, { x: 170, y: 248, down: { doc: 's2:doc_d' } }); g.cinePos = { hero: [170, 207] };   /* 06/12 : endormi, dessiné dans le décor */
     await g.card('assets/pointclick/s2/cards/r_retour.webp', g.T('ch.s2_15'));
     const d = g.ent('doc');
-    await g.say('doc', 'c15.wake.1'); g.face(d.x); await g.say('hero', 'c15.wake.2'); await g.say('doc', 'c15.wake.3');
+    await g.say('doc', 'c15.wake.1'); g.face(d.x); await g.say('hero', 'c15.wake.2'); await g.say('doc', 'c15.wake.3'); g.cinePos = null; await up();
     g.face(g.ent('s15cart').x); await g.say('hero', 'c15.look.cart'); await g.say('narr', 'c15.look.cart.narr'); g.face(d.x); await g.say('doc', 'c15.wake.4');
   },
 

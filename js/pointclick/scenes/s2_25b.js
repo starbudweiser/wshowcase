@@ -24,7 +24,7 @@ export default {
     { id: 'cheeseLast', spr: 's2:i_cheese25', x: 266, y: 212, bob: 33, scale: 0.28, noShadow: true, hot: false, solid: false, visible: false },
     { id: 'eagles25', spr: 's2:p_eagles25', x: 432, y: 112, scale: 0.46, noShadow: true, noLight: true, hot: true, solid: false, at: [420, 214], name: 'n.eagles25' },
     { id: 'helmet25', spr: 's2:p_helmet25', x: 0, y: 0, noShadow: true, hot: false, solid: false, visible: false },
-    { id: 'wizard', spr: 's2:wizard', x: 124, y: 218, flip: true, hot: true, at: [170, 236], block: [20, 6], name: 'n.wizard' },
+    { id: 'wizard', spr: 's2:wizard', x: 124, y: 218, hot: true, at: [170, 236], block: [20, 6], name: 'n.wizard' },
     { id: 'halfling', spr: 's2:halfling', x: 398, y: 230, flip: true, hot: true, at: [366, 238], block: [16, 6], name: 'n.halfling' },
     { id: 'sheo', spr: 's2:sheo', x: 300, y: 240, hot: false, visible: false, aura: { col: '#c77dff', r: 0.6, a: 0.35, wisps: 3 } }
   ],

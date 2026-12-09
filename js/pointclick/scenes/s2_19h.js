@@ -2,7 +2,7 @@
    celui du héros à un garde et ne dira lequel que contre une sonnerie qui tue (le Cri). Marqueur sur le comptoir. Sortie vers la
    salle des genoux, libre dans les deux sens. Coordonnées logiques 480 × 270 (décor 960 × 540). */
 import { zap, twinkle, hit, shout } from '../engine/fx2.js';
-import { wabZap, mid } from './s2_common.js';
+import { wabZap, mid, wakeIn } from './s2_common.js';
 import { tr, setBg } from './s2_19h_common.js';
 
 const COUNTER = [[310, 132], [336, 127], [480, 151], [480, 270], [467, 270], [326, 211], [315, 210]];
@@ -20,7 +20,7 @@ export default {
     { id: 'door19h', rect: [26, 26, 152, 186], at: [90, 198], dir: 'b' }, { id: 'switch19h', rect: [374, 56, 474, 124], at: [306, 218], dir: 'r' },
     { id: 'ladle19h', rect: [420, 116, 448, 148], at: [314, 226], dir: 'r' }, { id: 'window19h', rect: [218, 8, 348, 118], at: [250, 190], dir: 'b' }
   ],
-  preload: ['s2:p_magpie19h', 's2:i_marker19h'],
+  preload: ['s2:h_nurse_d', 's2:h_porter_d', 's2:p_magpie19h', 's2:i_marker19h'],
   ents: [
     { id: 'hnurse', spr: 's2:h_nurse', x: 178, y: 214, kz: 0.94, hot: true, at: [140, 232], name: 'n.hnurse' },
     { id: 'hporter', spr: 's2:h_porter', x: 242, y: 220, kz: 1.06, hot: true, at: [298, 240], flip: true, name: 'n.hporter' },
@@ -38,9 +38,10 @@ export default {
   async intro(g) {
     if (g.flag('h_start')) { await g.fade(0, 500); return; }
     g.set('h_start'); g.hero.front = true;
+    const up = await wakeIn(g, { x: 210, y: 246, down: { hnurse: 's2:h_nurse_d', hporter: 's2:h_porter_d' } }); g.cinePos = { hero: [210, 154] };   /* 06/12 : endormi, dessiné dans le décor */
     await g.card('assets/pointclick/s2/cards/r_19h.webp', g.T('ch.s2_19h'));
     await g.say('hnurse', 'c19h.wake.1'); await g.say('hporter', 'c19h.wake.2'); await tr(g, 'c19h.wake.tr');
-    await g.say('hero', 'c19h.wake.3'); await g.say('hnurse', 'c19h.wake.4'); await g.say('narr', 'c19h.wake.5');
+    await g.say('hero', 'c19h.wake.3'); await g.say('hnurse', 'c19h.wake.4'); g.cinePos = null; await up(); await g.say('narr', 'c19h.wake.5');
   },
 
   async on(g, verb, id, item) {

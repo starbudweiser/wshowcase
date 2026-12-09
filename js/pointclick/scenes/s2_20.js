@@ -2,7 +2,7 @@
    s'accroupit (l'indicateur « Caché » s'affiche au-dessus de lui, comme chez nous), puis le Wabbajack change le monstre en poule
    géante… rancunière, qui le poursuit jusqu'à la cuisine (s2_20b). Coordonnées logiques 480 × 270 (décor 960 × 540). */
 import { zap, twinkle, shout } from '../engine/fx2.js';
-import { wabZap, wabSwap, sheoPops, mid, tip } from './s2_common.js';
+import { wabZap, wabSwap, sheoPops, mid, tip, wakeIn } from './s2_common.js';
 
 export default {
   id: 's2_20', hd: true, bg: 's2/d_paddock.webp', music: 's2_20_dinos', amb: ['storm', 0.4], steps: 'dirt',
@@ -15,7 +15,7 @@ export default {
   hot: [
     { id: 's20fence', rect: [160, 60, 470, 160] }, { id: 's20hut', rect: [28, 84, 160, 160], at: [100, 190] }
   ],
-  preload: ['s2:chicken20', 's2:hero_crouch20', 's2:mammoth20', 's2:p_garland20', 's2:p_amberfly20'],
+  preload: ['s2:paleo_d', 's2:chicken20', 's2:hero_crouch20', 's2:mammoth20', 's2:p_garland20', 's2:p_amberfly20'],
   ents: [
     { id: 'trex', spr: 's2:trex', x: 392, y: 202, scale: 0.98, hot: true, at: [300, 226], block: [50, 10], name: 'n.trex' },
     { id: 'goat20', spr: 's2:p_goat20', x: 206, y: 208, scale: 0.32, hot: true, at: [244, 230], block: [12, 4], name: 'n.goat20' },
@@ -43,11 +43,12 @@ export default {
   },
   async intro(g) {
     g.hero.front = true;
+    const up = await wakeIn(g, { x: 246, y: 243, down: { paleo: 's2:paleo_d' } }); g.cinePos = { hero: [246, 191] };   /* 06/12 : endormi, dessiné dans le décor */
     await g.card('assets/pointclick/s2/cards/r_jurassic.webp', g.T('ch.s2_20'));
     const P = g.ent('paleo'), T = g.ent('trex');
     g.face(P.x); await g.say('paleo', 'c20.wake.1'); await g.say('hero', 'c20.wake.2');
     const rip = setInterval(() => { if (!g.alive) return clearInterval(rip); const h = g.hero, [x, y] = mid(g, h); twinkle(g, x + 10, y - 10, '#9ad8ff'); }, 300);   /* l'eau du seau tremble */
-    await g.say('hero', 'c20.wake.3'); clearInterval(rip); g.face(T.x); await g.say('trex', 'c20.wake.4'); await g.say('narr', 'c20.wake.5'); g.face(P.x); await g.say('paleo', 'c20.crouch.1');
+    await g.say('hero', 'c20.wake.3'); clearInterval(rip); g.face(T.x); await g.say('trex', 'c20.wake.4'); await g.say('narr', 'c20.wake.5'); g.cinePos = null; await up(); g.face(P.x); await g.say('paleo', 'c20.crouch.1');
   },
 
   async on(g, verb, id, item) {

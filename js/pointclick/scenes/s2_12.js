@@ -2,7 +2,7 @@
    de la plus grosse meule du monde ; le lapin a mangé les clés de la voiture : le Wabbajack en fait une charrette, et en route pour
    l'attraction (s2_12b). Coordonnées logiques 480 × 270 (décor 960 × 540). */
 import { zap } from '../engine/fx2.js';
-import { wabZap, wabSwap, sheoPops, tip } from './s2_common.js';
+import { wabZap, wabSwap, sheoPops, tip, wakeIn } from './s2_common.js';
 
 export default {
   id: 's2_12', hd: true, bg: 's2/d_sammax_a.webp', music: 's2_12_detectives', amb: ['desert', 0.35], steps: 'dirt',
@@ -13,7 +13,7 @@ export default {
   noWalk: [[[414, 238], [436, 226], [480, 218], [480, 270], [414, 270]], [[0, 172], [34, 178], [54, 200], [54, 214], [0, 220]]],   /* plantes de premier plan : on n'y pose pas les pieds */
   start: { x: 120, y: 242, dir: 'r' },
   hot: [{ id: 's12board', rect: [370, 8, 472, 92] }, { id: 's12hills', rect: [0, 78, 370, 106] }, { id: 's12light', rect: [362, 133, 386, 150], at: [344, 248] }],
-  preload: ['s2:p_cart12', 's2:max_calm', 's2:sam_wolf'],
+  preload: ['s2:p_cart12', 's2:max_calm', 's2:sam_wolf', 's2:max_d'],
   ents: [
     { id: 's12car', spr: 's2:p_car12', x: 370, y: 214, hot: true, at: [312, 248], block: [96, 8], name: 'n.s12car' },
     { id: 'max', spr: 's2:max', x: 208, y: 236, hot: true, at: [168, 242] },
@@ -29,7 +29,9 @@ export default {
     g.hero.front = true;
     await g.card('assets/pointclick/s2/cards/r_sammax.webp', g.T('ch.s2_12'));
     const max = g.ent('max'), sam = g.ent('sam'); g.shake(250, 2);
-    await g.say('max', 'c12.wake.1'); await g.say('hero', 'c12.wake.2'); g.face(sam.x); await g.say('sam', 'c12.wake.3');
+    const up = await wakeIn(g, { x: 162, y: 236, down: { max: 's2:max_d' } }), m0 = { x: max.x, y: max.y, float: max.float, noTurn: max.noTurn, flip: max.flip }; g.cinePos = { hero: [165, 200] };   /* endormi dans le sable, dessiné dans le décor */   /* Max debout sur son ventre */
+    Object.assign(max, { x: 134, y: 238, float: 11, noTurn: true, flip: false });   /* il regarde le héros (sa tête, à droite), pas Sam */
+    await g.say('max', 'c12.wake.1'); await g.say('hero', 'c12.wake.2'); Object.assign(max, m0); g.cinePos = null; await up(); g.face(sam.x); await g.say('sam', 'c12.wake.3');
     await g.say('max', 'c12.wake.4'); g.face(max.x); await g.say('hero', 'c12.wake.5'); await g.say('narr', 'c12.wake.6');
     g.face(sam.x); await g.say('sam', 'c12.wake.7'); await g.say('hero', 'c12.wake.8');
   },

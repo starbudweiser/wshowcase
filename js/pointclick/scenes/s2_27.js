@@ -3,12 +3,12 @@
    veut exaucer UNE demande : des fromages qui parlent, qui crient, des renforts, trente créatures paniquées… Le Wabbajack change le
    savant en cornichon : enfin écouté, le petit-fils trouve la bonne meule. Coordonnées logiques 480 × 270 (décor 960 × 540). */
 import { zap, twinkle, shout, confetti } from '../engine/fx2.js';
-import { wabZap, wabSwap, sheoPops, nextChapter, mid, tip } from './s2_common.js';
+import { wabZap, wabSwap, sheoPops, nextChapter, mid, tip, wakeIn } from './s2_common.js';
 
 const PORTAL = { x: 380, y: 70, rx: 34, ry: 46 };
 
 export default {
-  id: 's2_27', hd: true, bg: 's2/d_garage27.webp', music: 's2_27_savant', amb: ['night', 0.12], steps: 'stone',
+  id: 's2_27', hd: true, genieStyle: 'toon', bg: 's2/d_garage27.webp', music: 's2_27_savant', amb: ['night', 0.12], steps: 'stone',
   persp: [124, 0.5, 268, 0.88], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#e8f0ff', k: 0.04 },
   /* le héros en dessin animé : vues clés et boucles LTX propres, la gauche en miroir de la droite */
@@ -22,7 +22,7 @@ export default {
     { id: 'portal27', rect: [344, 22, 416, 120], at: [372, 140], dir: 'b' }, { id: 's27door', rect: [290, 8, 440, 112] },
     { id: 's27bench', rect: [0, 60, 200, 150] }
   ],
-  preload: ['s2:toon_pr', 's2:toon_qr', 's2:toon_f', 's2:toon_b', 's2:madsci_gun27', 's2:p_pickle27', 's2:p_cart27', 's2:i_waterbucket13', 's2:p_cheesetalk27', 's2:p_cheeseshout27', 's2:hero_qr', 's2:hero_ql', 's2:hero_f'],
+  preload: ['s2:madsci_d', 's2:toon_pr', 's2:toon_qr', 's2:toon_f', 's2:toon_b', 's2:madsci_gun27', 's2:p_pickle27', 's2:p_cart27', 's2:i_waterbucket13', 's2:p_cheesetalk27', 's2:p_cheeseshout27', 's2:hero_qr', 's2:hero_ql', 's2:hero_f'],
   ents: [
     { id: 'gun27', spr: 's2:p_gun27', x: 150, y: 150, bob: 34, scale: 0.25, noShadow: true, hot: true, solid: false, at: [196, 176], name: 'n.gun27' },
     { id: 'saucer27', spr: 's2:p_saucer27', x: 418, y: 150, scale: 0.6, hot: true, at: [400, 170], block: [36, 8], name: 'n.saucer27' },
@@ -47,9 +47,10 @@ export default {
   },
   async intro(g) {
     g.hero.front = true;
+    const up = await wakeIn(g, { x: 211, y: 235, down: { madsci: 's2:madsci_d' } }); g.cinePos = { hero: [211, 186] };   /* 06/12 : endormi, dessiné dans le décor */
     await g.card('assets/pointclick/s2/cards/r_rick.webp', g.T('ch.s2_27'));
     const M = g.ent('madsci'), K = g.ent('grandson'); g.face(M.x);
-    await g.say('madsci', 'c27.wake.1'); await g.say('madsci', 'c27.wake.2'); g.face(K.x); await g.say('grandson', 'c27.wake.3');
+    await g.say('madsci', 'c27.wake.1'); await g.say('madsci', 'c27.wake.2'); g.face(K.x); await g.say('grandson', 'c27.wake.3'); g.cinePos = null; await up();
     g.hero.front = true; await g.say('hero', 'c27.wake.4'); await g.say('narr', 'c27.wake.narr'); g.hero.front = false;
   },
 

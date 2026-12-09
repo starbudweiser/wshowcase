@@ -2,7 +2,7 @@
    des noix de coco ; les géants exigent un buisson : la lavande de Blancherive, puis le Wabbajack le taille en mammouth. Le château
    au loin lance des vaches (des chèvres sous Wabbajack). Ensuite, la route mène au pont (s2_17gb). Coordonnées logiques 480 × 270. */
 import { zap, twinkle, hit } from '../engine/fx2.js';
-import { wabZap, wabSwap, mid, tip } from './s2_common.js';
+import { wabZap, wabSwap, mid, tip, wakeIn } from './s2_common.js';
 
 const CASTLE = [156, 70], SHRUB = [238, 152];
 const GOATS = [[176, 236], [250, 206], [214, 252]], RAMP = [[132, 66], [163, 60], [192, 65]];   /* chèvres : atterrissage, puis sur les remparts */
@@ -18,7 +18,7 @@ export default {
   hot: [
     { id: 's17castle', rect: [104, 46, 208, 96] }, { id: 's17road', rect: [380, 96, 422, 126], at: [296, 184], dir: 'r' }
   ],
-  preload: ['s2:p_shrub17', 's2:p_topiary17', 's2:p_grenadecheese17', 's2:p_horses17', 's2:p_goat17'],
+  preload: ['s2:coconut_d', 's2:p_shrub17', 's2:p_topiary17', 's2:p_grenadecheese17', 's2:p_horses17', 's2:p_goat17'],
   ents: [
     { id: 'coconut', spr: 's2:coconut', x: 176, y: 220, hot: true, at: [130, 232], name: 'n.coconut' },
     { id: 'ni', spr: 's2:ni', x: 338, y: 152, scale: 0.6, hot: true, at: [300, 176], block: [30, 9], name: 'n.ni' },
@@ -41,9 +41,10 @@ export default {
   stepAside(g) { Object.assign(g.ent('ni'), { x: 300, y: 150, scale: 0.6, block: null }); Object.assign(g.ent('ni2'), { x: 450, y: 178, scale: 0.7, block: null }); },
   async intro(g) {
     g.hero.front = true;
+    const up = await wakeIn(g, { x: 118, y: 250, down: { coconut: 's2:coconut_d' } }); g.cinePos = { hero: [118, 191] };   /* 06/12 : endormi, dessiné dans le décor */
     await g.card('assets/pointclick/s2/cards/r_graal.webp', g.T('ch.s2_17g'));
     const C = g.ent('coconut'); g.face(C.x);
-    await g.say('coconut', 'c17g.wake.1'); await g.say('hero', 'c17g.wake.2'); await g.say('coconut', 'c17g.wake.3'); await g.say('narr', 'c17g.wake.4');
+    await g.say('coconut', 'c17g.wake.1'); await g.say('hero', 'c17g.wake.2'); g.cinePos = null; await up(); await g.say('coconut', 'c17g.wake.3'); await g.say('narr', 'c17g.wake.4');
     await g.say('coconut', 'c17g.wake.5'); await g.say('hero', 'c17g.wake.6');
   },
 

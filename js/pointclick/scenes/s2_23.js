@@ -3,7 +3,7 @@
    Dedans, la boîte de beignets du commissariat : une meule. Aucun crime : seulement la confiture, le plastique et les beignets.
    Coordonnées logiques 480 × 270 (décor 960 × 540). */
 import { zap, twinkle } from '../engine/fx2.js';
-import { wabZap, wabSwap, sheoPops, nextChapter, mid, tip } from './s2_common.js';
+import { wabZap, wabSwap, sheoPops, nextChapter, mid, tip, wakeIn } from './s2_common.js';
 
 const DOOR = [[378, 40], [445, 40], [445, 200], [378, 200]];
 
@@ -18,7 +18,7 @@ export default {
     { id: 's23door', poly: DOOR, at: [374, 224], dir: 'r' }, { id: 'slides23', rect: [252, 118, 340, 138], at: [290, 214] },
     { id: 's23sofa', rect: [0, 125, 195, 250], at: [210, 256] }, { id: 's23window', rect: [0, 0, 130, 120] }
   ],
-  preload: ['s2:p_plastic23', 's2:p_picnic23', 's2:p_dexdonuts23', 's2:p_photorow23', 's2:p_slides23'],
+  preload: ['s2:dexter_d', 's2:p_plastic23', 's2:p_picnic23', 's2:p_dexdonuts23', 's2:p_photorow23', 's2:p_slides23'],
   ents: [
     { id: 'room23', spr: 's2:p_plastic23', x: 412, y: 150, bob: -50, scale: 1.0, clip: DOOR, noShadow: true, noLight: true, hot: false, solid: false, visible: false },
     { id: 'donuts23', spr: 's2:p_donuts23', x: 412, y: 196, scale: 0.22, noShadow: true, hot: true, solid: false, at: [374, 224], visible: false, name: 'n.donuts23' },
@@ -39,9 +39,10 @@ export default {
   },
   async intro(g) {
     g.hero.front = true;
+    const up = await wakeIn(g, { x: 95, y: 183, down: { dexter: 's2:dexter_d' } }); g.cinePos = { hero: [95, 129] };   /* 06/12 : endormi, dessiné dans le décor */
     await g.card('assets/pointclick/s2/cards/r_dexter.webp', g.T('ch.s2_23'));
     const D = g.ent('dexter'); g.face(D.x);
-    await g.say('dexter', 'c23.wake.1'); await g.say('hero', 'c23.wake.2'); await g.say('narr', 'c23.wake.3'); await g.say('dexter', 'c23.wake.4');
+    await g.say('dexter', 'c23.wake.1'); await g.say('hero', 'c23.wake.2'); await g.say('narr', 'c23.wake.3'); await g.say('dexter', 'c23.wake.4'); g.cinePos = null; await up();
   },
 
   async on(g, verb, id, item) {

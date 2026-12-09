@@ -3,7 +3,7 @@
    d'en face. Retour au café pour la fin : le paléontologue effondré, la chanson du fromage qui pue, la rime soufflée.
    Coordonnées logiques 480 × 270 (décor 960 × 540). */
 import { zap, twinkle } from '../engine/fx2.js';
-import { wabZap, wabSwap, sheoPops, nextChapter, mid } from './s2_common.js';
+import { wabZap, wabSwap, sheoPops, nextChapter, mid, wakeIn } from './s2_common.js';
 
 /* rires enregistrés (bruitage, jamais de voix) */
 let lastLaugh = 0;
@@ -25,7 +25,7 @@ export default {
     { id: 's26door', rect: [430, 20, 480, 190], at: [446, 204], dir: 'r' }, { id: 's26sign', rect: [330, 15, 402, 50] },
     { id: 's26gorilla', rect: [22, 10, 80, 95] }, { id: 's26counter', rect: [240, 100, 420, 180], at: [330, 196], dir: 'b' }
   ],
-  preload: ['s2:p_bench26', 's2:p_guard17', 's2:singer_lute26', 's2:i_waterbucket13'],
+  preload: ['s2:charmer_d', 's2:p_bench26', 's2:p_guard17', 's2:singer_lute26', 's2:i_waterbucket13'],
   ents: [
     { id: 'sofa26', spr: 's2:p_sofa26', x: 158, y: 200, scale: 0.72, hot: true, at: [160, 214], block: [80, 8], name: 'n.sofa26' },
     { id: 'mug26', spr: 's2:p_mug26', x: 200, y: 240, bob: 28, scale: 0.33, noShadow: true, hot: true, at: [262, 232], block: [84, 14], name: 'n.mug26' },
@@ -49,9 +49,10 @@ export default {
   async intro(g) {
     if (g.flag('theft') && !g.flag('sung')) return this.consolation(g);
     g.hero.front = true;
+    const up = await wakeIn(g, { x: 203, y: 246, down: { charmer: 's2:charmer_d' } }); g.cinePos = { hero: [203, 195] };   /* 06/12 : endormi, dessiné dans le décor */
     await g.card(`assets/pointclick/s2/cards/r_friends_${g.lang === 'fr' ? 'fr' : 'en'}.webp`, g.T('ch.s2_26'));
     const C = g.ent('charmer'), J = g.ent('joker'); g.face(C.x);
-    await g.say('charmer', 'c26.wake.1'); laugh(g); await g.wait(700); await g.say('hero', 'c26.wake.2');
+    await g.say('charmer', 'c26.wake.1'); laugh(g); await g.wait(700); await g.say('hero', 'c26.wake.2'); g.cinePos = null; await up();
     g.face(J.x); await g.say('joker', 'c26.wake.3'); laugh(g); await g.say('hero', 'c26.wake.4'); await g.say('narr', 'c26.wake.narr');
   },
 

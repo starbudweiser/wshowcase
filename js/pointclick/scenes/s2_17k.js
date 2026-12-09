@@ -2,12 +2,14 @@
    qui ne retiennent qu'un mot : « fromage ». Ils refusent de partir le ventre vide : le Wabbajack sur la table fait apparaître un
    banquet. Ensuite, la porte mène à la grotte (s2_17kb). Coordonnées logiques 480 × 270 (décor 960 × 540). */
 import { zap, twinkle, confetti } from '../engine/fx2.js';
-import { wabZap, wabSwap, sheoPops, mid, tip } from './s2_common.js';
+import { wabZap, wabSwap, sheoPops, mid, tip, wakeIn } from './s2_common.js';
 
 const TABLE = [230, 176];
 
 export default {
   id: 's2_17k', hd: true, bg: 's2/d_round.webp', music: 's2_17_table_fr', amb: ['hall', 0.25], steps: 'stone',
+  /* chaise de droite au premier plan (pieds avant vers y 246) : Perceval, debout derrière, ne passe plus par-dessus (08/12/2026) */
+  fg: [{ y: 246, polys: [[[320, 150], [331, 146], [347, 145], [353, 151], [348, 200], [346, 246], [338, 247], [336, 232], [328, 236], [327, 252], [318, 252], [316, 232], [299, 228], [297, 247], [290, 247], [287, 210], [300, 204], [320, 206]]] }],
   persp: [186, 0.6, 268, 0.84], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#ffcf9a', k: 0.18, lamps: [{ x: 392, y: 160, r: 170, col: '#ff9a40', k: 0.6 }, { x: 18, y: 50, r: 120, col: '#ffb050', k: 0.45 }, { x: 460, y: 48, r: 110, col: '#ffb050', k: 0.4 }] },
   walk: [[[4, 186], [118, 186], [118, 252], [352, 256], [352, 192], [476, 194], [476, 268], [4, 268]]],
@@ -22,7 +24,7 @@ export default {
     { id: 's17door', rect: [86, 72, 134, 172], at: [110, 190], dir: 'l' }, { id: 's17fire', rect: [348, 110, 422, 192], at: [396, 206] },
     { id: 's17banners', rect: [128, 0, 168, 92] }, { id: 's17banners', rect: [372, 0, 412, 60] }
   ],
-  preload: ['s2:p_banquet17', 's2:p_ham17', 's2:p_dicecheese17'],
+  preload: ['s2:perceval_d', 's2:p_banquet17', 's2:p_ham17', 's2:p_dicecheese17'],
   ents: [
     { id: 'arthur', spr: 's2:arthur', x: 66, y: 222, hot: true, at: [104, 236], name: 'n.arthur' },
     { id: 'perceval', spr: 's2:perceval', x: 342, y: 222, hot: true, at: [300, 260], flip: true, name: 'n.perceval' },
@@ -41,9 +43,10 @@ export default {
   },
   async intro(g) {
     g.hero.front = true;
+    const up = await wakeIn(g, { x: 209, y: 175, down: { perceval: 's2:perceval_d' } }); g.cinePos = { hero: [209, 133] };   /* 06/12 : endormi, dessiné dans le décor */
     await g.card('assets/pointclick/s2/cards/r_kaamelott.webp', g.T('ch.s2_17k'));
     const P = g.ent('perceval'), A = g.ent('arthur'), K = g.ent('karadoc');
-    g.face(P.x); await g.say('perceval', 'c17k.wake.1'); await g.say('hero', 'c17k.wake.2'); await g.say('narr', 'c17k.wake.3');
+    g.face(P.x); await g.say('perceval', 'c17k.wake.1'); await g.say('hero', 'c17k.wake.2'); g.cinePos = null; await up(); await g.say('narr', 'c17k.wake.3');
     g.face(A.x); await g.say('arthur', 'c17k.wake.4'); await g.say('hero', 'c17k.wake.5'); g.face(K.x); await g.say('karadoc', 'c17k.wake.6');
   },
 

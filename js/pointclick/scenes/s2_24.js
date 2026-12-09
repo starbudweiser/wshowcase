@@ -3,7 +3,7 @@
    l'inventaire : le Cri « Ralentir le temps », esquive au ralenti… et chute sur le dos. L'enfant à la cuillère : « Le fromage n'existe
    pas » ; le Wabbajack change la cuillère en meule : le fromage existe. Coordonnées logiques 480 × 270 (décor 960 × 540). */
 import { zap, twinkle, hit } from '../engine/fx2.js';
-import { wabZap, wabSwap, sheoPops, nextChapter, mid, tip } from './s2_common.js';
+import { wabZap, wabSwap, sheoPops, nextChapter, mid, tip, wakeIn } from './s2_common.js';
 
 export default {
   id: 's2_24', hd: true, bg: 's2/d_rooftop.webp', music: 's2_24_code', amb: ['night', 0.25], steps: 'stone',
@@ -24,7 +24,7 @@ export default {
     { id: 'agentm', spr: 's2:agentm', x: 318, y: 246, hot: true, at: [270, 252], block: [22, 6], flip: true, visible: false, name: 'n.agentm' },
     { id: 'agentm2', spr: 's2:agentm', x: 370, y: 238, hot: true, at: [270, 252], block: [22, 6], flip: true, visible: false, name: 'n.agentm2', ph: 1.3 },
     { id: 'agentm3', spr: 's2:agentm', x: 424, y: 246, hot: true, at: [270, 252], block: [22, 6], flip: true, visible: false, name: 'n.agentm3', ph: 2.6 },
-    { id: 'cat24', spr: 's2:p_cat24', x: -40, y: 258, scale: 0.22, hot: true, solid: false, at: [200, 256], name: 'n.cat24' },
+    { id: 'cat24', spr: 's2:p_cat24', x: -40, y: 258, scale: 0.46, hot: true, solid: false, at: [200, 256], name: 'n.cat24' },
     { id: 'sheo', spr: 's2:sheo', x: 300, y: 240, hot: false, visible: false, aura: { col: '#c77dff', r: 0.6, a: 0.35, wisps: 3 } }
   ],
 
@@ -44,8 +44,8 @@ export default {
   async intro(g) {
     g.hero.front = true;
     await g.card('assets/pointclick/s2/cards/r_matrix.webp', g.T('ch.s2_24'));
-    const M = g.ent('morpheus'), h = g.hero; g.face(M.x);
-    await g.say('morpheus', 'c24.wake.1'); await g.say('morpheus', 'c24.wake.2'); await g.say('hero', 'c24.wake.3');
+    const M = g.ent('morpheus'), h = g.hero, up = await wakeIn(g, { x: 205, y: 160, x0: 200, y0: 214 }); g.cinePos = { hero: [205, 116] };   /* endormi dans le fauteuil rouge, dessiné dans le décor */
+    await g.say('morpheus', 'c24.wake.1'); await g.say('morpheus', 'c24.wake.2'); await g.say('hero', 'c24.wake.3'); g.cinePos = null; await up(); g.face(M.x);
     const [x, y] = mid(g, h); twinkle(g, x - 6, y - 10, '#ff4d4d'); twinkle(g, x + 6, y - 10, '#4db8ff'); g.sfx('pop');   /* les deux fioles, cul sec */
     await g.say('morpheus', 'c24.gag.1'); await g.say('hero', 'c24.gag.2'); await g.say('narr', 'c24.wake.narr'); await g.say('morpheus', 'c24.wake.4'); await g.say('hero', 'c24.wake.5');
   },
@@ -120,10 +120,10 @@ export default {
       case 'agentm': case 'agentm2': case 'agentm3': await wabSwap(g, e, 's2:p_guard17', [['agentm', 'c24.wk.agent'], ['hero', 'c24.wk.agent.hero']], 's24.wk.back', { flip: false }); return;
       case 'cat24': {   /* déjà-vu : deux chats, puis deux poules */
         this.catBusy = true; Object.assign(e, { x: 200, y: 258 });
-        await wabZap(g, e, () => { e.spr = 's2:p_cats24'; e.scale = 0.3; }, ['#3dff6a', '#ffffff']); await g.wait(400);
+        await wabZap(g, e, () => { e.spr = 's2:p_cats24'; e.scale = 0.55; }, ['#3dff6a', '#ffffff']); await g.wait(400);
         await zap(g, ...mid(g, e), { peak: () => { e.spr = 's2:p_hens24'; } }); g.chk(); await g.say('hero', 'c24.wk.cat');
         await sheoPops(g, 'c24.wk.cat.sheo');
-        await zap(g, ...mid(g, e), { peak: () => { e.spr = 's2:p_cat24'; e.scale = 0.22; e.x = -40; } }); g.chk(); this.catBusy = false; this.catT = g.now + 4; return;
+        await zap(g, ...mid(g, e), { peak: () => { e.spr = 's2:p_cat24'; e.scale = 0.46; e.x = -40; } }); g.chk(); this.catBusy = false; this.catT = g.now + 4; return;
       }
       case 's24code': {   /* la pluie de code devient de la neige */
         if (g.flag('snowcode')) break;

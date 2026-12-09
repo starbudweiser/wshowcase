@@ -3,7 +3,7 @@
    et un rocher dévale du tunnel : le Wabbajack en fait une meule géante, qui l'écrase quand même, mais plus doucement.
    Coordonnées logiques 480 × 270 (décor 960 × 540). */
 import { zap, twinkle, hit, splinters } from '../engine/fx2.js';
-import { wabZap, wabSwap, sheoPops, nextChapter, mid, tip } from './s2_common.js';
+import { wabZap, wabSwap, sheoPops, nextChapter, mid, tip, wakeIn } from './s2_common.js';
 
 const PIT = [[148, 160], [341, 160], [412, 219], [272, 219], [267, 213], [204, 213], [200, 219], [74, 218]];          /* ouverture de la fosse : serpents et saucisses n'apparaissent que dedans */
 const PATH = [[200, 156], [290, 156], [296, 228], [194, 228]];        /* passage à travers la fosse une fois pleine de saucisses */
@@ -21,7 +21,7 @@ export default {
     { id: 's14darts', rect: [76, 96, 116, 110] }, { id: 's14tunnel', rect: [206, 17, 280, 82] }, { id: 's14torch', rect: [0, 10, 50, 170] }, { id: 's14torch', rect: [430, 10, 480, 170] },
     { id: 's14trap', rect: [195, 212, 274, 251], at: [300, 246] }, { id: 's14pit', poly: PIT, at: [244, 232] }, { id: 's14altar', rect: [200, 82, 302, 136], at: [276, 150] }
   ],
-  preload: ['s2:p_sausages14', 's2:p_hen14', 's2:p_boulder14', 's2:p_wheel14', 's2:i_dart14', 's2:indy_eel', 's2:indy_horned', 's2:indy_guard'],
+  preload: ['s2:indy_d', 's2:p_sausages14', 's2:p_hen14', 's2:p_boulder14', 's2:p_wheel14', 's2:i_dart14', 's2:indy_eel', 's2:indy_horned', 's2:indy_guard'],
   ents: [
     /* la fosse remplie par deux tas à taille réelle (un seul tas agrandi donnait des serpents et des saucisses géants) */
     { id: 'snakes', spr: 's2:p_snakes14', x: 166, y: 232, scale: 1.0, hot: false, noShadow: true, solid: false, clip: PIT, z: -100 },
@@ -42,9 +42,10 @@ export default {
   },
   async intro(g) {
     g.hero.front = true;
+    const up = await wakeIn(g, { x: 228, y: 228, down: { indy: 's2:indy_d' } }); g.cinePos = { hero: [228, 185] };   /* 06/12 : endormi, dessiné dans le décor */
     await g.card('assets/pointclick/s2/cards/r_indiana.webp', g.T('ch.s2_14'));
     const indy = g.ent('indy');
-    await g.say('indy', 'c14.wake.1'); g.face(indy.x); await g.say('hero', 'c14.wake.2');
+    await g.say('indy', 'c14.wake.1'); g.face(indy.x); await g.say('hero', 'c14.wake.2'); g.cinePos = null; await up();
     g.hero.front = false; g.face(150); await this.darts(g); await g.say('narr', 'c14.wake.3'); await g.say('hero', 'c14.wake.4');
     g.face(indy.x); await g.say('indy', 'c14.wake.5'); await g.say('hero', 'c14.wake.6'); await g.say('indy', 'c14.wake.7'); await g.say('hero', 'c14.wake.8');
   },

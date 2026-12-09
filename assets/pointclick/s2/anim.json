@@ -23,6 +23,14 @@
   "fps": 7.5,
   "n": 20
  },
+ "barbarian_di": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "barbarian_dt": {
+  "fps": 7.5,
+  "n": 20
+ },
  "barbarian_i": {
   "fps": 8.0,
   "n": 24
@@ -55,11 +63,27 @@
   "fps": 8.0,
   "n": 24
  },
+ "charmer_di": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "charmer_dt": {
+  "fps": 7.5,
+  "n": 20
+ },
  "charmer_i": {
   "fps": 8.0,
   "n": 24
  },
  "charmer_t": {
+  "fps": 7.5,
+  "n": 20
+ },
+ "coconut_di": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "coconut_dt": {
   "fps": 7.5,
   "n": 20
  },
@@ -84,11 +108,27 @@
   "fps": 8.0,
   "n": 24
  },
+ "dexter_di": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "dexter_dt": {
+  "fps": 7.5,
+  "n": 20
+ },
  "dexter_i": {
   "fps": 8.0,
   "n": 24
  },
  "dexter_t": {
+  "fps": 7.5,
+  "n": 20
+ },
+ "doc_di": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "doc_dt": {
   "fps": 7.5,
   "n": 20
  },
@@ -132,6 +172,14 @@
   "fps": 7.5,
   "n": 20
  },
+ "guybrush_di": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "guybrush_dt": {
+  "fps": 7.5,
+  "n": 20
+ },
  "guybrush_i": {
   "fps": 8.0,
   "n": 24
@@ -164,6 +212,14 @@
   "fps": 8.0,
   "n": 24
  },
+ "h_nurse_di": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "h_nurse_dt": {
+  "fps": 7.5,
+  "n": 20
+ },
  "h_nurse_i": {
   "fps": 8.0,
   "n": 24
@@ -171,6 +227,14 @@
  "h_nurse_t": {
   "fps": 8.0,
   "n": 24
+ },
+ "h_porter_di": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "h_porter_dt": {
+  "fps": 7.5,
+  "n": 20
  },
  "h_porter_i": {
   "fps": 8.0,
@@ -264,6 +328,14 @@
   "fps": 7.5,
   "n": 20
  },
+ "indy_di": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "indy_dt": {
+  "fps": 7.5,
+  "n": 20
+ },
  "indy_i": {
   "fps": 8.0,
   "n": 24
@@ -285,6 +357,14 @@
   "n": 24
  },
  "karadoc_t": {
+  "fps": 7.5,
+  "n": 20
+ },
+ "kid_di": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "kid_dt": {
   "fps": 7.5,
   "n": 20
  },
@@ -320,11 +400,27 @@
   "fps": 7.5,
   "n": 20
  },
+ "madsci_di": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "madsci_dt": {
+  "fps": 7.5,
+  "n": 20
+ },
  "madsci_i": {
   "fps": 8.0,
   "n": 24
  },
  "madsci_t": {
+  "fps": 7.5,
+  "n": 20
+ },
+ "max_di": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "max_dt": {
   "fps": 7.5,
   "n": 20
  },
@@ -364,6 +460,14 @@
   "fps": 8.0,
   "n": 24
  },
+ "paleo_di": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "paleo_dt": {
+  "fps": 7.5,
+  "n": 20
+ },
  "paleo_i": {
   "fps": 8.0,
   "n": 24
@@ -377,6 +481,14 @@
   "n": 24
  },
  "parrot_t": {
+  "fps": 7.5,
+  "n": 20
+ },
+ "perceval_di": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "perceval_dt": {
   "fps": 7.5,
   "n": 20
  },
@@ -399,6 +511,14 @@
  "rabbit17_i": {
   "fps": 8.0,
   "n": 24
+ },
+ "redman_di": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "redman_dt": {
+  "fps": 7.5,
+  "n": 20
  },
  "redman_i": {
   "fps": 8.0,
@@ -499,11 +619,27 @@
   "fps": 8.0,
   "n": 24
  },
+ "villager_di": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "villager_dt": {
+  "fps": 7.5,
+  "n": 20
+ },
  "villager_i": {
   "fps": 8.0,
   "n": 24
  },
  "villager_t": {
+  "fps": 7.5,
+  "n": 20
+ },
+ "wizard_di": {
+  "fps": 8.0,
+  "n": 24
+ },
+ "wizard_dt": {
   "fps": 7.5,
   "n": 20
  },

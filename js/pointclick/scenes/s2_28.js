@@ -3,7 +3,7 @@
    sur le gros bouton, elle tient la porte ouverte. Coordonnées logiques 480 × 270 (décor 960 × 540). */
 import { zap, twinkle, hit } from '../engine/fx2.js';
 import { setBg } from './s2_19h_common.js';
-import { wabZap, wabSwap, sheoPops, mid, tip } from './s2_common.js';
+import { wabZap, wabSwap, sheoPops, mid, tip, wakeIn } from './s2_common.js';
 
 const SIGN = [256, 85];
 
@@ -41,8 +41,9 @@ export default {
   },
   async intro(g) {
     g.hero.front = true;
+    const up = await wakeIn(g, { x: 121, y: 249, move: { cube28: [26, 208] } }); g.cinePos = { hero: [121, 195] };   /* 06/12 : endormi, dessiné dans le décor */
     await g.card('assets/pointclick/s2/cards/r_portal.webp', g.T('ch.s2_28'));
-    await g.say('ai', 'c28.wake.1'); await g.say('hero', 'c28.wake.2'); await g.say('ai', 'c28.wake.3'); await g.say('narr', 'c28.wake.narr'); await g.say('ai', 'c28.wake.4');
+    await g.say('ai', 'c28.wake.1'); await g.say('hero', 'c28.wake.2'); g.cinePos = null; await up(); await g.say('ai', 'c28.wake.3'); await g.say('narr', 'c28.wake.narr'); await g.say('ai', 'c28.wake.4');
   },
 
   /* le numéro de la salle, peint par le moteur (la porte ouverte est une image entière : bgNow) */

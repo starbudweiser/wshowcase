@@ -5,7 +5,7 @@
 import { zap, fireworks, hit, twinkle, confetti, shout, splinters } from '../engine/fx2.js';
 import { HERO2 } from '../data/sheets_s2.js';
 import { CHAPTERS2 } from './index.js';
-import { tip, mid } from './s2_common.js';
+import { tip, mid, wakeIn } from './s2_common.js';
 
 const GAG = [['guybrush', 'c11.gag.1'], ['hero', 'c11.gag.2'], ['guybrush', 'c11.gag.3'], ['hero', 'c11.gag.4'], ['guybrush', 'c11.gag.5'], ['narr', 'c11.gag.6']];
 
@@ -40,7 +40,7 @@ export default {
     { id: 's11barrel', rect: [0, 208, 57, 270], at: [72, 232], dir: 'l' },
     { id: 's11crate', rect: [75, 245, 126, 270], at: [144, 254], dir: 'l' }
   ],
-  preload: ['s2:i_rootbeer'],
+  preload: ['s2:guybrush_d', 's2:i_rootbeer'],
   ents: [
     { id: 'guybrush', spr: 's2:guybrush', x: 250, y: 214, hot: true, at: [294, 222] },
     { id: 'swordmaster', spr: 's2:swordmaster', x: 395, y: 188, hot: true, at: [356, 196], flip: true },
@@ -64,10 +64,11 @@ export default {
 
   async intro(g) {
     g.hero.front = true;
+    if (g.teaserFirst()) { await g.playTeaser(); g.chk(); g.musicOverride(null); }   /* première entrée dans la saison 2 : la bande-annonce, une seule fois */
     await g.card('assets/pointclick/s2/cards/r_monkey.webp', g.T('ch.s2_11'), { upgrade: true });   /* début de la saison 2 : années 90 -> années 2000 */
     if (!g.s2retro) await g.say('narr', 'nar.s2up');
-    const guy = g.ent('guybrush');
-    await g.say('guybrush', 'c11.wake.1'); g.face(guy.x); await g.say('hero', 'c11.wake.2'); await g.say('narr', 'c11.wake.3');
+    const guy = g.ent('guybrush'), up = await wakeIn(g, { x: 185, y: 216, down: { guybrush: 's2:guybrush_d' } }); g.cinePos = { hero: [185, 186] };   /* endormi sur le quai, dessiné dans le décor */
+    await g.say('guybrush', 'c11.wake.1'); await g.say('hero', 'c11.wake.2'); await g.wait(700); g.cinePos = null; await up(); g.face(guy.x); await g.say('narr', 'c11.wake.3');
     await g.say('guybrush', 'c11.wake.4'); await g.say('hero', 'c11.wake.5');
   },
 

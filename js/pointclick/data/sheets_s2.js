@@ -49,8 +49,8 @@ export function heroFrame2(g, h, moving, s) {
 /* côté vers lequel regarde l'image d'origine (non retournée) ; absent = de face, jamais retourné. Sert à tourner le personnage vers celui à
    qui il parle (game.js : turnEnt) et dans le sens de sa marche. */
 export const FACING = {
-  ...Object.fromEntries('guybrush swordmaster sam villager creeper boy15 student16 coconut ni h_guard kid loglady halfling charmer madsci agentm p_boy18 p_cat24 rabbit17 luckdragon p_horses17 p_chicken11'.split(' ').map(n => ['s2:' + n, 'r'])),
-  ...Object.fromEntries('indy potions perceval karadoc h_porter paleo flower agent dexter grandson bluegenie turret parrot trex p_goat20 p_sheep13 sheep13 raptors20 bk owl16 p_car12 p_cart15 p_cart15n p_cart15s p_guard17 h_desk'.split(' ').map(n => ['s2:' + n, 'l']))
+  ...Object.fromEntries('guybrush swordmaster sam villager creeper boy15 student16 coconut ni h_guard kid loglady halfling charmer madsci agentm spoonkid house max morpheus guybrush_d villager_d max_d paleo_d charmer_d madsci_d p_boy18 p_cat24 rabbit17 luckdragon p_horses17 p_chicken11'.split(' ').map(n => ['s2:' + n, 'r'])),
+  ...Object.fromEntries('indy potions perceval karadoc h_porter paleo flower agent dexter grandson bluegenie turret parrot trex p_goat20 p_sheep13 sheep13 raptors20 bk owl16 p_car12 p_cart15 p_cart15n p_cart15s p_guard17 h_desk wizard wizard_d indy_d doc_d coconut_d perceval_d barbarian_d h_nurse_d h_porter_d kid_d redman_d dexter_d'.split(' ').map(n => ['s2:' + n, 'l']))
 };
 /* poses du tir au Wabbajack : sprite et bout du bâton (fractions de l'image, pieds au milieu du bas) ; secours : le bâton tenu devant lui */
 export const HERO_WAB = { r: { spr: 's2:hero_wab_r', tip: [0.922, 0.109] }, l: { spr: 's2:hero_wab_l', tip: [0.061, 0.134] }, b: { spr: 's2:hero_wab_b', tip: [0.586, 0.04] }, toon: { spr: 's2:toon_wab_r', tip: [0.882, 0.112], mirror: true } };
@@ -61,20 +61,60 @@ export const LIFE = {
   's2:h_nurse': { idle: 'h_nurse_i', talk: 'h_nurse_t' }, 's2:h_porter': { idle: 'h_porter_i', talk: 'h_porter_t' }, 's2:h_desk': { idle: 'h_desk_i', talk: 'h_desk_t' },
   's2:h_prof': { idle: 'h_prof_i', talk: 'h_prof_t' }, 's2:h_guard': { idle: 'h_guard_i', talk: 'h_guard_t' }, 's2:p_profchicken19h': { idle: 'h_chicken_i', talk: 'h_chicken_t' },
   's2:p_gbed19h_a': { idle: 'gbed_a_i' }, 's2:p_gbed19h_b': { idle: 'gbed_b_i' }, 's2:p_gbed19h_c': { idle: 'gbed_c_i' },
-  's2:max': { idle: 'max_i', talk: 'max_t' }, 's2:sam': { idle: 'sam_i', talk: 'sam_t' },
+  's2:max': { idle: 'max_i', talk: 'max_t' }, 's2:max_d': { idle: 'max_di', talk: 'max_dt' }, 's2:indy_d': { idle: 'indy_di', talk: 'indy_dt' }, 's2:doc_d': { idle: 'doc_di', talk: 'doc_dt' }, 's2:coconut_d': { idle: 'coconut_di', talk: 'coconut_dt' }, 's2:perceval_d': { idle: 'perceval_di', talk: 'perceval_dt' }, 's2:barbarian_d': { idle: 'barbarian_di', talk: 'barbarian_dt' }, 's2:h_nurse_d': { idle: 'h_nurse_di', talk: 'h_nurse_dt' }, 's2:h_porter_d': { idle: 'h_porter_di', talk: 'h_porter_dt' }, 's2:paleo_d': { idle: 'paleo_di', talk: 'paleo_dt' }, 's2:kid_d': { idle: 'kid_di', talk: 'kid_dt' }, 's2:redman_d': { idle: 'redman_di', talk: 'redman_dt' }, 's2:dexter_d': { idle: 'dexter_di', talk: 'dexter_dt' }, 's2:charmer_d': { idle: 'charmer_di', talk: 'charmer_dt' }, 's2:madsci_d': { idle: 'madsci_di', talk: 'madsci_dt' }, 's2:sam': { idle: 'sam_i', talk: 'sam_t' },
   's2:villager': { idle: 'villager_i', talk: 'villager_t' }, 's2:creeper': { idle: 'creeper_i', walk: 'creeper_w' },
   's2:indy': { idle: 'indy_i', talk: 'indy_t' }, 's2:p_snakes14': { idle: 'snakes14_i' },
   's2:doc': { idle: 'doc_i', talk: 'doc_t' }, 's2:boy15': { idle: 'boy15_i' },
   's2:hat16': { idle: 'hat_i', talk: 'hat_t' }, 's2:potions': { idle: 'potions_i', talk: 'potions_t' }, 's2:bat16': { idle: 'bat16_i' }, 's2:owl16': { idle: 'owl16_i' },
   's2:arthur': { idle: 'arthur_i', talk: 'arthur_t' }, 's2:perceval': { idle: 'perceval_i', talk: 'perceval_t' }, 's2:karadoc': { idle: 'karadoc_i', talk: 'karadoc_t' },
   's2:coconut': { idle: 'coconut_i', talk: 'coconut_t' }, 's2:ni': { idle: 'ni_i', talk: 'ni_t' }, 's2:bk': { idle: 'bk_i', talk: 'bk_t' }, 's2:rabbit17': { idle: 'rabbit17_i' },
-  's2:barbarian': { idle: 'barbarian_i', talk: 'barbarian_t' }, 's2:luckdragon': { idle: 'luckdragon_i', talk: 'luckdragon_t' }, 's2:house': { idle: 'house_i', talk: 'house_t' }, 's2:paleo': { idle: 'paleo_i', talk: 'paleo_t' }, 's2:trex': { idle: 'trex_i', talk: 'trex_t' }, 's2:kid': { idle: 'kid_i', talk: 'kid_t' }, 's2:girl': { idle: 'girl_i', talk: 'girl_t' }, 's2:flower': { idle: 'flower_i' }, 's2:redman': { idle: 'redman_i', talk: 'redman_t' }, 's2:loglady': { idle: 'loglady_i', talk: 'loglady_t' }, 's2:agent': { idle: 'agent_i', talk: 'agent_t' }, 's2:dexter': { idle: 'dexter_i', talk: 'dexter_t' }, 's2:sister': { idle: 'sister_i', talk: 'sister_t' }, 's2:morpheus': { idle: 'morph_i', talk: 'morph_t' }, 's2:agentm': { idle: 'agentm_i', talk: 'agentm_t' }, 's2:spoonkid': { idle: 'spoonkid_i' }, 's2:wizard': { idle: 'wizard_i', talk: 'wizard_t' }, 's2:demon': { idle: 'demon_i' }, 's2:halfling': { idle: 'halfling_i', talk: 'halfling_t' }, 's2:charmer': { idle: 'charmer_i', talk: 'charmer_t' }, 's2:joker': { idle: 'joker_i', talk: 'joker_t' }, 's2:nervpaleo': { idle: 'nervpaleo_i', talk: 'nervpaleo_t' }, 's2:singer': { idle: 'singer_i', talk: 'singer_t' }, 's2:madsci': { idle: 'madsci_i', talk: 'madsci_t' }, 's2:grandson': { idle: 'grandson_i', talk: 'grandson_t' }, 's2:bluegenie': { idle: 'bluegenie_i', talk: 'bluegenie_t' }, 's2:turret': { idle: 'turret_i' }
+  's2:barbarian': { idle: 'barbarian_i', talk: 'barbarian_t' }, 's2:luckdragon': { idle: 'luckdragon_i', talk: 'luckdragon_t' }, 's2:house': { idle: 'house_i', talk: 'house_t' }, 's2:paleo': { idle: 'paleo_i', talk: 'paleo_t' }, 's2:trex': { idle: 'trex_i', talk: 'trex_t' }, 's2:kid': { idle: 'kid_i', talk: 'kid_t' }, 's2:girl': { idle: 'girl_i', talk: 'girl_t' }, 's2:flower': { idle: 'flower_i' }, 's2:redman': { idle: 'redman_i', talk: 'redman_t' }, 's2:loglady': { idle: 'loglady_i', talk: 'loglady_t' }, 's2:agent': { idle: 'agent_i', talk: 'agent_t' }, 's2:dexter': { idle: 'dexter_i', talk: 'dexter_t' }, 's2:sister': { idle: 'sister_i', talk: 'sister_t' }, 's2:morpheus': { idle: 'morph_i', talk: 'morph_t' }, 's2:agentm': { idle: 'agentm_i', talk: 'agentm_t' }, 's2:spoonkid': { idle: 'spoonkid_i' }, 's2:wizard': { idle: 'wizard_i', talk: 'wizard_t' }, 's2:demon': { idle: 'demon_i' }, 's2:halfling': { idle: 'halfling_i', talk: 'halfling_t' }, 's2:charmer': { idle: 'charmer_i', talk: 'charmer_t' }, 's2:joker': { idle: 'joker_i', talk: 'joker_t' }, 's2:nervpaleo': { idle: 'nervpaleo_i', talk: 'nervpaleo_t' }, 's2:singer': { idle: 'singer_i', talk: 'singer_t' }, 's2:madsci': { idle: 'madsci_i', talk: 'madsci_t' }, 's2:grandson': { idle: 'grandson_i', talk: 'grandson_t' }, 's2:bluegenie': { idle: 'bluegenie_i', talk: 'bluegenie_t' }, 's2:turret': { idle: 'turret_i' }, 's2:guybrush_d': { idle: 'guybrush_di', talk: 'guybrush_dt' }, 's2:villager_d': { idle: 'villager_di', talk: 'villager_dt' }, 's2:wizard_d': { idle: 'wizard_di', talk: 'wizard_dt' }
 };
 export const lifeBases = sc => [...new Set([...Object.values(HERO_LIFE).flatMap(o => Object.values(o)), ...(sc.ents || []).flatMap(e => Object.values(LIFE[e.spr] || {}))])];
 export const PRELOAD = [...Object.values(HERO2), ...Object.values(HERO_WAB).map(p => p.spr), ...Object.values(ITEMS).map(i => i.spr)];
 
 /* ombre de contact (ellipse douce) */
 let shadow = null;
+/* pieds d'une image (mis en cache) : vide transparent sous les pieds (part de la hauteur, gardé si < 20 %), centre et demi-largeur des
+   semelles (rangées opaques du bas, sur 6 % de la hauteur), en parts de la largeur */
+const FEET = new WeakMap();
+export function feet(im) {
+  let f = FEET.get(im); if (f !== undefined) return f; f = null;
+  try {
+    const W = im.width, H = im.height, k = Math.min(1, 256 / H), w = Math.max(1, Math.round(W * k)), h = Math.max(1, Math.round(H * k)), cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data, op = (i, j) => d[(j * w + i) * 4 + 3] > 110;
+    let yb = -1; for (let j = h - 1; j >= 0 && yb < 0; j--) { let n = 0; for (let i = 0; i < w; i++) if (op(i, j)) n++; if (n >= Math.max(2, w * 0.01)) yb = j; }
+    if (yb > 0) { let x0 = w, x1 = -1; const band = Math.max(2, Math.round(h * 0.06)); for (let j = yb; j > yb - band && j >= 0; j--) for (let i = 0; i < w; i++) if (op(i, j)) { if (i < x0) x0 = i; if (i > x1) x1 = i; }
+      const pad = (h - 1 - yb) / h; if (x1 >= x0 && pad < 0.2) f = { pad, cx: (x0 + x1 + 1) / 2 / w, hw: (x1 - x0 + 1) / 2 / w }; }
+  } catch { f = null; }
+  FEET.set(im, f); return f;
+}
+/* ombre de contact tirée de l'image (08/12/2026) : sous chaque colonne des pieds (bande du bas, 12 % de la hauteur), une touche sombre
+   qui finit au point le plus bas de la semelle, puis floutée : chaque pied, même posé en arrière, a son ombre. Même cadre que l'image. */
+const SOLE = new WeakMap();
+export function soleShadow(im) {
+  let r = SOLE.get(im); if (r !== undefined) return r; r = null;
+  try {
+    const H0 = im.height, k = Math.min(1, 220 / H0), w = Math.max(1, Math.round(im.width * k)), h = Math.max(1, Math.round(H0 * k)), wi = w;
+    const M = Math.max(4, Math.round(h * 0.06)), H2 = h + M, cv = document.createElement('canvas'), S = Math.max(14, Math.round(wi * 0.2)), W2 = wi + 2 * S; cv.width = W2; cv.height = H2; const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(im, S, 0, wi, h);   /* S, M : marges de côté et sous le cadre, où l'ombre peut déborder */
+    const d = x.getImageData(0, 0, W2, h).data, A = new Float32Array(W2 * H2), op = (i, j) => d[(j * W2 + i) * 4 + 3] > 110;
+    let yb = -1; for (let j = h - 1; j >= 0 && yb < 0; j--) { let n = 0; for (let i = 0; i < W2; i++) if (op(i, j)) n++; if (n >= 2) yb = j; }
+    if (yb > h * 0.5) {
+      /* points d'appui : bas de la silhouette colonne par colonne ; on garde les colonnes qui sont au plus bas de leur voisinage (pied, roue,
+         pied de meuble, même plus haut à l'écran), pas l'ourlet d'une cape ni un bras qui pend au-dessus d'un pied voisin */
+      const t = Math.max(1.5, h * 0.022), env = new Int32Array(W2).fill(-1), Rw = Math.max(3, Math.round(wi * 0.1)), lo = yb - h * 0.4;
+      for (let i = 0; i < W2; i++) for (let j = h - 1; j >= lo; j--) if (op(i, j)) { env[i] = j; break; }
+      for (let i = 0; i < W2; i++) { const b = env[i]; if (b < 0) continue; let m = b; for (let q = Math.max(0, i - Rw); q <= Math.min(W2 - 1, i + Rw); q++) m = Math.max(m, env[q]);
+        if (b < m - t * 0.9) continue;
+        for (let j = Math.max(0, Math.round(b - t)); j <= Math.min(H2 - 1, Math.round(b + t * 0.35)); j++) A[j * W2 + i] = 1; }
+      const R = Math.max(1, Math.round(t * 0.8)), blur = (src, dx, dy) => { const o = new Float32Array(W2 * H2); for (let j = 0; j < H2; j++) for (let i = 0; i < W2; i++) { let sm = 0, n = 0; for (let q = -R; q <= R; q++) { const ii = i + q * dx, jj = j + q * dy; if (ii >= 0 && ii < W2 && jj >= 0 && jj < H2) { sm += src[jj * W2 + ii]; n++; } } o[j * W2 + i] = sm / n; } return o; };
+      const B = blur(blur(blur(blur(A, 1, 0), 0, 1), 1, 0), 0, 1), out = x.createImageData(W2, H2);
+      for (let q = 0; q < W2 * H2; q++) { out.data[q * 4] = 8; out.data[q * 4 + 1] = 6; out.data[q * 4 + 2] = 14; out.data[q * 4 + 3] = Math.round(Math.min(1, B[q] * 2) * 255); }
+      x.clearRect(0, 0, W2, H2); x.putImageData(out, 0, 0); cv.k = H2 / h; cv.kx = W2 / wi; r = cv;   /* cv.k : hauteur du cadre de l'ombre / hauteur de l'image */
+    }
+  } catch { r = null; }
+  SOLE.set(im, r); return r;
+}
 export function shadowImg() {
   if (shadow) return shadow; shadow = document.createElement('canvas'); shadow.width = 64; shadow.height = 64; const x = shadow.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
   g.addColorStop(0, 'rgba(8,6,14,.95)'); g.addColorStop(0.55, 'rgba(8,6,14,.5)'); g.addColorStop(1, 'rgba(8,6,14,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return shadow;

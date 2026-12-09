@@ -3,7 +3,7 @@
    répartit le héros à « RIVEBOIS ». Après le cours de potions (s2_16b), retour dans la salle pour la fin du chapitre.
    Coordonnées logiques 480 × 270 (décor 960 × 540). */
 import { zap, twinkle, fireworks, confetti } from '../engine/fx2.js';
-import { wabZap, sheoPops, nextChapter, mid, tip } from './s2_common.js';
+import { wabZap, sheoPops, nextChapter, mid, tip, wakeIn } from './s2_common.js';
 
 const STOOL = [240, 196];
 /* bougies flottantes : [x, y à l'écran (pied de la bougie), échelle] ; deux rangées au-dessus des tables, quelques-unes plus haut */
@@ -54,9 +54,10 @@ export default {
   async intro(g) {
     if (g.flag('potion')) { g.face(g.ent('hat').x); await g.fade(0, 900); await this.ending(g); return; }
     g.hero.front = true;
+    const up = await wakeIn(g, { x: 190, y: 252 }); g.cinePos = { hero: [190, 191] };   /* 06/12 : endormi, dessiné dans le décor */
     await g.card('assets/pointclick/s2/cards/r_potter.webp', g.T('ch.s2_16'));
     const H = g.ent('hat'); g.face(H.x);
-    await g.say('hat', 'c16.wake.1'); await g.say('hero', 'c16.wake.2'); await g.say('narr', 'c16.wake.3'); await g.say('hat', 'c16.wake.4');
+    await g.say('hat', 'c16.wake.1'); await g.say('hero', 'c16.wake.2'); g.cinePos = null; await up(); await g.say('narr', 'c16.wake.3'); await g.say('hat', 'c16.wake.4');
   },
 
   async on(g, verb, id, item) {

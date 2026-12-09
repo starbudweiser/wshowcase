@@ -4,7 +4,7 @@
    Sheogorath est chez lui : sa meule contre un bon café et une part de tarte aux cerises (le café de la ville, s2_22b).
    Coordonnées logiques 480 × 270 (décor 960 × 540). */
 import { zap, twinkle } from '../engine/fx2.js';
-import { wabZap, nextChapter, mid, tip } from './s2_common.js';
+import { wabZap, nextChapter, mid, tip, wakeIn } from './s2_common.js';
 
 export default {
   id: 's2_22', hd: true, bg: 's2/d_redroom.webp', music: 's2_22_foret', amb: ['night', 0.15], steps: 'wood',
@@ -35,9 +35,10 @@ export default {
   },
   async intro(g) {
     g.hero.front = true;
+    const up = await wakeIn(g, { x: 160, y: 250, down: { redman: 's2:redman_d' } }); g.cinePos = { hero: [160, 189] };   /* 06/12 : endormi, dessiné dans le décor */
     await g.card('assets/pointclick/s2/cards/r_twinpeaks.webp', g.T('ch.s2_22'));
     const R = g.ent('redman'); g.face(R.x);
-    await g.say('redman', 'c22.wake.1'); await g.say('hero', 'c22.wake.2'); await g.say('narr', 'c22.wake.3');
+    await g.say('redman', 'c22.wake.1'); await g.say('hero', 'c22.wake.2'); g.cinePos = null; await up(); await g.say('narr', 'c22.wake.3');
   },
 
   async on(g, verb, id, item) {

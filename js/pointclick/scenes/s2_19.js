@@ -3,9 +3,9 @@
    Sous Wabbajack le médecin devient aimable : l'équipe déclenche l'alerte, et le héros « ramasse » le sandwich volé. En partant,
    le médecin note le nom de Sheogorath au tableau. Coordonnées logiques 480 × 270 (décor 960 × 540). */
 import { zap, twinkle, hit } from '../engine/fx2.js';
-import { wabZap, wabSwap, sheoPops, nextChapter, mid, tip } from './s2_common.js';
+import { wabZap, wabSwap, sheoPops, nextChapter, mid, tip, wakeIn } from './s2_common.js';
 
-const MRI = [392, 178];
+const MRI = [350, 150], MRIS = 1.12;   /* contre le mur du fond, sous la vitre de la salle de contrôle ; anneau à hauteur d'homme (04/12) */
 
 export default {
   id: 's2_19', hd: true, bg: 's2/d_hospital.webp', music: 's2_19_hopital', amb: ['house', 0.2], steps: 'stone',
@@ -21,8 +21,8 @@ export default {
   ents: [
     { id: 'xray19', spr: 's2:p_xray19', x: 232, y: 112, scale: 0.36, noShadow: true, noLight: true, hot: true, solid: false, at: [200, 226], name: 'n.xray19' },
     { id: 'board19', spr: 's2:p_board19', x: 270, y: 172, scale: 0.78, hot: true, at: [202, 226], block: [24, 6], name: 'n.board19' },
-    { id: 'mri19', spr: 's2:p_mri19', x: MRI[0], y: MRI[1], scale: 0.82, hot: true, at: [380, 214], block: [52, 9], name: 'n.mri19' },
-    { id: 'helmet19', spr: 's2:p_helmet19', x: 372, y: 182, bob: 36, scale: 0.3, noShadow: true, hot: true, solid: false, at: [328, 208], visible: false, name: 'n.helmet19' },
+    { id: 'mri19', spr: 's2:p_mri19', x: MRI[0], y: MRI[1], scale: MRIS, hot: true, at: [380, 214], block: [66, 9], name: 'n.mri19' },
+    { id: 'helmet19', spr: 's2:p_helmet19', x: MRI[0] - 27, y: MRI[1] + 4, bob: 48, scale: 0.3, noShadow: true, hot: true, solid: false, at: [328, 208], visible: false, name: 'n.helmet19' },
     { id: 'sandwich19', spr: 's2:p_sandwich19', x: 452, y: 124, scale: 0.3, noShadow: true, hot: true, solid: false, at: [400, 220], name: 'n.sandwich19' },
     { id: 'marker19', spr: 's2:i_marker19', x: 430, y: 123, scale: 0.22, noShadow: true, hot: true, solid: false, at: [400, 220], name: 'n.marker19' },
     { id: 'house', spr: 's2:house', x: 322, y: 240, hot: true, at: [280, 248], flip: true, name: 'n.house' },
@@ -48,8 +48,11 @@ export default {
   async intro(g) {
     g.hero.front = true;
     await g.card('assets/pointclick/s2/cards/r_house.webp', g.T('ch.s2_19'));
-    const H = g.ent('house'); g.face(H.x);
+    const H = g.ent('house'), h = g.hero;
+    /* réveil allongé dans la longueur du lit du décor (05/12, retour de Stéphan : il était debout) ; il se lève après ses deux répliques */
+    const up = await wakeIn(g, { x: 70, y: 128 }); g.cinePos = { hero: [76, 104] };   /* il dort dans le lit, dessiné dans le décor */
     await g.say('house', 'c19.wake.1'); await g.say('house', 'c19.wake.2'); await g.say('narr', 'c19.wake.3'); await g.say('hero', 'c19.wake.4'); await g.say('hero', 'c19.wake.5');
+    g.cinePos = null; await up(); g.face(H.x);
   },
 
   async on(g, verb, id, item) {
@@ -102,9 +105,9 @@ export default {
   async mri(g) {
     const h = g.hero, Hm = g.ent('helmet19'), H = g.ent('house'); g.face(MRI[0]);
     await g.walkTo(380, 214); g.sfx('whoosh'); const x0 = h.x, y0 = h.y - 96, t0 = g.now;
-    Object.assign(Hm, { x: x0, y: 182, bob: 182 - y0 - 8, visible: true }); h.forceSpr = 's2:hero_nohelm19';
-    const b0 = Hm.bob; await g.until(() => { const u = Math.min(1, (g.now - t0) / 0.35); Hm.x = x0 + (372 - x0) * u; Hm.bob = b0 + (36 - b0) * u; return u >= 1; });
-    hit(g, 372, 140, '#cfe4ff'); g.sfx('clang'); g.set('helmetOff');
+    Object.assign(Hm, { x: x0, y: MRI[1] + 4, bob: MRI[1] + 4 - y0 - 8, visible: true }); h.forceSpr = 's2:hero_nohelm19';
+    const b0 = Hm.bob; await g.until(() => { const u = Math.min(1, (g.now - t0) / 0.35); Hm.x = x0 + (MRI[0] - 27 - x0) * u; Hm.bob = b0 + (48 - b0) * u; return u >= 1; });
+    hit(g, MRI[0] - 27, MRI[1] - 48, '#cfe4ff'); g.sfx('clang'); g.set('helmetOff');
     await g.say('hero', 'c19.use.mri.1'); g.face(H.x); await g.say('house', 'c19.use.mri.2'); await g.say('hero', 'c19.use.mri.3');
   },
   /* le sandwich « ramassé » pendant l'alerte ; le médecin aperçoit Sheogorath et le note au tableau */
@@ -140,10 +143,10 @@ export default {
         await zap(g, ...mid(g, e), { peak: () => { e.spr = old; } }); g.chk(); return;
       }
       case 'mri19': {   /* un sarcophage de draugr qui s'ouvre et se referme */
-        await wabZap(g, e, () => { e.spr = 's2:p_sarco19'; e.scale = 0.62; }, ['#9ad8ff', '#ffffff', '#6fa8ff']);
+        await wabZap(g, e, () => { e.spr = 's2:p_sarco19'; e.scale = 0.85; }, ['#9ad8ff', '#ffffff', '#6fa8ff']);
         const sh = setInterval(() => { if (!g.alive) return clearInterval(sh); e.rot = (Math.random() - 0.5) * 0.04; }, 90);
         await g.say('hero', 'c19.wk.mri'); clearInterval(sh); e.rot = 0;
-        await zap(g, ...mid(g, e), { peak: () => { e.spr = 's2:p_mri19'; e.scale = 0.82; } }); g.chk(); await g.say('hero', 's19.wk.back'); return;
+        await zap(g, ...mid(g, e), { peak: () => { e.spr = 's2:p_mri19'; e.scale = MRIS; } }); g.chk(); await g.say('hero', 's19.wk.back'); return;
       }
       case 'xray19': {   /* une radio de genou, avec une flèche dedans */
         const old = e.spr; await wabZap(g, e, () => { e.spr = 's2:p_xrayknee19'; }, ['#e8f4ff', '#ffffff']);

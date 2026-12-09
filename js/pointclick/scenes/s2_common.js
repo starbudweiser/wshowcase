@@ -1,6 +1,7 @@
 /* Saison 2 : outils communs aux scènes (Wabbajack, apparitions de Sheogorath, passage au chapitre suivant). */
 import { zap, confetti } from '../engine/fx2.js';
 import { CHAPTERS2 } from './index.js';
+import { LIFE } from '../data/sheets_s2.js';
 
 /* départ de l'arc : fx2 (zap) prend lui-même le bout du bâton brandi ; ici, une simple marque « tiré par le héros » */
 export function tip(g) { return [g.hero.x, g.hero.y - 40]; }
@@ -32,4 +33,19 @@ export async function sheoPops(g, key, leave = true) {
 export function nextChapter(g, cur) {
   const i = CHAPTERS2.findIndex(c => c.id === cur), nx = CHAPTERS2.slice(i + 1).find(c => c.built && !c.extra && (!c.lang || c.lang === (g.lang === 'fr' ? 'fr' : 'en')));
   g.cinePos = null; setTimeout(() => (nx ? g.goScene(nx.id, { intro: true }) : g.end('s2end')), 0);
+}
+/* réveil dessiné DANS le décor (05/12, retour de Stéphan) : le décor passe à sa variante « héros endormi » (s2/<décor>_wake.webp, portion du décor
+   régénérée avec le héros, recollée à bord fondu), le héros est caché, ses bulles partent de sa tête (o.x, o.y) ; renvoie la fonction qui le relève */
+export async function wakeIn(g, o) {
+  const sc = g.scene, h = g.hero, x0 = h.x, y0 = h.y, wb = sc.bg.replace(/\.webp$/, '_wake.webp');
+  sc.bgNow = () => wb; const im = await g.img(g.bgPath(sc)); if (im) g.bg = im;
+  /* o.down : { id: sprite } — ceux qui lui parlent baissent la tête vers lui pendant le réveil (vue et boucles chargées à la demande) */
+  const back = Object.entries(o.down || {}).map(([id, spr]) => { const e = g.ent(id); if (!e) return null; const old = e.spr;
+    Promise.resolve(g.img(g.sprPath(spr))).catch(() => {}); Object.values(LIFE[spr] || {}).forEach(b => g.loadLife(b)); e.spr = spr; return () => { e.spr = old; }; }).filter(Boolean);
+  /* o.move : { id: [x, y] } — déplacé pendant le réveil (pour ne pas se tenir sur le héros couché), remis en place dans le fondu */
+  Object.entries(o.move || {}).forEach(([id, [x, y]]) => { const e = g.ent(id); if (!e) return; const p0 = { x: e.x, y: e.y }; Object.assign(e, { x, y }); back.push(() => Object.assign(e, p0)); });
+  Object.assign(h, { visible: false, x: o.x, y: o.y });
+  return async () => {   /* il se lève pendant un court fondu au noir (le décor endormi et le décor vide ne se raccordent pas au pixel) */
+    await g.fade(1, 300); back.forEach(f => f()); delete sc.bgNow; const b = await g.img(g.bgPath(sc)); if (b) g.bg = b; Object.assign(h, { visible: true, x: o.x0 ?? x0, y: o.y0 ?? y0 }); g.sfx('whoosh'); await g.fade(0, 300);
+  };
 }

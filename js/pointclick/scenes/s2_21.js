@@ -3,7 +3,7 @@
    une créature sort du mur (jonquille sous Wabbajack) ; la fille aux pouvoirs, nourrie d'une brioche, soulève le frigo par la pensée :
    la meule était dessous. L'escalier mène au sous-sol (s2_21b). Coordonnées logiques 480 × 270 (décor 960 × 540). */
 import { zap, twinkle } from '../engine/fx2.js';
-import { wabZap, wabSwap, sheoPops, nextChapter, mid, tip } from './s2_common.js';
+import { wabZap, wabSwap, sheoPops, nextChapter, mid, tip, wakeIn } from './s2_common.js';
 
 /* alphabet du mur : trois rangées comme dans la série (A-H, I-Q, R-Z) */
 const ROWS = ['ABCDEFGH', 'IJKLMNOPQ', 'RSTUVWXYZ'];
@@ -28,7 +28,7 @@ export default {
     { id: 's21wall', rect: [WALL.x0 - 8, WALL.y0 - 16, WALL.x1 + 8, WALL.y0 + 2 * WALL.dy + 12], at: [260, 206] },
     { id: 's21stairs', rect: [452, 110, 480, 268], at: [432, 248], dir: 'r' }, { id: 's21tv', rect: [366, 130, 446, 220], at: [360, 232] }, { id: 's21sofa', rect: [0, 115, 185, 230] }
   ],
-  preload: ['s2:p_daffodil21', 's2:p_wafflesrolls21'],
+  preload: ['s2:kid_d', 's2:p_daffodil21', 's2:p_wafflesrolls21'],
   ents: [
     { id: 'fridge21', spr: 's2:p_fridge21', x: FRIDGE[0], y: FRIDGE[1], hot: true, at: [104, 262], block: [26, 6], name: 'n.fridge21' },
     { id: 'cheese21', spr: 's2:i_cheese21', x: FRIDGE[0], y: FRIDGE[1], scale: 0.32, noShadow: true, hot: false, solid: false, visible: false },
@@ -75,9 +75,10 @@ export default {
   tick(g) { if (this.float || g.flag('lifted')) { const Fr = g.ent('fridge21'); if (Fr) Fr.bob = 64 + Math.sin(g.now * 1.8) * 2.5; } },
   async intro(g) {
     g.hero.front = true;
+    const up = await wakeIn(g, { x: 300, y: 249, down: { kid: 's2:kid_d' }, move: { girl: [182, 252] } }); g.cinePos = { hero: [300, 188] };   /* 06/12 : endormi, dessiné dans le décor */
     await g.card('assets/pointclick/s2/cards/r_stranger.webp', g.T('ch.s2_21'));
     const K = g.ent('kid'); g.face(K.x);
-    await g.say('kid', 'c21.wake.1'); await g.say('hero', 'c21.wake.2'); await g.say('narr', 'c21.wake.3');
+    await g.say('kid', 'c21.wake.1'); await g.say('hero', 'c21.wake.2'); g.cinePos = null; await up(); await g.say('narr', 'c21.wake.3');
     this.flick = true; await g.say('kid', 'c21.wake.4'); this.flick = false; await g.say('hero', 'c21.wake.5');
   },
 

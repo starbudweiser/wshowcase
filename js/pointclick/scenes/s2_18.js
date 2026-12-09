@@ -2,7 +2,7 @@
    flotte dans le ciel). Le barbare pousse la roue depuis vingt ans ; pousser ne marche pas, crier la fait tourner dans le mauvais
    sens : le Wabbajack en fait une meule géante qui tourne toute seule. Ensuite, le pays du Néant (s2_18b). Coordonnées 480 × 270. */
 import { zap, twinkle, shout, hit } from '../engine/fx2.js';
-import { wabZap, wabSwap, mid, tip } from './s2_common.js';
+import { wabZap, wabSwap, mid, tip, wakeIn } from './s2_common.js';
 
 const WHEEL = [250, 168], READER = [240, 40];
 
@@ -17,7 +17,7 @@ export default {
   hot: [
     { id: 's18sky', rect: [150, 0, 330, 70] }, { id: 's18chain', rect: [60, 228, 180, 262], at: [150, 246] }, { id: 's18mountains', rect: [0, 30, 150, 75] }
   ],
-  preload: ['s2:p_wheelcheese18', 's2:poet18', 's2:p_boy18'],
+  preload: ['s2:barbarian_d', 's2:p_wheelcheese18', 's2:poet18', 's2:p_boy18'],
   ents: [
     { id: 'reader18', spr: 's2:p_reader18', x: READER[0], y: READER[1] + 40, scale: 0.8, alpha: 0.45, noShadow: true, noLight: true, hot: false, solid: false },
     { id: 'wheel18', spr: 's2:p_wheel18', x: WHEEL[0], y: WHEEL[1], scale: 0.8, hot: true, at: [196, 186], block: [30, 9], name: 'n.wheel18' },
@@ -40,9 +40,10 @@ export default {
   },
   async intro(g) {
     g.hero.front = true;
+    const up = await wakeIn(g, { x: 140, y: 245, down: { barbarian: 's2:barbarian_d' } }); g.cinePos = { hero: [140, 194] };   /* 06/12 : endormi, dessiné dans le décor */
     await g.card('assets/pointclick/s2/cards/r_conan.webp', g.T('ch.s2_18'));
     const B = g.ent('barbarian'); g.face(B.x);
-    await g.say('barbarian', 'c18.wake.1'); await g.say('hero', 'c18.wake.2'); await g.say('barbarian', 'c18.wake.3'); await g.say('hero', 'c18.wake.4'); await g.say('barbarian', 'c18.wake.5'); await g.say('narr', 'c18.wake.6');
+    await g.say('barbarian', 'c18.wake.1'); await g.say('hero', 'c18.wake.2'); g.cinePos = null; await up(); await g.say('barbarian', 'c18.wake.3'); await g.say('hero', 'c18.wake.4'); await g.say('barbarian', 'c18.wake.5'); await g.say('narr', 'c18.wake.6');
   },
 
   async on(g, verb, id, item) {

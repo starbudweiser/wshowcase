@@ -3,7 +3,7 @@
    blocs : le Wabbajack le rend cubique trois secondes, le temps de monter (s2_13b). Retour par le saut, amorti par le seau d'eau.
    Coordonnées logiques 480 × 270 (décor 960 × 540). */
 import { zap, confetti, shout, explode, splash, twinkle } from '../engine/fx2.js';
-import { wabZap, sheoPops, nextChapter, mid, tip } from './s2_common.js';
+import { wabZap, sheoPops, nextChapter, mid, tip, wakeIn } from './s2_common.js';
 import { HERO2 } from '../data/sheets_s2.js';
 
 const SHEEP = ['#ff5a5a', '#5a8cff', '#58d36a', '#ffd84a', '#c46bff', '#ff9a3c'];
@@ -22,7 +22,7 @@ export default {
     { id: 's13dirt', rect: [246, 100, 270, 136] }, { id: 's13well', rect: [99, 160, 191, 219], at: [146, 236] },
     { id: 's13door', rect: [356, 94, 431, 189], at: [394, 214] }
   ],
-  preload: ['s2:hero_cube', 's2:p_doorway13', 's2:p_sunround13', 's2:p_puddle13'],
+  preload: ['s2:villager_d', 's2:hero_cube', 's2:p_doorway13', 's2:p_sunround13', 's2:p_puddle13'],
   ents: [
     { id: 'villager', spr: 's2:villager', x: 236, y: 214, hot: true, at: [204, 232] },
     { id: 'creeper', spr: 's2:creeper', x: 36, y: 186, hot: true, at: [94, 230], rawSpeed: true },
@@ -45,8 +45,8 @@ export default {
     if (how.fall) return this.fall(g);
     g.hero.front = true;
     await g.card('assets/pointclick/s2/cards/r_minecraft.webp', g.T('ch.s2_13'));
-    const v = g.ent('villager');
-    await g.say('villager', 'c13.wake.1'); g.face(v.x); await g.say('hero', 'c13.wake.2'); await g.say('narr', 'c13.wake.3');
+    const v = g.ent('villager'), up = await wakeIn(g, { x: 206, y: 238, down: { villager: 's2:villager_d' } }); g.cinePos = { hero: [206, 204] };   /* endormi dans l'herbe, dessiné dans le décor */
+    await g.say('villager', 'c13.wake.1'); await g.say('hero', 'c13.wake.2'); await g.wait(700); g.cinePos = null; await up(); g.face(v.x); await g.say('narr', 'c13.wake.3');
     await g.say('hero', 'c13.wake.4'); await g.say('villager', 'c13.wake.5'); g.face(394, 60); await g.say('hero', 'c13.look.tower');
   },
 

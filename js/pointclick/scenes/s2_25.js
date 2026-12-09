@@ -3,7 +3,7 @@
    passe quand même, de côté. Un anneau traîne sur le pont (Wabbajack : le héros devient invisible, sauf son casque).
    Coordonnées logiques 480 × 270 (décor 960 × 540). */
 import { zap, twinkle, hit, shout } from '../engine/fx2.js';
-import { wabZap, wabSwap, mid, tip } from './s2_common.js';
+import { wabZap, wabSwap, mid, tip, wakeIn } from './s2_common.js';
 
 /* le démon monte de l'abîme derrière le pont : visible seulement au-dessus du bord lointain du tablier */
 const ABOVE = [[0, 0], [480, 0], [480, 174], [380, 186], [250, 202], [120, 220], [0, 238]];
@@ -26,14 +26,14 @@ export default {
     { id: 's25chasm', rect: [110, 110, 480, 176] },
     { id: 's25bridge', poly: [[4, 238], [476, 178], [476, 196], [130, 268], [4, 268]] }
   ],
-  preload: ['s2:p_crab25', 's2:wizard_bucket25', 's2:p_helmet25'],
+  preload: ['s2:wizard_d', 's2:p_crab25', 's2:wizard_bucket25', 's2:p_helmet25'],
   ents: [
     { id: 'demon', spr: 's2:demon', x: 362, y: UP, z: 120 - UP, hit: HIT, scale: 0.7, clip: ABOVE, noShadow: true, noLight: true, hot: true, solid: false, at: [330, 228], name: 'n.demon',
       light: { col: '#ff6a20', r: 160, a: 0.28 } },
     { id: 'ring25', spr: 's2:p_ring25', x: 300, y: 218, scale: 0.2, noShadow: true, hot: true, solid: false, at: [268, 236], name: 'n.ring25' },
     { id: 'crab25', spr: 's2:p_crab25', x: 392, y: 196, kz: 1.3, noShadow: false, hot: false, solid: false, visible: false },
     { id: 'helmet25', spr: 's2:p_helmet25', x: 0, y: 0, noShadow: true, hot: false, solid: false, visible: false },
-    { id: 'wizard', spr: 's2:wizard', x: 196, y: 236, flip: true, hot: true, at: [150, 248], block: [20, 6], name: 'n.wizard' }
+    { id: 'wizard', spr: 's2:wizard', x: 196, y: 236, hot: true, at: [150, 248], block: [20, 6], name: 'n.wizard' }
   ],
 
   async enter(g, how) {
@@ -45,8 +45,8 @@ export default {
   async intro(g) {
     g.hero.front = true;
     await g.card('assets/pointclick/s2/cards/r_anneaux.webp', g.T('ch.s2_25'));
-    const W = g.ent('wizard'), D = g.ent('demon'); g.face(W.x);
-    await g.say('wizard', 'c25.wake.1'); g.sfx('rumble'); this.burst(g); await g.say('demon', 'c25.wake.2');
+    const W = g.ent('wizard'), D = g.ent('demon'), up = await wakeIn(g, { x: 165, y: 225, x0: 130, y0: 252, down: { wizard: 's2:wizard_d' } }); g.cinePos = { hero: [170, 186] };   /* assommé sur le pont, dessiné dans le décor */
+    await g.say('wizard', 'c25.wake.1'); g.sfx('rumble'); this.burst(g); await g.say('demon', 'c25.wake.2'); g.cinePos = null; await up();
     g.face(D.x); await g.say('hero', 'c25.wake.3'); await this.cry(g); await this.fall(g);
     g.face(W.x); await g.say('wizard', 'c25.wake.4'); await g.say('hero', 'c25.wake.5'); await g.say('narr', 'c25.wake.narr');
   },

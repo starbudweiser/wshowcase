@@ -135,3 +135,10 @@
 .pc-nface.s2 canvas{image-rendering:auto}
 .pc-nface.s1{border-radius:0;box-shadow:0 0 0 calc(var(--u)*1px) #0a080e,0 0 0 calc(var(--u)*2px) #8a93b8,0 0 0 calc(var(--u)*3px) #0a080e}
 .pc-b.pc-nb{left:calc(var(--u)*67px) !important;top:calc(var(--u)*7px) !important;bottom:auto;transform:none;text-align:left;max-width:calc(100% - var(--u)*96px)}
+
+/* bande-annonce de la saison 2 (vidéo plein cadre, au-dessus de tout) */
+.pc-teaser{position:absolute;inset:0;z-index:8;background:#000;opacity:0;transition:opacity .4s;cursor:pointer}
+.pc-teaser.on{opacity:1}
+.pc-teaser video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.pc-teaser-skip{position:absolute;right:calc(var(--u)*8px);bottom:calc(var(--u)*6px);font-family:'PCPixel',ui-monospace,Menlo,monospace;font-size:calc(var(--u)*8px);color:rgba(255,233,168,.75);pointer-events:none;animation:pcTeaserHint 4s forwards}
+@keyframes pcTeaserHint{0%,70%{opacity:1}100%{opacity:0}}
