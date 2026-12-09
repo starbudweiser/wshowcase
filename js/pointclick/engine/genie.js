@@ -59,6 +59,7 @@ export async function rubLamp(g) {
         const end = g.walk.path([h.x, h.y], [hx, hy], g.blockers()).at(-1); if (!end || Math.abs(end[0] - hx) > 6 || Math.abs(end[1] - hy) > 6) continue;
         const q = spot(hx, hy); if (q.c + q.move * 0.3 + 25 < pick.c + pick.move * 0.3) pick = q;
       }
+      if (g.scene.genieAt) { const A = g.scene.genieAt; pick = { x: A.gx, hx: A.hx, y: A.hy, move: Math.abs(A.hx - h.x) + Math.abs(A.hy - h.y) }; }   /* scène sans place libre : mise en place écrite à la main */
       if (pick.x !== null) x = pick.x;
       if (pick.move) { await g.walkTo(pick.hx, pick.y); y = pick.y; }
       side = x >= h.x ? 1 : -1;
