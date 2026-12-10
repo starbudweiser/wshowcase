@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Le Seau de Rivebois</title>
+<link rel="icon" href="assets/pointclick/icon.png">
+<link rel="apple-touch-icon" href="assets/pointclick/icon.png">
+<link rel="stylesheet" href="css/pointclick.css">
+<style>
+  /* variables et boutons Socle repris de css/site.css (la page ne charge pas le faux Mac) */
+  :root{--s-surf:#222;--s-ctl:#333;--s-bd:#333;--s-ts:#fff;--s-t:#ddd;--s-tm:#aaa;--s-sub:#8f8f8f;--s-accf:#0369a1;--s-focus:#38bdf8;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;color-scheme:dark}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;height:100%;height:100dvh;background:#000;color:var(--s-t);overflow:hidden}
+  body{display:flex}
+  button{font:inherit;color:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--s-focus);outline-offset:2px}
+  .sbtn{height:34px;padding:0 18px;border:0;border-radius:4px;background:var(--s-ctl);color:var(--s-t);font-weight:700;font-size:12px;letter-spacing:.06em}
+  .sbtn:hover:not(:disabled){filter:brightness(1.15)}.sbtn:disabled{opacity:.5}
+  .sbtn.acc{background:var(--s-accf);color:#fff}
+  #jeu{flex:1;display:flex;min-width:0;min-height:0}
+  #porte{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#000;text-align:center;padding:24px}
+  #porte img{width:128px;height:128px}
+  #porte h1{margin:0;font-size:26px;color:var(--s-ts)}
+  #porte .sbtn{height:44px;min-width:240px;font-size:14px}
+  #porte a{color:var(--s-sub);font-size:12px;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<!-- Lanceur plein écran du jeu sur le site, sans le faux Mac. Source : lanceur.html du dépôt du jeu
+     (publier_sur_site.sh le copie en seau/index.html). Options : ?lang=fr|en. -->
+<div id="jeu"></div>
+<div id="porte">
+  <img src="assets/pointclick/icon.png" alt="">
+  <h1 id="titre">Le Seau de Rivebois</h1>
+  <button class="sbtn acc" id="go" disabled>JOUER EN PLEIN ÉCRAN</button>
+  <a id="fenetre" tabindex="0">Jouer sans plein écran</a>
+</div>
+<script type="module">
+import { setLang, lang } from './js/i18n.js';
+import { store } from './js/util.js';
+import { Game } from './js/pointclick/engine/game.js';
+
+const q = new URLSearchParams(location.search).get('lang');
+setLang(q || store.get('lang', (navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en'));
+const $ = id => document.getElementById(id);
+if (lang() === 'en') {
+  document.documentElement.lang = 'en';
+  document.title = $('titre').textContent = 'The Bucket of Riverwood';
+  $('go').textContent = 'PLAY FULL SCREEN';
+  $('fenetre').textContent = 'Play without full screen';
+}
+
+/* le jeu ne démarre qu'au clic : le navigateur exige un geste pour le plein écran et le son */
+function jouer(plein) {
+  $('porte').hidden = true;
+  const game = new Game($('jeu'));
+  window.pcGame = game;
+  game.init();
+  if (plein) game.toggleFullscreen();
+  addEventListener('keydown', e => { if (!e.metaKey && !e.ctrlKey && !e.altKey) game.key(e); });
+}
+$('go').disabled = false;
+$('go').onclick = () => jouer(true);
+$('fenetre').onclick = () => jouer(false);
+$('fenetre').onkeydown = e => { if (e.key === 'Enter') jouer(false); };
+</script>
+</body>
+</html>

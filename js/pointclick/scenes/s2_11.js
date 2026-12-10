@@ -64,7 +64,6 @@ export default {
 
   async intro(g) {
     g.hero.front = true;
-    if (g.teaserFirst()) { await g.playTeaser(); g.chk(); g.musicOverride(null); }   /* première entrée dans la saison 2 : la bande-annonce, une seule fois */
     await g.card('assets/pointclick/s2/cards/r_monkey.webp', g.T('ch.s2_11'), { upgrade: true });   /* début de la saison 2 : années 90 -> années 2000 */
     if (!g.s2retro) await g.say('narr', 'nar.s2up');
     const guy = g.ent('guybrush'), up = await wakeIn(g, { x: 185, y: 216, down: { guybrush: 's2:guybrush_d' } }); g.cinePos = { hero: [185, 186] };   /* endormi sur le quai, dessiné dans le décor */

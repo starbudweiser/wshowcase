@@ -4,6 +4,9 @@
 import { snd } from './sound.js';
 
 const W = 480, H = 270;
+/* fenêtres de la maison de gauche dans title/bg.png : x, y, largeur, hauteur, rayon du halo (à revoir si le tableau change ;
+   celles du village sont derrière le menu : allumées, elles passaient pour des caractères parasites) */
+const WINDOWS = [[24, 121, 4, 6, 18], [50, 151, 4, 7, 17]];
 const R = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -18,22 +21,9 @@ export class TitleArt {
   async load(lang) {
     const g = this.g; this.bg = await g.img('assets/pointclick/title/bg.png');
     await this.setLang(lang);
-    if (this.bg) this.lights = this.findLights(this.bg);
     this.ready = true;
   }
   async setLang(lang) { this.logo = await this.g.img(`assets/pointclick/title/logo_${lang === 'fr' ? 'fr' : 'en'}.png`); this.shineCv = null; }
-  /* fenêtres éclairées du village : pixels orangés de la moitié basse, qui scintilleront doucement */
-  findLights(im) {
-    const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
-    const d = x.getImageData(0, 0, c.width, c.height), o = x.createImageData(c.width, c.height);
-    let n = 0;
-    for (let y = Math.floor(c.height * 0.45); y < c.height * 0.85; y++) for (let i = 0; i < c.width; i++) {
-      const k = (y * c.width + i) * 4, r = d.data[k], gg = d.data[k + 1], b = d.data[k + 2];
-      if (r > 190 && gg > 120 && gg < 215 && b < 110 && r - b > 110) { o.data[k] = 255; o.data[k + 1] = 196; o.data[k + 2] = 90; o.data[k + 3] = 255; n++; }
-    }
-    if (n < 4 || n > 1500) return null;
-    x.clearRect(0, 0, c.width, c.height); x.putImageData(o, 0, 0); return c;
-  }
   replayLogo() { this.logoT = 0; }
   update(dt) {
     this.t += dt; this.logoT += dt;
@@ -54,8 +44,16 @@ export class TitleArt {
     c.restore();
     /* étoiles qui scintillent */
     for (const s of this.stars) { const a = 0.35 + 0.65 * Math.max(0, Math.sin(t * s.f + s.ph)); c.fillStyle = `rgba(255,255,240,${a})`; c.fillRect(Math.round(s.x), Math.round(s.y), 1, 1); }
-    /* fenêtres du village */
-    if (this.lights) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.18 + 0.14 * Math.sin(t * 2.3) * Math.sin(t * 0.7 + 1); c.drawImage(this.lights, 0, 0); c.restore(); }
+    /* fenêtres du village : vitres allumées et halo qui vacillent comme à la bougie, chacune à son rythme */
+    if (this.bg) WINDOWS.forEach(([x, y, w, h, r], i) => {
+      const ph = i * 2.4, a = 0.7 + 0.2 * Math.sin(t * 7 + ph) * Math.sin(t * 2.9 + ph * 2) + 0.1 * Math.sin(t * 1.3 + ph);
+      c.save(); c.globalAlpha = a; c.fillStyle = '#ffc45a';
+      if (w >= 4) for (const dx of [0, w / 2 + 0.5]) for (const dy of [0, h / 2 + 0.5]) c.fillRect(x + dx, y + dy, w / 2 - 0.5, h / 2 - 0.5);   /* quatre carreaux */
+      else c.fillRect(x, y, w, h);
+      const cx = x + w / 2, cy = y + h / 2, gr = c.createRadialGradient(cx, cy, 0, cx, cy, r);
+      gr.addColorStop(0, 'rgba(255,170,60,0.55)'); gr.addColorStop(0.4, 'rgba(255,140,40,0.22)'); gr.addColorStop(1, 'rgba(255,120,30,0)');
+      c.globalCompositeOperation = 'lighter'; c.fillStyle = gr; c.fillRect(cx - r, cy - r, r * 2, r * 2); c.restore();
+    });
     /* un dragon traverse le ciel, tête en avant (l'image regarde à gauche : retournée quand il va à droite) ; plus à l'envers (27/11, Stéphan) */
     const d = this.dragon;
     if (d) {
@@ -109,7 +107,6 @@ export function buildMenu(g, o) {
     } else if (page === 'chap' || page === 'chap2') {
       const chs = page === 'chap' ? o.chapters : o.chapters2, n = chs.length; box.classList.remove('dense');
       if (n > 4) { rows = Math.ceil(n / 2); box.classList.add('grid'); box.style.setProperty('--rows', rows); if (n > 12) box.classList.add('dense'); }   /* 1 à 5 à gauche, 6 à 10 à droite */
-      if (page === 'chap2' && o.teaser) add(T('ui.teaser'), o.teaser);   /* bande-annonce de la saison 2, en tête de la liste */
       chs.forEach(c => add(c.label, c.go, c.locked ? 'lock' : ''));
       add(T('ui.back'), () => { page = 'main'; sel = 0; render(); }, 'back');
     }

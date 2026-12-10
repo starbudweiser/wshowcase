@@ -20,7 +20,7 @@ export default {
   ents: [
     { id: 'nervpaleo', spr: 's2:nervpaleo', x: 262, y: 120, scale: 0.42, noShadow: true, hot: true, solid: false, at: [247, 248], name: 'n.nervpaleo' },
     { id: 'couch26', spr: 's2:p_couch26', x: 248, y: 182, z: 26, scale: 0.66, rot: -0.18, noShadow: true, hot: true, solid: false, at: [247, 248], name: 'n.couch26' },
-    { id: 'joker', spr: 's2:joker', x: 164, y: 232, scale: 0.72, hot: true, solid: false, at: [200, 248], name: 'n.joker' }
+    { id: 'joker', spr: 's2:joker', x: 212, y: 204, scale: 0.6, hot: true, solid: false, at: [200, 248], name: 'n.joker' }
   ],
 
   async enter(g, how) {

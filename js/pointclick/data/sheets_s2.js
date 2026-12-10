@@ -75,46 +75,6 @@ export const PRELOAD = [...Object.values(HERO2), ...Object.values(HERO_WAB).map(
 
 /* ombre de contact (ellipse douce) */
 let shadow = null;
-/* pieds d'une image (mis en cache) : vide transparent sous les pieds (part de la hauteur, gardé si < 20 %), centre et demi-largeur des
-   semelles (rangées opaques du bas, sur 6 % de la hauteur), en parts de la largeur */
-const FEET = new WeakMap();
-export function feet(im) {
-  let f = FEET.get(im); if (f !== undefined) return f; f = null;
-  try {
-    const W = im.width, H = im.height, k = Math.min(1, 256 / H), w = Math.max(1, Math.round(W * k)), h = Math.max(1, Math.round(H * k)), cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-    const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data, op = (i, j) => d[(j * w + i) * 4 + 3] > 110;
-    let yb = -1; for (let j = h - 1; j >= 0 && yb < 0; j--) { let n = 0; for (let i = 0; i < w; i++) if (op(i, j)) n++; if (n >= Math.max(2, w * 0.01)) yb = j; }
-    if (yb > 0) { let x0 = w, x1 = -1; const band = Math.max(2, Math.round(h * 0.06)); for (let j = yb; j > yb - band && j >= 0; j--) for (let i = 0; i < w; i++) if (op(i, j)) { if (i < x0) x0 = i; if (i > x1) x1 = i; }
-      const pad = (h - 1 - yb) / h; if (x1 >= x0 && pad < 0.2) f = { pad, cx: (x0 + x1 + 1) / 2 / w, hw: (x1 - x0 + 1) / 2 / w }; }
-  } catch { f = null; }
-  FEET.set(im, f); return f;
-}
-/* ombre de contact tirée de l'image (08/12/2026) : sous chaque colonne des pieds (bande du bas, 12 % de la hauteur), une touche sombre
-   qui finit au point le plus bas de la semelle, puis floutée : chaque pied, même posé en arrière, a son ombre. Même cadre que l'image. */
-const SOLE = new WeakMap();
-export function soleShadow(im) {
-  let r = SOLE.get(im); if (r !== undefined) return r; r = null;
-  try {
-    const H0 = im.height, k = Math.min(1, 220 / H0), w = Math.max(1, Math.round(im.width * k)), h = Math.max(1, Math.round(H0 * k)), wi = w;
-    const M = Math.max(4, Math.round(h * 0.06)), H2 = h + M, cv = document.createElement('canvas'), S = Math.max(14, Math.round(wi * 0.2)), W2 = wi + 2 * S; cv.width = W2; cv.height = H2; const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(im, S, 0, wi, h);   /* S, M : marges de côté et sous le cadre, où l'ombre peut déborder */
-    const d = x.getImageData(0, 0, W2, h).data, A = new Float32Array(W2 * H2), op = (i, j) => d[(j * W2 + i) * 4 + 3] > 110;
-    let yb = -1; for (let j = h - 1; j >= 0 && yb < 0; j--) { let n = 0; for (let i = 0; i < W2; i++) if (op(i, j)) n++; if (n >= 2) yb = j; }
-    if (yb > h * 0.5) {
-      /* points d'appui : bas de la silhouette colonne par colonne ; on garde les colonnes qui sont au plus bas de leur voisinage (pied, roue,
-         pied de meuble, même plus haut à l'écran), pas l'ourlet d'une cape ni un bras qui pend au-dessus d'un pied voisin */
-      const t = Math.max(1.5, h * 0.022), env = new Int32Array(W2).fill(-1), Rw = Math.max(3, Math.round(wi * 0.1)), lo = yb - h * 0.4;
-      for (let i = 0; i < W2; i++) for (let j = h - 1; j >= lo; j--) if (op(i, j)) { env[i] = j; break; }
-      for (let i = 0; i < W2; i++) { const b = env[i]; if (b < 0) continue; let m = b; for (let q = Math.max(0, i - Rw); q <= Math.min(W2 - 1, i + Rw); q++) m = Math.max(m, env[q]);
-        if (b < m - t * 0.9) continue;
-        for (let j = Math.max(0, Math.round(b - t)); j <= Math.min(H2 - 1, Math.round(b + t * 0.35)); j++) A[j * W2 + i] = 1; }
-      const R = Math.max(1, Math.round(t * 0.8)), blur = (src, dx, dy) => { const o = new Float32Array(W2 * H2); for (let j = 0; j < H2; j++) for (let i = 0; i < W2; i++) { let sm = 0, n = 0; for (let q = -R; q <= R; q++) { const ii = i + q * dx, jj = j + q * dy; if (ii >= 0 && ii < W2 && jj >= 0 && jj < H2) { sm += src[jj * W2 + ii]; n++; } } o[j * W2 + i] = sm / n; } return o; };
-      const B = blur(blur(blur(blur(A, 1, 0), 0, 1), 1, 0), 0, 1), out = x.createImageData(W2, H2);
-      for (let q = 0; q < W2 * H2; q++) { out.data[q * 4] = 8; out.data[q * 4 + 1] = 6; out.data[q * 4 + 2] = 14; out.data[q * 4 + 3] = Math.round(Math.min(1, B[q] * 2) * 255); }
-      x.clearRect(0, 0, W2, H2); x.putImageData(out, 0, 0); cv.k = H2 / h; cv.kx = W2 / wi; r = cv;   /* cv.k : hauteur du cadre de l'ombre / hauteur de l'image */
-    }
-  } catch { r = null; }
-  SOLE.set(im, r); return r;
-}
 export function shadowImg() {
   if (shadow) return shadow; shadow = document.createElement('canvas'); shadow.width = 64; shadow.height = 64; const x = shadow.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
   g.addColorStop(0, 'rgba(8,6,14,.95)'); g.addColorStop(0.55, 'rgba(8,6,14,.5)'); g.addColorStop(1, 'rgba(8,6,14,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return shadow;

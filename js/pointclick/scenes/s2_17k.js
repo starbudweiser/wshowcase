@@ -8,8 +8,6 @@ const TABLE = [230, 176];
 
 export default {
   id: 's2_17k', hd: true, bg: 's2/d_round.webp', music: 's2_17_table_fr', amb: ['hall', 0.25], steps: 'stone',
-  /* chaise de droite au premier plan (pieds avant vers y 246) : Perceval, debout derrière, ne passe plus par-dessus (08/12/2026) */
-  fg: [{ y: 246, polys: [[[320, 150], [331, 146], [347, 145], [353, 151], [348, 200], [346, 246], [338, 247], [336, 232], [328, 236], [327, 252], [318, 252], [316, 232], [299, 228], [297, 247], [290, 247], [287, 210], [300, 204], [320, 206]]] }],
   persp: [186, 0.6, 268, 0.84], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#ffcf9a', k: 0.18, lamps: [{ x: 392, y: 160, r: 170, col: '#ff9a40', k: 0.6 }, { x: 18, y: 50, r: 120, col: '#ffb050', k: 0.45 }, { x: 460, y: 48, r: 110, col: '#ffb050', k: 0.4 }] },
   walk: [[[4, 186], [118, 186], [118, 252], [352, 256], [352, 192], [476, 194], [476, 268], [4, 268]]],

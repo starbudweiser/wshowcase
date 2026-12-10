@@ -4,16 +4,13 @@
    Tout se joue dans une cinématique (g.cut) ; les accessoires sont des entités temporaires retirées à la fin, même interrompue. */
 /* Saison 2 (30/11/2026) : images HD (tools/s2_genie.py) au même rapport au héros qu'en saison 1 ; distances à l'échelle (u). */
 import { hintStep } from '../data/hints.js';
-import { LIFE, FACING } from '../data/sheets_s2.js';
 
 const W = 480, H = 270, TAU = Math.PI * 2;
 const NAMES = ['cork', 'cabbage', 'cart', 'mole', 'load', 'portal', 'dragon', 'fus'];
 const HD = { genie: 's2:genie', 'genie.tada': 's2:genie_tada', 'genie.flat': 's2:genie_flat', 'genie.scorch': 's2:genie_scorch', 'genie.mound': 's2:genie_mound', 'genie.portal': 's2:genie_portal', lamp: 's2:glamp', cart: 's2:gcart', cabbage: 's2:gcabbage', puff: 's2:gpuff',
   'dragon.up': 's2:gdragon_up', 'dragon.mid1': 's2:gdragon_mid1', 'dragon.down': 's2:gdragon_down', 'dragon.mid2': 's2:gdragon_mid2' };
-const nm = (g, n) => { const q = g.scene && g.scene.hd ? HD[n] || n : n; return g.scene && g.scene.genieStyle === 'toon' ? q.replace(/^s2:genie(?=$|_tada|_flat|_scorch)/, 's2:gtoon') : q; };   /* un chapitre d'un autre style de dessin a son génie */
+const nm = (g, n) => (g.scene && g.scene.hd ? HD[n] || n : n);
 const ease = t => 1 - (1 - t) * (1 - t);
-/* personnage (on évite de le cacher) ou simple meuble, décor (le génie peut flotter devant) */
-const isPerson = (o, b, hh) => o.isHero || (b && hh && b[3] - b[1] > hh * 0.55) || !!o.who || !!LIFE[o.spr] || Object.prototype.hasOwnProperty.call(FACING, o.spr) || Object.prototype.hasOwnProperty.call(FACING, o.spr + '_d');
 
 /* animation pas à pas : f(t) avec t de 0 à 1 sur ms millisecondes */
 async function tw(g, ms, f) { const t0 = g.now, d = ms / 1000; await g.until(() => { const t = Math.min(1, (g.now - t0) / d); f(t); return t >= 1; }); g.chk(); }
@@ -28,40 +25,19 @@ export async function rubLamp(g) {
     let bag = Array.isArray(F.genieBag) ? F.genieBag.filter(i => i >= 0 && i < NAMES.length) : [];
     if (!bag.length) { bag = NAMES.map((_, i) => i).sort(() => Math.random() - 0.5); if (bag[0] === F.genieLast && bag.length > 1) bag.push(bag.shift()); }
     const n = bag.shift(); F.genieBag = bag; F.genieLast = n; g.save();
-    const hd = !!g.scene.hd; if (hd) { await Promise.all([...Object.values(HD), 's2:genie_talk', 's2:genie_idle2', ...(g.scene.genieStyle === 'toon' ? ['', '_talk', '_tada', '_flat', '_scorch'].map(k => 's2:gtoon' + k) : [])].map(q => g.img(g.sprPath(q)))); g.chk(); }
+    const hd = !!g.scene.hd; if (hd) { await Promise.all([...Object.values(HD), 's2:genie_talk', 's2:genie_idle2'].map(q => g.img(g.sprPath(q)))); g.chk(); }
 
     /* côté du héros le plus dégagé : loin des autres personnages à la même profondeur, sinon vers le centre de l'écran */
-    const h = g.hero; let y = h.y; const s = g.persp(y), u = hd ? Math.max(1, s * 2.2) : 1, gap = hd ? Math.max(76, 150 * s) : 58, mg = hd ? Math.max(40, 62 * s) : 40, near = g.ents.filter(o => o !== h && o.visible !== false && o.spr && Math.abs(o.y - y) < 45);
+    const h = g.hero, y = h.y, s = g.persp(y), u = hd ? Math.max(1, s * 2.2) : 1, gap = hd ? Math.max(58, 112 * s) : 58, mg = hd ? Math.max(40, 62 * s) : 40, near = g.ents.filter(o => o !== h && o.visible !== false && o.spr && Math.abs(o.y - y) < 45);
     const room = sd => { const cx = Math.max(mg, Math.min(W - mg, h.x + sd * gap)); return Math.min(70 * u, ...near.map(o => Math.abs(o.x - cx))) + (Math.abs(cx - h.x) > gap * 0.7 ? 0 : -50 * u) + (sd === (h.x < W / 2 ? 1 : -1) ? 1 : 0); };
     let side = room(1) >= room(-1) ? 1 : -1, x = Math.max(mg, Math.min(W - mg, h.x + side * gap));
     if (hd) {   /* saison 2 : place où il cache le moins de monde (surface commune des silhouettes), au plus près du héros */
-      const hb = g.bodyBox(h), hh = hb ? hb[3] - hb[1] : 0, dbg = g.genieDbg = [], bw = 56 * s, bh = 225 * s, body = g.ents.filter(o => o.visible !== false && o.spr && (o.alpha ?? 1) > 0.3).map(o => ({ o, b: g.bodyBox(o) })).filter(q => q.b);
-      const spot = (hx, y) => { const dx = hx - h.x; let best = 1e9, gx = null;
-        for (let cx = mg; cx <= W - mg; cx += 4) {
-          const d = Math.abs(cx - hx); if (d > gap * 2.4 || d < gap * 0.85) continue; let c = Math.abs(d - gap) * 0.8 + Math.max(0, d - gap * 1.8) * 1.5;   /* face au héros, à distance de conversation (jamais à l'autre bout de la pièce) */
-          for (const q of body) { const o = q.o, b = o === h ? [q.b[0] + dx, q.b[1], q.b[2] + dx, q.b[3]] : q.b;
-            const ow = Math.min(cx + bw, b[2]) - Math.max(cx - bw, b[0]), oh = Math.min(y, b[3]) - Math.max(y - bh, b[1]); if (ow > 0 && oh > 0) { const ar = ow * oh, full = Math.max(60, (b[2] - b[0]) * (b[3] - b[1])); c += o === h ? 4 * (ar / full * 130 + ar / (bw * 2 * bh) * 40) + (ow > bw * 0.35 ? 1000 : 0) :   /* jamais collé derrière le héros */
-           isPerson(o, b, hh) ? 7 * (ar / full * 130 + ar / (bw * 2 * bh) * 40) : o.hot ? 0.7 * ar / full * 130 + ar / (bw * 2 * bh) * 25 : 0.4 * ar / (bw * 2 * bh) * 60;   /* meuble : compte la part du génie posée devant, pas la part du meuble cachée */ } }
-          for (const { o, b } of body) { if (o === h || !isPerson(o, b, hh)) continue; const m = (b[0] + b[2]) / 2;
-            if ((m - hx) * (m - cx) < 0 && Math.abs(o.y - y) < 90) c += 280;   /* personne entre eux deux : ce n'est plus un face-à-face */
-            if (hb) { const ow = Math.min(hb[2] + dx, b[2]) - Math.max(hb[0] + dx, b[0]); if (ow > 0 && b[3] > hb[1]) c += 250 * ow / Math.max(1, b[2] - b[0]); } }   /* le héros ne masque personne et personne ne le masque */
-          for (const { o, b } of body) { if (o === h || !isPerson(o, b, hh) || Math.abs(o.y - y) > 110) continue; const m = (b[0] + b[2]) / 2, need = gap * 0.9;   /* chacun son espace : ni le génie ni le héros ne s'entassent contre quelqu'un */
-            c += 2 * Math.max(0, need - Math.abs(m - cx)) + 14 * Math.max(0, need - Math.abs(m - hx)); }   /* le héros surtout : jamais collé à un personnage, il s'écarte */
-          c += 0.12 * (Math.abs(cx - W / 2) + Math.abs(hx - W / 2)) + 3 * (Math.max(0, 80 - hx, hx - (W - 80)) + Math.max(0, 70 - cx, cx - (W - 70)));   /* la scène se répartit : ni tous serrés d'un côté, ni collés au bord */
-          if (dx === 0 && y === h.y) dbg.push([cx, Math.round(c)]); if (c < best) { best = c; gx = cx; }
-        }
-        return { c: best, x: gx, hx, y, move: Math.abs(dx) + 1.5 * Math.abs(y - h.y) };
-      };
-      /* personne de masqué : si aucune place n'est propre, le héros fait quelques pas pour que le face-à-face tienne ailleurs */
-      let pick = spot(h.x, h.y);
-      if (pick.c > 60) for (const dy of [0, 16, -16, 30]) for (const dx of [0, -24, 24, -48, 48, -76, 76, -108, 108, -144, 144, -190, 190, -240, 240, -300, 300, -360, 360, -420, 420]) {
-        const hx = h.x + dx, hy = h.y + dy; if ((!dx && !dy) || hx < 12 || hx > W - 12 || hy > 268) continue;
-        const end = g.walk.path([h.x, h.y], [hx, hy], g.blockers()).at(-1); if (!end || Math.abs(end[0] - hx) > 6 || Math.abs(end[1] - hy) > 6) continue;
-        const q = spot(hx, hy); if (q.c + q.move * 0.3 + 25 < pick.c + pick.move * 0.3) pick = q;
+      const bw = 56 * s, bh = 225 * s, body = g.ents.filter(o => o.visible !== false && o.spr && (o.alpha ?? 1) > 0.3).map(o => ({ o, b: g.bodyBox(o) })).filter(q => q.b); let best = 1e9;
+      for (let cx = mg; cx <= W - mg; cx += 4) {
+        const d = Math.abs(cx - h.x); if (d > gap * 3.2) continue; let c = Math.abs(d - gap) * 0.3;
+        for (const { o, b } of body) { const ow = Math.min(cx + bw, b[2]) - Math.max(cx - bw, b[0]), oh = Math.min(y, b[3]) - Math.max(y - bh, b[1]); if (ow > 0 && oh > 0) { const ar = ow * oh, full = Math.max(60, (b[2] - b[0]) * (b[3] - b[1])); c += (o === h ? 1.6 : 1) * (ar / full * 130 + ar / (bw * 2 * bh) * 40); } }
+        if (c < best) { best = c; x = cx; }
       }
-      if (g.scene.genieAt) { const A = g.scene.genieAt; pick = { x: A.gx, hx: A.hx, y: A.hy, move: Math.abs(A.hx - h.x) + Math.abs(A.hy - h.y) }; }   /* scène sans place libre : mise en place écrite à la main */
-      if (pick.x !== null) x = pick.x;
-      if (pick.move) { await g.walkTo(pick.hx, pick.y); y = pick.y; }
       side = x >= h.x ? 1 : -1;
     }
     const tmp = [];
@@ -74,12 +50,11 @@ export async function rubLamp(g) {
         .finally(() => ps.forEach(kill)).catch(() => {});
     };
     const e = ent('genie', { id: 'genie', who: 'genie', visible: false, float: 0, z: -1 });
-    g.face(x, y);   /* même profondeur : le héros se tourne de côté vers lui (y - 30 le mettait de dos quand le génie était proche) */
-    e.flip = hd && x < h.x;   /* l'image HD regarde vers la gauche : retournée quand le héros est à sa droite */
+    g.face(x, y - 30);
     try {
       g.sfx('squeak');
       await APPEAR[NAMES[n]](g, { e, x, y, s, u, hd, side, h, ent, kill, puffs, gh });
-      e.visible = true; e.rot = 0; e.clipY = null; e.alpha = 1; e.noShadow = false; if (!e.keep) e.spr = nm(g, 'genie'); e.flip = hd && e.x < h.x; g.face(e.x, h.y);
+      e.visible = true; e.rot = 0; e.clipY = null; e.alpha = 1; e.noShadow = false; if (!e.keep) e.spr = nm(g, 'genie');
       if (!e.float) await tw(g, 400, t => { e.float = 6 * ease(t); });
       await g.say('genie', 'genie.in.' + NAMES[n]);
       await g.say('genie', key);

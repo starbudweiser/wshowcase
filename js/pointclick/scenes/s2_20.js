@@ -11,7 +11,6 @@ export default {
   walk: [[[4, 176], [476, 176], [476, 268], [4, 268]]],
   noWalk: [[[0, 186], [50, 188], [66, 200], [66, 270], [0, 270]], [[384, 250], [420, 240], [480, 236], [480, 270], [384, 270]]],   /* plantes de premier plan : on n'y pose pas les pieds */
   start: { x: 258, y: 246, dir: 'r' },
-  genieAt: { hx: 300, hy: 256, gx: 195 },   /* quatre personnages dans 480 px : le génie se met à gauche du héros, pas devant le tyrannosaure */
   fx: { rain: { n: 150 }, storm: true, lights: [{ x: 362, y: 20, r: 22, col: '#e8f0ff', a: 0.5, fl: 0, breathe: 0.6 }] },
   hot: [
     { id: 's20fence', rect: [160, 60, 470, 160] }, { id: 's20hut', rect: [28, 84, 160, 160], at: [100, 190] }
