@@ -2,94 +2,94 @@
  "menu.first": {
   "pose": "doigt",
   "emo": "excited",
-  "t": "Mesdames et messieurs, parsequiens, parsequiennes ! Aujourd'hui, un immense classique. Enfin, il sort à peine, mais c'est déjà un immense classique.",
+  "t": "Mes chers parséquiens et parséquiennes, en vérité je vous le dis : ce jeu, c'est un putain de classique. Il sort à peine, mais c'est déjà un putain de classique.",
   "rep": "Yann. C'est mon jeu. Je raconte, vous écoutez."
  },
  "menu.back1": {
   "pose": "rire",
   "emo": "playful",
-  "t": "Me revoilà ! Vous pensiez vraiment que j'allais rater ça ?"
+  "t": "Me revoilà, bordel ! Vous pensiez vraiment que j'allais rater ça ?"
  },
  "menu.back2": {
   "pose": "neutre",
   "emo": "sarcastic",
-  "t": "Retour au menu. On a le droit. C'est ce que fait un spectateur qui n'a pas compris le film."
+  "t": "Retour au menu. On a le droit, hein. C'est ce que fait un mec qui n'a rien pigé au film."
  },
  "menu.new": {
   "pose": "rire",
   "emo": "excited",
-  "t": "Nouvelle partie ! On lance le générique. Et pendant le générique, abonnez-vous."
+  "t": "Nouvelle partie ! On balance le générique, bordel. On a qu'une vie, alors autant en profiter."
  },
  "menu.cont": {
   "pose": "doigt",
   "emo": "playful",
-  "t": "On reprend ! Pour ceux qui n'ont pas suivi : un type avec un seau sur la tête. Voilà, vous êtes à jour."
+  "t": "On reprend ! Pour les deux du fond qui n'ont rien suivi : un mec avec un seau sur la tronche. Voilà."
  },
  "menu.options": {
   "pose": "neutre",
   "emo": "sarcastic",
-  "t": "Les options. Franchement, dans mon top deux cents des menus préférés."
+  "t": "Les options. Sans déconner les gars, on en a rien à branler, mais allez-y."
  },
  "menu.chapters": {
   "pose": "doigt",
   "emo": "playful",
-  "t": "Les chapitres. Moi je dis, on saute directement à la scène avec les explosions."
+  "t": "Les chapitres. Moi je dis, on saute direct à la scène où ça défonce tout."
  },
  "menu.teaser": {
   "pose": "rire",
   "emo": "excited",
-  "t": "Ah, la bande-annonce ! Chut, taisez-vous, c'est le meilleur moment."
+  "t": "Ah, la bande-annonce ! Fermez-la deux secondes, c'est le meilleur moment."
  },
  "menu.locked": {
   "pose": "doigt",
   "emo": "mocking",
-  "t": "C'est verrouillé, ma poule. La suite, ça se mérite."
+  "t": "C'est verrouillé, mon con. La suite, ça se mérite."
  },
  "menu.voiceoff": {
   "pose": "sourcil",
   "emo": "outraged",
-  "t": "Attends. Tu coupes les voix ? Tu coupes MA voix ?"
+  "t": "Attends. Tu coupes les voix ? Tu coupes MA voix ? Mais t'es un grand malade !"
  },
  "menu.music": {
   "pose": "sourcil",
   "emo": "sarcastic",
-  "t": "On touche à la musique ? Une bonne bande son, c'est la moitié du film, les gars."
+  "t": "Touche pas à la musique ! Une bonne BO, c'est la moitié du film, bordel."
  },
  "menu.retro": {
   "pose": "rire",
   "emo": "excited",
-  "t": "Le rendu années quatre-vingt-dix ! Là, tu me parles. Là, on a du vrai sinoche."
+  "t": "Le rendu années quatre-vingt-dix ! Oh putain, là tu me parles. Là on a du vrai sinoche."
  },
  "menu.pause": {
   "pose": "sourcil",
   "emo": "playful",
-  "t": "On met sur pause ? Très bien, j'en profite pour vous raconter les coulisses. Non, en fait, j'ai pas le temps."
+  "t": "On met sur pause ? Pipi, c'est ça ? Allez, grouille, j'ai pas que ça à foutre."
  },
  "back.1": {
   "pose": "rire",
   "emo": "playful",
-  "t": "Il est revenu ! Je vous l'avais dit qu'il reviendrait. Je l'avais dit à personne, mais je l'avais dit."
+  "t": "Il est revenu, le salopard ! Je vous l'avais dit qu'il reviendrait."
  },
  "fail.1": {
   "pose": "rire",
   "emo": "laughing",
-  "t": "Alors là, c'est non. Mais c'est un non magnifique."
+  "t": "Alors là, c'est non. Mais c'est un gros, un magnifique, un putain de non."
  },
  "fail.2": {
   "pose": "neutre",
   "emo": "sarcastic",
-  "t": "Il a essayé ça. Il a vraiment essayé ça. Je ne peux pas travailler dans ces conditions.",
+  "t": "Il a essayé ça. Il a vraiment essayé ça. Je peux pas bosser avec des abrutis pareils.",
   "rep": "Vous ne travaillez pas, Yann. Vous squattez."
  },
  "fail.3": {
   "pose": "doigt",
   "emo": "mocking",
-  "t": "Qui fait le malin tombe dans le ravin."
+  "t": "Putain, mais mec ! La solution est juste en face de toi, bordel !"
  },
  "fail.4": {
   "pose": "surprise",
   "emo": "playful",
-  "t": "Non mais il a glissé là, ça se voit. Il voulait faire comme ça, et puis il a fait comme ça."
+  "t": "Non mais il a ripé, là, ça se voit. Il voulait faire comme ça, et il a fait n'importe quoi."
  },
  "fail.5": {
   "pose": "elfe",
@@ -100,74 +100,74 @@
  "fail.6": {
   "pose": "rire",
   "emo": "excited",
-  "t": "Moi je trouve ça génial. C'est complètement raté, mais je trouve ça génial."
+  "t": "Moi je trouve ça génial. C'est complètement à chier, mais je trouve ça génial."
  },
  "idle.1": {
   "pose": "neutre",
   "emo": "playful",
-  "t": "Bon, il se passe plus rien. Dans un Michael Bay, là, on aurait déjà fait exploser un truc."
+  "t": "Bon, on se fait un peu chier, là. Dans un Michael Bay, il y aurait déjà un truc qui explose."
  },
  "idle.2": {
   "pose": "doigt",
   "emo": "playful",
-  "t": "Pendant que ça réfléchit, un petit mot sur mon morceau préféré de la bande originale. Je l'adore. Trois fois que je le dis ? Je le redis.",
+  "t": "Pendant que ça cogite, un petit mot sur la bande originale. Rien à branler ? Je vous le dis quand même, elle défonce.",
   "rep": "Non."
  },
  "idle.3": {
   "pose": "sourcil",
   "emo": "sarcastic",
-  "t": "Il y a un joueur derrière cet écran ou on a perdu le contact ?"
+  "t": "Il y a quelqu'un derrière cet écran ou t'es parti te faire cuire des nouilles ?"
  },
  "idle.4": {
   "pose": "rire",
   "emo": "excited",
-  "t": "Abonnez-vous ! Non, parce que le compteur n'a pas tellement augmenté, là."
+  "t": "Abonnez-vous, merde ! Non parce que le compteur, il a pas tellement bougé, là."
  },
  "idle.5": {
   "pose": "elfe",
   "emo": "solemn",
-  "t": "J'ai attendu trois mille ans. Je peux attendre encore."
+  "t": "J'ai attendu trois mille ans. Mais là, ça commence à devenir chiant."
  },
  "lit.1": {
   "pose": "surprise",
   "emo": "excited",
-  "t": "Et la lumière fut ! Mais quel plan ! Il sait faire du cinéma, ce gamin, c'est tout."
+  "t": "Et la lumière fut ! Mais quel plan, bordel ! Il sait faire du cinéma, ce gamin."
  },
  "end.1": {
   "pose": "rire",
   "emo": "excited",
-  "t": "Et voilà, tout est bien qui finit bien. Si ça c'est pas du cinéma, je sais pas ce que c'est. Et fin."
+  "t": "Et voilà, tout est bien qui finit bien. Vous êtes les meilleurs, je vous aime. C'était Yann Solo. Tchou !"
  },
  "end.2": {
   "pose": "neutre",
   "emo": "warm",
-  "t": "Merci d'avoir joué jusqu'au bout. Joyeux Noël, mon pote. On n'a qu'une vie, bordel, alors autant en profiter."
+  "t": "Merci d'avoir joué jusqu'au bout. Joyeux Noël, mon pote. On a qu'une vie, bordel. C'était Yann Solo. Tchou !"
  },
  "s.rue": {
   "pose": "surprise",
   "emo": "excited",
-  "t": "Regardez-moi ce décor ! Des poules, un marchand, un seau. Tout est posé en trois secondes, c'est du grand art.",
+  "t": "Regardez-moi ce décor ! Des poules, un marchand, un seau. Tout est posé en trois secondes, c'est du putain de grand art.",
   "rep": "C'est exactement ce que je viens de dire."
  },
  "s.mill": {
   "pose": "rire",
   "emo": "playful",
-  "t": "Le cheval ! Retenez bien le cheval. Il est probablement dans son dernier grand rôle."
+  "t": "Le cheval ! Retenez bien le cheval. C'est le seul qui a pas l'air con, dans cette histoire."
  },
  "s.meadow": {
   "pose": "neutre",
   "emo": "sarcastic",
-  "t": "Des géants en images de synthèse. Enfin, en pixels. Ça vieillira mieux, croyez-moi."
+  "t": "Des géants. Oh la vache, la taille des bestiaux. Là on fait moins le malin, hein."
  },
  "s.market": {
   "pose": "neutre",
   "emo": "playful",
-  "t": "Un marché aux choux. Il y aurait énormément à dire sur le chou au cinéma. Mais j'ai pas le temps."
+  "t": "Un marché aux choux. Il y aurait un tas de trucs à raconter sur le chou au cinéma. Mais on s'en fout, j'ai pas le temps."
  },
  "s.gate": {
   "pose": "doigt",
   "emo": "mocking",
-  "t": "Un garde avec une flèche dans le genou. La référence ! Elle a mon âge, cette blague, et je la prends quand même."
+  "t": "Un garde avec une flèche dans le genou. Sans déconner ? Elle a mon âge, cette blague, et je la prends quand même."
  },
  "s.house": {
   "pose": "sourcil",
@@ -177,28 +177,28 @@
  "s.ford": {
   "pose": "rire",
   "emo": "excited",
-  "t": "Un cavalier sans tête ! Tim Burton, mon général. Immense, immense classique."
+  "t": "Un cavalier sans tête ! Tim Burton, mon général. Immense, immense classique, bordel."
  },
  "s.wood": {
   "pose": "elfe",
   "emo": "solemn",
-  "t": "Enfin ma forêt. Silence, mortels, un elfe rentre chez lui.",
+  "t": "Enfin ma forêt. Silence, bande de dégueulasses, un elfe rentre chez lui.",
   "rep": "Vous habitez au milieu de vos figurines."
  },
  "s.hall": {
   "pose": "sourcil",
   "emo": "playful",
-  "t": "La grande salle, le trône vide. C'est le moment où le budget décors a pris cher."
+  "t": "La grande salle, le trône vide. Le budget décors a pris une sacrée claque dans la gueule."
  },
  "s.party": {
   "pose": "rire",
   "emo": "excited",
-  "t": "Une fête ! La scène finale ! Sortez les mouchoirs et montez le son, bordel."
+  "t": "Une fête ! La scène finale ! Sortez les mouchoirs et montez le son, bordel de merde."
  },
  "s.s2_11": {
   "pose": "doigt",
   "emo": "excited",
-  "t": "Des pirates ! Un combat d'insultes ! Là je suis chez moi, les gars, poussez-vous."
+  "t": "Des pirates ! Un combat d'insultes ! Là je suis chez moi, les gars, poussez-vous, bande de moules."
  },
  "s.s2_12": {
   "pose": "sourcil",
@@ -208,17 +208,17 @@
  "s.s2_13": {
   "pose": "rire",
   "emo": "mocking",
-  "t": "Tout est en cubes. Cent millions de gamins sont fans. Moi je cherche encore le scénario."
+  "t": "Tout est en cubes. Cent millions de gamins sont fans. Moi je cherche encore le putain de scénario."
  },
  "s.s2_14": {
   "pose": "doigt",
   "emo": "excited",
-  "t": "Le temple ! L'idole ! La boule qui roule ! Si vous ne chantez pas la musique, sortez."
+  "t": "Le temple ! L'idole ! La boule qui roule ! Si vous chantez pas la musique, cassez-vous."
  },
  "s.s2_15": {
   "pose": "rire",
   "emo": "excited",
-  "t": "Nom de Zeus ! Quatre-vingt-huit ! Le plus grand chef-d'œuvre de tous les temps, avec les trois autres."
+  "t": "Nom de Zeus ! Quatre-vingt-huit ! Sans déconner les mecs, ça défonce tout."
  },
  "s.s2_16": {
   "pose": "doigt",
@@ -233,12 +233,12 @@
  "s.s2_18": {
   "pose": "neutre",
   "emo": "solemn",
-  "t": "La roue de la douleur. Écraser ses ennemis, les voir mourir, et tout le reste. Un film d'une grande tendresse."
+  "t": "La roue de la douleur. Écraser ses ennemis, les voir crever, tout ça. Un film d'une grande tendresse."
  },
  "s.s2_19": {
   "pose": "neutre",
   "emo": "sarcastic",
-  "t": "Un hôpital. Ça sent le diagnostic à la quarante-troisième minute."
+  "t": "Un hôpital. Ça sent le diagnostic à la con qui tombe à la quarante-troisième minute."
  },
  "s.s2_20": {
   "pose": "surprise",
@@ -248,7 +248,7 @@
  "s.s2_21": {
   "pose": "sourcil",
   "emo": "whisper",
-  "t": "Des guirlandes sur un mur. Si ça clignote, moi je déménage."
+  "t": "Des guirlandes sur un mur. Si ça clignote, moi je me barre en courant."
  },
  "s.s2_22": {
   "pose": "elfe",
@@ -263,12 +263,12 @@
  "s.s2_24": {
   "pose": "doigt",
   "emo": "solemn",
-  "t": "Potion rouge ou potion bleue. Prends la rouge. Prends toujours la rouge, ma poule."
+  "t": "Potion rouge ou potion bleue. Scientifiquement parlant, tu prends la rouge. Prends toujours la rouge, mon con."
  },
  "s.s2_25": {
   "pose": "rire",
   "emo": "excited",
-  "t": "Vous ne passerez pas ! J'en ai des frissons. Je vais le crier aussi, tant pis pour les voisins."
+  "t": "Vous ne passerez pas ! Oh putain, les frissons. Je vais le gueuler aussi, tant pis pour les voisins."
  },
  "s.s2_26": {
   "pose": "rire",
@@ -283,7 +283,7 @@
  "s.s2_28": {
   "pose": "doigt",
   "emo": "excited",
-  "t": "Le gâteau est un mensonge ! Dernier acte, les gars. Là, normalement, il y a tout qui pète."
+  "t": "Le gâteau est un mensonge ! Dernier acte, les gars. Là, normalement, il y a tout qui pète, bordel."
  },
  "p.rue.bucketTaken": {
   "pose": "rire",
@@ -293,22 +293,22 @@
  "p.rue.windDone": {
   "pose": "doigt",
   "emo": "laughing",
-  "t": "Un seau sur la tête et le mec voit plus rien. Le plus beau casse de l'histoire du cinéma."
+  "t": "Un seau sur la tronche et le mec voit plus que dalle. Le plus beau casse de l'histoire du cinéma."
  },
  "p.mill.friend": {
   "pose": "neutre",
   "emo": "warm",
-  "t": "Une carotte, et c'est l'amitié pour la vie. J'ai pleuré. Pas beaucoup, mais j'ai pleuré."
+  "t": "Une carotte, et c'est l'amitié pour la vie. J'ai chialé. Pas beaucoup, mais j'ai chialé."
  },
  "p.mill.cheese": {
   "pose": "doigt",
   "emo": "excited",
-  "t": "Le fromage ! Musique ! Là, il faut monter les violons, bordel."
+  "t": "Le fromage ! Musique ! Montez-moi ces violons, bordel !"
  },
  "p.meadow.nazimGone": {
   "pose": "rire",
   "emo": "laughing",
-  "t": "Et voilà pour lui, c'est terminé. Il a bien cherché aussi, hein."
+  "t": "Et voilà, il se casse. Il l'a bien cherché aussi, ce casse-bonbons."
  },
  "p.market.cartGone": {
   "pose": "neutre",
@@ -318,12 +318,12 @@
  "p.gate.guardGone": {
   "pose": "doigt",
   "emo": "playful",
-  "t": "Il a retiré la flèche du genou ! Une vie d'aventurier qui repart. C'est magnifique."
+  "t": "Il a retiré la flèche du genou ! Et l'autre qui se barre sans dire merci. Magnifique."
  },
  "p.house.armorMoved": {
   "pose": "surprise",
   "emo": "excited",
-  "t": "Elle a bougé ! Je vous l'avais dit ! Je vous l'avais dit qu'elle bougerait !",
+  "t": "Elle a bougé ! Putain, je vous l'avais dit qu'elle bougerait !",
   "rep": "Vous le dites à chaque armure."
  },
  "p.ford.horsemanHappy": {
@@ -349,12 +349,12 @@
  "p.s2_11.duelWon": {
   "pose": "rire",
   "emo": "excited",
-  "t": "Quelle répartie ! Quelle réplique ! Moi à sa place je sortais : tu te bats comme un fermier."
+  "t": "Dans sa face ! Mais quelle répartie ! Mange-toi ça, vieux con !"
  },
  "p.s2_11.ghostGone": {
   "pose": "rire",
   "emo": "laughing",
-  "t": "Battu à la bière de racine. Des mois de budget effets spéciaux, et c'est de la limonade."
+  "t": "Battu à la bière de racine. Des mois de budget effets spéciaux, et il se fait défoncer par de la limonade."
  },
  "p.s2_12.traded": {
   "pose": "doigt",
@@ -364,12 +364,12 @@
  "p.s2_13.wallOpen": {
   "pose": "doigt",
   "emo": "excited",
-  "t": "Explosion ! Michael Bay approuve. Enfin une scène bien terminée."
+  "t": "Boum ! Michael Bay approuve. Enfin une scène qui finit correctement, bordel."
  },
  "p.s2_14.boulder": {
   "pose": "rire",
   "emo": "excited",
-  "t": "La boule ! Cours ! Cours, ma poule, cours ! Ta ta ta taaa !"
+  "t": "La boule ! Cours ! Mais cours, bordel, remue-toi le derche ! Ta ta ta taaa !"
  },
  "p.s2_15.cartUp": {
   "pose": "rire",
@@ -379,7 +379,7 @@
  "p.s2_16.sorted": {
   "pose": "sourcil",
   "emo": "outraged",
-  "t": "Rivebois ? Ça existe même pas, comme maison ! Moi j'exige un recomptage."
+  "t": "Rivebois ? Ça existe même pas, comme maison ! C'est quoi cette arnaque à la con ?"
  },
  "p.s2_18.fondue": {
   "pose": "rire",
@@ -389,7 +389,7 @@
  "p.s2_20.chase": {
   "pose": "doigt",
   "emo": "laughing",
-  "t": "Il se fait courser par une poule ! Spielberg n'aurait pas osé. Spielberg aurait dû."
+  "t": "Il se fait courser par une poule ! Putain, la honte. Spielberg aurait jamais osé."
  },
  "p.s2_21.basement": {
   "pose": "neutre",
@@ -404,12 +404,12 @@
  "p.s2_24.dodged": {
   "pose": "rire",
   "emo": "laughing",
-  "t": "Le ralenti ! La cambrure ! Et le lumbago, en dolby surround."
+  "t": "Le ralenti ! La cambrure ! Et le lumbago de ses morts, en dolby surround."
  },
  "p.s2_25.risen": {
   "pose": "surprise",
   "emo": "excited",
-  "t": "Ils remontent toujours ! Règle numéro un : on vérifie que le monstre est bien mort."
+  "t": "Ils remontent toujours, ces enfoirés ! Règle numéro un : on vérifie que le monstre est bien crevé."
  },
  "p.s2_26.sung": {
   "pose": "rire",
@@ -424,33 +424,33 @@
  "p.s2_28.gotCake": {
   "pose": "sourcil",
   "emo": "outraged",
-  "t": "En carton ? Le gâteau est en carton ? Je veux mon fric, merde."
+  "t": "En carton ? Le gâteau est en carton ? Mais on se fout de notre gueule, je veux mon fric, merde !"
  },
  "d.merchant": {
   "pose": "sourcil",
   "emo": "sarcastic",
-  "t": "Ce marchand a la tête d'un type qui va vous vendre trois fois la même chose."
+  "t": "Ce marchand, il a une tête à vous refiler trois fois la même camelote, l'escroc."
  },
  "d.guard": {
   "pose": "neutre",
   "emo": "playful",
-  "t": "Encore une anecdote de garde. On dirait moi quand je parle d'Armageddon.",
+  "t": "Encore une anecdote de garde. Ça saoule, hein ? On dirait moi quand je parle d'Armageddon.",
   "rep": "Au moins, ce garde s'arrête."
  },
  "d.horse": {
   "pose": "rire",
   "emo": "excited",
-  "t": "Quel jeu d'acteur. Ce cheval, c'est le seul qui reste dans son personnage."
+  "t": "Quel jeu d'acteur. Il est pas complètement con, ce cheval. C'est même le seul."
  },
  "d.giant": {
   "pose": "surprise",
   "emo": "whisper",
-  "t": "On parle doucement au monsieur. Très doucement. Il a un gros gourdin."
+  "t": "On parle doucement au monsieur. Très doucement. T'as vu le gourdin ? Fais pas le con."
  },
  "d.nazim": {
   "pose": "sourcil",
   "emo": "sarcastic",
-  "t": "Est-ce qu'il y a un moment où il pourrait juste la fermer ? Ce serait possible ou pas ?"
+  "t": "Mais il va la fermer, oui ? Il y a moyen qu'il la boucle deux minutes, ou pas ?"
  },
  "d.farmer": {
   "pose": "doigt",
@@ -470,12 +470,12 @@
  "d.follower": {
   "pose": "sourcil",
   "emo": "sarcastic",
-  "t": "Elle a juré de porter vos affaires. Notez le ton. Elle va le faire payer."
+  "t": "Elle a juré de porter vos affaires. T'as entendu le ton ? Mon con, tu vas le payer."
  },
  "d.blind": {
   "pose": "rire",
   "emo": "laughing",
-  "t": "Il discute avec quelqu'un qui a un truc sur la tête. Moi j'appelle ça un tournage ordinaire."
+  "t": "Il tape la causette à un mec avec un bidule sur la tronche. Normal. Tout va bien."
  },
  "d.s2_11": {
   "pose": "surprise",
@@ -485,7 +485,7 @@
  "d.s2_14": {
   "pose": "neutre",
   "emo": "playful",
-  "t": "L'aventurier au chapeau. Respect. On enlève sa casquette et on écoute."
+  "t": "L'aventurier au chapeau. Moi j'en prends. Scientifiquement, bien sûr."
  },
  "d.s2_15": {
   "pose": "sourcil",
