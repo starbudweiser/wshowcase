@@ -55,11 +55,13 @@ const LANES = {
   mill: [[95, 300], [104, 240], [135, 212], [200, 205], [300, 205], [350, 216], [345, 250], [325, 300]],
   meadow: [[350, 108], [338, 140], [330, 185], [380, 215], [440, 245], [500, 262]],
   market: [[360, 165], [345, 170], [320, 178], [260, 190], [200, 205], [130, 240], [80, 300]],
-  ford: [[-25, 118], [80, 116], [165, 112], [220, 106], [300, 104], [370, 108], [400, 125], [420, 170], [432, 300]],
+  /* gué : sortis de la brume à gauche, sur le tablier du pont (derrière le garde-corps), puis le chemin de droite ;
+     3e valeur = échelle à cet endroit (un passant dépasse le garde-corps de la moitié de sa taille) */
+  ford: [[116, 117, 0.35], [138, 120, 0.36], [162, 121, 0.36], [186, 119, 0.36], [210, 117, 0.36], [234, 115, 0.36], [258, 116, 0.36], [282, 119, 0.36], [306, 123, 0.37], [330, 126, 0.37], [354, 129, 0.38], [376, 131, 0.39], [394, 140, 0.43], [406, 154, 0.5], [416, 172, 0.58], [426, 200, 0.68], [434, 232, 0.82], [440, 265, 0.96], [446, 300, 1]],
   party: [[-25, 112], [90, 110], [200, 102], [300, 100], [400, 106], [505, 114]]
 };
 const onScreen = p => p[0] >= 0 && p[0] <= 480 && p[1] >= 0 && p[1] <= 270;
-function lanePt(L, u) { const n = L.length - 1, f = Math.min(Math.max(u, 0), 1) * n, i = Math.min(n - 1, Math.floor(f)), k = f - i; return [L[i][0] + (L[i + 1][0] - L[i][0]) * k, L[i][1] + (L[i + 1][1] - L[i][1]) * k]; }
+function lanePt(L, u) { const n = L.length - 1, f = Math.min(Math.max(u, 0), 1) * n, i = Math.min(n - 1, Math.floor(f)), k = f - i, v = j => L[i][j] + (L[i + 1][j] - L[i][j]) * k; return [v(0), v(1), L[i][2] === undefined ? undefined : v(2)]; }
 
 export function updateWinks(g, dt) {
   const w = g.wk || (g.wk = { run: null, recent: [] }); if (g.wkAt === undefined) g.wkAt = g.now + 110 + Math.random() * 80;
@@ -91,7 +93,7 @@ function run(g, w, dt) {
       if (t >= t0 && t <= t1) { const k = t1 > t0 ? (t - t0) / (t1 - t0) : 1, ax = at(x0, r.hero), bx = at(x1, r.hero); x = ax + (bx - ax) * k; y = y0 + (y1 - y0) * k; moving = Math.abs(bx - ax) > 0.5; break; }
     }
     if (r.lane && !c.fly && x > -900) {
-      const L = r.lane, u = (x + 60) / 620, p = lanePt(L, u); x = p[0]; y = p[1];
+      const L = r.lane, u = (x + 60) / 620, p = lanePt(L, u); x = p[0]; y = p[1]; e.scale = p[2];
       /* bout de voie visible (issue du décor) : le figurant y passe en fondu, jamais d'apparition sèche en plein décor */
       const fa = onScreen(L[0]) ? Math.min(1, u / 0.07) : 1, fb = onScreen(L[L.length - 1]) ? Math.min(1, (1 - u) / 0.07) : 1;
       e.alpha = 0.92 * Math.max(0, Math.min(fa, fb)); e.z = 0;

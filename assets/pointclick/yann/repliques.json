@@ -128,6 +128,17 @@
   "emo": "solemn",
   "t": "J'ai attendu trois mille ans. Mais là, ça commence à devenir chiant."
  },
+ "idle.6": {
+  "pose": "neutre",
+  "emo": "warm",
+  "t": "Moi, dès que Liv Tyler dit au revoir à son papa, c'est fini. Non, je pleure pas. J'ai un astéroïde dans l'œil.",
+  "rep": "Il pleure."
+ },
+ "idle.7": {
+  "pose": "doigt",
+  "emo": "playful",
+  "t": "Ben Affleck, lui, il aurait déjà plié ce niveau. Avec une foreuse. Et en chialant, comme tout le monde dans ce film."
+ },
  "lit.1": {
   "pose": "surprise",
   "emo": "excited",
@@ -136,7 +147,7 @@
  "end.1": {
   "pose": "rire",
   "emo": "excited",
-  "t": "Et voilà, tout est bien qui finit bien. Vous êtes les meilleurs, je vous aime. C'était Yann Solo. Tchou !"
+  "t": "Et c'est pas fini, bordel ! Il y a une saison deux, les parséquiens. Posez-moi ces manteaux, on reste jusqu'au bout !"
  },
  "end.2": {
   "pose": "neutre",
@@ -187,8 +198,9 @@
  },
  "s.hall": {
   "pose": "sourcil",
-  "emo": "playful",
-  "t": "La grande salle, le trône vide. Le budget décors a pris une sacrée claque dans la gueule."
+  "emo": "excited",
+  "t": "Un fauteuil vide au milieu : le siège du capitaine Kirk ! Je le dis et je signe, Star Trek, c'est vachement mieux que Star Wars. Venez me chercher, bande de moules.",
+  "rep": "Il a trois sabres laser chez lui."
  },
  "s.party": {
   "pose": "rire",
@@ -307,8 +319,9 @@
  },
  "p.meadow.nazimGone": {
   "pose": "rire",
-  "emo": "laughing",
-  "t": "Et voilà, il se casse. Il l'a bien cherché aussi, ce casse-bonbons."
+  "emo": "excited",
+  "t": "Un caillou dans l'espace ! Là on appelle Bruce Willis, bordel. Armageddon, mon film préféré : quinze fois que je le vois, quinze fois que je chiale.",
+  "rep": "C'est un noble en orbite. Personne n'ira le forer."
  },
  "p.market.cartGone": {
   "pose": "neutre",

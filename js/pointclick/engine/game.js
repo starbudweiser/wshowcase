@@ -545,7 +545,7 @@ export class Game {
   }
   /* style des textes (Options) : a = au-dessus des personnages (LucasArts), b = sous-titres en bas, c = bulles parchemin */
   setTxt(v) { this.txt = TXT.includes(v) ? v : 'a'; store.set('pc.txt', this.txt); for (const t of TXT) this.stage.classList.toggle('txt-' + t, t === this.txt); }
-  nameTag(b, who) { b.style.setProperty('--who', b.style.color || '#fff'); const k = 'n.' + who; if (who !== 'narr' && this.T.has(k)) { const n = this.T(k); b.dataset.name = n.charAt(0).toUpperCase() + n.slice(1); } }
+  nameTag(b, who) { b.style.setProperty('--who', b.style.color || '#fff'); const k = 'n.' + who, i = this.T.idx; if (who !== 'narr' && this.T.has(k)) { const n = this.T(k); b.dataset.name = n.charAt(0).toUpperCase() + n.slice(1); } this.T.idx = i; }   /* T() remet idx à zéro : sans ça, la variante dite perdait sa voix */
   clearBubbles() { this.bubbles.forEach(b => b.remove()); this.bubbles = []; }
   /* réplique lancée en passant, sans bloquer le jeu (les aveugles qui répètent « Pourquoi il fait si sombre ? ») */
   bark(who, key, ms = 2800, force = false) {
@@ -662,9 +662,9 @@ export class Game {
   async end(pre) { /* fin du jeu : textes `<pre>.title` et `<pre>.sub` */
     if (this.scene && !this.scene.hd) store.set('pc.s1done', true);
     await this.fade(1, 1200); const bonus = this.bonusRun;
-    if (!bonus && this.scene && !this.scene.hd && this.teaserFirst(2)) { await this.playTeaser(2); this.musicOverride(null); }   /* fin de la saison 1 : la bande-annonce de la suite */ if (!bonus) clearSave(); this.started = false; const d = el('div', 'pc-title socle'), c = el('div', 'pc-card'); const T = this.T;
+    if (!bonus && this.scene && !this.scene.hd && this.teaserFirst(2)) { await this.playTeaser(2); this.musicOverride(null); }   /* fin de la saison 1 : la bande-annonce de la suite */ if (!bonus) clearSave(); const suite = !bonus && this.scene && !this.scene.hd && CHAPTERS2.find(x => x.id === 's2_11'); this.started = false; const d = el('div', 'pc-title socle'), c = el('div', 'pc-card'); const T = this.T;
     c.append(el('h1', '', T(pre + '.title')), el('p', '', T(pre + '.sub')), el('p', 'pc-fine', T('end.love')));
-    const row = el('div', 'pc-btns'), a = el('button', 'sbtn acc', T(bonus ? 'end.replay' : 'end.again')); a.onclick = () => { d.remove(); bonus ? this.startAt(CHAPTERS2.find(x => x.extra && this.st && this.st.scene.startsWith(x.id)) || CHAPTERS2.find(x => x.extra)) : this.newGame(); }; row.append(a); if (bonus) { const m = el('button', 'sbtn', T('end.menu')); m.onclick = () => { d.remove(); this.titleEl = null; this.bonusRun = false; this.showTitle(); }; row.append(m); } c.append(row); d.append(c); this.stage.append(d); this.titleEl = d; snd.jingle();
+    const row = el('div', 'pc-btns'), a = el('button', 'sbtn acc', T(bonus ? 'end.replay' : 'end.again')); a.onclick = () => { d.remove(); bonus ? this.startAt(CHAPTERS2.find(x => x.extra && this.st && this.st.scene.startsWith(x.id)) || CHAPTERS2.find(x => x.extra)) : this.newGame(); }; row.append(a); if (suite) {   /* fin de la saison 1 : ce n'est pas la fin du jeu, la suite d'abord (10/12) */ const s = el('button', 'sbtn acc', T('end.s2')); s.onclick = () => { d.remove(); this.titleEl = null; this.hushVoices(); this.startAt(suite); }; a.classList.remove('acc'); row.prepend(s); } if (bonus) { const m = el('button', 'sbtn', T('end.menu')); m.onclick = () => { d.remove(); this.titleEl = null; this.bonusRun = false; this.showTitle(); }; row.append(m); } c.append(row); d.append(c); this.stage.append(d); this.titleEl = d; snd.jingle();
   }
 
   /* plein écran (la fenêtre de jeu remplit l'écran, la scène s'agrandit au maximum) et choix de l'agrandisseur d'image */

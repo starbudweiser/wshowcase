@@ -14,7 +14,7 @@ export default {
   'ui.new': 'Nouvelle partie', 'ui.continue': 'Continuer', 'ui.resume': 'Reprendre', 'ui.musicOn': 'Musique : oui', 'ui.musicOff': 'Musique : non',
   'ui.inv': 'Besace (clic droit, I)', 'ui.menu': 'Menu (Échap)', 'ui.coin.title': 'La pièce des verbes',
   'ui.coin.tip': 'Maintiens le clic sur un objet ou un personnage : la pièce s’ouvre. Regarder, Prendre, Parler, Utiliser. Clic droit : la besace.',
-  'end.love': '15 ans de Skyrim · 11/11/2011 – 11/11/2026. Merci d’avoir joué.', 'end.again': 'Rejouer', 'end.menu': 'Menu', 'end.replay': 'Rejouer le bonus',
+  'end.love': '15 ans de Skyrim · 11/11/2011 – 11/11/2026. Merci d’avoir joué.', 'end.again': 'Rejouer', 'end.s2': 'Jouer la saison 2', 'end.menu': 'Menu', 'end.replay': 'Rejouer le bonus',
   /* noms */
   'n.hero': 'moi', 'n.merchant': 'marchand', 'n.honey': 'rouleau au miel', 'n.stall': 'étal', 'n.cart': 'charrette', 'n.door': 'porte', 'n.sign': 'enseigne', 'n.inn': 'auberge',
   'n.house': 'maison', 'n.dragon': 'dragon', 'n.mountain': 'montagne', 'n.mammoth': 'mammouth', 'n.mill': 'scierie', 'n.bridge': 'pont', 'n.flowers': 'fleurs bleues',

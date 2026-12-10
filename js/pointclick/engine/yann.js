@@ -162,7 +162,14 @@ export async function attach(g) {
   g.nface.show = (b, au, key, text, side) => {
     nshow(b, au, key, text, side);
     if (!key) return;
-    if (key === 'nar.fail' && Math.random() < 0.7) setTimeout(() => { if (g.narr && g.narr.b === b && !g.titleEl && !g.bubbles.length && !g.locked) say(pick('fail.')); }, Math.max(1100, text.length * 32));   /* il lui coupe la parole */
+    if (key === 'nar.fail' && Math.random() < 0.7) {   /* il lui coupe la parole, mais sur la fin : 80 % de la phrase au moins (10/12) */
+      const t0 = clock(), watch = () => {
+        if (!g.narr || g.narr.b !== b || g.titleEl || g.bubbles.length || g.locked) return;
+        const a = g.narr.au, part = a && a.duration > 0 && !a.error ? a.currentTime / a.duration : (clock() - t0) / Math.max(2, text.length * 0.065);
+        if (part >= 0.8) say(pick('fail.')); else setTimeout(watch, 80);
+      };
+      setTimeout(watch, 80);
+    }
     else if ((key === 'nar.idle' || /\.idle$/.test(key)) && Math.random() < 0.6) later(pick('idle.'), 1);
     else if (key === 'nar.back') later('back.1', 0.6);
     else if (key === 'nar.lit') later('lit.1', 0.6);
