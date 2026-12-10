@@ -46,6 +46,7 @@ async function reveal(g, c) {
   if (CONTACT.has(c.gag)) { const h = g.hero, d = h.x < e.x ? -1 : 1; await g.walkEnt('hero', e.x + d * 28, h.y, 50); g.face(e.x); }   /* gag à la main : il s'avance jusqu'à l'aveugle */
   await GAGS[c.gag](g, e);
   e.spr = c.lit; e.rot = 0; g.sfx('jingle');
+  if (CONTACT.has(c.gag)) { const h = g.hero, d = h.x < e.x ? -1 : 1; await g.walkEnt('hero', e.x + d * 66, h.y, 60); g.face(e.x); }   /* il recule : la joie (bras écartés) ne passe plus derrière lui */
   await g.say(c.id, 'blind.wow1'); await g.say(c.id, 'blind.wow2');
   g.set('lit_' + c.scene); e.dance = true;
   const walk = g.walkEnt(c.id, c.exit[0], c.exit[1], 34); let done = false; walk.then(() => { done = true; }, () => { done = true; });

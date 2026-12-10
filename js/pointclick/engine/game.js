@@ -38,6 +38,7 @@ const ENV = new Set(ENVERS);   /* répliques dites à l'envers (petit homme en r
 /* densité d'une image : 2 pour la saison 2 (960 × 540), 1 sinon ; tailles en unités logiques (480 × 270) */
 const dn = im => (im && im.dens) || 1, iw = im => im.width / dn(im), ih = im => im.height / dn(im);
 /* saison 2 ouverte : fin de la saison 1 atteinte (ou chapitre 10 atteint, pour les parties d'avant le 27/11/2026), ou adresse avec ?s2 (essais en local) */
+const TEASERS = { 1: 'assets/pointclick/teaser/s1_fr.mp4', 2: 'assets/pointclick/s2/teaser/teaser_fr.mp4' };
 const s2Open = () => store.get('pc.s1done', false) || reached().includes('party') || /[?&]s2\b/.test(location.search), s2All = () => /[?&]s2\b/.test(location.search);
 class Cancel {}
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -285,6 +286,7 @@ export class Game {
       chapters: CHAPTERS.map((x, i) => rs.includes(x.id) ? { id: x.id, label: T('ch.' + x.id), go: () => this.startAt(x) } : { id: x.id, label: (i + 1) + '. ???', locked: true }),   /* scènes pas encore atteintes : grisées, titre caché */
       chapters2: s2Open() ? this.s2Chapters(rs) : null, s2Locked: !s2Open(),
       teaser: s2Open() && this.teaserOk() ? async () => { this.hideTitle(); await this.playTeaser(); if (inGame) { this.musicOverride(null); this.showTitle(true, 'chap2'); } else this.showTitle(false, 'chap2'); } : null,
+      teaser1: this.teaserOk() ? async () => { this.hideTitle(); await this.playTeaser(1); if (inGame) this.musicOverride(null); this.showTitle(inGame); } : null,
       fullscreen: () => this.toggleFullscreen(),
       filter: this.scaler ? () => this.filter : null, nextFilter: () => this.setFilter(L[(L.indexOf(this.filter) + 1) % L.length], true),
       music: () => snd.musicOn !== false, setMusic: v => { this.setMusic(v); if (v && !inGame) snd.music(true, 'title'); },
@@ -351,20 +353,23 @@ export class Game {
     this.st = { scene: 'rue', flags: {}, inv: ['lamp'], hero: null }; this.started = true;
     /* intro « Quinze ans plus tard » (intro.js) : aucune scène chargée pendant qu'elle se joue */
     this.scene = null; this.bg = null; this.ents = []; this.hero = null; this.hot = []; this.amb = null; this.night = null; this.ambId = null; snd.ambStop(); this.clearBarks(); this.hushNarr(); this.renderPanel(); this.renderLine();
+    if (this.teaserFirst(1)) await this.playTeaser(1);
+    if (!this.alive) return;
     const done = await playIntro(this);
     if (!this.alive) return; this.lastAct = this.now;   /* l'intro n'est pas de l'inactivité du joueur */
     const go = this.goScene('rue', { intro: done ? 'cart' : true }); this.fade(0, 900); await go;
   }
   /* passe l'intro : plans dessinés (intro.js) ou arrivée de la charrette dans la rue (rue.js) */
-  /* bande-annonce de la saison 2 (vidéo, voix française : jouée seulement en français), au premier début de la saison 2 et depuis le
-     menu Saison 2 ; un clic, Échap, Espace ou Entrée la passe ; vidéo absente ou refusée par le navigateur : on continue sans elle.
+  /* bandes-annonces (vidéos, voix française : jouées seulement en français) : celle de la saison 1 à la première « Nouvelle partie »,
+     celle de la saison 2 à la fin de la saison 1 (à défaut à la première entrée dans la saison 2) ; les deux se revoient au menu.
+     Un clic, Échap, Espace ou Entrée la passe ; vidéo absente ou refusée par le navigateur : on continue sans elle.
      La musique est coupée pendant la vidéo ; c'est l'appelant qui la relance. */
   teaserOk() { return this.lang === 'fr'; }
-  teaserFirst() { if (!this.teaserOk() || store.get('pc.s2teaser')) return false; store.set('pc.s2teaser', true); return true; }   /* une seule fois, au premier début de la saison 2 */
-  async playTeaser() {
+  teaserFirst(n = 2) { const k = 'pc.s' + n + 'teaser'; if (!this.teaserOk() || store.get(k)) return false; store.set(k, true); return true; }   /* une seule fois chacune */
+  async playTeaser(n = 2) {
     if (!this.teaserOk() || this.teaserEl) return;
     const d = el('div', 'pc-teaser'), v = document.createElement('video'), hint = el('div', 'pc-teaser-skip', this.T('ui.teaser.skip'));
-    v.src = 'assets/pointclick/s2/teaser/teaser_fr.mp4'; v.playsInline = true; v.preload = 'auto'; v.muted = !sfx.on; v.volume = Math.min(1, Math.max(0, sfx.vol + 0.2));
+    v.src = TEASERS[n]; v.playsInline = true; v.preload = 'auto'; v.muted = !sfx.on; v.volume = Math.min(1, Math.max(0, sfx.vol + 0.2));
     d.append(v, hint); snd.music(false); for (const a of [this.sayAu, this.narr && this.narr.au]) if (a) a.pause();
     await new Promise(res => {
       let done = false, tm = 0; const end = () => { if (done) return; done = true; clearTimeout(tm); v.pause(); res(); };
@@ -632,7 +637,8 @@ export class Game {
   }
   async end(pre) { /* fin du jeu : textes `<pre>.title` et `<pre>.sub` */
     if (this.scene && !this.scene.hd) store.set('pc.s1done', true);
-    await this.fade(1, 1200); const bonus = this.bonusRun; if (!bonus) clearSave(); this.started = false; const d = el('div', 'pc-title socle'), c = el('div', 'pc-card'); const T = this.T;
+    await this.fade(1, 1200); const bonus = this.bonusRun;
+    if (!bonus && this.scene && !this.scene.hd && this.teaserFirst(2)) { await this.playTeaser(2); this.musicOverride(null); }   /* fin de la saison 1 : la bande-annonce de la suite */ if (!bonus) clearSave(); this.started = false; const d = el('div', 'pc-title socle'), c = el('div', 'pc-card'); const T = this.T;
     c.append(el('h1', '', T(pre + '.title')), el('p', '', T(pre + '.sub')), el('p', 'pc-fine', T('end.love')));
     const row = el('div', 'pc-btns'), a = el('button', 'sbtn acc', T(bonus ? 'end.replay' : 'end.again')); a.onclick = () => { d.remove(); bonus ? this.startAt(CHAPTERS2.find(x => x.extra && this.st && this.st.scene.startsWith(x.id)) || CHAPTERS2.find(x => x.extra)) : this.newGame(); }; row.append(a); if (bonus) { const m = el('button', 'sbtn', T('end.menu')); m.onclick = () => { d.remove(); this.titleEl = null; this.bonusRun = false; this.showTitle(); }; row.append(m); } c.append(row); d.append(c); this.stage.append(d); this.titleEl = d; snd.jingle();
   }
