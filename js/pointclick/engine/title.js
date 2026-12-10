@@ -107,6 +107,7 @@ export function buildMenu(g, o) {
     } else if (page === 'chap' || page === 'chap2') {
       const chs = page === 'chap' ? o.chapters : o.chapters2, n = chs.length; box.classList.remove('dense');
       if (n > 4) { rows = Math.ceil(n / 2); box.classList.add('grid'); box.style.setProperty('--rows', rows); if (n > 12) box.classList.add('dense'); }   /* 1 à 5 à gauche, 6 à 10 à droite */
+      if (page === 'chap2' && o.teaser) add(T('ui.teaser'), o.teaser);   /* bande-annonce de la saison 2, en tête de la liste */
       chs.forEach(c => add(c.label, c.go, c.locked ? 'lock' : ''));
       add(T('ui.back'), () => { page = 'main'; sel = 0; render(); }, 'back');
     }

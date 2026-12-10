@@ -10,7 +10,7 @@ import { buildSky, drawSky, startNight, updateNight, drawNight, wakeNight, IDLE_
 import { lang } from '../host.js';
 import { Walk, hitPoly } from './walk.js';
 import { snd } from './sound.js';
-import { store } from '../host.js';
+import { store, sfx } from '../host.js';
 import { light, getAch, BLINDS, reach, reached, award } from './ach.js';
 import { CHAPTERS } from '../scenes/index.js';
 import { loadLang, makeT } from './lang.js';
@@ -284,6 +284,7 @@ export class Game {
       resume: () => this.hideTitle(), cont: () => this.continueGame(), newGame: () => this.newGame(),
       chapters: CHAPTERS.map((x, i) => rs.includes(x.id) ? { id: x.id, label: T('ch.' + x.id), go: () => this.startAt(x) } : { id: x.id, label: (i + 1) + '. ???', locked: true }),   /* scènes pas encore atteintes : grisées, titre caché */
       chapters2: s2Open() ? this.s2Chapters(rs) : null, s2Locked: !s2Open(),
+      teaser: s2Open() && this.teaserOk() ? async () => { this.hideTitle(); await this.playTeaser(); if (inGame) { this.musicOverride(null); this.showTitle(true, 'chap2'); } else this.showTitle(false, 'chap2'); } : null,
       fullscreen: () => this.toggleFullscreen(),
       filter: this.scaler ? () => this.filter : null, nextFilter: () => this.setFilter(L[(L.indexOf(this.filter) + 1) % L.length], true),
       music: () => snd.musicOn !== false, setMusic: v => { this.setMusic(v); if (v && !inGame) snd.music(true, 'title'); },
@@ -355,6 +356,25 @@ export class Game {
     const go = this.goScene('rue', { intro: done ? 'cart' : true }); this.fade(0, 900); await go;
   }
   /* passe l'intro : plans dessinés (intro.js) ou arrivée de la charrette dans la rue (rue.js) */
+  /* bande-annonce de la saison 2 (vidéo, voix française : jouée seulement en français), au premier début de la saison 2 et depuis le
+     menu Saison 2 ; un clic, Échap, Espace ou Entrée la passe ; vidéo absente ou refusée par le navigateur : on continue sans elle.
+     La musique est coupée pendant la vidéo ; c'est l'appelant qui la relance. */
+  teaserOk() { return this.lang === 'fr'; }
+  teaserFirst() { if (!this.teaserOk() || store.get('pc.s2teaser')) return false; store.set('pc.s2teaser', true); return true; }   /* une seule fois, au premier début de la saison 2 */
+  async playTeaser() {
+    if (!this.teaserOk() || this.teaserEl) return;
+    const d = el('div', 'pc-teaser'), v = document.createElement('video'), hint = el('div', 'pc-teaser-skip', this.T('ui.teaser.skip'));
+    v.src = 'assets/pointclick/s2/teaser/teaser_fr.mp4'; v.playsInline = true; v.preload = 'auto'; v.muted = !sfx.on; v.volume = Math.min(1, Math.max(0, sfx.vol + 0.2));
+    d.append(v, hint); snd.music(false); for (const a of [this.sayAu, this.narr && this.narr.au]) if (a) a.pause();
+    await new Promise(res => {
+      let done = false, tm = 0; const end = () => { if (done) return; done = true; clearTimeout(tm); v.pause(); res(); };
+      d.end = end; d.onpointerdown = e => { e.stopPropagation(); e.preventDefault(); end(); }; v.onended = end; v.onerror = end;
+      v.onloadedmetadata = () => { clearTimeout(tm); tm = setTimeout(end, (v.duration + 8) * 1000); }; tm = setTimeout(end, 90000);   /* filet : jamais bloqué */
+      this.teaserEl = d; this.stage.append(d); requestAnimationFrame(() => d.classList.add('on'));
+      v.play().catch(() => { v.muted = true; v.play().catch(end); });   /* son refusé sans geste de l'utilisateur : en muet plutôt que rien */
+    });
+    d.remove(); this.teaserEl = null; try { v.removeAttribute('src'); v.load(); } catch { }
+  }
   cineSkip() {
     if (this.cine) { this.cine.skipped = true; this.cancelAll(); return; }
     if (this.cineEnd) { const f = this.cineEnd; this.cineEnd = null; this.cancelAll(); f(); }
@@ -653,6 +673,7 @@ export class Game {
   /* clic sur la scène : sol = aller (tout de suite) ; objet tenu = l'utiliser ; sinon on attend : relâché vite = aller vers,
      maintenu = pièce des verbes */
   onDown(e) {
+    if (this.teaserEl) return;
     if (this.cine || this.cineEnd) { if (e.button !== 2) this.cineSkip(); return; }
     /* pendant une réplique, un clic ne fait que la passer (et seulement après un court délai de lecture) : il ne lance pas une autre action */
     if (this.bubbles.length && !this.titleEl && e.button !== 2) { if (this.now - (this.sayT0 || 0) > 0.6) this.skip = true; return; }
@@ -787,6 +808,7 @@ export class Game {
     const key = k.find(x => T.has(x)); await this.say('hero', key); if (key.startsWith('def.') && Math.random() < 0.4 && this.now - this.lastNarr > 20) this.narrate('nar.fail');
   }
   key(e) {
+    if (this.teaserEl) { if (['Escape', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); this.teaserEl.end(); } return; }   /* bande-annonce : Échap la passe sans sauter l'intro du chapitre */
     if (this.titleEl) { if (this.titleEl.key) this.titleEl.key(e); return; }
     if (this.cine || this.cineEnd) { if (e.key === 'Escape') this.cineSkip(); else if (e.key === ' ' || e.key === 'Enter') { this.skip = true; e.preventDefault(); } return; }
     const k = e.key;
@@ -916,7 +938,18 @@ export class Game {
      d'une lanterne selon la distance) ; e.noLight pour ce qui émet sa propre lumière (fantôme), e.noShadow pour ce qui n'est pas au sol */
   drawEnt2(e, im, s, w, h) {
     const c = this.ctx, a = e.alpha ?? 1, fl = e.float ? e.float + Math.sin(this.now * 2.4) * 2 : 0, low = !(dn(im) > 1);
-    if (!e.noShadow && a > 0.05) { const sh = S2.shadowImg(), rx = w * (e.float ? 0.42 : 0.36), ry = rx * 0.24; c.save(); c.globalAlpha = a * (e.float ? 0.16 : 0.42); c.imageSmoothingEnabled = true; c.drawImage(sh, e.x - rx, e.y - ry, rx * 2, ry * 2); c.restore(); }
+    /* pieds posés sur la ligne de sol (08/12/2026) : le vide transparent sous les pieds de l'image est rattrapé (sinon le personnage flotte
+       au-dessus de son ombre) ; ombre en deux couches : contact sombre sous les semelles (largeur des pieds, pas de la cape ni du bâton),
+       puis ombre douce plus large */
+    const F = !e.noShadow && !e.float && !low ? S2.feet(im) : null, pad = F ? F.pad * h : 0;
+    if (!e.noShadow && a > 0.05) { const sh = S2.shadowImg(); c.save(); c.imageSmoothingEnabled = true;
+      const SS = F && S2.soleShadow(im);
+      if (SS) { /* ombre douce légère autour des pieds, puis ombre de contact sous chaque semelle (même cadre que l'image, retournée avec elle) */
+        const fx = e.x + (F.cx - 0.5) * w * (e.flip ? -1 : 1), frx = Math.max(w * 0.12, F.hw * w * 1.35), cy = e.y - h * 0.025;
+        c.globalAlpha = a * 0.3; c.drawImage(sh, fx - frx * 1.4, cy - frx * 0.3, frx * 2.8, frx * 0.6);
+        c.globalAlpha = a * 0.9; c.translate(e.x, e.y); if (e.flip) c.scale(-1, 1); c.drawImage(SS, -w * (SS.kx || 1) / 2, -h, w * (SS.kx || 1), h * (SS.k || 1)); }
+      else { const rx = w * (e.float ? 0.42 : 0.36), ry = rx * 0.24; c.globalAlpha = a * (e.float ? 0.16 : 0.42); c.drawImage(sh, e.x - rx, e.y - ry, rx * 2, ry * 2); }
+      c.restore(); }
     let src = im, L = this.scene.light; const dyn = this.ents.filter(o => o.light && o !== e && o.visible !== false && (o.alpha ?? 1) > 0.2);
     if (dyn.length) L = { ...(L || {}), lamps: [...((L && L.lamps) || []), ...dyn.map(o => ({ x: o.x, y: o.y - (o.float || 0), ...o.light }))] };   /* lumière portée par un personnage (fantôme) */
     const scr = this.scratch || (this.scratch = [document.createElement('canvas'), document.createElement('canvas')]);
@@ -928,7 +961,7 @@ export class Game {
     c.translate(low ? Math.round(e.x) : e.x, (low ? Math.round(e.y - (e.bob || 0) - fl) : e.y - (e.bob || 0) - fl));
     if (e.rot) { c.translate(0, -h / 2); c.rotate(e.rot); c.translate(0, h / 2); }
     if (e.flip) c.scale(-1, 1);
-    if (low) c.drawImage(src, Math.round(-w / 2), Math.round(-h), Math.round(w), Math.round(h)); else c.drawImage(src, -w / 2, -h, w, h);
+    if (low) c.drawImage(src, Math.round(-w / 2), Math.round(-h), Math.round(w), Math.round(h)); else c.drawImage(src, -w / 2, -h + pad, w, h);
     c.restore();
   }
   /* image e.sleepF de la planche du coucher : cadre fixe ancré au sol (ax, ay) ; e.sleepDy l'enfonce (Nazim dans sa fosse), e.sleepClip coupe sous le rebord */

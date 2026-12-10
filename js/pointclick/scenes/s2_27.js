@@ -8,7 +8,7 @@ import { wabZap, wabSwap, sheoPops, nextChapter, mid, tip, wakeIn } from './s2_c
 const PORTAL = { x: 380, y: 70, rx: 34, ry: 46 };
 
 export default {
-  id: 's2_27', hd: true, bg: 's2/d_garage27.webp', music: 's2_27_savant', amb: ['night', 0.12], steps: 'stone',
+  id: 's2_27', hd: true, genieStyle: 'toon', bg: 's2/d_garage27.webp', music: 's2_27_savant', amb: ['night', 0.12], steps: 'stone',
   persp: [124, 0.5, 268, 0.88], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#e8f0ff', k: 0.04 },
   /* le héros en dessin animé : vues clés et boucles LTX propres, la gauche en miroir de la droite */

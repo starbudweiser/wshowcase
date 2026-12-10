@@ -42,6 +42,7 @@ export const ANIM = {
   'nazim': { idle: ['nazim', 'nazim.idle2'], talk: ['nazim.talk', 'nazim'], fps: { idle: 0.5, talk: 6 } },
   'genie': { idle: ['genie', 'genie', 'genie.idle2'], talk: ['genie.talk', 'genie'], fps: { idle: 0.4, talk: 6 } },
   's2:genie': { idle: ['s2:genie', 's2:genie', 's2:genie_idle2'], talk: ['s2:genie_talk', 's2:genie'], fps: { idle: 0.4, talk: 6 } },
+  's2:gtoon': { idle: ['s2:gtoon'], talk: ['s2:gtoon_talk', 's2:gtoon'], fps: { idle: 0.4, talk: 6 } },   /* chapitre 27 : en dessin animé */
   'blind.pot': { idle: ['blind.pot', 'blind.pot2'], fps: { idle: 1.6 } }, 'blind.sack': { idle: ['blind.sack', 'blind.sack2'], fps: { idle: 1.6 } }, 'blind.hat': { idle: ['blind.hat', 'blind.hat2'], fps: { idle: 1.6 } },
   'lit.pot': { idle: ['lit.pot', 'lit.pot2'], walk: ['lit.pot', 'lit.pot2'], fps: { idle: 5, walk: 6 } },
   'lit.sack': { idle: ['lit.sack', 'lit.sack2'], walk: ['lit.sack', 'lit.sack2'], fps: { idle: 5, walk: 6 } },
