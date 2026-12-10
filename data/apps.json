@@ -1405,7 +1405,7 @@
    "demo": "mTORRENT",
    "shots": 0,
    "download": true,
-   "version": "1.0.2",
+   "version": "1.1.0",
    "tag": {
     "fr": "Cherche des torrents sur plusieurs sources, télécharge avec Transmission et convertit vidéos et livres.",
     "en": "Search several torrent sources, download with Transmission and convert videos and books.",
@@ -1414,16 +1414,16 @@
    },
    "features": {
     "fr": [
-     "Une recherche sur Knaben, Torrent9, The Pirate Bay, YTS et Nyaa, doublons fusionnés.",
-     "Téléchargements avec le moteur Transmission embarqué.",
-     "Portails par catégorie et bandes-annonces des films.",
+     "Une recherche sur neuf portails, doublons fusionnés, avec une section Android (APK).",
+     "Téléchargements avec Transmission : choix des fichiers, limites de débit et de partage, notification à la fin.",
+     "Portails par catégorie, bandes-annonces, historique et suivi des séries.",
      "Conversion MKV vers MP4, livres et BD vers EPUB ou KEPUB, envoi vers Kobo.",
      "Mise à jour automatique. Mac Apple Silicon sous macOS 27 ou plus récent."
     ],
     "en": [
-     "One search across Knaben, Torrent9, The Pirate Bay, YTS and Nyaa, duplicates merged.",
-     "Downloads with the bundled Transmission engine.",
-     "Category portals and movie trailers.",
+     "One search across nine portals, duplicates merged, with an Android (APK) section.",
+     "Downloads with Transmission: file selection, speed and seeding limits, a notification when done.",
+     "Category portals, trailers, history and followed series.",
      "MKV to MP4, books and comics to EPUB or KEPUB, Kobo transfer.",
      "Automatic updates. Apple Silicon Mac with macOS 27 or later."
     ]
