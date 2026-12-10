@@ -65,6 +65,7 @@ export class Game {
     this.ro = new ResizeObserver(() => this.fit()); this.ro.observe(this.root); this.fit();
     this.last = performance.now(); const tick = t => { if (!this.alive) return; this.raf = requestAnimationFrame(tick); const dt = Math.min(0.05, (t - this.last) / 1000); this.last = t; try { this.update(dt); this.draw(); } catch (e) { console.error(e); } };
     this.raf = requestAnimationFrame(tick);
+    try { this.yann = await (await import('./yann.js')).attach(this); } catch (e) { console.warn(e); }   /* second narrateur, qui coupe la parole au premier */
     this.showTitle();
   }
   destroy() { document.removeEventListener('pointermove', this._mv); document.removeEventListener('pointerdown', this._pd); document.removeEventListener('keydown', this._pd); this.alive = false; cancelAnimationFrame(this.raf); this.ro && this.ro.disconnect(); snd.stop(); }
@@ -335,15 +336,17 @@ export class Game {
   }
   /* une seule voix à la fois : dialogue (haute priorité) > aboiements des aveugles et narrateur (basse priorité, jamais en même temps qu'un dialogue) */
   static playing(a) { return !!a && !a.paused && !a.ended && !a.error; }
-  hiBusy() { return Game.playing(this.sayAu) || (this.night && this.night.say && Game.playing(this.night.say.au)); }
+  hiBusy() { const gl = this.gl && this.gl.run; return Game.playing(this.sayAu) || (this.night && this.night.say && Game.playing(this.night.say.au)) || !!(gl && gl.say && Game.playing(gl.say.au)); }
   lowBusy() { return (this.narr && Game.playing(this.narr.au)) || this.barks.some(k => Game.playing(k.au)); }
   hushNarr() { const n = this.narr; if (n) { n.b.remove(); if (n.au) n.au.pause(); this.narr = null; this.lastNarr = this.now; } }
   voicePlay(key, idx, who) {
-    if (!this.voiceOn || !key || key[0] === '=') return null;
+    if (!this.voiceOn || !key || key[0] === '=' || this.teaserEl) return null;   /* jamais par-dessus une bande-annonce */
     if (who && who.startsWith('blind_') && /^blind\.(talk\.n|wow\d)$/.test(key)) key += '@' + who.slice(6);   /* une seule voix par aveugle : sa propre prise (tools/voices_manifest.mjs) */
     try { const a = new Audio(`assets/pointclick/voice/${this.lang === 'fr' ? 'fr' : 'en'}/${key}${idx >= 0 ? '.v' + idx : ''}.mp3`); a.volume = this.vvol ?? 0.95; const hd = !!(this.scene && this.scene.hd), bl = who && who.startsWith('blind_') && this.ent(who), kind = bl && /^blind\./.test(bl.spr || '') ? who.slice(6) : null;
+      this.hushVoices(); (this.live || (this.live = new Set())).add(a);   /* garde-fou : jamais deux voix en même temps */
       if (!hd || kind) lofi(a, this.vvol ?? 0.95, kind, hd);   /* saison 1 : son « années 90 » (lofi.js) ; aveugle encore coiffé de son objet : voix étouffée selon l'objet */ a.play().catch(() => {}); return a; } catch { return null; }
   }
+  hushVoices() { if (this.live) { this.live.forEach(o => o.pause()); this.live.clear(); } }
   /* le narrateur : commentaires sarcastiques qui ne bloquent jamais le jeu (file d'attente, un seul à la fois) */
   narrate(key, o = {}) {
     if (!this.T.has(key) || this.nq.some(q => q.key === key) || this.nq.length > 2) return;
@@ -386,7 +389,7 @@ export class Game {
     if (!this.teaserOk() || this.teaserEl) return;
     const d = el('div', 'pc-teaser'), v = document.createElement('video'), hint = el('div', 'pc-teaser-skip', this.T('ui.teaser.skip'));
     v.src = TEASERS[n]; v.playsInline = true; v.preload = 'auto'; v.muted = !sfx.on; v.volume = Math.min(1, Math.max(0, sfx.vol + 0.2));
-    d.append(v, hint); snd.music(false); for (const a of [this.sayAu, this.narr && this.narr.au]) if (a) a.pause();
+    d.append(v, hint); snd.music(false); this.clearBarks(); this.hushVoices();
     await new Promise(res => {
       let done = false, tm = 0; const end = () => { if (done) return; done = true; clearTimeout(tm); v.pause(); res(); };
       d.end = end; d.onpointerdown = e => { e.stopPropagation(); e.preventDefault(); end(); }; v.onended = end; v.onerror = end;
@@ -887,7 +890,7 @@ export class Game {
         }
       } else if (e.goalS0 != null) e.goalS0 = null;
     });
-    for (let i = this.barks.length - 1; i >= 0; i--) { const k = this.barks[i], e = this.ent(k.who); if (!e || this.now > k.end) { k.b.remove(); this.barks.splice(i, 1); } else { const [ax, ay] = this.headPos(e); this.placeBubble(k.b, ax, ay); } }
+    for (let i = this.barks.length - 1; i >= 0; i--) { const k = this.barks[i], e = this.ent(k.who); if (!e || this.now > k.end) { k.b.remove(); if (!e && k.au) k.au.pause(); this.barks.splice(i, 1); } else { const [ax, ay] = this.headPos(e); this.placeBubble(k.b, ax, ay); } }
     if (this.cine) this.cine.update(dt);
     updateFx2(this, dt);
     if (this.titleOn && this.titleArt) this.titleArt.update(dt);
