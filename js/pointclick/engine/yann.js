@@ -17,7 +17,7 @@ const CSS = `
 .ya.yann{--ya-c:#ffb066}.ya.yann .ya-f{right:calc(var(--u)*17px);transition:width .12s,height .12s,right .12s,border-radius .12s}.ya.yann .ya-b{right:calc(var(--u)*92px);text-align:right}
 /* geste : le cadre s'agrandit pour montrer les mains, la tête reste à la même place et à la même taille */
 .ya.yann .ya-f.mains{width:calc(var(--u)*79.3px);height:calc(var(--u)*79.3px);right:calc(var(--u)*5px);border-radius:22%}.ya.s1.yann .ya-f.mains{border-radius:0}
-.ya.yann.menu .ya-f{right:calc(var(--u)*13px)}.ya.yann.menu .ya-f.mains{right:calc(var(--u)*1px)}   /* sans toucher le logo */
+.ya.yann.menu .ya-f{right:calc(var(--u)*16px)}.ya.yann.menu .ya-f.mains{right:calc(var(--u)*4px)}   /* sans toucher le logo */
 .ya.narr{--ya-c:#cfe0ff}.ya.narr .ya-f{left:calc(var(--u)*5px)}.ya.narr .ya-b{left:calc(var(--u)*67px)}
 /* écran d'accueil et menu : le visage et la voix seulement, sans texte (le texte reste si les voix sont coupées) */
 .ya.menu.voix .ya-b{display:none}
