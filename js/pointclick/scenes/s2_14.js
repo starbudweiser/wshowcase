@@ -10,6 +10,7 @@ const PATH = [[200, 156], [290, 156], [296, 228], [194, 228]];        /* passage
 const CHEESES = ['cheese_nl', 'cheese12', 'cheesecube'];
 
 export default {
+  cheeses: CHEESES,
   id: 's2_14', hd: true, bg: 's2/d_temple.webp', music: 's2_14_archeo', amb: ['forest', 0.25], steps: 'dirt',
   persp: [140, 0.34, 268, 0.68], walkK: 1.9, blockR: [16, 6],
   /* temple sombre éclairé par deux torches */

@@ -11,6 +11,7 @@ const SIGN = [256, 85];
 export function aiSpot(g) { const A = g.ent('ai28'); if (A) g.cinePos = { ...(g.cinePos || {}), ai: [A.x, A.y - (A.bob || 0) - 24] }; }
 
 export default {
+  cheeses: ['cheese28'],
   id: 's2_28', hd: true, bg: 's2/d_test28.webp', bgNow: g => (g.flag('doorOpen28') || (g.scene && g.scene.sitOpen) ? 's2/d_test28_open.webp' : null), music: 's2_28_labo', amb: ['hall', 0.08], steps: 'stone',
   persp: [176, 0.62, 268, 0.86], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#e8f2ff', k: 0.03 },

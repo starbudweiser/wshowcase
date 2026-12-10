@@ -36,6 +36,7 @@ const COLORS = { hero: '#ffe08a', rider: '#ffe08a', merchant: '#ffa45c', guard: 
 Object.assign(COLORS, S2.COLORS);
 const ENV = new Set(ENVERS);   /* répliques dites à l'envers (petit homme en rouge) : toujours sous-titrées, animations à l'envers */
 /* densité d'une image : 2 pour la saison 2 (960 × 540), 1 sinon ; tailles en unités logiques (480 × 270) */
+const isCheese = id => id.startsWith('cheese');
 const dn = im => (im && im.dens) || 1, iw = im => im.width / dn(im), ih = im => im.height / dn(im);
 /* saison 2 ouverte : fin de la saison 1 atteinte (ou chapitre 10 atteint, pour les parties d'avant le 27/11/2026), ou adresse avec ?s2 (essais en local) */
 const TEASERS = { 1: 'assets/pointclick/teaser/s1_fr.mp4', 2: 'assets/pointclick/s2/teaser/teaser_fr.mp4' };
@@ -230,21 +231,35 @@ export class Game {
   }
   pos(e) { const r = this.stage.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
   renderPanel() { this.renderInv(); this.bagBtn.title = this.T('ui.inv'); this.cornerBtn.title = this.menuBtn.title = this.T('ui.menu'); }
+  /* tiroir : toutes les meules tiennent dans une seule case (une par épisode, elles remplissaient la besace). La case donne celle que le
+     décor attend (scene.cheeses), sinon la dernière ramassée. Au-delà de 8 cases, la dernière passe à la page suivante. */
+  invList() {
+    const inv = this.st ? this.st.inv : [], ch = inv.filter(isCheese), want = (this.scene && this.scene.cheeses) || [];
+    const head = want.find(x => ch.includes(x)) || ch[ch.length - 1];
+    return { list: inv.filter(x => !isCheese(x) || x === head), head, n: ch.length };
+  }
   renderInv() {
-    this.invEl.innerHTML = ''; const inv = this.st ? this.st.inv : [];
-    for (let i = 0; i < 8; i++) {
-      const id = inv[i], b = el('button', 'pc-slot' + (id && this.sel === id ? ' held' : '')); b.disabled = !id;
+    this.invEl.innerHTML = ''; const { list, head, n } = this.invList(), paged = list.length > 8, per = paged ? 7 : 8;
+    const pages = Math.max(1, Math.ceil(list.length / per)); this.invPage = (this.invPage || 0) % pages;
+    for (let i = 0; i < per; i++) {
+      const id = list[this.invPage * per + i], b = el('button', 'pc-slot' + (id && this.sel === id ? ' held' : '')); b.disabled = !id;
       if (id) {
         const c = document.createElement('canvas'); c.width = 40; c.height = 34; const im = this.spr(ITEMS[id].spr); if (im) { const k = Math.min(38 / im.width, 32 / im.height); const w = im.width * k, h = im.height * k; const x = c.getContext('2d'); x.imageSmoothingEnabled = dn(im) > 1; x.imageSmoothingQuality = 'high'; x.drawImage(im, (40 - w) / 2, 34 - h - 1, w, h); } b.append(c);
+        if (id === head && n > 1) b.append(el('span', 'pc-n', '×' + n));
         b.addEventListener('pointerdown', e => { e.preventDefault(); this.slotDown(e, id); });
         b.addEventListener('pointerenter', () => { this.hoverItem = id; this.renderLine(); });
         b.addEventListener('pointerleave', () => { if (this.hoverItem === id) { this.hoverItem = null; this.renderLine(); } });
       }
       this.invEl.append(b);
     }
+    if (paged) {
+      const m = el('button', 'pc-slot pc-more', '▸'); m.title = (this.invPage + 1) + '/' + pages;
+      m.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); this.invPage = (this.invPage + 1) % pages; this.hoverItem = null; snd.click(); this.renderInv(); this.renderLine(); });
+      this.invEl.append(m);
+    }
   }
   toggleInv(open = !this.invOpen) {
-    if (open === this.invOpen) return; this.invOpen = open; this.root.classList.toggle('pc-inv-open', open); snd.click();
+    if (open === this.invOpen) return; if (open) { this.invPage = 0; this.renderInv(); } this.invOpen = open; this.root.classList.toggle('pc-inv-open', open); snd.click();
     this.drawer.classList.toggle('open', open); this.bagBtn.classList.toggle('on', open); if (!open) this.hoverItem = null; this.renderLine();
   }
   /* objet tenu : le curseur devient l'objet ; null = le reposer dans la besace */
@@ -262,6 +277,7 @@ export class Game {
     else {
       const nm = this.hoverItem ? T('n.' + this.hoverItem) : this.hover ? T(this.hover.name || 'n.' + this.hover.id) : '';
       s = this.sel ? T('v.use') + ' ' + T('n.' + this.sel) + ' ' + T('ui.with') + (nm && this.hoverItem !== this.sel ? ' ' + nm : '') : nm;
+      if (!this.sel && this.hoverItem && isCheese(this.hoverItem)) { const k = this.invList().n; if (k > 1) s += ' (×' + k + ')'; }
     }
     L.textContent = s; L.hidden = !s; if (s) this.placeLabel();
   }

@@ -48,6 +48,9 @@
 .pc-slot:disabled{cursor:inherit;opacity:.8}
 .pc-slot:not(:disabled):hover{border-color:#ffb060}
 .pc-slot.held{opacity:.3}
+.pc-slot{position:relative}
+.pc-n{position:absolute;right:calc(var(--u)*1px);bottom:0;font-family:'PCPixel',ui-monospace,Menlo,monospace;font-size:calc(var(--u)*8px);color:#ffe9a8;text-shadow:0 0 calc(var(--u)*2px) #000,0 calc(var(--u)*1px) 0 #000;pointer-events:none}
+.pc-more{color:#ffb060;font-size:calc(var(--u)*16px)}
 .pc-slot canvas{width:90%;height:90%;object-fit:contain;image-rendering:pixelated;cursor:inherit;pointer-events:none}
 .pc-sys{margin-left:auto;display:grid;grid-template-columns:repeat(3,auto);gap:calc(var(--u)*2px) calc(var(--u)*3px);align-self:center}
 .pc-menu{width:calc(var(--u)*13px);height:calc(var(--u)*13px);font-size:calc(var(--u)*10px);line-height:1;border:0;border-radius:calc(var(--u)*2px);background:none;color:#c0703a;cursor:pointer;padding:0}
