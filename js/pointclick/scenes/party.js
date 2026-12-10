@@ -72,9 +72,12 @@ export default {
   /* le dragon allume les bougies, puis la déclaration d'amour, puis la fin */
   async finale(g) {
     await g.say('hero', 's10.call1'); await g.say('hero', 's10.call2');
-    g.sfx('shout'); g.shake(900, 2.5); await g.fly('dragon.up', [-40, -30], [CAKE[0] - 30, 70], 1500, 0, 0, 1.3);
-    await g.wait(300); g.sfx('whoosh'); g.shake(1400, 3); g.ent('cake').spr = 'cake.lit'; g.sfx('jingle'); g.set('lit');
-    await g.fly('dragon.down', [CAKE[0] - 30, 70], [520, -20], 1400, 0, 0, 1.3);
+    /* 06/12 : il descend jusqu'au-dessus de la table, la gueule près des bougies (avant : il restait haut dans le ciel, loin du gâteau) */
+    const HOV = [CAKE[0] - 70, CAKE[1] - 62];
+    g.sfx('shout'); g.shake(900, 2.5); await g.fly('dragon.up', [-40, -30], HOV, 1700, -20, 0, 1.15);
+    await g.fly('dragon.mid1', HOV, [HOV[0] + 4, HOV[1] - 2], 450, 0, 0, 1.15); g.sfx('whoosh'); g.shake(1400, 3); g.ent('cake').spr = 'cake.lit'; g.sfx('jingle'); g.set('lit');
+    await g.fly('dragon.mid2', [HOV[0] + 4, HOV[1] - 2], [HOV[0] + 8, HOV[1] - 4], 450, 0, 0, 1.15);
+    await g.fly('dragon.down', [HOV[0] + 8, HOV[1] - 4], [520, -20], 1400, 0, 0, 1.15);
     await g.say('pgiant', 's10.pgiant.b'); await g.say('pmerchant', 's10.bday');
     g.hero.front = true;
     for (let i = 1; i <= 5; i++) await g.say('hero', 's10.love' + i);

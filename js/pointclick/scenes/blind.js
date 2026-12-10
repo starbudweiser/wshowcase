@@ -43,6 +43,7 @@ export async function blindOn(g, c, verb, id, item) {
 
 async function reveal(g, c) {
   const e = g.ent(c.id); g.clearBarks(); g.face(e.x);
+  if (CONTACT.has(c.gag)) { const h = g.hero, d = h.x < e.x ? -1 : 1; await g.walkEnt('hero', e.x + d * 28, h.y, 50); g.face(e.x); }   /* gag à la main : il s'avance jusqu'à l'aveugle */
   await GAGS[c.gag](g, e);
   e.spr = c.lit; e.rot = 0; g.sfx('jingle');
   await g.say(c.id, 'blind.wow1'); await g.say(c.id, 'blind.wow2');
@@ -54,15 +55,17 @@ async function reveal(g, c) {
   g.lightUp(c.scene); await g.say('hero', 'blind.after');
 }
 
+/* at : place du héros pour parler à l'aveugle, à 46 px de son centre (06/12 : à 24-32 px, il entrait dans l'aveugle) */
+const CONTACT = new Set(['pot', 'sack', 'cabbage', 'helmet', 'basket', 'boot', 'mushroom', 'banner']);   /* le Cri (hat) et le pétard (partyhat) se font à distance */
 export const BLINDS = {
-  rue: { id: 'blind_pot', scene: 'rue', spr: 'blind.pot', lit: 'lit.pot', gag: 'pot', sing: 'blind.sing.pot', x: 194, y: 248, at: [218, 254], exit: [150, 330] },   /* à gauche, hors de la route que prend la charrette pour repartir vers le pont */
-  mill: { id: 'blind_sack', scene: 'mill', spr: 'blind.sack', lit: 'lit.sack', gag: 'sack', sing: 'blind.sing.sack', x: 154, y: 264, at: [186, 264], exit: [-40, 300] },
-  market: { id: 'blind_cabbage', scene: 'market', spr: 'blind.cabbage', lit: 'lit.cabbage', gag: 'cabbage', sing: 'blind.sing.cabbage', x: 402, y: 242, at: [360, 250], exit: [470, 330] },
-  gate: { id: 'blind_helmet', scene: 'gate', spr: 'blind.helmet', lit: 'lit.helmet', gag: 'helmet', sing: 'blind.sing.helmet', x: 112, y: 250, at: [138, 254], exit: [-30, 300] },
-  house: { id: 'blind_basket', scene: 'house', spr: 'blind.basket', lit: 'lit.basket', gag: 'basket', sing: 'blind.sing.basket', x: 262, y: 256, at: [292, 262], exit: [-30, 300] },
-  ford: { id: 'blind_boot', scene: 'ford', spr: 'blind.boot', lit: 'lit.boot', gag: 'boot', sing: 'blind.sing.boot', x: 440, y: 254, at: [414, 258], exit: [540, 300] },
-  wood: { id: 'blind_mushroom', scene: 'wood', spr: 'blind.mushroom', lit: 'lit.mushroom', gag: 'mushroom', sing: 'blind.sing.mushroom', x: 296, y: 256, at: [272, 258], exit: [-30, 300] },
-  hall: { id: 'blind_banner', scene: 'hall', spr: 'blind.banner', lit: 'lit.banner', gag: 'banner', sing: 'blind.sing.banner', x: 176, y: 250, at: [202, 254], exit: [-30, 300] },
-  party: { id: 'blind_partyhat', scene: 'party', spr: 'blind.partyhat', lit: 'lit.partyhat', gag: 'partyhat', sing: 'blind.sing.partyhat', x: 176, y: 254, at: [204, 258], exit: [-30, 300] },
-  meadow: { id: 'blind_hat', scene: 'meadow', spr: 'blind.hat', lit: 'lit.hat', gag: 'hat', sing: 'blind.sing.hat', x: 446, y: 260, at: [416, 262], exit: [570, 320] }
+  rue: { id: 'blind_pot', scene: 'rue', spr: 'blind.pot', lit: 'lit.pot', gag: 'pot', sing: 'blind.sing.pot', x: 194, y: 248, at: [240, 254], exit: [150, 330] },   /* à gauche, hors de la route que prend la charrette pour repartir vers le pont */
+  mill: { id: 'blind_sack', scene: 'mill', spr: 'blind.sack', lit: 'lit.sack', gag: 'sack', sing: 'blind.sing.sack', x: 154, y: 264, at: [200, 264], exit: [-40, 300] },
+  market: { id: 'blind_cabbage', scene: 'market', spr: 'blind.cabbage', lit: 'lit.cabbage', gag: 'cabbage', sing: 'blind.sing.cabbage', x: 402, y: 242, at: [356, 250], exit: [470, 330] },
+  gate: { id: 'blind_helmet', scene: 'gate', spr: 'blind.helmet', lit: 'lit.helmet', gag: 'helmet', sing: 'blind.sing.helmet', x: 112, y: 250, at: [158, 254], exit: [-30, 300] },
+  house: { id: 'blind_basket', scene: 'house', spr: 'blind.basket', lit: 'lit.basket', gag: 'basket', sing: 'blind.sing.basket', x: 262, y: 256, at: [322, 262], exit: [-30, 300] },
+  ford: { id: 'blind_boot', scene: 'ford', spr: 'blind.boot', lit: 'lit.boot', gag: 'boot', sing: 'blind.sing.boot', x: 440, y: 254, at: [394, 258], exit: [540, 300] },
+  wood: { id: 'blind_mushroom', scene: 'wood', spr: 'blind.mushroom', lit: 'lit.mushroom', gag: 'mushroom', sing: 'blind.sing.mushroom', x: 296, y: 256, at: [250, 258], exit: [-30, 300] },
+  hall: { id: 'blind_banner', scene: 'hall', spr: 'blind.banner', lit: 'lit.banner', gag: 'banner', sing: 'blind.sing.banner', x: 176, y: 250, at: [222, 254], exit: [-30, 300] },
+  party: { id: 'blind_partyhat', scene: 'party', spr: 'blind.partyhat', lit: 'lit.partyhat', gag: 'partyhat', sing: 'blind.sing.partyhat', x: 176, y: 254, at: [222, 258], exit: [-30, 300] },
+  meadow: { id: 'blind_hat', scene: 'meadow', spr: 'blind.hat', lit: 'lit.hat', gag: 'hat', sing: 'blind.sing.hat', x: 446, y: 260, at: [350, 262], exit: [570, 320] }   /* hors de l'aplomb de Nazim (398, 192) : sa tête lui cachait les jambes ; le Cri se lance à distance */
 };
