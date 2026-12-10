@@ -11,7 +11,7 @@
   "t": "Me revoilà ! Vous pensiez vraiment que j'allais rater ça ?"
  },
  "menu.back2": {
-  "pose": "sourcil",
+  "pose": "neutre",
   "emo": "sarcastic",
   "t": "Retour au menu. On a le droit. C'est ce que fait un spectateur qui n'a pas compris le film."
  },
@@ -26,12 +26,12 @@
   "t": "On reprend ! Pour ceux qui n'ont pas suivi : un type avec un seau sur la tête. Voilà, vous êtes à jour."
  },
  "menu.options": {
-  "pose": "sourcil",
+  "pose": "neutre",
   "emo": "sarcastic",
   "t": "Les options. Franchement, dans mon top deux cents des menus préférés."
  },
  "menu.chapters": {
-  "pose": "neutre",
+  "pose": "doigt",
   "emo": "playful",
   "t": "Les chapitres. Moi je dis, on saute directement à la scène avec les explosions."
  },
@@ -61,7 +61,7 @@
   "t": "Le rendu années quatre-vingt-dix ! Là, tu me parles. Là, on a du vrai sinoche."
  },
  "menu.pause": {
-  "pose": "neutre",
+  "pose": "sourcil",
   "emo": "playful",
   "t": "On met sur pause ? Très bien, j'en profite pour vous raconter les coulisses. Non, en fait, j'ai pas le temps."
  },
@@ -76,7 +76,7 @@
   "t": "Alors là, c'est non. Mais c'est un non magnifique."
  },
  "fail.2": {
-  "pose": "sourcil",
+  "pose": "neutre",
   "emo": "sarcastic",
   "t": "Il a essayé ça. Il a vraiment essayé ça. Je ne peux pas travailler dans ces conditions.",
   "rep": "Vous ne travaillez pas, Yann. Vous squattez."
@@ -87,7 +87,7 @@
   "t": "Qui fait le malin tombe dans le ravin."
  },
  "fail.4": {
-  "pose": "neutre",
+  "pose": "surprise",
   "emo": "playful",
   "t": "Non mais il a glissé là, ça se voit. Il voulait faire comme ça, et puis il a fait comme ça."
  },
@@ -129,7 +129,7 @@
   "t": "J'ai attendu trois mille ans. Je peux attendre encore."
  },
  "lit.1": {
-  "pose": "rire",
+  "pose": "surprise",
   "emo": "excited",
   "t": "Et la lumière fut ! Mais quel plan ! Il sait faire du cinéma, ce gamin, c'est tout."
  },
@@ -139,12 +139,12 @@
   "t": "Et voilà, tout est bien qui finit bien. Si ça c'est pas du cinéma, je sais pas ce que c'est. Et fin."
  },
  "end.2": {
-  "pose": "doigt",
+  "pose": "neutre",
   "emo": "warm",
   "t": "Merci d'avoir joué jusqu'au bout. Joyeux Noël, mon pote. On n'a qu'une vie, bordel, alors autant en profiter."
  },
  "s.rue": {
-  "pose": "doigt",
+  "pose": "surprise",
   "emo": "excited",
   "t": "Regardez-moi ce décor ! Des poules, un marchand, un seau. Tout est posé en trois secondes, c'est du grand art.",
   "rep": "C'est exactement ce que je viens de dire."
@@ -155,7 +155,7 @@
   "t": "Le cheval ! Retenez bien le cheval. Il est probablement dans son dernier grand rôle."
  },
  "s.meadow": {
-  "pose": "sourcil",
+  "pose": "neutre",
   "emo": "sarcastic",
   "t": "Des géants en images de synthèse. Enfin, en pixels. Ça vieillira mieux, croyez-moi."
  },
@@ -186,7 +186,7 @@
   "rep": "Vous habitez au milieu de vos figurines."
  },
  "s.hall": {
-  "pose": "neutre",
+  "pose": "sourcil",
   "emo": "playful",
   "t": "La grande salle, le trône vide. C'est le moment où le budget décors a pris cher."
  },
@@ -221,7 +221,7 @@
   "t": "Nom de Zeus ! Quatre-vingt-huit ! Le plus grand chef-d'œuvre de tous les temps, avec les trois autres."
  },
  "s.s2_16": {
-  "pose": "sourcil",
+  "pose": "doigt",
   "emo": "playful",
   "t": "Une école de sorciers. Qu'on me mette tout de suite chez ceux qui ont une cave."
  },
@@ -236,12 +236,12 @@
   "t": "La roue de la douleur. Écraser ses ennemis, les voir mourir, et tout le reste. Un film d'une grande tendresse."
  },
  "s.s2_19": {
-  "pose": "sourcil",
+  "pose": "neutre",
   "emo": "sarcastic",
   "t": "Un hôpital. Ça sent le diagnostic à la quarante-troisième minute."
  },
  "s.s2_20": {
-  "pose": "doigt",
+  "pose": "surprise",
   "emo": "whisper",
   "t": "Le seau tremble. Le verre d'eau ! Ne bougez plus. Il voit pas ce qui bouge pas."
  },
@@ -256,7 +256,7 @@
   "t": "Les rideaux rouges. J'ai vu la série deux fois et j'ai toujours rien compris. C'est un chef-d'œuvre."
  },
  "s.s2_23": {
-  "pose": "neutre",
+  "pose": "sourcil",
   "emo": "playful",
   "t": "Un rêve dans un rêve. Je peux vous l'expliquer en quarante minutes, mais j'ai pas le temps."
  },
@@ -276,7 +276,7 @@
   "t": "Celui où le héros cherchait encore du fromage. On est à la combientième meule, là ?"
  },
  "s.s2_27": {
-  "pose": "sourcil",
+  "pose": "neutre",
   "emo": "playful",
   "t": "Il double des cris de dragon. La VF, messieurs dames. Un bonheur ineffable pour nos oreilles."
  },
@@ -296,7 +296,7 @@
   "t": "Un seau sur la tête et le mec voit plus rien. Le plus beau casse de l'histoire du cinéma."
  },
  "p.mill.friend": {
-  "pose": "rire",
+  "pose": "neutre",
   "emo": "warm",
   "t": "Une carotte, et c'est l'amitié pour la vie. J'ai pleuré. Pas beaucoup, mais j'ai pleuré."
  },
@@ -321,7 +321,7 @@
   "t": "Il a retiré la flèche du genou ! Une vie d'aventurier qui repart. C'est magnifique."
  },
  "p.house.armorMoved": {
-  "pose": "sourcil",
+  "pose": "surprise",
   "emo": "excited",
   "t": "Elle a bougé ! Je vous l'avais dit ! Je vous l'avais dit qu'elle bougerait !",
   "rep": "Vous le dites à chaque armure."
@@ -332,7 +332,7 @@
   "t": "Il a retrouvé la tête ! Enfin, une tête. Franchement, la citrouille lui va mieux."
  },
  "p.hall.followerGone": {
-  "pose": "sourcil",
+  "pose": "neutre",
   "emo": "sarcastic",
   "t": "Elle porte tout sauf ça. Le syndicat des personnages secondaires appréciera."
  },
@@ -357,7 +357,7 @@
   "t": "Battu à la bière de racine. Des mois de budget effets spéciaux, et c'est de la limonade."
  },
  "p.s2_12.traded": {
-  "pose": "sourcil",
+  "pose": "doigt",
   "emo": "sarcastic",
   "t": "Une brioche contre un fromage. Toute la finance mondiale résumée en un plan."
  },
@@ -407,7 +407,7 @@
   "t": "Le ralenti ! La cambrure ! Et le lumbago, en dolby surround."
  },
  "p.s2_25.risen": {
-  "pose": "doigt",
+  "pose": "surprise",
   "emo": "excited",
   "t": "Ils remontent toujours ! Règle numéro un : on vérifie que le monstre est bien mort."
  },
@@ -443,7 +443,7 @@
   "t": "Quel jeu d'acteur. Ce cheval, c'est le seul qui reste dans son personnage."
  },
  "d.giant": {
-  "pose": "sourcil",
+  "pose": "surprise",
   "emo": "whisper",
   "t": "On parle doucement au monsieur. Très doucement. Il a un gros gourdin."
  },
@@ -453,12 +453,12 @@
   "t": "Est-ce qu'il y a un moment où il pourrait juste la fermer ? Ce serait possible ou pas ?"
  },
  "d.farmer": {
-  "pose": "neutre",
+  "pose": "doigt",
   "emo": "playful",
   "t": "Cinquante choux. Elle les a comptés. Cette femme mérite une série en huit saisons."
  },
  "d.gguard": {
-  "pose": "doigt",
+  "pose": "neutre",
   "emo": "playful",
   "t": "Un homme blessé, digne jusqu'au bout. Il a un cœur, je vous dis. Il a un cœur."
  },
@@ -478,7 +478,7 @@
   "t": "Il discute avec quelqu'un qui a un truc sur la tête. Moi j'appelle ça un tournage ordinaire."
  },
  "d.s2_11": {
-  "pose": "doigt",
+  "pose": "surprise",
   "emo": "excited",
   "t": "Écoutez-moi ces dialogues de pirates. En VF, ce serait un bonheur ineffable."
  },

@@ -3,7 +3,7 @@
 import { lofi } from './lofi.js';
 
 const A = 'assets/pointclick/yann';
-const FPS = 50, POSES = ['neutre', 'parle', 'rire', 'doigt', 'sourcil', 'elfe'];
+const FPS = 50, POSES = ['neutre', 'surprise', 'sourcil', 'doigt', 'rire', 'elfe'];
 const clock = () => performance.now() / 1000;
 
 const CSS = `
@@ -14,7 +14,10 @@ const CSS = `
 .ya.s1 .ya-f{border-radius:0}.ya.s1 .ya-f canvas{image-rendering:pixelated}
 .ya-b{position:absolute;top:calc(var(--u)*22px);max-width:46%;font-size:calc(var(--u)*11.5px);line-height:1.05;padding:calc(var(--u)*2px) calc(var(--u)*5px);
   background:rgba(10,8,14,.88);border-radius:calc(var(--u)*3px);color:var(--ya-c);text-shadow:1px 1px 0 #000;font-style:italic}
-.ya.yann{--ya-c:#ffb066}.ya.yann .ya-f{right:calc(var(--u)*5px)}.ya.yann .ya-b{right:calc(var(--u)*67px);text-align:right}
+.ya.yann{--ya-c:#ffb066}.ya.yann .ya-f{right:calc(var(--u)*17px);transition:width .12s,height .12s,right .12s,border-radius .12s}.ya.yann .ya-b{right:calc(var(--u)*92px);text-align:right}
+/* geste : le cadre s'agrandit pour montrer les mains, la tête reste à la même place et à la même taille */
+.ya.yann .ya-f.mains{width:calc(var(--u)*79.3px);height:calc(var(--u)*79.3px);right:calc(var(--u)*5px);border-radius:22%}.ya.s1.yann .ya-f.mains{border-radius:0}
+.ya.yann.menu .ya-f{right:calc(var(--u)*13px)}.ya.yann.menu .ya-f.mains{right:calc(var(--u)*1px)}   /* sans toucher le logo */
 .ya.narr{--ya-c:#cfe0ff}.ya.narr .ya-f{left:calc(var(--u)*5px)}.ya.narr .ya-b{left:calc(var(--u)*67px)}
 /* écran d'accueil et menu : le visage et la voix seulement, sans texte (le texte reste si les voix sont coupées) */
 .ya.menu.voix .ya-b{display:none}
@@ -32,11 +35,22 @@ function envelope(url) {
   return envs.get(url);
 }
 
+/* fins de phrase (en part de la durée) et expressions qui les précèdent */
+function phrases(o, text) {
+  const parts = text.match(/[^.!?]+[.!?]*/g) || [text], cuts = []; let n = 0;
+  for (const p of parts.slice(0, -1)) { n += p.length; const f = n / text.length; if (f > 0.15 && f < 0.85 && (!cuts.length || f - cuts[cuts.length - 1] > 0.15)) cuts.push(f); }
+  if (!cuts.length) cuts.push(0.5);
+  const avant = ['neutre', 'surprise', 'sourcil'].filter(p => p !== o.pose), k = text.length % avant.length;
+  const a = avant.slice(k).concat(avant.slice(0, k));
+  if (cuts.length > 1) a[1] = o.pose === 'doigt' ? 'rire' : 'doigt';   /* longue réplique : les mains s'en mêlent aussi au milieu */
+  return { cuts, avant: a };
+}
+
 export async function attach(g) {
   const L = await (await fetch(`${A}/repliques.json`)).json();
   const st = document.createElement('style'); st.textContent = CSS; document.head.append(st);
   const imgs = {}, load = (k, src) => { const i = new Image(); i.src = src; imgs[k] = i; };
-  for (const v of ['s1', 's2']) { for (const p of POSES) load(`${v}/y/${p}`, `${A}/img/${v}/${p}.png`); for (const s of '012b') load(`${v}/n/${s}`, `assets/pointclick/narr/${v}/neutral_${s}.png`); }
+  for (const v of ['s1', 's2']) { for (const p of POSES) for (const s of '012b') load(`${v}/y/${p}_${s}`, `${A}/img/${v}/${p}_${s}.png`); for (const s of '012b') load(`${v}/n/${s}`, `assets/pointclick/narr/${v}/neutral_${s}.png`); }
 
   let cur = null, queue = [], lastScene = null, menuSeen = false, fromMenu = false;
   const seen = new Set(JSON.parse(localStorage.getItem('yann.seen') || '[]'));
@@ -61,7 +75,7 @@ export async function attach(g) {
       au.play().catch(() => {});
     }
     return new Promise(done => {
-      const c = cur = { key, who, o, el, cv, au, ver, done, t0: clock(), dur: Math.max(2.4, text.length * 0.065), env: null, drawn: '' };
+      const c = cur = { key, who, o, el, cv, au, ver, done, t0: clock(), dur: Math.max(2.4, text.length * 0.065), env: null, drawn: '', ...phrases(o, text), m: '0', mT: 0, blink: 0, nextBlink: clock() + 1 + Math.random() * 2 };
       if (au) envelope(au.src).then(v => { c.env = v; });
     });
   }
@@ -76,14 +90,23 @@ export async function attach(g) {
     const c = cur; if (!c) return;
     const t = clock() - c.t0, au = c.au, playing = au && !au.paused && !au.ended && !au.error;
     const real = au && au.duration > 0 ? au.duration : c.dur;
+    /* la bouche suit le volume de la voix du début à la fin, quelle que soit l'expression */
     let lv = 0;
-    if (playing && c.env) lv = c.env[Math.floor(au.currentTime * FPS)] || 0;
+    if (playing && c.env) { const i = Math.floor(au.currentTime * FPS); lv = ((c.env[i] || 0) + (c.env[i + 1] || 0)) / 2; }
+    else if (playing && !c.env) lv = 0.25 + 0.6 * Math.abs(Math.sin(t * 13.7) * Math.sin(t * 5.3));
     else if (!au && t < c.dur) lv = Math.max(0, Math.sin(t * 15.1) * Math.sin(t * 6.7 + 1));
+    const now = clock(), want = lv < 0.13 ? '0' : lv < 0.62 ? '1' : '2';
+    if (want !== c.m && now - c.mT > 0.065) { c.m = want; c.mT = now; }   /* chaque forme de bouche tient 65 ms au moins */
+    if (now > c.nextBlink) { c.blink = now + 0.13; c.nextBlink = now + 2 + Math.random() * 3; }
+    const eyes = now < c.blink && c.m === '0';
     let id;
-    if (c.who === 'narr') id = `${c.ver}/n/${lv < 0.16 ? 0 : lv < 0.48 ? 1 : 2}`;
+    if (c.who === 'narr') id = `${c.ver}/n/${eyes ? 'b' : c.m}`;
     else {
-      const p = c.o.pose, punch = p === 'elfe' || (p !== 'neutre' && t > real * 0.55);
-      id = `${c.ver}/y/${punch ? p : lv > 0.2 ? 'parle' : 'neutre'}`;
+      /* l'expression change à chaque phrase ; la sienne (souvent un geste) tombe sur la dernière */
+      let i = 0; while (i < c.cuts.length && t >= real * c.cuts[i]) i++;
+      const p = c.o.pose === 'elfe' || i >= c.cuts.length ? c.o.pose : c.avant[i % c.avant.length];
+      id = `${c.ver}/y/${p}_${eyes ? 'b' : c.m}`;
+      c.cv.parentNode.classList.toggle('mains', p === 'doigt' || p === 'rire' || p === 'elfe');
     }
     const im = imgs[id];
     if (im && im.complete && im.width && id !== c.drawn) {
