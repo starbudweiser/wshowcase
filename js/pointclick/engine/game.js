@@ -32,6 +32,7 @@ Object.assign(ITEMS, S2.ITEMS);
 
 export const W = 480, H = 270;
 const HOLD_S = 0.32, CHARGE_S = 0.09, DRAWER_H = 46;   // appui long avant la pièce, délai avant l'anneau de chargement, hauteur du tiroir
+const TXT = ['a', 'b', 'c'];
 const COLORS = { hero: '#ffe08a', rider: '#ffe08a', merchant: '#ffa45c', guard: '#9ad0ff', horse: '#f0c890', hen: '#ffffff', blind_pot: '#e6e0a0', blind_sack: '#e6e0a0', blind_hat: '#e6e0a0', giant: '#ffb070', nazim: '#c9a8ff', farmer: '#9fe08a', pmerchant: '#ffa45c', pguard: '#9ad0ff', pgiant: '#ffb070', phorseman: '#ff9a5c', gguard: '#9ad0ff', horseman: '#ff9a5c', follower: '#ffb0c8', butterfly: '#9ad8ff', blind_cabbage: '#e6e0a0', blind_helmet: '#e6e0a0', blind_basket: '#e6e0a0', blind_boot: '#e6e0a0', blind_mushroom: '#e6e0a0', blind_banner: '#e6e0a0', blind_partyhat: '#e6e0a0', narr: '#cfe0ff', genie: '#8fd3ff' };
 Object.assign(COLORS, S2.COLORS);
 const ENV = new Set(ENVERS);   /* répliques dites à l'envers (petit homme en rouge) : toujours sous-titrées, animations à l'envers */
@@ -57,7 +58,7 @@ export class Game {
   /* ───────── démarrage ───────── */
   async init() {
     await this.setLang(lang(), true);
-    this.build();
+    this.build(); this.setTxt(store.get('pc.txt', 'a'));
     await Promise.all(Object.values(SPR).map(n => this.img(`assets/pointclick/spr/${n}.png`)));
     try { this.animIdx = await (await fetch('assets/pointclick/anim/index.json')).json(); } catch { this.animIdx = {}; }
     try { this.sleepIdx = await (await fetch('assets/pointclick/sleep/index.json')).json(); } catch { this.sleepIdx = {}; }
@@ -305,6 +306,7 @@ export class Game {
       teaser: s2Open() && this.teaserOk() ? async () => { this.hideTitle(); await this.playTeaser(); if (inGame) { this.musicOverride(null); this.showTitle(true, 'chap2'); } else this.showTitle(false, 'chap2'); } : null,
       teaser1: this.teaserOk() ? async () => { this.hideTitle(); await this.playTeaser(1); if (inGame) this.musicOverride(null); this.showTitle(inGame); } : null,
       fullscreen: () => this.toggleFullscreen(),
+      txt: () => this.txt, nextTxt: () => this.setTxt(TXT[(TXT.indexOf(this.txt) + 1) % TXT.length]),
       filter: this.scaler ? () => this.filter : null, nextFilter: () => this.setFilter(L[(L.indexOf(this.filter) + 1) % L.length], true),
       music: () => snd.musicOn !== false, setMusic: v => { this.setMusic(v); if (v && !inGame) snd.music(true, 'title'); },
       voice: () => this.voiceOn, setVoice: v => this.setVoice(v), amb: () => this.ambOn, setAmb: v => this.setAmbience(v),
@@ -526,7 +528,7 @@ export class Game {
     this.chk(); this.clearBarks(); this.hushNarr();
     if (this.voiceOn && this.hiBusy()) { const w0 = this.now; await this.until(() => !this.hiBusy() || this.now - w0 > 9); this.chk(); }
     const text = key.startsWith('=') ? key.slice(1) : this.T(key, vars), e = who === 'narr' ? null : this.ent(who);
-    const b = el('div', 'pc-b', text); b.style.color = COLORS[who] || '#fff'; this.ov.append(b); this.bubbles.push(b);
+    const b = el('div', 'pc-b', text); b.style.color = COLORS[who] || '#fff'; this.nameTag(b, who); this.ov.append(b); this.bubbles.push(b);
     const env = ENV.has(key);   /* dite à l'envers : sous-titre façon télévision en bas de l'écran, toujours affiché, et le personnage s'anime à l'envers */
     if (env) { b.classList.add('pc-sub'); this.placeBubble(b, W / 2, H - 8); } else if (who === 'narr' && !this.cinePos?.narr) b.classList.add('pc-narr'); else { const [ax, ay] = (this.cinePos && this.cinePos[who]) || (e ? this.headPos(e) : [W / 2, 40]); this.placeBubble(b, ax, ay); }
     if (e) { this.faceOff(e); e.talk = who; e.revLine = env && !e.isHero; }   /* le héros dit sa réplique à l'envers (voix retournée) mais s'anime à l'endroit */
@@ -539,13 +541,16 @@ export class Game {
   headPos(e) { const im = this.spr(e.spr), s = this.sc(e); return [e.x, e.y - (e.float || 0) - (im ? ih(im) * s : 40) - 3]; }
   placeBubble(b, x, y) {
     const sw = this.stage.clientWidth, k = sw / W; b.style.left = x * k + 'px'; b.style.top = y * k + 'px';
-    const w = b.offsetWidth, l = clamp(x * k, w / 2 + 6, sw - w / 2 - 6); b.style.left = l + 'px'; if (y * k - b.offsetHeight < 4) b.style.top = (b.offsetHeight + 6) + 'px';
+    const w = b.offsetWidth, l = clamp(x * k, w / 2 + 6, sw - w / 2 - 6); b.style.left = l + 'px'; b.style.setProperty('--tail', clamp(x * k - l + w / 2, 14, w - 14) + 'px'); if (y * k - b.offsetHeight < 4) b.style.top = (b.offsetHeight + 6) + 'px';
   }
+  /* style des textes (Options) : a = au-dessus des personnages (LucasArts), b = sous-titres en bas, c = bulles parchemin */
+  setTxt(v) { this.txt = TXT.includes(v) ? v : 'a'; store.set('pc.txt', this.txt); for (const t of TXT) this.stage.classList.toggle('txt-' + t, t === this.txt); }
+  nameTag(b, who) { b.style.setProperty('--who', b.style.color || '#fff'); const k = 'n.' + who; if (who !== 'narr' && this.T.has(k)) { const n = this.T(k); b.dataset.name = n.charAt(0).toUpperCase() + n.slice(1); } }
   clearBubbles() { this.bubbles.forEach(b => b.remove()); this.bubbles = []; }
   /* réplique lancée en passant, sans bloquer le jeu (les aveugles qui répètent « Pourquoi il fait si sombre ? ») */
   bark(who, key, ms = 2800, force = false) {
     const e = this.ent(who); if (!e || (this.locked && !force) || this.titleEl || this.coinOpen() || this.hiBusy() || this.lowBusy() || this.narr) return;
-    const b = el('div', 'pc-b', this.T(key)); b.style.color = COLORS[who] || '#fff'; this.ov.append(b);
+    const b = el('div', 'pc-b', this.T(key)); b.style.color = COLORS[who] || '#fff'; this.nameTag(b, who); this.ov.append(b);
     const [ax, ay] = this.headPos(e); this.placeBubble(b, ax, ay); const au = this.voicePlay(key, this.T.idx, who), bk = { b, who, end: this.now + ms / 1000, au }; this.barks.push(bk); if (au) au.addEventListener('loadedmetadata', () => { bk.end = Math.max(bk.end, this.now + au.duration + 0.2); });
   }
   clearBarks() { this.barks.forEach(k => { k.b.remove(); if (k.au) k.au.pause(); }); this.barks = []; }

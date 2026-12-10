@@ -96,7 +96,7 @@ function handPath(kind, S, fog) {
 }
 
 function say(g, run, key) {
-  const text = g.T(key), idx = g.T.idx, b = document.createElement('div'); b.className = 'pc-b pc-nightb'; b.textContent = text; b.style.color = '#ffe08a'; g.ov.append(b); g.placeBubble(b, W / 2, 40);
+  const text = g.T(key), idx = g.T.idx, b = document.createElement('div'); b.className = 'pc-b pc-nightb'; b.textContent = text; b.style.color = '#ffe08a'; g.nameTag(b, 'hero'); g.ov.append(b); g.placeBubble(b, W / 2, 40);
   run.p = pickPose(g, run.p); const au = g.voicePlay(key, idx), s = { b, au, end: g.now + Math.max(2.2, text.length * 0.065) };
   if (au) au.addEventListener('loadedmetadata', () => { s.end = Math.max(s.end, g.now + au.duration + 0.25); }); run.say = s;
 }

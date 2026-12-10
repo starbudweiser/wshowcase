@@ -191,7 +191,7 @@ export function startNight(g) {
 export const POSES = ['Point', 'Shrug', 'Plead', 'Think', 'Wave'];
 export function pickPose(g, prev) { const ok = POSES.filter(p => p !== prev && g.spr('hero.p' + p)); return ok.length && Math.random() < 0.8 ? ok[Math.random() * ok.length | 0] : null; }
 function nightSay(g, key, raw) {
-  const n = g.night; if (!raw) n.pose = pickPose(g, n.pose); const text = raw || g.T(key), idx = raw ? -1 : g.T.idx, b = document.createElement('div'); b.className = 'pc-b pc-nightb'; b.textContent = text; b.style.color = '#ffe08a'; g.ov.append(b); g.placeBubble(b, W / 2, 62);
+  const n = g.night; if (!raw) n.pose = pickPose(g, n.pose); const text = raw || g.T(key), idx = raw ? -1 : g.T.idx, b = document.createElement('div'); b.className = 'pc-b pc-nightb'; b.textContent = text; b.style.color = '#ffe08a'; g.nameTag(b, 'hero'); g.ov.append(b); g.placeBubble(b, W / 2, 62);
   const au = raw ? null : g.voicePlay(key, idx), say = { b, au, end: g.now + Math.max(2.4, text.length * 0.065) };
   if (au) au.addEventListener('loadedmetadata', () => { say.end = Math.max(say.end, g.now + au.duration + 0.3); });
   n.say = say;

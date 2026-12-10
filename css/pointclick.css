@@ -145,3 +145,28 @@
 .pc-teaser video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .pc-teaser-skip{position:absolute;right:calc(var(--u)*8px);bottom:calc(var(--u)*6px);font-family:'PCPixel',ui-monospace,Menlo,monospace;font-size:calc(var(--u)*8px);color:rgba(255,233,168,.75);pointer-events:none;animation:pcTeaserHint 4s forwards}
 @keyframes pcTeaserHint{0%,70%{opacity:1}100%{opacity:0}}
+
+/* ───── style des textes, au choix dans Options (10/12/2026) ───── */
+.pc-stage .pc-label{font-size:calc(var(--u)*8.8px)}
+.pc-stage .pc-toast{font-size:calc(var(--u)*8.5px)}.pc-stage .pc-toast b{font-size:calc(var(--u)*9.5px)}
+.pc-stage .pc-opt{font-size:calc(var(--u)*8.8px)}
+/* a : au-dessus des personnages, façon Monkey Island */
+.pc-stage.txt-a .pc-b{font-size:calc(var(--u)*8.8px);max-width:calc(var(--u)*165px);width:max-content;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,-2px 0 0 #000,2px 0 0 #000,0 -2px 0 #000,0 2px 0 #000,2px 3px 0 rgba(0,0,0,.6)}
+.pc-stage.txt-a .pc-b.pc-nb{max-width:calc(100% - var(--u)*110px)}
+.pc-stage.txt-a .pc-b.pc-sub{max-width:80%}
+.pc-stage.txt-a .pc-narr{background:none}
+.pc-stage.txt-a .pc-ask{background:#000;border-top:calc(var(--u)*1px) solid #5a4326;gap:0;padding:calc(var(--u)*3px) calc(var(--u)*8px) calc(var(--u)*4px)}
+.pc-stage.txt-a .pc-opt{color:#c8912f}.pc-stage.txt-a .pc-opt:hover,.pc-stage.txt-a .pc-opt:focus-visible{color:#ffe9a8;background:none}
+.pc-stage.txt-a .ya-b{font-size:calc(var(--u)*8.8px);background:none;border:0;box-shadow:none;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,-2px 0 0 #000,2px 0 0 #000,0 -2px 0 #000,0 2px 0 #000,2px 3px 0 rgba(0,0,0,.6)}
+/* b : sous-titres en bas, nom coloré (le narrateur reste à côté de son visage) */
+.pc-stage.txt-b .pc-b,.pc-stage.txt-b .ya-b{font-family:system-ui,-apple-system,sans-serif;font-weight:600;font-size:calc(var(--u)*7.6px);line-height:1.3;letter-spacing:0;text-shadow:0 1px 2px #000,0 0 6px #000,0 0 14px #000}
+.pc-stage.txt-b .pc-b:not(.pc-nb){left:50% !important;top:auto !important;bottom:calc(var(--u)*11px);transform:translateX(-50%);width:max-content;max-width:calc(var(--u)*330px);color:#fff !important;background:none}
+.pc-stage.txt-b .pc-b:not(.pc-nb):not(.pc-sub)[data-name]::before{content:attr(data-name);margin-right:calc(var(--u)*5px);color:var(--who)}
+.pc-stage.txt-b .ya-b{background:none;border:0;box-shadow:none}
+.pc-stage.txt-b .pc-opt{font-family:system-ui,-apple-system,sans-serif;font-weight:600;font-size:calc(var(--u)*7.4px)}
+/* c : bulles parchemin, façon Sierra */
+.pc-stage.txt-c .pc-b,.pc-stage.txt-c .ya-b{font-size:calc(var(--u)*8.8px);padding:calc(var(--u)*3.5px) calc(var(--u)*6px);background:#f1e1b8;color:#2a1808 !important;text-shadow:none;border:calc(var(--u)*1.5px) solid #3a2410;border-radius:calc(var(--u)*2px);box-shadow:inset 0 0 0 calc(var(--u)*1px) #b8925a,calc(var(--u)*2px) calc(var(--u)*2px) 0 rgba(0,0,0,.45)}
+.pc-stage.txt-c .pc-b{width:max-content;max-width:calc(var(--u)*160px);margin-top:calc(var(--u)*-4px)}
+.pc-stage.txt-c .pc-b.pc-nb,.pc-stage.txt-c .pc-narr,.pc-stage.txt-c .pc-b.pc-sub{margin-top:0;background:rgba(28,16,8,.92);color:#f6e7c2 !important;border-color:#b8925a;box-shadow:calc(var(--u)*2px) calc(var(--u)*2px) 0 rgba(0,0,0,.45);max-width:calc(var(--u)*260px)}
+.pc-stage.txt-c .pc-b:not(.pc-nb):not(.pc-narr):not(.pc-sub):not(.pc-nightb)::after{content:'';position:absolute;left:var(--tail,50%);bottom:calc(var(--u)*-4.6px);width:calc(var(--u)*6px);height:calc(var(--u)*6px);background:#f1e1b8;border-right:calc(var(--u)*1.5px) solid #3a2410;border-bottom:calc(var(--u)*1.5px) solid #3a2410;transform:translateX(-50%) rotate(45deg)}
+.pc-stage.txt-c .pc-ask{background:rgba(28,16,8,.92);border-top:calc(var(--u)*1.5px) solid #b8925a}.pc-stage.txt-c .pc-opt{color:#f6e7c2;text-shadow:none}

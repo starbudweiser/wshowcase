@@ -100,6 +100,8 @@ export function buildMenu(g, o) {
     } else if (page === 'opt') {
       add(T('ui.fullscreen'), o.fullscreen);
       if (o.filter) add(T('ui.filter') + ' : ' + T('ui.filter.' + o.filter()), b => { o.nextFilter(); b.textContent = T('ui.filter') + ' : ' + T('ui.filter.' + o.filter()); });
+      const txt = () => T('ui.txt') + ' : ' + T('ui.txt.' + o.txt());
+      add(txt(), b => { o.nextTxt(); b.textContent = txt(); });
       const tog = (k, get, set) => add(T(get() ? k + 'On' : k + 'Off'), b => { set(!get()); b.textContent = T(get() ? k + 'On' : k + 'Off'); });
       tog('ui.music', o.music, o.setMusic); tog('ui.voice', o.voice, o.setVoice); tog('ui.amb', o.amb, o.setAmb);
       if (o.retro) tog('ui.retro', o.retro, o.setRetro);   /* saison 2 : rendu années 90 ou années 2000 */

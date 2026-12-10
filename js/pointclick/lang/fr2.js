@@ -1,7 +1,7 @@
 /* Textes des scènes 4 à 10 et des aveugles associés (français). Fusionné dans fr.js. */
 export default {
   'ui.ambOn': 'Ambiance : oui', 'ui.ambOff': 'Ambiance : non',
-  'ui.fullscreen': 'Plein écran', 'ui.filter': 'Agrandissement', 'ui.filter.sharp': 'Pixels nets', 'ui.filter.nearest': 'Pixels bruts', 'ui.filter.smooth': 'Lissé', 'ui.filter.scale2x': 'Scale2x', 'ui.filter.scale4x': 'Scale4x',
+  'ui.fullscreen': 'Plein écran', 'ui.txt': 'Textes', 'ui.txt.a': 'LucasArts', 'ui.txt.b': 'Sous-titres', 'ui.txt.c': 'Parchemin', 'ui.filter': 'Agrandissement', 'ui.filter.sharp': 'Pixels nets', 'ui.filter.nearest': 'Pixels bruts', 'ui.filter.smooth': 'Lissé', 'ui.filter.scale2x': 'Scale2x', 'ui.filter.scale4x': 'Scale4x',
   /* ───── noms et regards communs ───── */
   'n.cabbage': 'chou', 'n.arrow': 'flèche', 'n.pumpkin': 'citrouille', 'n.anvil': 'enclume',
   'look.cabbage': 'Dix choux. Froids, durs, et ils me regardent. On a convenu de ne pas en parler.',
