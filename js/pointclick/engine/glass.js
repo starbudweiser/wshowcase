@@ -45,9 +45,10 @@ const HOME = [W / 2, 112];                        /* où se tient son visage qua
 const PN = HERO_N.nNeutral, PSC = FW / PN[2];     /* portraits de nuit (même cadrage pour tous) : visage et échelle */
 const FIST = [124 - PN[0], 158 - PN[1]];          /* poing contre la vitre (hero_nKnockC, portraits hp3 du 27/11), par rapport au visage, en pixels du portrait */
 const KINDS = {   /* façon de frotter, rayon nettoyé, vitesse du point de contact */
-  palm: { move: 'circles', r: 30, v: 150 }, rag: { move: 'zigzag', r: 30, v: 180 }, leaf: { move: 'zigzag', r: 32, v: 140 }, duster: { move: 'flicks', r: 26, v: 260 },
-  sleeve: { move: 'strokes', r: 36, v: 200 }, finger: { move: 'scrape', r: 13, v: 110 }, breath: { move: 'circles', r: 34, v: 140 }
+  palm: { move: 'circles', r: 48, v: 190 }, rag: { move: 'zigzag', r: 48, v: 220 }, leaf: { move: 'zigzag', r: 50, v: 180 }, duster: { move: 'flicks', r: 44, v: 280 },
+  sleeve: { move: 'strokes', r: 52, v: 220 }, finger: { move: 'scrape', r: 24, v: 150 }, breath: { move: 'circles', r: 52, v: 180 }
 };
+const RUB = 3;                                    /* durée maximale du frottage, en secondes (les scènes duraient jusqu'à 54 s, 10/12/2026) */
 const TOOL = k => (k === 'breath' ? 'palm' : k);  /* après la buée, il frotte à la paume */
 const POSES = {}; for (const n of Object.keys(CLEAN)) { const t = n.split('_')[0]; (POSES[t] = POSES[t] || []).push(n); }
 const cpath = n => `assets/pointclick/spr/hc_${n}.png`;
@@ -84,13 +85,13 @@ function heroDraw(g, c, run, k, t) {
 function handPath(kind, S, fog) {
   const pts = S.map(s => [s.x, s.y]).concat(fog ? [[fog.x, fog.y]] : []), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
   const x0 = Math.max(40, Math.min(...xs) - 30), x1 = Math.min(440, Math.max(...xs) + 30), y0 = Math.max(30, Math.min(...ys) - 24), y1 = Math.min(240, Math.max(...ys) + 40), p = [];
-  const big = pts.filter((q, i) => !S[i] || S[i].r > 3.2);                 /* taches principales */
-  const M = KINDS[kind].move;
-  if (M === 'zigzag') { let dir = 1; for (let y = y0; y <= y1 + 1; y += 30) { p.push(dir > 0 ? [x0, y] : [x1, y], dir > 0 ? [x1, y] : [x0, y]); dir = -dir; } }
-  else if (M === 'strokes') { for (let y = y0; y <= y1 + 1; y += 36) p.push([x0 - 20, y], [x1 + 20, y + 6], [x0 - 20, y + 12]); }
-  else if (M === 'circles') { for (let y = y0; y <= y1 + 1; y += 40) for (let x = x0; x <= x1 + 1; x += 44) for (let k = 0; k <= 8; k++) { const a = k / 8 * Math.PI * 2; p.push([x + Math.cos(a) * 18, y + Math.sin(a) * 14]); } }
-  else if (M === 'flicks') { for (const q of (big.length ? big : pts)) for (let k = 0; k < 4; k++) p.push([q[0] - 16, q[1] + (k % 2 ? 8 : -8)], [q[0] + 16, q[1] + (k % 2 ? -8 : 8)]); }
-  else if (M === 'scrape') { for (const q of (big.length ? big : pts).slice(0, 5)) for (let k = 0; k < 3; k++) p.push([q[0] - 10, q[1] - 6 + k * 6], [q[0] + 10, q[1] - 6 + k * 6]); for (let y = y0; y <= y1 + 1; y += 34) p.push([x0, y], [x1, y]); }
+  const M = KINDS[kind].move, w = x1 - x0, h = y1 - y0, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const rows = h > 90 ? [y0 + h * 0.18, cy, y0 + h * 0.78] : [y0 + h * 0.3, y0 + h * 0.7];
+  if (M === 'zigzag') rows.forEach((y, i) => p.push(i % 2 ? [x1, y] : [x0, y], i % 2 ? [x0, y] : [x1, y]));
+  else if (M === 'strokes') rows.forEach((y, i) => p.push(i % 2 ? [x1, y] : [x0, y], i % 2 ? [x0, y + 8] : [x1, y + 8]));
+  else if (M === 'circles') for (const [rx, ry, n] of [[w * 0.36, h * 0.34, 12], [w * 0.12, h * 0.1, 8]]) for (let k = 0; k <= n; k++) { const a = k / n * Math.PI * 2; p.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]); }
+  else if (M === 'flicks') rows.forEach((y, i) => { for (let k = 0; k <= 4; k++) { const u = (i % 2 ? 4 - k : k) / 4; p.push([x0 + w * u, y + (k % 2 ? 10 : -10)]); } });
+  else if (M === 'scrape') rows.forEach((y, i) => p.push(i % 2 ? [x1, y] : [x0, y], [cx, y + 6], i % 2 ? [x0, y] : [x1, y]));
   return p;
 }
 
@@ -104,13 +105,13 @@ function say(g, run, key) {
 const pMinY = g => { const im = g.spr('hero.nNeutral'); return im ? H + 2 - (im.height - PN[1]) * PSC : HOME[1]; };   /* portrait : plus haut, le bas du buste apparaîtrait */
 const knock = (g, r) => { r.pose = 'knock'; r.kt = g.now; const f = g.gl.fly; if (f) { const mx = f.x > W / 2 ? -1 : 1; r.mirror = mx < 0; r.FT = [f.x - mx * FIST[0] * PSC, Math.max(f.y - FIST[1] * PSC, pMinY(g))]; } };   /* il amène son poing sur la mouche */
 const SC = {
-  flySwat: () => [{ fn: (g, r) => spawnFly(g, 'wander') }, { w: 6.5 }, { fn: g => landFly(g) }, { w: 1.8 }, { hero: 'in' }, { say: 'clean.fly.1', pose: 'talk' }, { fn: knock }, { w: 0.33 },
-    { fn: (g, r) => { const f = g.gl.fly; if (f) { splat(g.gl, 'fly', f.x, f.y); g.gl.fly = null; } g.shake(220, 2.4); } }, { w: 0.5 }, { fn: (g, r) => { r.pose = 'sleepy'; r.FT = null; } }, { say: 'clean.fly.2' }, { rag: true }, { say: 'clean.done', pose: 'neutral' }, { hero: 'out' }],
-  flyCrash: () => [{ fn: (g, r) => spawnFly(g, 'crash') }, { w: 3.4 }, { hero: 'in' }, { say: 'clean.fly.crash', pose: 'talk' }, { rag: true }, { say: 'clean.done', pose: 'neutral' }, { hero: 'out' }],
-  flyAway: () => [{ fn: (g, r) => spawnFly(g, 'wander') }, { w: 6 }, { fn: g => landFly(g) }, { w: 2 }, { hero: 'in' }, { say: 'clean.fly.1', pose: 'talk' }, { fn: g => { g.sfx('whoosh'); } }, { w: 0.6 }, { fn: g => { const f = g.gl.fly; if (f) { f.mode = 'off'; f.vx = R(-160, 160); f.vy = R(-200, -80); } } }, { w: 1.2 }, { say: 'clean.fly.4', pose: 'neutral' }, { hero: 'out' }],
-  sneezeHero: () => [{ hero: 'in' }, { say: 'clean.sneeze.a', pose: 'sleepy' }, { fn: (g, r) => { r.pose = 'talk'; splat(g.gl, 'snot', R(150, 330), R(50, 120)); g.shake(300, 3.5); } }, { say: 'clean.sneeze.b' }, { w: 0.5 }, { fn: (g, r) => { r.pose = 'neutral'; } }, { say: 'clean.sneeze.2' }, { rag: true }, { say: 'clean.done' }, { hero: 'out' }],
-  sneezeNpc: () => [{ fn: (g, r) => { const e = g.ents.filter(x => !x.isHero && x.hot && x.visible !== false && !x.noHot)[0]; r.npc = e && e.id; if (e) g.bark(e.id, 'clean.npc.sneeze', 2200, true); else r.skip = true; } }, { w: 1.8 }, { fn: (g, r) => { splat(g.gl, 'snot', R(130, 350), R(50, 120)); g.shake(300, 3.5); } }, { w: 1.4 }, { hero: 'in' }, { say: 'clean.sneeze.2', pose: 'talk' }, { rag: true }, { say: 'clean.done', pose: 'neutral' }, { hero: 'out' }],
-  bird: () => [{ fn: (g, r) => { r.bird = { t0: g.now, x: R(80, 400), y0: R(30, 80) }; } }, { w: 2.1 }, { fn: (g, r) => { const b = r.bird; splat(g.gl, 'bird', b.x, b.y0 + 10); r.bird = null; g.shake(160, 1.6); } }, { w: 1 }, { hero: 'in' }, { say: 'clean.bird.1', pose: 'talk' }, { rag: true }, { say: 'clean.done', pose: 'neutral' }, { hero: 'out' }]
+  flySwat: () => [{ fn: (g, r) => spawnFly(g, 'wander') }, { w: 2.5 }, { fn: g => landFly(g) }, { w: 0.7 }, { hero: 'in' }, { say: 'clean.fly.1', pose: 'talk' }, { fn: knock }, { w: 0.33 },
+    { fn: (g, r) => { const f = g.gl.fly; if (f) { splat(g.gl, 'fly', f.x, f.y); g.gl.fly = null; } g.shake(220, 2.4); } }, { w: 0.5 }, { fn: (g, r) => { r.pose = 'sleepy'; r.FT = null; } }, { say: 'clean.fly.2' }, { rag: true }, { hero: 'out' }],
+  flyCrash: () => [{ fn: (g, r) => spawnFly(g, 'crash') }, { w: 0.4 }, { hero: 'in' }, { say: 'clean.fly.crash', pose: 'talk' }, { rag: true }, { hero: 'out' }],
+  flyAway: () => [{ fn: (g, r) => spawnFly(g, 'wander') }, { w: 2.5 }, { fn: g => landFly(g) }, { w: 0.8 }, { hero: 'in' }, { say: 'clean.fly.1', pose: 'talk' }, { fn: g => { g.sfx('whoosh'); } }, { w: 0.6 }, { fn: g => { const f = g.gl.fly; if (f) { f.mode = 'off'; f.vx = R(-160, 160); f.vy = R(-200, -80); } } }, { w: 0.6 }, { say: 'clean.fly.4', pose: 'neutral' }, { hero: 'out' }],
+  sneezeHero: () => [{ hero: 'in' }, { say: 'clean.sneeze.a', pose: 'sleepy' }, { fn: (g, r) => { r.pose = 'talk'; splat(g.gl, 'snot', R(150, 330), R(50, 120)); g.shake(300, 3.5); } }, { say: 'clean.sneeze.b' }, { w: 0.5 }, { fn: (g, r) => { r.pose = 'neutral'; } }, { rag: true }, { hero: 'out' }],
+  sneezeNpc: () => [{ fn: (g, r) => { const e = g.ents.filter(x => !x.isHero && x.hot && x.visible !== false && !x.noHot)[0]; r.npc = e && e.id; if (e) g.bark(e.id, 'clean.npc.sneeze', 2200, true); else r.skip = true; } }, { w: 1.2 }, { fn: (g, r) => { splat(g.gl, 'snot', R(130, 350), R(50, 120)); g.shake(300, 3.5); } }, { w: 0.4 }, { hero: 'in' }, { rag: true }, { hero: 'out' }],
+  bird: () => [{ fn: (g, r) => { r.bird = { t0: g.now, x: R(80, 400), y0: R(30, 80) }; } }, { w: 2.1 }, { fn: (g, r) => { const b = r.bird; splat(g.gl, 'bird', b.x, b.y0 + 10); r.bird = null; g.shake(160, 1.6); } }, { w: 0.4 }, { hero: 'in' }, { say: 'clean.bird.1', pose: 'talk' }, { rag: true }, { hero: 'out' }]
 };
 const IDS = Object.keys(SC);
 
@@ -137,19 +138,19 @@ export function updateGlass(g, dt) {
 }
 function idle(g) { return g.started && !g.titleEl && !g.night && !g.locked && !g.bubbles.length && !g.barks.length && !g.narr && !g.nq.length && !g.hiBusy() && !g.lowBusy(); }
 function start(g, gl, id, orphan) {
-  const ok = Object.keys(KINDS).filter(k => ready(g, k)), kinds = id === 'bird' ? ['finger', 'duster', 'rag'].filter(k => ok.includes(k)) : ok;
+  const ok = Object.keys(KINDS).filter(k => ready(g, k)), kinds = id === 'bird' ? ['finger', 'duster', 'rag'].filter(k => ok.includes(k)) : id.startsWith('sneeze') ? ok.filter(k => k !== 'finger') : ok;
   if (!kinds.length) { gl.at = g.now + 20; return; }                     /* poses pas encore chargées : on réessaie plus tard */
   const run = { id, q: SC[id]().slice(), cur: null, t0: g.now, hk: 0, hdir: 0, pose: 'neutral', say: null, rag: null, blow: null, cl: null, F: HOME.slice(), FT: null,
     mirror: Math.random() < 0.5, kind: pick(kinds), wait: 0 };
-  if (orphan) { run.q = [{ hero: 'in' }, { say: 'clean.sneeze.2', pose: 'talk' }, { rag: true }, { say: 'clean.done', pose: 'neutral' }, { hero: 'out' }]; }
+  if (orphan) { run.q = [{ hero: 'in' }, { say: 'clean.sneeze.2', pose: 'talk' }, { rag: true }, { hero: 'out' }]; }
   gl.run = run;
 }
 function runGlass(g, gl, run, dt) {
   const now = g.now;
-  if (run.hdir) { run.hk = Math.max(0, Math.min(1, run.hk + run.hdir * dt / 0.8)); if (run.hk === 0 || run.hk === 1) run.hdir = 0; }
+  if (run.hdir) { run.hk = Math.max(0, Math.min(1, run.hk + run.hdir * dt / 0.45)); if (run.hk === 0 || run.hk === 1) run.hdir = 0; }
   if (!run.rag && !run.blow) { const T = run.FT || HOME; glide(run, T[0], Math.max(T[1], pMinY(g)), dt, run.FT ? 22 : 6); }   /* au repos, il revient au centre ; pour frapper, il amène son poing */
   if (run.blow) return blowStep(g, gl, run, dt);
-  if (run.say) { const s = run.say, playing = s.au && !s.au.paused && !s.au.ended && !s.au.error; if (now > s.end && !playing) { s.b.remove(); run.say = null; } else return; }
+  if (run.say) { const s = run.say, playing = s.au && !s.au.paused && !s.au.ended && !s.au.error; if (now > s.end && !playing) { s.b.remove(); run.say = null; } else if (!run.rag) return; }
   if (run.rag) return ragStep(g, gl, run, dt);
   if (run.wait > 0) { run.wait -= dt; return; }
   if (run.hdir) return;
@@ -165,20 +166,26 @@ function runGlass(g, gl, run, dt) {
     run.mirror = cx > W / 2;                                                  /* il frotte avec la main du côté des taches */
     if (run.kind === 'breath' && !gl.fog) { run.blow = { t0: now, x: cx, y: cy }; return; }   /* il souffle d'abord de la buée */
     const path = handPath(run.kind, S, gl.fog);
-    run.rag = { x: path[0][0], y: path[0][1], kind: run.kind, path, i: 0 };
+    let len = 0; for (let i = 1; i < path.length; i++) len += Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]);
+    run.rag = { x: path[0][0], y: path[0][1], kind: run.kind, path, i: 0, v: Math.max(KINDS[run.kind].v, len / RUB) };
   }
   if (run.skip) { run.q.length = 0; }
 }
 function blowStep(g, gl, run, dt) {   /* joues gonflées, puis il souffle sur les taches : la buée naît devant sa bouche */
   const b = run.blow, u = g.now - b.t0;
-  run.cl = u < 0.55 ? 'breath_a' : 'breath_b'; const o = off(run, run.cl); glide(run, b.x - o[0], Math.max(b.y - o[1], minFY(g, run.cl)), dt);
-  if (u >= 0.55 && !gl.fog) { gl.fog = { x: b.x, y: b.y, r: 70, a: 0, grow: 1 }; snd.whoosh && snd.whoosh(); }
-  if (u >= 1.7) { run.blow = null; run.cl = null; run.q.unshift({ rag2: 1 }); }
+  run.cl = u < 0.35 ? 'breath_a' : 'breath_b'; const o = off(run, run.cl); glide(run, b.x - o[0], Math.max(b.y - o[1], minFY(g, run.cl)), dt);
+  if (u >= 0.35 && !gl.fog) { gl.fog = { x: b.x, y: b.y, r: 70, a: 0, grow: 1 }; snd.whoosh && snd.whoosh(); }
+  if (u >= 1) { run.blow = null; run.cl = null; run.q.unshift({ rag2: 1 }); }
 }
 function ragStep(g, gl, run, dt) {
   const r = run.rag, K = KINDS[r.kind], p = r.path[r.i];
-  if (!p) { run.rag = null; run.cl = null; gl.fog = null; gl.stains = []; gl.drips = []; return; }
-  const dx = p[0] - r.x, dy = p[1] - r.y, d = Math.hypot(dx, dy), st = K.v * dt;
+  if (!p) {   /* les derniers restes s'effacent en fondu, jamais d'un coup */
+    for (const q of [...gl.stains, ...gl.drips]) q.a -= dt * 4; if (gl.fog) gl.fog.a = Math.max(0, gl.fog.a - dt * 3);
+    gl.stains = gl.stains.filter(q => q.a > 0.02); gl.drips = gl.drips.filter(q => q.a > 0.02);
+    if (!gl.stains.length && !gl.drips.length && !(gl.fog && gl.fog.a > 0.02)) { run.rag = null; run.cl = null; gl.fog = null; }
+    return;
+  }
+  const dx = p[0] - r.x, dy = p[1] - r.y, d = Math.hypot(dx, dy), st = r.v * dt;
   if (d <= st) { r.x = p[0]; r.y = p[1]; r.i++; if (r.i % 2) snd.squeak && snd.squeak(); } else { r.x += dx / d * st; r.y += dy / d * st; }
   /* pose : celle qui pose le contact sur (r.x, r.y) avec le visage le plus près du centre ; on n'en change que si c'est nettement mieux */
   const cost = n => { const o = off(run, n), ty = r.y - o[1], lo = minFY(g, n); return Math.hypot(r.x - o[0] - HOME[0], (Math.max(ty, lo) - HOME[1]) * 1.3) + Math.max(0, lo - ty) * 8; };   /* contact hors d'atteinte sans tronquer le héros : très pénalisé */
