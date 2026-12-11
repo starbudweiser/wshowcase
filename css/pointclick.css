@@ -131,13 +131,13 @@
 .pc-cdflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 .pc-cd.flash .pc-cdflash{opacity:1;transition:opacity .15s}
 /* visage du narrateur (narrface.js) : médaillon en haut à gauche (souvent du ciel : il ne cache personne) ; son texte à droite, aligné en haut */
-.pc-nface{position:absolute;left:calc(var(--u)*5px);top:calc(var(--u)*5px);width:calc(var(--u)*56px);height:calc(var(--u)*56px);border-radius:50%;overflow:hidden;opacity:0;transform:translateY(calc(var(--u)*-4px)) scale(.92);transition:opacity .16s,transform .16s;z-index:2;background:#1b1520;box-shadow:0 0 0 calc(var(--u)*1px) #0a080e,0 0 0 calc(var(--u)*2px) #cfe0ff66}
+.pc-nface{position:absolute;left:calc(var(--u)*17px);top:calc(var(--u)*18px);width:calc(var(--u)*56px);height:calc(var(--u)*56px);border-radius:50%;overflow:hidden;opacity:0;transform:translateY(calc(var(--u)*-4px)) scale(.92);transition:opacity .16s,transform .16s;z-index:2;background:#1b1520;box-shadow:0 0 0 calc(var(--u)*1px) #0a080e,0 0 0 calc(var(--u)*2px) #cfe0ff66}
 .pc-nface.show{opacity:1;transform:none}
 .pc-nface canvas{width:100%;height:100%;display:block}
 .pc-nface.s1 canvas{image-rendering:pixelated}
 .pc-nface.s2 canvas{image-rendering:auto}
 .pc-nface.s1{border-radius:0;box-shadow:0 0 0 calc(var(--u)*1px) #0a080e,0 0 0 calc(var(--u)*2px) #8a93b8,0 0 0 calc(var(--u)*3px) #0a080e}
-.pc-b.pc-nb{left:calc(var(--u)*67px) !important;top:calc(var(--u)*7px) !important;bottom:auto;transform:none;text-align:left;max-width:calc(100% - var(--u)*96px)}
+.pc-b.pc-nb{left:calc(var(--u)*80px) !important;top:calc(var(--u)*22px) !important;bottom:auto;transform:none;text-align:left;max-width:calc(100% - var(--u)*109px)}
 
 /* bande-annonce de la saison 2 (vidéo plein cadre, au-dessus de tout) */
 .pc-teaser{position:absolute;inset:0;z-index:8;background:#000;opacity:0;transition:opacity .4s;cursor:pointer}
@@ -152,7 +152,7 @@
 .pc-stage .pc-opt{font-size:calc(var(--u)*8.8px)}
 /* a : au-dessus des personnages, façon Monkey Island */
 .pc-stage.txt-a .pc-b{font-size:calc(var(--u)*8.8px);max-width:calc(var(--u)*165px);width:max-content;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,-2px 0 0 #000,2px 0 0 #000,0 -2px 0 #000,0 2px 0 #000,2px 3px 0 rgba(0,0,0,.6)}
-.pc-stage.txt-a .pc-b.pc-nb{max-width:calc(100% - var(--u)*110px)}
+.pc-stage.txt-a .pc-b.pc-nb{max-width:calc(100% - var(--u)*123px)}
 .pc-stage.txt-a .pc-b.pc-sub{max-width:80%}
 .pc-stage.txt-a .pc-narr{background:none}
 .pc-stage.txt-a .pc-ask{background:#000;border-top:calc(var(--u)*1px) solid #5a4326;gap:0;padding:calc(var(--u)*3px) calc(var(--u)*8px) calc(var(--u)*4px)}
@@ -172,3 +172,17 @@
 .pc-stage.txt-c .pc-ask{background:rgba(28,16,8,.92);border-top:calc(var(--u)*1.5px) solid #b8925a}.pc-stage.txt-c .pc-opt{color:#f6e7c2;text-shadow:none}
 /* options : dix lignes, un peu plus serrées pour ne pas mordre sur le sous-titre (11/12) */
 .pc-tm.opt{margin-bottom:calc(var(--u)*14px)}.pc-tm.opt .pc-ti{font-size:calc(var(--u)*10px)}
+.pc-tm.opt .pc-ti{line-height:1.12;padding-top:0;padding-bottom:0}
+/* narrateur, Yann et Arnaud : cartouche de BD et médaillon en case (choix du 11/12), quel que soit le style des dialogues */
+.pc-stage.pc-stage .pc-b.pc-nb,.pc-stage.pc-stage .ya .ya-b{font-family:'PCPixel',ui-monospace,Menlo,monospace;font-style:normal;font-weight:400;font-size:calc(var(--u)*8.6px);line-height:1.15;text-align:left;text-shadow:none;color:#14100c !important;background:#ffe27a;border:calc(var(--u)*2px) solid #14100c;border-radius:0;box-shadow:calc(var(--u)*2.5px) calc(var(--u)*2.5px) 0 rgba(0,0,0,.5);padding:calc(var(--u)*4px) calc(var(--u)*6px);max-width:calc(var(--u)*200px)}
+.pc-stage.pc-stage .pc-b.pc-nb{width:max-content;max-width:calc(var(--u)*260px);margin-top:0}
+.pc-stage.pc-stage .pc-b.pc-nb::before,.pc-stage.pc-stage .ya .ya-b::before{content:attr(data-nom);display:table;margin:calc(var(--u)*-10px) 0 calc(var(--u)*2px) calc(var(--u)*-9px);padding:0 calc(var(--u)*4px);background:var(--ya-c,#cfe0ff);border:calc(var(--u)*1.5px) solid #14100c;font-size:calc(var(--u)*7.4px)}
+.pc-stage.pc-stage.pc-stage .pc-nface,.pc-stage.pc-stage.pc-stage .ya .ya-f{border-radius:0;box-shadow:0 0 0 calc(var(--u)*1.5px) #fff,0 0 0 calc(var(--u)*3.5px) #14100c,calc(var(--u)*3px) calc(var(--u)*3px) 0 calc(var(--u)*3.5px) rgba(0,0,0,.45)}
+.pc-stage.pc-stage.cmt-off .pc-b.pc-nb,.pc-stage.pc-stage.cmt-off .ya .ya-b{display:none}
+/* d : cartouches de BD pour les personnages aussi (le même que le narrateur), nom en étiquette */
+.pc-stage.txt-d .pc-b:not(.pc-nb){width:max-content;max-width:calc(var(--u)*170px);margin-top:calc(var(--u)*-4px);font-size:calc(var(--u)*8.6px);line-height:1.15;text-align:left;text-shadow:none;color:#14100c !important;background:#ffe27a;border:calc(var(--u)*2px) solid #14100c;border-radius:0;box-shadow:calc(var(--u)*2.5px) calc(var(--u)*2.5px) 0 rgba(0,0,0,.5);padding:calc(var(--u)*4px) calc(var(--u)*6px)}
+.pc-stage.txt-d .pc-b:not(.pc-nb)[data-name]::before{content:attr(data-name);display:table;margin:calc(var(--u)*-10px) 0 calc(var(--u)*2px) calc(var(--u)*-9px);padding:0 calc(var(--u)*4px);background:var(--who,#cfe0ff);color:#14100c;border:calc(var(--u)*1.5px) solid #14100c;font-size:calc(var(--u)*7.4px);text-transform:uppercase}
+.pc-stage.txt-d .pc-b.pc-sub{max-width:80%;margin-top:0}
+.pc-stage.txt-d .pc-ask{background:#ffe27a;border-top:calc(var(--u)*2px) solid #14100c}.pc-stage.txt-d .pc-opt{color:#14100c;text-shadow:none}.pc-stage.txt-d .pc-opt:hover,.pc-stage.txt-d .pc-opt:focus-visible{color:#ffe27a;background:#14100c}
+.pc-stage.txt-d .pc-cap{left:50%;right:auto;transform:translate(-50%,-50%);width:max-content;max-width:80%;color:#14100c;background:#ffe27a;border:calc(var(--u)*2.5px) solid #14100c;box-shadow:calc(var(--u)*3.5px) calc(var(--u)*3.5px) 0 rgba(0,0,0,.5);padding:calc(var(--u)*6px) calc(var(--u)*14px);text-shadow:none;font-size:calc(var(--u)*15px)}
+.pc-stage.txt-d .pc-cap *{color:inherit;text-shadow:none}

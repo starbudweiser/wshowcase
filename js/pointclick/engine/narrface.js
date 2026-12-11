@@ -63,7 +63,7 @@ export class NarrFace {
     const D = this.on.dur;
     if (side) this.on.side = { k: side, t2: D > 3.6 ? g.now + D * (0.45 + Math.random() * 0.2) : Infinity };   /* tourné vers le personnage, puis vers le joueur */
     const gk = (!side || D > 5) && gestFor(key, e, side ? D * 0.4 : D); if (gk) { const t1 = (side ? this.on.side.t2 : g.now) + 0.3 + Math.random() * 0.9; this.on.gest = { k: gk, t1, t2: t1 + 1.6 + Math.random() * 1.1 }; }
-    b.classList.add('pc-nb'); const on = this.on;
+    b.classList.add('pc-nb'); b.dataset.nom = g.lang === 'fr' ? 'NARRATEUR' : 'NARRATOR'; const on = this.on;
     if (au && au.src) envelope(au.src).then(v => { on.env = v; });
     this.el.classList.add('show'); this.drawn = '';
   }

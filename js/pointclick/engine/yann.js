@@ -20,10 +20,10 @@ const CSS = `
 /* geste : le cadre s'agrandit pour montrer les mains, la tête reste à la même place et à la même taille */
 .ya.yann .ya-f.mains{width:calc(var(--u)*79.3px);height:calc(var(--u)*79.3px);right:calc(var(--u)*5px);border-radius:22%}.ya.s1.yann .ya-f.mains{border-radius:0}
 .ya.yann.menu .ya-f{right:calc(var(--u)*16px)}.ya.yann.menu .ya-f.mains{right:calc(var(--u)*4px)}   /* sans toucher le logo */
-.ya.arnaud{--ya-c:#9fe8b0}.ya.arnaud .ya-f{left:calc(var(--u)*5px)}.ya.arnaud .ya-b{left:calc(var(--u)*67px);text-align:left}
-.ya.arnaud .ya-f.mains{width:calc(var(--u)*70.5px);height:calc(var(--u)*70.5px);left:calc(var(--u)*2px);border-radius:22%}.ya.s1.arnaud .ya-f.mains{border-radius:0}
-.ya.arnaud .ya-f.mains~.ya-b{left:calc(var(--u)*80px)}
-.ya.narr{--ya-c:#cfe0ff}.ya.narr .ya-f{left:calc(var(--u)*5px)}.ya.narr .ya-b{left:calc(var(--u)*67px)}
+.ya.arnaud{--ya-c:#9fe8b0}.ya.arnaud .ya-f{left:calc(var(--u)*17px)}.ya.arnaud .ya-b{left:calc(var(--u)*80px);text-align:left}
+.ya.arnaud .ya-f.mains{width:calc(var(--u)*70.5px);height:calc(var(--u)*70.5px);left:calc(var(--u)*10px);border-radius:22%}.ya.s1.arnaud .ya-f.mains{border-radius:0}
+.ya.arnaud .ya-f.mains~.ya-b{left:calc(var(--u)*88px)}
+.ya.narr{--ya-c:#cfe0ff}.ya.narr .ya-f{left:calc(var(--u)*17px)}.ya.narr .ya-b{left:calc(var(--u)*80px)}
 /* écran d'accueil et menu : le visage et la voix seulement, sans texte (le texte reste si les voix sont coupées) */
 .ya.menu.voix .ya-b{display:none}
 .ya-carte{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:6;image-rendering:pixelated;pointer-events:none}
@@ -72,10 +72,10 @@ export async function attach(g) {
   function show(key, turns, i) {
     const o = turns[i]; if (!o || !g.stage || g.lang !== 'fr' || g.alive === false) return Promise.resolve();
     const text = o.t, who = NOM[o.q];
-    const ver = g.titleEl || !g.started || (g.scene && g.scene.hd && !g.s2retro) ? 's2' : 's1';
+    const ver = key !== 'menu.new' && g.started && g.scene && g.scene.hd && !g.s2retro ? 's2' : 's1';   /* accueil et nouvelle partie : saison 1 */
     const el = document.createElement('div'); el.className = `ya ${who} ${ver}${g.titleOn ? ' menu' : ''}${g.voiceOn ? ' voix' : ''}`;
     const f = document.createElement('div'); f.className = 'ya-f'; const cv = document.createElement('canvas'); f.append(cv);
-    const b = document.createElement('div'); b.className = 'ya-b'; b.textContent = text; el.append(f, b); g.stage.append(el);
+    const b = document.createElement('div'); b.className = 'ya-b'; b.textContent = text; if (b.dataset) b.dataset.nom = who === 'narr' ? 'NARRATEUR' : who.toUpperCase(); el.append(f, b); g.stage.append(el);
     let au = null;
     if (g.voiceOn) {
       au = new Audio(`${A}/voix/${o.f}.mp3`); au.volume = g.vvol ?? 0.95;
@@ -199,7 +199,7 @@ export async function attach(g) {
     const attente = () => {   /* le fil du duo d'abord, puis une attente ou une idée fausse au hasard */
       const fil = !arnaudLa() ? null : [['duo.vous1'], ['crop.2'], ['crop.3']].map(x => x[0]).find(k => !seen.has(k));
       if (fil && Math.random() < 0.5) return fil;
-      if (arnaudLa() && Math.random() < 0.5) { const n = ['idee.parole', 'idee.cerveau', 'idee.etoiles', 'idee.muraille', 'idee.plate', 'idee.signe', 'crop.5', ...(String(g.st.scene).startsWith('s2_') ? ['crop.6'] : [])].filter(k => !seen.has(k)); if (n.length) return n[Math.floor(Math.random() * n.length)]; }
+      if (arnaudLa() && Math.random() < 0.5) { const n = ['idee.parole', 'idee.cerveau', 'idee.etoiles', 'idee.muraille', 'idee.plate', 'idee.signe', 'idee.armes', 'crop.5', ...(String(g.st.scene).startsWith('s2_') ? ['crop.6'] : [])].filter(k => !seen.has(k)); if (n.length) return n[Math.floor(Math.random() * n.length)]; }
       return pick('idle.');
     };
     if (key === 'nar.fail' && arnaudLa() && !seen.has('duo.arrivee')) once('duo.arrivee', 2);

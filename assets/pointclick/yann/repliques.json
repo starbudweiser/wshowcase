@@ -2467,6 +2467,24 @@
    }
   ]
  },
+ "idee.armes": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Et si le dragon revient, tu fais quoi, monsieur le savant ?",
+    "pose": "surprise",
+    "emo": "playful",
+    "f": "idee.armes.0"
+   },
+   {
+    "q": "a",
+    "t": "J'ai bien une solution contre ce dragon. Mais la dernière fois que j'ai sorti un calibre à l'écran, les commentaires ont refroidi moins vite que le canon.",
+    "pose": "sourcil",
+    "emo": "confident",
+    "f": "idee.armes.1"
+   }
+  ]
+ },
  "idee.choco": {
   "tours": [
    {

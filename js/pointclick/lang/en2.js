@@ -1,7 +1,7 @@
 /* Texts of scenes 4 to 10 and their blind characters (English). Merged into en.js. */
 export default {
   'ui.ambOn': 'Ambience: on', 'ui.ambOff': 'Ambience: off',
-  'ui.fullscreen': 'Full screen', 'ui.txt': 'Text', 'ui.txt.a': 'LucasArts', 'ui.txt.b': 'Subtitles', 'ui.txt.c': 'Parchment', 'ui.filter': 'Scaler', 'ui.filter.sharp': 'Sharp pixels', 'ui.filter.nearest': 'Raw pixels', 'ui.filter.smooth': 'Smooth', 'ui.filter.scale2x': 'Scale2x', 'ui.filter.scale4x': 'Scale4x',
+  'ui.fullscreen': 'Full screen', 'ui.txt': 'Text', 'ui.txt.a': 'LucasArts', 'ui.txt.b': 'Subtitles', 'ui.txt.c': 'Parchment', 'ui.txt.d': 'Comic captions', 'ui.filter': 'Scaler', 'ui.filter.sharp': 'Sharp pixels', 'ui.filter.nearest': 'Raw pixels', 'ui.filter.smooth': 'Smooth', 'ui.filter.scale2x': 'Scale2x', 'ui.filter.scale4x': 'Scale4x',
   'n.cabbage': 'cabbage', 'n.arrow': 'arrow', 'n.pumpkin': 'pumpkin', 'n.anvil': 'anvil',
   'look.cabbage': 'Ten cabbages. Cold, hard, and staring at me. We’ve agreed not to talk about it.',
   'look.arrow': 'The arrow from the guard’s knee. Still warm. I’d rather not know why.',
@@ -218,7 +218,7 @@ export default {
   'end10.sub': 'Ten scenes, fifteen years, one bucket, a few mammoths in space. Thanks for playing.',
 
   /* the sarcastic narrator */
-  'ui.voiceOn': 'Voice: on', 'ui.voiceOff': 'Voice: off',
+  'ui.cmtOn': 'Commentary text: on', 'ui.cmtOff': 'Commentary text: off', 'ui.voiceOn': 'Voice: on', 'ui.voiceOff': 'Voice: off',
   'nar.back': 'Ah, you’re back. I was just saying nobody would have the nerve.',
   'nar.fail': [
     'Brilliant. Truly. I was expecting a disaster, and you managed worse.',
