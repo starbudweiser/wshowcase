@@ -31,6 +31,7 @@ export default {
 
   async enter(g) {
     blindEnter(g, BL);
+    const rond = await g.img('assets/pointclick/trio/rond_meadow.png'); if (rond) g.bg = g.casseCompose(g.bg, { x: 179, y: 123 }, rond);   /* le rond dans l'herbe, cher à Arnaud */
     if (g.flag('nazimGone')) { g.ents = g.ents.filter(e => e.id !== 'nazim'); g.amb.push(...makeAmbient([ORBIT])); const gi = g.ent('giant'); if (gi) { gi.x = GIANT[0] + 62; gi.y = GIANT[1] - 6; gi.at = [GIANT[0] + 10, GIANT[1] + 2]; } }
   },
   tick(g) {

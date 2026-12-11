@@ -33,7 +33,7 @@ Object.assign(ITEMS, S2.ITEMS);
 export const W = 480, H = 270;
 const HOLD_S = 0.32, CHARGE_S = 0.09, DRAWER_H = 46;   // appui long avant la pièce, délai avant l'anneau de chargement, hauteur du tiroir
 const TXT = ['a', 'b', 'c'];
-const COLORS = { hero: '#ffe08a', rider: '#ffe08a', merchant: '#ffa45c', guard: '#9ad0ff', horse: '#f0c890', hen: '#ffffff', blind_pot: '#e6e0a0', blind_sack: '#e6e0a0', blind_hat: '#e6e0a0', giant: '#ffb070', nazim: '#c9a8ff', farmer: '#9fe08a', pmerchant: '#ffa45c', pguard: '#9ad0ff', pgiant: '#ffb070', phorseman: '#ff9a5c', gguard: '#9ad0ff', horseman: '#ff9a5c', follower: '#ffb0c8', butterfly: '#9ad8ff', blind_cabbage: '#e6e0a0', blind_helmet: '#e6e0a0', blind_basket: '#e6e0a0', blind_boot: '#e6e0a0', blind_mushroom: '#e6e0a0', blind_banner: '#e6e0a0', blind_partyhat: '#e6e0a0', narr: '#cfe0ff', genie: '#8fd3ff' };
+const COLORS = { hero: '#ffe08a', rider: '#ffe08a', merchant: '#ffa45c', guard: '#9ad0ff', horse: '#f0c890', hen: '#ffffff', blind_pot: '#e6e0a0', blind_sack: '#e6e0a0', blind_hat: '#e6e0a0', giant: '#ffb070', nazim: '#c9a8ff', farmer: '#9fe08a', pmerchant: '#ffa45c', pguard: '#9ad0ff', pgiant: '#ffb070', phorseman: '#ff9a5c', gguard: '#9ad0ff', horseman: '#ff9a5c', follower: '#ffb0c8', butterfly: '#9ad8ff', blind_cabbage: '#e6e0a0', blind_helmet: '#e6e0a0', blind_basket: '#e6e0a0', blind_boot: '#e6e0a0', blind_mushroom: '#e6e0a0', blind_banner: '#e6e0a0', blind_partyhat: '#e6e0a0', narr: '#cfe0ff', genie: '#8fd3ff', arnaud: '#9fe8b0', yann: '#ffb066', pelerin: '#e0c39a', sourciere: '#d9a0ff', interprete: '#fff0c0', colporteur: '#b8d88a', enqueteur: '#c8ccd8' };
 Object.assign(COLORS, S2.COLORS);
 const ENV = new Set(ENVERS);   /* répliques dites à l'envers (petit homme en rouge) : toujours sous-titrées, animations à l'envers */
 /* densité d'une image : 2 pour la saison 2 (960 × 540), 1 sinon ; tailles en unités logiques (480 × 270) */
@@ -301,11 +301,12 @@ export class Game {
     const d = buildMenu(this, {
       inGame: !!inGame, hasSave: hasSave(), page,
       resume: () => this.hideTitle(), cont: () => this.continueGame(), newGame: () => this.newGame(),
-      chapters: CHAPTERS.map((x, i) => rs.includes(x.id) ? { id: x.id, label: T('ch.' + x.id), go: () => this.startAt(x) } : { id: x.id, label: (i + 1) + '. ???', locked: true }),   /* scènes pas encore atteintes : grisées, titre caché */
+      chapters: CHAPTERS.filter(x => !x.extra || (store.get('pc.s1done') && this.lang === 'fr')).map((x, i) => x.extra ? { id: x.id, label: T('ch.' + x.id), go: () => this.startAt(x) } : rs.includes(x.id) ? { id: x.id, label: T('ch.' + x.id), go: () => this.startAt(x) } : { id: x.id, label: (i + 1) + '. ???', locked: true }),   /* scènes pas encore atteintes : grisées, titre caché */
       chapters2: s2Open() ? this.s2Chapters(rs) : null, s2Locked: !s2Open(),
       teaser: s2Open() && this.teaserOk() ? async () => { this.hideTitle(); await this.playTeaser(); if (inGame) { this.musicOverride(null); this.showTitle(true, 'chap2'); } else this.showTitle(false, 'chap2'); } : null,
       teaser1: this.teaserOk() ? async () => { this.hideTitle(); await this.playTeaser(1); if (inGame) this.musicOverride(null); this.showTitle(inGame); } : null,
       fullscreen: () => this.toggleFullscreen(),
+      chat: this.yann && (() => this.yann.chat()), nextChat: () => this.yann.nextChat(),
       txt: () => this.txt, nextTxt: () => this.setTxt(TXT[(TXT.indexOf(this.txt) + 1) % TXT.length]),
       filter: this.scaler ? () => this.filter : null, nextFilter: () => this.setFilter(L[(L.indexOf(this.filter) + 1) % L.length], true),
       music: () => snd.musicOn !== false, setMusic: v => { this.setMusic(v); if (v && !inGame) snd.music(true, 'title'); },
@@ -664,7 +665,7 @@ export class Game {
     await this.fade(1, 1200); const bonus = this.bonusRun;
     if (!bonus && this.scene && !this.scene.hd && this.teaserFirst(2)) { await this.playTeaser(2); this.musicOverride(null); }   /* fin de la saison 1 : la bande-annonce de la suite */ if (!bonus) clearSave(); const suite = !bonus && this.scene && !this.scene.hd && CHAPTERS2.find(x => x.id === 's2_11'); this.started = false; const d = el('div', 'pc-title socle'), c = el('div', 'pc-card'); const T = this.T;
     c.append(el('h1', '', T(pre + '.title')), el('p', '', T(pre + '.sub')), el('p', 'pc-fine', T('end.love')));
-    const row = el('div', 'pc-btns'), a = el('button', 'sbtn acc', T(bonus ? 'end.replay' : 'end.again')); a.onclick = () => { d.remove(); bonus ? this.startAt(CHAPTERS2.find(x => x.extra && this.st && this.st.scene.startsWith(x.id)) || CHAPTERS2.find(x => x.extra)) : this.newGame(); }; row.append(a); if (suite) {   /* fin de la saison 1 : ce n'est pas la fin du jeu, la suite d'abord (10/12) */ const s = el('button', 'sbtn acc', T('end.s2')); s.onclick = () => { d.remove(); this.titleEl = null; this.hushVoices(); this.startAt(suite); }; a.classList.remove('acc'); row.prepend(s); } if (bonus) { const m = el('button', 'sbtn', T('end.menu')); m.onclick = () => { d.remove(); this.titleEl = null; this.bonusRun = false; this.showTitle(); }; row.append(m); } c.append(row); d.append(c); this.stage.append(d); this.titleEl = d; snd.jingle();
+    const row = el('div', 'pc-btns'), a = el('button', 'sbtn acc', T(bonus ? 'end.replay' : 'end.again')); a.onclick = () => { d.remove(); bonus ? this.startAt(String(this.st && this.st.scene).startsWith('cercle_') ? CHAPTERS.find(x => x.extra) : CHAPTERS2.find(x => x.extra && this.st && this.st.scene.startsWith(x.id)) || CHAPTERS2.find(x => x.extra)) : this.newGame(); }; row.append(a); if (suite) {   /* fin de la saison 1 : ce n'est pas la fin du jeu, la suite d'abord (10/12) */ const s = el('button', 'sbtn acc', T('end.s2')); s.onclick = () => { d.remove(); this.titleEl = null; this.hushVoices(); this.startAt(suite); }; a.classList.remove('acc'); row.prepend(s); } if (bonus) { const m = el('button', 'sbtn', T('end.menu')); m.onclick = () => { d.remove(); this.titleEl = null; this.bonusRun = false; this.showTitle(); }; row.append(m); } c.append(row); d.append(c); this.stage.append(d); this.titleEl = d; snd.jingle();
   }
 
   /* plein écran (la fenêtre de jeu remplit l'écran, la scène s'agrandit au maximum) et choix de l'agrandisseur d'image */

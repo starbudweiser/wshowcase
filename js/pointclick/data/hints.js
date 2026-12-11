@@ -4,6 +4,9 @@
 /* « 19 H » : accueil et salle des genoux communiquent, mêmes étapes ; au bloc il ne reste que la sortie */
 const KNEES = [['s2_19h.dossier', g => g.flag('h_deal')], ['s2_19h.ring', g => g.flag('h_ring')], ['s2_19h.guard', g => g.flag('h_guard13')], ['s2_19h.cast', g => g.flag('h_file')], ['s2_19h.gurney', g => g.flag('h_lent')], ['s2_19h.exit', () => false]];
 const STEPS = {
+  cercle_nuit: [['cc.accord', g => g.flag('accord')], ['cc.traceur', g => g.has('cc_traceur')], ['cc.ruban', g => g.flag('ruban')], ['cc.garde', g => g.flag('piquet')], ['cc.trace', g => g.flag('trace')], ['cc.signe', () => false]],
+  cercle_jour: [['cc.pendule', g => g.flag('pendule')], ['cc.rumeur', g => g.flag('rumeur')], ['cc.mouches', g => g.flag('mouches')], ['cc.aveugle', g => g.flag('aveugle')], ['cc.yann', g => g.flag('yannParti')], ['cc.colline', () => false]],
+  cercle_colline: [['cc.preuve', () => false]],
   rue: [['rue.bucket', g => g.flag('bucketTaken')], ['rue.blind', g => g.flag('blind')], ['rue.honey', g => g.flag('honey')],
     ['rue.guard', g => g.flag('guardmoved')], ['rue.exit', () => false]],
   mill: [['mill.carrot', g => g.flag('hasCarrot')], ['mill.friend', g => g.flag('friend')],

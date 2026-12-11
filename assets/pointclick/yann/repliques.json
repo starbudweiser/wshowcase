@@ -1,513 +1,2488 @@
 {
  "menu.first": {
-  "pose": "doigt",
-  "emo": "excited",
-  "t": "Mes chers parséquiens et parséquiennes, en vérité je vous le dis : ce jeu, c'est un putain de classique. Il sort à peine, mais c'est déjà un putain de classique.",
-  "rep": "Yann. C'est mon jeu. Je raconte, vous écoutez."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Mes chers parséquiens et parséquiennes, en vérité je vous le dis : ce jeu, c'est un putain de classique. Il sort à peine, mais c'est déjà un putain de classique.",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "menu.first"
+   },
+   {
+    "q": "n",
+    "t": "Yann. C'est mon jeu. Je raconte, vous écoutez.",
+    "pose": "neutral",
+    "emo": "sarcastic",
+    "f": "rep.menu.first"
+   },
+   {
+    "q": "a",
+    "t": "Un jeu qui sort à peine ne peut pas être un classique. C'est la définition du mot.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "menu.first.2"
+   }
+  ]
  },
  "menu.back1": {
-  "pose": "rire",
-  "emo": "playful",
-  "t": "Me revoilà, bordel ! Vous pensiez vraiment que j'allais rater ça ?"
+  "tours": [
+   {
+    "q": "y",
+    "t": "Me revoilà, bordel ! Vous pensiez vraiment que j'allais rater ça ?",
+    "pose": "rire",
+    "emo": "playful",
+    "f": "menu.back1"
+   }
+  ]
  },
  "menu.back2": {
-  "pose": "neutre",
-  "emo": "sarcastic",
-  "t": "Retour au menu. On a le droit, hein. C'est ce que fait un mec qui n'a rien pigé au film."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Retour au menu. On a le droit, hein. C'est ce que fait un mec qui n'a rien pigé au film.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "menu.back2"
+   }
+  ]
  },
  "menu.new": {
-  "pose": "rire",
-  "emo": "excited",
-  "t": "Nouvelle partie ! On balance le générique, bordel. On a qu'une vie, alors autant en profiter."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Nouvelle partie ! On balance le générique, bordel. On a qu'une vie, alors autant en profiter.",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "menu.new"
+   }
+  ]
  },
  "menu.cont": {
-  "pose": "doigt",
-  "emo": "playful",
-  "t": "On reprend ! Pour les deux du fond qui n'ont rien suivi : un mec avec un seau sur la tronche. Voilà."
+  "tours": [
+   {
+    "q": "y",
+    "t": "On reprend ! Pour les deux du fond qui n'ont rien suivi : un mec avec un seau sur la tronche. Voilà.",
+    "pose": "doigt",
+    "emo": "playful",
+    "f": "menu.cont"
+   }
+  ]
  },
  "menu.options": {
-  "pose": "neutre",
-  "emo": "sarcastic",
-  "t": "Les options. Sans déconner les gars, on en a rien à branler, mais allez-y."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Les options. Sans déconner les gars, on en a rien à branler, mais allez-y.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "menu.options"
+   }
+  ]
  },
  "menu.chapters": {
-  "pose": "doigt",
-  "emo": "playful",
-  "t": "Les chapitres. Moi je dis, on saute direct à la scène où ça défonce tout."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Les chapitres. Moi je dis, on saute direct à la scène où ça défonce tout.",
+    "pose": "doigt",
+    "emo": "playful",
+    "f": "menu.chapters"
+   },
+   {
+    "q": "a",
+    "t": "Il veut sauter à la fin. Comme avec les articles : il lit le titre et il partage.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "menu.chapters.1"
+   }
+  ]
  },
  "menu.teaser": {
-  "pose": "rire",
-  "emo": "excited",
-  "t": "Ah, la bande-annonce ! Fermez-la deux secondes, c'est le meilleur moment."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Ah, la bande-annonce ! Fermez-la deux secondes, c'est le meilleur moment.",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "menu.teaser"
+   }
+  ]
  },
  "menu.locked": {
-  "pose": "doigt",
-  "emo": "mocking",
-  "t": "C'est verrouillé, mon con. La suite, ça se mérite."
+  "tours": [
+   {
+    "q": "y",
+    "t": "C'est verrouillé, mon con. La suite, ça se mérite.",
+    "pose": "doigt",
+    "emo": "mocking",
+    "f": "menu.locked"
+   }
+  ]
  },
  "menu.voiceoff": {
-  "pose": "sourcil",
-  "emo": "outraged",
-  "t": "Attends. Tu coupes les voix ? Tu coupes MA voix ? Mais t'es un grand malade !"
+  "tours": [
+   {
+    "q": "y",
+    "t": "Attends. Tu coupes les voix ? Tu coupes MA voix ? Mais t'es un grand malade !",
+    "pose": "sourcil",
+    "emo": "outraged",
+    "f": "menu.voiceoff"
+   },
+   {
+    "q": "a",
+    "t": "Coupe-la. Pour la science.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "menu.voiceoff.1"
+   }
+  ]
  },
  "menu.music": {
-  "pose": "sourcil",
-  "emo": "sarcastic",
-  "t": "Touche pas à la musique ! Une bonne BO, c'est la moitié du film, bordel."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Touche pas à la musique ! Une bonne BO, c'est la moitié du film, bordel.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "menu.music"
+   }
+  ]
  },
  "menu.retro": {
-  "pose": "rire",
-  "emo": "excited",
-  "t": "Le rendu années quatre-vingt-dix ! Oh putain, là tu me parles. Là on a du vrai sinoche."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Le rendu années quatre-vingt-dix ! Oh putain, là tu me parles. Là on a du vrai sinoche.",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "menu.retro"
+   },
+   {
+    "q": "a",
+    "t": "C'était pas mieux avant. C'est toi qui avais douze ans.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "menu.retro.1"
+   }
+  ]
  },
  "menu.pause": {
-  "pose": "sourcil",
-  "emo": "playful",
-  "t": "On met sur pause ? Pipi, c'est ça ? Allez, grouille, j'ai pas que ça à foutre."
+  "tours": [
+   {
+    "q": "y",
+    "t": "On met sur pause ? Pipi, c'est ça ? Allez, grouille, j'ai pas que ça à foutre.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "menu.pause"
+   }
+  ]
  },
  "back.1": {
-  "pose": "rire",
-  "emo": "playful",
-  "t": "Il est revenu, le salopard ! Je vous l'avais dit qu'il reviendrait."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Il est revenu, le salopard ! Je vous l'avais dit qu'il reviendrait.",
+    "pose": "rire",
+    "emo": "playful",
+    "f": "back.1"
+   }
+  ]
  },
  "fail.1": {
-  "pose": "rire",
-  "emo": "laughing",
-  "t": "Alors là, c'est non. Mais c'est un gros, un magnifique, un putain de non."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Alors là, c'est non. Mais c'est un gros, un magnifique, un putain de non.",
+    "pose": "rire",
+    "emo": "laughing",
+    "f": "fail.1"
+   },
+   {
+    "q": "a",
+    "t": "Il a essayé une fois, ça a raté, il a une information. C'est plus que toi après dix ans.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "fail.1.1"
+   }
+  ]
  },
  "fail.2": {
-  "pose": "neutre",
-  "emo": "sarcastic",
-  "t": "Il a essayé ça. Il a vraiment essayé ça. Je peux pas bosser avec des abrutis pareils.",
-  "rep": "Vous ne travaillez pas, Yann. Vous squattez."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Il a essayé ça. Il a vraiment essayé ça. Je peux pas bosser avec des abrutis pareils.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "fail.2"
+   },
+   {
+    "q": "n",
+    "t": "Vous ne travaillez pas, Yann. Vous squattez.",
+    "pose": "neutral",
+    "emo": "sarcastic",
+    "f": "rep.fail.2"
+   }
+  ]
  },
  "fail.3": {
-  "pose": "doigt",
-  "emo": "mocking",
-  "t": "Putain, mais mec ! La solution est juste en face de toi, bordel !"
+  "tours": [
+   {
+    "q": "y",
+    "t": "Putain, mais mec ! La solution est juste en face de toi, bordel !",
+    "pose": "doigt",
+    "emo": "mocking",
+    "f": "fail.3"
+   },
+   {
+    "q": "a",
+    "t": "En face de lui, il y a un mur. Tu parles à un mur d'un autre mur.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "fail.3.1"
+   }
+  ]
  },
  "fail.4": {
-  "pose": "surprise",
-  "emo": "playful",
-  "t": "Non mais il a ripé, là, ça se voit. Il voulait faire comme ça, et il a fait n'importe quoi."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Non mais il a ripé, là, ça se voit. Il voulait faire comme ça, et il a fait n'importe quoi.",
+    "pose": "surprise",
+    "emo": "playful",
+    "f": "fail.4"
+   },
+   {
+    "q": "a",
+    "t": "Il a pas ripé. Il a refait six fois la même chose en espérant un autre résultat.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "fail.4.1"
+   },
+   {
+    "q": "y",
+    "t": "C'est de la persévérance !",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "fail.4.2"
+   }
+  ]
  },
  "fail.5": {
-  "pose": "elfe",
-  "emo": "solemn",
-  "t": "Chez les elfes, nous appelons cela une idée à la con.",
-  "rep": "Remettez vos cheveux au vestiaire."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Chez les elfes, nous appelons cela une idée à la con.",
+    "pose": "elfe",
+    "emo": "solemn",
+    "f": "fail.5"
+   },
+   {
+    "q": "n",
+    "t": "Remettez vos cheveux au vestiaire.",
+    "pose": "neutral",
+    "emo": "sarcastic",
+    "f": "rep.fail.5"
+   }
+  ]
  },
  "fail.6": {
-  "pose": "rire",
-  "emo": "excited",
-  "t": "Moi je trouve ça génial. C'est complètement à chier, mais je trouve ça génial."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Moi je trouve ça génial. C'est complètement à chier, mais je trouve ça génial.",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "fail.6"
+   },
+   {
+    "q": "a",
+    "t": "Voilà. Il vient de résumer toute sa ligne éditoriale.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "fail.6.1"
+   }
+  ]
  },
  "idle.1": {
-  "pose": "neutre",
-  "emo": "playful",
-  "t": "Bon, on se fait un peu chier, là. Dans un Michael Bay, il y aurait déjà un truc qui explose."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Bon, on se fait un peu chier, là. Dans un Michael Bay, il y aurait déjà un truc qui explose.",
+    "pose": "neutre",
+    "emo": "playful",
+    "f": "idle.1"
+   },
+   {
+    "q": "a",
+    "t": "Il se passe rien depuis dix secondes et il réclame une explosion. On a une génération entière à soigner.",
+    "pose": "doigt",
+    "emo": "confident",
+    "f": "idle.1.1"
+   }
+  ]
  },
  "idle.2": {
-  "pose": "doigt",
-  "emo": "playful",
-  "t": "Pendant que ça cogite, un petit mot sur la bande originale. Rien à branler ? Je vous le dis quand même, elle défonce.",
-  "rep": "Non."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Pendant que ça cogite, un petit mot sur la bande originale. Rien à branler ? Je vous le dis quand même, elle défonce.",
+    "pose": "doigt",
+    "emo": "playful",
+    "f": "idle.2"
+   },
+   {
+    "q": "n",
+    "t": "Non.",
+    "pose": "neutral",
+    "emo": "sarcastic",
+    "f": "rep.idle.2"
+   },
+   {
+    "q": "a",
+    "t": "La bande originale d'un jeu où tout le monde attend. Passionnant.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "idle.2.2"
+   }
+  ]
  },
  "idle.3": {
-  "pose": "sourcil",
-  "emo": "sarcastic",
-  "t": "Il y a quelqu'un derrière cet écran ou t'es parti te faire cuire des nouilles ?"
+  "tours": [
+   {
+    "q": "y",
+    "t": "Il y a quelqu'un derrière cet écran ou t'es parti te faire cuire des nouilles ?",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "idle.3"
+   }
+  ]
  },
  "idle.4": {
-  "pose": "rire",
-  "emo": "excited",
-  "t": "Abonnez-vous, merde ! Non parce que le compteur, il a pas tellement bougé, là."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Abonnez-vous, merde ! Non parce que le compteur, il a pas tellement bougé, là.",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "idle.4"
+   },
+   {
+    "q": "a",
+    "t": "Abonnez-vous, désabonnez-vous, mais réfléchissez. Dans cet ordre si possible.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "idle.4.1"
+   }
+  ]
  },
  "idle.5": {
-  "pose": "elfe",
-  "emo": "solemn",
-  "t": "J'ai attendu trois mille ans. Mais là, ça commence à devenir chiant."
+  "tours": [
+   {
+    "q": "y",
+    "t": "J'ai attendu trois mille ans. Mais là, ça commence à devenir chiant.",
+    "pose": "elfe",
+    "emo": "solemn",
+    "f": "idle.5"
+   },
+   {
+    "q": "a",
+    "t": "Trois mille ans, et pas un seul livre ouvert.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "idle.5.1"
+   }
+  ]
  },
  "idle.6": {
-  "pose": "neutre",
-  "emo": "warm",
-  "t": "Moi, dès que Liv Tyler dit au revoir à son papa, c'est fini. Non, je pleure pas. J'ai un astéroïde dans l'œil.",
-  "rep": "Il pleure."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Moi, dès que Liv Tyler dit au revoir à son papa, c'est fini. Non, je pleure pas. J'ai un astéroïde dans l'œil.",
+    "pose": "neutre",
+    "emo": "warm",
+    "f": "idle.6"
+   },
+   {
+    "q": "n",
+    "t": "Il pleure.",
+    "pose": "neutral",
+    "emo": "sarcastic",
+    "f": "rep.idle.6"
+   }
+  ]
  },
  "idle.7": {
-  "pose": "doigt",
-  "emo": "playful",
-  "t": "Ben Affleck, lui, il aurait déjà plié ce niveau. Avec une foreuse. Et en chialant, comme tout le monde dans ce film."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Ben Affleck, lui, il aurait déjà plié ce niveau. Avec une foreuse. Et en chialant, comme tout le monde dans ce film.",
+    "pose": "doigt",
+    "emo": "playful",
+    "f": "idle.7"
+   },
+   {
+    "q": "a",
+    "t": "Une foreuse. Pour ouvrir une porte. Voilà ce que ça donne, quinze visionnages.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "idle.7.1"
+   }
+  ]
  },
  "lit.1": {
-  "pose": "surprise",
-  "emo": "excited",
-  "t": "Et la lumière fut ! Mais quel plan, bordel ! Il sait faire du cinéma, ce gamin."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Et la lumière fut ! Mais quel plan, bordel ! Il sait faire du cinéma, ce gamin.",
+    "pose": "surprise",
+    "emo": "excited",
+    "f": "lit.1"
+   },
+   {
+    "q": "a",
+    "t": "Le gamin a retiré un seau d'une tête. Garde un peu d'adjectifs pour la suite.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "lit.1.1"
+   }
+  ]
  },
  "end.1": {
-  "pose": "rire",
-  "emo": "excited",
-  "t": "Et c'est pas fini, bordel ! Il y a une saison deux, les parséquiens. Posez-moi ces manteaux, on reste jusqu'au bout !"
+  "tours": [
+   {
+    "q": "y",
+    "t": "Et c'est pas fini, bordel ! Il y a une saison deux, les parséquiens. Posez-moi ces manteaux, on reste jusqu'au bout !",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "end.1"
+   },
+   {
+    "q": "a",
+    "t": "Une saison deux. J'ai pas fini de vous corriger la première.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "end.1.1"
+   }
+  ]
  },
  "end.2": {
-  "pose": "neutre",
-  "emo": "warm",
-  "t": "Merci d'avoir joué jusqu'au bout. Joyeux Noël, mon pote. On a qu'une vie, bordel. C'était Yann Solo. Tchou !"
+  "tours": [
+   {
+    "q": "y",
+    "t": "Merci d'avoir joué jusqu'au bout. Joyeux Noël, mon pote. On a qu'une vie, bordel. C'était Yann Solo. Tchou !",
+    "pose": "neutre",
+    "emo": "warm",
+    "f": "end.2"
+   },
+   {
+    "q": "a",
+    "t": "Merci d'avoir joué. Vérifiez ce qu'on vous raconte, y compris par moi. Surtout par lui.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "end.2.1"
+   }
+  ]
  },
  "s.rue": {
-  "pose": "surprise",
-  "emo": "excited",
-  "t": "Regardez-moi ce décor ! Des poules, un marchand, un seau. Tout est posé en trois secondes, c'est du putain de grand art.",
-  "rep": "C'est exactement ce que je viens de dire."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Regardez-moi ce décor ! Des poules, un marchand, un seau. Tout est posé en trois secondes, c'est du putain de grand art.",
+    "pose": "surprise",
+    "emo": "excited",
+    "f": "s.rue"
+   },
+   {
+    "q": "n",
+    "t": "C'est exactement ce que je viens de dire.",
+    "pose": "neutral",
+    "emo": "sarcastic",
+    "f": "rep.s.rue"
+   }
+  ]
  },
  "s.mill": {
-  "pose": "rire",
-  "emo": "playful",
-  "t": "Le cheval ! Retenez bien le cheval. C'est le seul qui a pas l'air con, dans cette histoire."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Le cheval ! Retenez bien le cheval. C'est le seul qui a pas l'air con, dans cette histoire.",
+    "pose": "rire",
+    "emo": "playful",
+    "f": "s.mill"
+   },
+   {
+    "q": "a",
+    "t": "Un cheval savant, on en a eu un. Il s'appelait Hans, il « calculait ». En vrai, il lisait la tête de celui qui posait la question.",
+    "pose": "sourcil",
+    "emo": "confident",
+    "f": "s.mill.1"
+   },
+   {
+    "q": "y",
+    "t": "Donc il est plus fort que moi.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "s.mill.2"
+   },
+   {
+    "q": "a",
+    "t": "C'est pas la barre la plus haute.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "s.mill.3"
+   }
+  ]
  },
  "s.meadow": {
-  "pose": "neutre",
-  "emo": "sarcastic",
-  "t": "Des géants. Oh la vache, la taille des bestiaux. Là on fait moins le malin, hein."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Des géants. Oh la vache, la taille des bestiaux. Là on fait moins le malin, hein.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "s.meadow"
+   },
+   {
+    "q": "a",
+    "t": "Non. Double sa taille : il pèse huit fois plus, avec des os seulement quatre fois plus solides. Ton géant se casse les deux jambes en se levant. Galilée, 1638. Bonjour à tous.",
+    "pose": "doigt",
+    "emo": "confident",
+    "f": "s.meadow.1"
+   },
+   {
+    "q": "y",
+    "t": "C'est qui, lui ? Qui a invité le prof ?",
+    "pose": "surprise",
+    "emo": "playful",
+    "f": "s.meadow.2"
+   }
+  ]
  },
  "s.market": {
-  "pose": "neutre",
-  "emo": "playful",
-  "t": "Un marché aux choux. Il y aurait un tas de trucs à raconter sur le chou au cinéma. Mais on s'en fout, j'ai pas le temps."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Un marché aux choux. Il y aurait un tas de trucs à raconter sur le chou au cinéma. Mais on s'en fout, j'ai pas le temps.",
+    "pose": "neutre",
+    "emo": "playful",
+    "f": "s.market"
+   },
+   {
+    "q": "a",
+    "t": "Cinquante choux. Voilà. Pour une fois, il y a rien à débunker, c'est reposant.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "s.market.1"
+   }
+  ]
  },
  "s.gate": {
-  "pose": "doigt",
-  "emo": "mocking",
-  "t": "Un garde avec une flèche dans le genou. Sans déconner ? Elle a mon âge, cette blague, et je la prends quand même."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Un garde avec une flèche dans le genou. Sans déconner ? Elle a mon âge, cette blague, et je la prends quand même.",
+    "pose": "doigt",
+    "emo": "mocking",
+    "f": "s.gate"
+   },
+   {
+    "q": "a",
+    "t": "Au passage, un truc planté dans un genou, on le retire jamais soi-même. On le cale et on appelle un médecin.",
+    "pose": "doigt",
+    "emo": "confident",
+    "f": "s.gate.1"
+   },
+   {
+    "q": "y",
+    "t": "On est dans un jeu, Arnaud.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "s.gate.2"
+   },
+   {
+    "q": "a",
+    "t": "Je connais tes abonnés.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "s.gate.3"
+   }
+  ]
  },
  "s.house": {
-  "pose": "sourcil",
-  "emo": "whisper",
-  "t": "L'armure, là. Moi j'ai vu assez de films pour vous le dire : elle va bouger."
+  "tours": [
+   {
+    "q": "y",
+    "t": "L'armure, là. Moi j'ai vu assez de films pour vous le dire : elle va bouger.",
+    "pose": "sourcil",
+    "emo": "whisper",
+    "f": "s.house"
+   },
+   {
+    "q": "a",
+    "t": "Elle bougera pas. Une armure vide, ça bouge pas. S'il se passe quelque chose, il y aura une explication.",
+    "pose": "doigt",
+    "emo": "confident",
+    "f": "s.house.1"
+   }
+  ]
  },
  "s.ford": {
-  "pose": "rire",
-  "emo": "excited",
-  "t": "Un cavalier sans tête ! Tim Burton, mon général. Immense, immense classique, bordel."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Un cavalier sans tête ! Tim Burton, mon général. Immense, immense classique, bordel.",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "s.ford"
+   },
+   {
+    "q": "a",
+    "t": "Un cavalier sans tête voit pas son cheval, entend rien et tient pas en équilibre. Ton chef-d'œuvre, c'est un accident de la route.",
+    "pose": "sourcil",
+    "emo": "confident",
+    "f": "s.ford.1"
+   }
+  ]
  },
  "s.wood": {
-  "pose": "elfe",
-  "emo": "solemn",
-  "t": "Enfin ma forêt. Silence, bande de dégueulasses, un elfe rentre chez lui.",
-  "rep": "Vous habitez au milieu de vos figurines."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Enfin ma forêt. Silence, bande de dégueulasses, un elfe rentre chez lui.",
+    "pose": "elfe",
+    "emo": "solemn",
+    "f": "s.wood"
+   },
+   {
+    "q": "n",
+    "t": "Vous habitez au milieu de vos figurines.",
+    "pose": "neutral",
+    "emo": "sarcastic",
+    "f": "rep.s.wood"
+   },
+   {
+    "q": "a",
+    "t": "Les elfes ont les oreilles pointues. Toi, tu as des oreilles en latex et une facture.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "s.wood.2"
+   }
+  ]
  },
  "s.hall": {
-  "pose": "sourcil",
-  "emo": "excited",
-  "t": "Un fauteuil vide au milieu : le siège du capitaine Kirk ! Je le dis et je signe, Star Trek, c'est vachement mieux que Star Wars. Venez me chercher, bande de moules.",
-  "rep": "Il a trois sabres laser chez lui."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Un fauteuil vide au milieu : le siège du capitaine Kirk ! Je le dis et je signe, Star Trek, c'est vachement mieux que Star Wars. Venez me chercher, bande de moules.",
+    "pose": "sourcil",
+    "emo": "excited",
+    "f": "s.hall"
+   },
+   {
+    "q": "n",
+    "t": "Il a trois sabres laser chez lui.",
+    "pose": "neutral",
+    "emo": "sarcastic",
+    "f": "rep.s.hall"
+   },
+   {
+    "q": "a",
+    "t": "Dans les deux, les vaisseaux font du bruit dans le vide. Match nul, zéro partout.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "s.hall.2"
+   }
+  ]
  },
  "s.party": {
-  "pose": "rire",
-  "emo": "excited",
-  "t": "Une fête ! La scène finale ! Sortez les mouchoirs et montez le son, bordel de merde."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Une fête ! La scène finale ! Sortez les mouchoirs et montez le son, bordel de merde.",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "s.party"
+   },
+   {
+    "q": "a",
+    "t": "Petite info : souffler les bougies, ça multiplie par quinze les bactéries sur le gâteau. Joyeux anniversaire.",
+    "pose": "doigt",
+    "emo": "confident",
+    "f": "s.party.1"
+   },
+   {
+    "q": "y",
+    "t": "T'es invité nulle part, toi, non ?",
+    "pose": "surprise",
+    "emo": "playful",
+    "f": "s.party.2"
+   }
+  ]
  },
  "s.s2_11": {
-  "pose": "doigt",
-  "emo": "excited",
-  "t": "Des pirates ! Un combat d'insultes ! Là je suis chez moi, les gars, poussez-vous, bande de moules."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Des pirates ! Un combat d'insultes ! Là je suis chez moi, les gars, poussez-vous, bande de moules.",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "s.s2_11"
+   },
+   {
+    "q": "a",
+    "t": "Le grog, c'est du rhum coupé à l'eau. Un amiral anglais l'a imposé en 1740 pour que ses marins tiennent debout. Ton pirate boit un truc de régime.",
+    "pose": "doigt",
+    "emo": "confident",
+    "f": "s.s2_11.1"
+   },
+   {
+    "q": "y",
+    "t": "Tu gâches même l'alcool !",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "s.s2_11.2"
+   }
+  ]
  },
  "s.s2_12": {
-  "pose": "sourcil",
-  "emo": "playful",
-  "t": "Une enquête. Moi je dis que c'est le fromager qui a fait le coup. Je n'ai aucune preuve, j'ai juste du flair."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Une enquête. Moi je dis que c'est le fromager qui a fait le coup. Je n'ai aucune preuve, j'ai juste du flair.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "s.s2_12"
+   },
+   {
+    "q": "a",
+    "t": "« Aucune preuve ». Tu pouvais t'arrêter là.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "s.s2_12.1"
+   }
+  ]
  },
  "s.s2_13": {
-  "pose": "rire",
-  "emo": "mocking",
-  "t": "Tout est en cubes. Cent millions de gamins sont fans. Moi je cherche encore le putain de scénario."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Tout est en cubes. Cent millions de gamins sont fans. Moi je cherche encore le putain de scénario.",
+    "pose": "rire",
+    "emo": "mocking",
+    "f": "s.s2_13"
+   },
+   {
+    "q": "a",
+    "t": "Il y a une table, des cubes, et t'arrives à pas comprendre. C'est le niveau six ans.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "s.s2_13.1"
+   }
+  ]
  },
  "s.s2_14": {
-  "pose": "doigt",
-  "emo": "excited",
-  "t": "Le temple ! L'idole ! La boule qui roule ! Si vous chantez pas la musique, cassez-vous."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Le temple ! L'idole ! La boule qui roule ! Si vous chantez pas la musique, cassez-vous.",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "s.s2_14"
+   },
+   {
+    "q": "a",
+    "t": "Aucun temple connu n'a de boule piégée. Et un archéologue note la position avant de toucher. Ton héros, c'est un cambrioleur avec un chapeau.",
+    "pose": "neutre",
+    "emo": "confident",
+    "f": "s.s2_14.1"
+   }
+  ]
  },
  "s.s2_15": {
-  "pose": "rire",
-  "emo": "excited",
-  "t": "Nom de Zeus ! Quatre-vingt-huit ! Sans déconner les mecs, ça défonce tout."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Nom de Zeus ! Quatre-vingt-huit ! Sans déconner les mecs, ça défonce tout.",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "s.s2_15"
+   },
+   {
+    "q": "a",
+    "t": "Quatre-vingt-huit miles à l'heure, c'est cent quarante-deux kilomètres heure. Si ça suffisait, l'A6 serait pleine de Louis quatorze.",
+    "pose": "neutre",
+    "emo": "confident",
+    "f": "s.s2_15.1"
+   },
+   {
+    "q": "y",
+    "t": "Il est mort à l'intérieur, ce type.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "s.s2_15.2"
+   },
+   {
+    "q": "a",
+    "t": "Techniquement, tu voyages vers le futur dès que tu roules. De quelques milliardièmes de seconde. Content ?",
+    "pose": "sourcil",
+    "emo": "confident",
+    "f": "s.s2_15.3"
+   }
+  ]
  },
  "s.s2_16": {
-  "pose": "doigt",
-  "emo": "playful",
-  "t": "Une école de sorciers. Qu'on me mette tout de suite chez ceux qui ont une cave."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Une école de sorciers. Qu'on me mette tout de suite chez ceux qui ont une cave.",
+    "pose": "doigt",
+    "emo": "playful",
+    "f": "s.s2_16"
+   },
+   {
+    "q": "a",
+    "t": "Un chapeau qui te trouve courageux et loyal. Tout le monde se reconnaît, ça s'appelle l'effet Barnum. Ton horoscope fait pareil.",
+    "pose": "doigt",
+    "emo": "confident",
+    "f": "s.s2_16.1"
+   }
+  ]
  },
  "s.s2_17k": {
-  "pose": "doigt",
-  "emo": "excited",
-  "t": "La Table ronde ! C'est pas faux. Voilà, je l'ai dit, je pouvais pas me retenir."
+  "tours": [
+   {
+    "q": "y",
+    "t": "La Table ronde ! C'est pas faux. Voilà, je l'ai dit, je pouvais pas me retenir.",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "s.s2_17k"
+   },
+   {
+    "q": "a",
+    "t": "La Table ronde, aucune trace. Arthur, on le cherche encore. C'est une belle histoire, laisse-la au rayon histoires.",
+    "pose": "sourcil",
+    "emo": "confident",
+    "f": "s.s2_17k.1"
+   }
+  ]
  },
  "s.s2_18": {
-  "pose": "neutre",
-  "emo": "solemn",
-  "t": "La roue de la douleur. Écraser ses ennemis, les voir crever, tout ça. Un film d'une grande tendresse."
+  "tours": [
+   {
+    "q": "y",
+    "t": "La roue de la douleur. Écraser ses ennemis, les voir crever, tout ça. Un film d'une grande tendresse.",
+    "pose": "neutre",
+    "emo": "solemn",
+    "f": "s.s2_18"
+   },
+   {
+    "q": "a",
+    "t": "Pousser une meule toute sa vie sans manger de viande à volonté, ça fait pas des muscles pareils. Ça fait une hernie.",
+    "pose": "doigt",
+    "emo": "confident",
+    "f": "s.s2_18.1"
+   }
+  ]
  },
  "s.s2_19": {
-  "pose": "neutre",
-  "emo": "sarcastic",
-  "t": "Un hôpital. Ça sent le diagnostic à la con qui tombe à la quarante-troisième minute."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Un hôpital. Ça sent le diagnostic à la con qui tombe à la quarante-troisième minute.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "s.s2_19"
+   },
+   {
+    "q": "a",
+    "t": "Dans la vraie vie, le diagnostic prend pas quarante-trois minutes. Il prend six mois et un spécialiste en vacances.",
+    "pose": "sourcil",
+    "emo": "confident",
+    "f": "s.s2_19.1"
+   }
+  ]
  },
  "s.s2_20": {
-  "pose": "surprise",
-  "emo": "whisper",
-  "t": "Le seau tremble. Le verre d'eau ! Ne bougez plus. Il voit pas ce qui bouge pas."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Le seau tremble. Le verre d'eau ! Ne bougez plus. Il voit pas ce qui bouge pas.",
+    "pose": "surprise",
+    "emo": "whisper",
+    "f": "s.s2_20"
+   },
+   {
+    "q": "a",
+    "t": "Le T. rex avait probablement une meilleure vue que toi. Reste immobile, tu lui facilites juste le service.",
+    "pose": "sourcil",
+    "emo": "confident",
+    "f": "s.s2_20.1"
+   }
+  ]
  },
  "s.s2_21": {
-  "pose": "sourcil",
-  "emo": "whisper",
-  "t": "Des guirlandes sur un mur. Si ça clignote, moi je me barre en courant."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Des guirlandes sur un mur. Si ça clignote, moi je me barre en courant.",
+    "pose": "sourcil",
+    "emo": "whisper",
+    "f": "s.s2_21"
+   },
+   {
+    "q": "a",
+    "t": "Une guirlande qui clignote, c'est un faux contact. Débranche avant d'appeler un exorciste.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "s.s2_21.1"
+   }
+  ]
  },
  "s.s2_22": {
-  "pose": "elfe",
-  "emo": "whisper",
-  "t": "Les rideaux rouges. J'ai vu la série deux fois et j'ai toujours rien compris. C'est un chef-d'œuvre."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Les rideaux rouges. J'ai vu la série deux fois et j'ai toujours rien compris. C'est un chef-d'œuvre.",
+    "pose": "elfe",
+    "emo": "whisper",
+    "f": "s.s2_22"
+   },
+   {
+    "q": "a",
+    "t": "T'as rien compris, donc c'est un chef-d'œuvre. Avec ce critère, ma déclaration d'impôts est au Louvre.",
+    "pose": "neutre",
+    "emo": "confident",
+    "f": "s.s2_22.1"
+   }
+  ]
  },
  "s.s2_23": {
-  "pose": "sourcil",
-  "emo": "playful",
-  "t": "Un rêve dans un rêve. Je peux vous l'expliquer en quarante minutes, mais j'ai pas le temps."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Un rêve dans un rêve. Je peux vous l'expliquer en quarante minutes, mais j'ai pas le temps.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "s.s2_23"
+   },
+   {
+    "q": "a",
+    "t": "Rêver en sachant qu'on rêve, ça existe, c'est mesuré en labo. Expliquer un film de deux heures et demie en quarante minutes, ça, personne l'a démontré.",
+    "pose": "sourcil",
+    "emo": "confident",
+    "f": "s.s2_23.1"
+   }
+  ]
  },
  "s.s2_24": {
-  "pose": "doigt",
-  "emo": "solemn",
-  "t": "Potion rouge ou potion bleue. Scientifiquement parlant, tu prends la rouge. Prends toujours la rouge, mon con."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Potion rouge ou potion bleue. Scientifiquement parlant, tu prends la rouge. Prends toujours la rouge, mon con.",
+    "pose": "doigt",
+    "emo": "solemn",
+    "f": "s.s2_24"
+   },
+   {
+    "q": "a",
+    "t": "Quand quelqu'un commence par « scientifiquement parlant », range ton portefeuille.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "s.s2_24.1"
+   }
+  ]
  },
  "s.s2_25": {
-  "pose": "rire",
-  "emo": "excited",
-  "t": "Vous ne passerez pas ! Oh putain, les frissons. Je vais le gueuler aussi, tant pis pour les voisins."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Vous ne passerez pas ! Oh putain, les frissons. Je vais le gueuler aussi, tant pis pour les voisins.",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "s.s2_25"
+   },
+   {
+    "q": "a",
+    "t": "Tu vas gueuler sur un démon de feu depuis ton canapé. Il est terrifié.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "s.s2_25.1"
+   }
+  ]
  },
  "s.s2_26": {
-  "pose": "rire",
-  "emo": "playful",
-  "t": "Celui où le héros cherchait encore du fromage. On est à la combientième meule, là ?"
+  "tours": [
+   {
+    "q": "y",
+    "t": "Celui où le héros cherchait encore du fromage. On est à la combientième meule, là ?",
+    "pose": "rire",
+    "emo": "playful",
+    "f": "s.s2_26"
+   },
+   {
+    "q": "a",
+    "t": "Et la série que tu crois pleine de rires enregistrés était tournée devant un vrai public. Les gens riaient. Ça arrive.",
+    "pose": "sourcil",
+    "emo": "confident",
+    "f": "s.s2_26.1"
+   }
+  ]
  },
  "s.s2_27": {
-  "pose": "neutre",
-  "emo": "playful",
-  "t": "Il double des cris de dragon. La VF, messieurs dames. Un bonheur ineffable pour nos oreilles."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Il double des cris de dragon. La VF, messieurs dames. Un bonheur ineffable pour nos oreilles.",
+    "pose": "neutre",
+    "emo": "playful",
+    "f": "s.s2_27"
+   },
+   {
+    "q": "a",
+    "t": "Un cri qui fait voler les gens. À ce volume-là, tu t'arraches d'abord les poumons.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "s.s2_27.1"
+   }
+  ]
  },
  "s.s2_28": {
-  "pose": "doigt",
-  "emo": "excited",
-  "t": "Le gâteau est un mensonge ! Dernier acte, les gars. Là, normalement, il y a tout qui pète, bordel."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Le gâteau est un mensonge ! Dernier acte, les gars. Là, normalement, il y a tout qui pète, bordel.",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "s.s2_28"
+   },
+   {
+    "q": "a",
+    "t": "Une intelligence artificielle qui promet un gâteau. Vérifie tes sources avant d'avoir faim.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "s.s2_28.1"
+   }
+  ]
  },
  "p.rue.bucketTaken": {
-  "pose": "rire",
-  "emo": "excited",
-  "t": "Il a pris le seau ! Notez bien la minute, les gars. C'est là que la légende commence."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Il a pris le seau ! Notez bien la minute, les gars. C'est là que la légende commence.",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "p.rue.bucketTaken"
+   }
+  ]
  },
  "p.rue.windDone": {
-  "pose": "doigt",
-  "emo": "laughing",
-  "t": "Un seau sur la tronche et le mec voit plus que dalle. Le plus beau casse de l'histoire du cinéma."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Un seau sur la tronche et le mec voit plus que dalle. Le plus beau casse de l'histoire du cinéma.",
+    "pose": "doigt",
+    "emo": "laughing",
+    "f": "p.rue.windDone"
+   },
+   {
+    "q": "a",
+    "t": "Il voit plus rien et il continue d'avancer sûr de lui. J'en connais qui font ça avec une chaîne YouTube entière.",
+    "pose": "sourcil",
+    "emo": "confident",
+    "f": "p.rue.windDone.1"
+   }
+  ]
  },
  "p.mill.friend": {
-  "pose": "neutre",
-  "emo": "warm",
-  "t": "Une carotte, et c'est l'amitié pour la vie. J'ai chialé. Pas beaucoup, mais j'ai chialé."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Une carotte, et c'est l'amitié pour la vie. J'ai chialé. Pas beaucoup, mais j'ai chialé.",
+    "pose": "neutre",
+    "emo": "warm",
+    "f": "p.mill.friend"
+   },
+   {
+    "q": "a",
+    "t": "C'est pas de l'amitié, c'est une carotte. Arrête de la lui donner et reparle-moi de loyauté.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "p.mill.friend.1"
+   }
+  ]
  },
  "p.mill.cheese": {
-  "pose": "doigt",
-  "emo": "excited",
-  "t": "Le fromage ! Musique ! Montez-moi ces violons, bordel !"
+  "tours": [
+   {
+    "q": "y",
+    "t": "Le fromage ! Musique ! Montez-moi ces violons, bordel !",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "p.mill.cheese"
+   },
+   {
+    "q": "a",
+    "t": "Un fromage laissé des siècles sur une corniche. Bon courage à ton héros ce soir.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "p.mill.cheese.1"
+   }
+  ]
  },
  "p.meadow.nazimGone": {
-  "pose": "rire",
-  "emo": "excited",
-  "t": "Un caillou dans l'espace ! Là on appelle Bruce Willis, bordel. Armageddon, mon film préféré : quinze fois que je le vois, quinze fois que je chiale.",
-  "rep": "C'est un noble en orbite. Personne n'ira le forer."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Un caillou dans l'espace ! Là on appelle Bruce Willis, bordel. Armageddon, mon film préféré : quinze fois que je le vois, quinze fois que je chiale.",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "p.meadow.nazimGone"
+   },
+   {
+    "q": "n",
+    "t": "C'est un noble en orbite. Personne n'ira le forer.",
+    "pose": "neutral",
+    "emo": "sarcastic",
+    "f": "rep.p.meadow.nazimGone"
+   },
+   {
+    "q": "a",
+    "t": "Des étudiants ont fait le calcul. Pour couper ce caillou en deux, il faudrait une bombe un milliard de fois plus puissante que la plus grosse jamais testée. Ton Bruce Willis, il gratte.",
+    "pose": "doigt",
+    "emo": "confident",
+    "f": "p.meadow.nazimGone.2"
+   },
+   {
+    "q": "y",
+    "t": "Tu respectes rien.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "p.meadow.nazimGone.3"
+   },
+   {
+    "q": "a",
+    "t": "Je respecte les ordres de grandeur.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "p.meadow.nazimGone.4"
+   }
+  ]
  },
  "p.market.cartGone": {
-  "pose": "neutre",
-  "emo": "playful",
-  "t": "La charrette s'en va. Dans un bon film, elle explose au coin de la rue."
+  "tours": [
+   {
+    "q": "y",
+    "t": "La charrette s'en va. Dans un bon film, elle explose au coin de la rue.",
+    "pose": "neutre",
+    "emo": "playful",
+    "f": "p.market.cartGone"
+   }
+  ]
  },
  "p.gate.guardGone": {
-  "pose": "doigt",
-  "emo": "playful",
-  "t": "Il a retiré la flèche du genou ! Et l'autre qui se barre sans dire merci. Magnifique."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Il a retiré la flèche du genou ! Et l'autre qui se barre sans dire merci. Magnifique.",
+    "pose": "doigt",
+    "emo": "playful",
+    "f": "p.gate.guardGone"
+   },
+   {
+    "q": "a",
+    "t": "Il marche normalement, trois secondes après. La rééducation, c'est pour les autres.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "p.gate.guardGone.1"
+   }
+  ]
  },
  "p.house.armorMoved": {
-  "pose": "surprise",
-  "emo": "excited",
-  "t": "Elle a bougé ! Putain, je vous l'avais dit qu'elle bougerait !",
-  "rep": "Vous le dites à chaque armure."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Elle a bougé ! Putain, je vous l'avais dit qu'elle bougerait !",
+    "pose": "surprise",
+    "emo": "excited",
+    "f": "p.house.armorMoved"
+   },
+   {
+    "q": "n",
+    "t": "Vous le dites à chaque armure.",
+    "pose": "neutral",
+    "emo": "sarcastic",
+    "f": "rep.p.house.armorMoved"
+   },
+   {
+    "q": "a",
+    "t": "Ton cerveau voit des intentions partout. Un truc bouge, il invente quelqu'un. C'est comme ça qu'on a survécu aux lions, et c'est comme ça que tu crois aux fantômes.",
+    "pose": "doigt",
+    "emo": "confident",
+    "f": "p.house.armorMoved.2"
+   },
+   {
+    "q": "y",
+    "t": "Je l'ai VUE bouger ! Je te le jure !",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "p.house.armorMoved.3"
+   },
+   {
+    "q": "a",
+    "t": "Il ne faut jamais, jamais, croire quelqu'un sur parole quand il vous affirme quelque chose d'extraordinaire. Vérifiez TOUJOURS ce qu'on vous dit !",
+    "pose": "outre",
+    "emo": "confident",
+    "f": "p.house.armorMoved.4"
+   }
+  ]
  },
  "p.ford.horsemanHappy": {
-  "pose": "rire",
-  "emo": "excited",
-  "t": "Il a retrouvé la tête ! Enfin, une tête. Franchement, la citrouille lui va mieux."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Il a retrouvé la tête ! Enfin, une tête. Franchement, la citrouille lui va mieux.",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "p.ford.horsemanHappy"
+   },
+   {
+    "q": "a",
+    "t": "Une citrouille, c'est quatre-vingt-dix pour cent d'eau. Il a gagné en hydratation, pas en réflexion.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "p.ford.horsemanHappy.1"
+   }
+  ]
  },
  "p.hall.followerGone": {
-  "pose": "neutre",
-  "emo": "sarcastic",
-  "t": "Elle porte tout sauf ça. Le syndicat des personnages secondaires appréciera."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Elle porte tout sauf ça. Le syndicat des personnages secondaires appréciera.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "p.hall.followerGone"
+   },
+   {
+    "q": "a",
+    "t": "Pour une fois qu'il défend un travailleur, notez la date.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "p.hall.followerGone.1"
+   }
+  ]
  },
  "p.party.lit": {
-  "pose": "elfe",
-  "emo": "solemn",
-  "t": "Un dragon qui allume des bougies. J'ai connu les dragons au temps de leur dignité."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Un dragon qui allume des bougies. J'ai connu les dragons au temps de leur dignité.",
+    "pose": "elfe",
+    "emo": "solemn",
+    "f": "p.party.lit"
+   },
+   {
+    "q": "a",
+    "t": "Du temps de leur dignité. Il y était pas, hein. Je précise pour les plus fragiles.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "p.party.lit.1"
+   }
+  ]
  },
  "p.s2_11.grogDone": {
-  "pose": "doigt",
-  "emo": "playful",
-  "t": "Le coup du grog ! Un grand classique. On l'a vu cent fois et ça marche toujours."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Le coup du grog ! Un grand classique. On l'a vu cent fois et ça marche toujours.",
+    "pose": "doigt",
+    "emo": "playful",
+    "f": "p.s2_11.grogDone"
+   }
+  ]
  },
  "p.s2_11.duelWon": {
-  "pose": "rire",
-  "emo": "excited",
-  "t": "Dans sa face ! Mais quelle répartie ! Mange-toi ça, vieux con !"
+  "tours": [
+   {
+    "q": "y",
+    "t": "Dans sa face ! Mais quelle répartie ! Mange-toi ça, vieux con !",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "p.s2_11.duelWon"
+   }
+  ]
  },
  "p.s2_11.ghostGone": {
-  "pose": "rire",
-  "emo": "laughing",
-  "t": "Battu à la bière de racine. Des mois de budget effets spéciaux, et il se fait défoncer par de la limonade."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Battu à la bière de racine. Des mois de budget effets spéciaux, et il se fait défoncer par de la limonade.",
+    "pose": "rire",
+    "emo": "laughing",
+    "f": "p.s2_11.ghostGone"
+   },
+   {
+    "q": "a",
+    "t": "Un fantôme. Battu par du soda. Et tu t'étonnes que je demande des preuves.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "p.s2_11.ghostGone.1"
+   }
+  ]
  },
  "p.s2_12.traded": {
-  "pose": "doigt",
-  "emo": "sarcastic",
-  "t": "Une brioche contre un fromage. Toute la finance mondiale résumée en un plan."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Une brioche contre un fromage. Toute la finance mondiale résumée en un plan.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "p.s2_12.traded"
+   }
+  ]
  },
  "p.s2_13.wallOpen": {
-  "pose": "doigt",
-  "emo": "excited",
-  "t": "Boum ! Michael Bay approuve. Enfin une scène qui finit correctement, bordel."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Boum ! Michael Bay approuve. Enfin une scène qui finit correctement, bordel.",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "p.s2_13.wallOpen"
+   }
+  ]
  },
  "p.s2_14.boulder": {
-  "pose": "rire",
-  "emo": "excited",
-  "t": "La boule ! Cours ! Mais cours, bordel, remue-toi le derche ! Ta ta ta taaa !"
+  "tours": [
+   {
+    "q": "y",
+    "t": "La boule ! Cours ! Mais cours, bordel, remue-toi le derche ! Ta ta ta taaa !",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "p.s2_14.boulder"
+   },
+   {
+    "q": "a",
+    "t": "Une boule de pierre de cette taille dévale pas aussi sagement. Elle t'aplatit au deuxième mètre.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "p.s2_14.boulder.1"
+   }
+  ]
  },
  "p.s2_15.cartUp": {
-  "pose": "rire",
-  "emo": "excited",
-  "t": "Un cheval à la verticale ! La physique est partie en vacances, et moi je trouve ça génial."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Un cheval à la verticale ! La physique est partie en vacances, et moi je trouve ça génial.",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "p.s2_15.cartUp"
+   },
+   {
+    "q": "a",
+    "t": "La physique est pas en vacances, elle est en dépôt de plainte.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "p.s2_15.cartUp.1"
+   }
+  ]
  },
  "p.s2_16.sorted": {
-  "pose": "sourcil",
-  "emo": "outraged",
-  "t": "Rivebois ? Ça existe même pas, comme maison ! C'est quoi cette arnaque à la con ?"
+  "tours": [
+   {
+    "q": "y",
+    "t": "Rivebois ? Ça existe même pas, comme maison ! C'est quoi cette arnaque à la con ?",
+    "pose": "sourcil",
+    "emo": "outraged",
+    "f": "p.s2_16.sorted"
+   },
+   {
+    "q": "a",
+    "t": "Il vient de découvrir qu'une maison de sorciers peut être inventée. Asseyez-le, ça fait beaucoup pour un jour.",
+    "pose": "doigt",
+    "emo": "confident",
+    "f": "p.s2_16.sorted.1"
+   }
+  ]
  },
  "p.s2_18.fondue": {
-  "pose": "rire",
-  "emo": "playful",
-  "t": "Un marais de fondue. Voilà un décor où je veux bien mourir."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Un marais de fondue. Voilà un décor où je veux bien mourir.",
+    "pose": "rire",
+    "emo": "playful",
+    "f": "p.s2_18.fondue"
+   }
+  ]
  },
  "p.s2_20.chase": {
-  "pose": "doigt",
-  "emo": "laughing",
-  "t": "Il se fait courser par une poule ! Putain, la honte. Spielberg aurait jamais osé."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Il se fait courser par une poule ! Putain, la honte. Spielberg aurait jamais osé.",
+    "pose": "doigt",
+    "emo": "laughing",
+    "f": "p.s2_20.chase"
+   },
+   {
+    "q": "a",
+    "t": "Les poules descendent des dinosaures. Le héros se fait courser par la petite-fille du T. rex. C'est la seule scène sérieuse du jeu.",
+    "pose": "doigt",
+    "emo": "confident",
+    "f": "p.s2_20.chase.1"
+   }
+  ]
  },
  "p.s2_21.basement": {
-  "pose": "neutre",
-  "emo": "excited",
-  "t": "Une partie de jeu de rôle dans un sous-sol. Je jette les dés : vingt naturel, les gars."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Une partie de jeu de rôle dans un sous-sol. Je jette les dés : vingt naturel, les gars.",
+    "pose": "neutre",
+    "emo": "excited",
+    "f": "p.s2_21.basement"
+   }
+  ]
  },
  "p.s2_22.chickens": {
-  "pose": "sourcil",
-  "emo": "whisper",
-  "t": "Des poules. Ça a forcément un sens. Il faut creuser, là, on tient quelque chose."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Des poules. Ça a forcément un sens. Il faut creuser, là, on tient quelque chose.",
+    "pose": "sourcil",
+    "emo": "whisper",
+    "f": "p.s2_22.chickens"
+   },
+   {
+    "q": "a",
+    "t": "Ça a pas forcément un sens. Des fois une poule, c'est une poule.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "p.s2_22.chickens.1"
+   }
+  ]
  },
  "p.s2_24.dodged": {
-  "pose": "rire",
-  "emo": "laughing",
-  "t": "Le ralenti ! La cambrure ! Et le lumbago de ses morts, en dolby surround."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Le ralenti ! La cambrure ! Et le lumbago de ses morts, en dolby surround.",
+    "pose": "rire",
+    "emo": "laughing",
+    "f": "p.s2_24.dodged"
+   },
+   {
+    "q": "a",
+    "t": "Il s'est cambré une fois. Il va le sentir jusqu'en saison trois.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "p.s2_24.dodged.1"
+   }
+  ]
  },
  "p.s2_25.risen": {
-  "pose": "surprise",
-  "emo": "excited",
-  "t": "Ils remontent toujours, ces enfoirés ! Règle numéro un : on vérifie que le monstre est bien crevé."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Ils remontent toujours, ces enfoirés ! Règle numéro un : on vérifie que le monstre est bien crevé.",
+    "pose": "surprise",
+    "emo": "excited",
+    "f": "p.s2_25.risen"
+   },
+   {
+    "q": "a",
+    "t": "Règle numéro zéro : on vérifie que le monstre existe.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "p.s2_25.risen.1"
+   }
+  ]
  },
  "p.s2_26.sung": {
-  "pose": "rire",
-  "emo": "excited",
-  "t": "Il chante ! Mesdames et messieurs, la bande originale de l'année. Dans mon top dix."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Il chante ! Mesdames et messieurs, la bande originale de l'année. Dans mon top dix.",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "p.s2_26.sung"
+   }
+  ]
  },
  "p.s2_28.portals": {
-  "pose": "doigt",
-  "emo": "playful",
-  "t": "Un trou bleu, un trou orange. Là, ce n'est plus du cinéma, c'est de la plomberie."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Un trou bleu, un trou orange. Là, ce n'est plus du cinéma, c'est de la plomberie.",
+    "pose": "doigt",
+    "emo": "playful",
+    "f": "p.s2_28.portals"
+   },
+   {
+    "q": "a",
+    "t": "Deux trous qui communiquent. Mets-en un au sol et un au plafond : chute sans fin, énergie gratuite, et toute la physique à la poubelle. J'attends la publication.",
+    "pose": "doigt",
+    "emo": "confident",
+    "f": "p.s2_28.portals.1"
+   }
+  ]
  },
  "p.s2_28.gotCake": {
-  "pose": "sourcil",
-  "emo": "outraged",
-  "t": "En carton ? Le gâteau est en carton ? Mais on se fout de notre gueule, je veux mon fric, merde !"
+  "tours": [
+   {
+    "q": "y",
+    "t": "En carton ? Le gâteau est en carton ? Mais on se fout de notre gueule, je veux mon fric, merde !",
+    "pose": "sourcil",
+    "emo": "outraged",
+    "f": "p.s2_28.gotCake"
+   }
+  ]
  },
  "d.merchant": {
-  "pose": "sourcil",
-  "emo": "sarcastic",
-  "t": "Ce marchand, il a une tête à vous refiler trois fois la même camelote, l'escroc."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Ce marchand, il a une tête à vous refiler trois fois la même camelote, l'escroc.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "d.merchant"
+   },
+   {
+    "q": "a",
+    "t": "Il t'a regardé, il a vu un client. Ça devrait t'inquiéter.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "d.merchant.1"
+   }
+  ]
  },
  "d.guard": {
-  "pose": "neutre",
-  "emo": "playful",
-  "t": "Encore une anecdote de garde. Ça saoule, hein ? On dirait moi quand je parle d'Armageddon.",
-  "rep": "Au moins, ce garde s'arrête."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Encore une anecdote de garde. Ça saoule, hein ? On dirait moi quand je parle d'Armageddon.",
+    "pose": "neutre",
+    "emo": "playful",
+    "f": "d.guard"
+   },
+   {
+    "q": "n",
+    "t": "Au moins, ce garde s'arrête.",
+    "pose": "neutral",
+    "emo": "sarcastic",
+    "f": "rep.d.guard"
+   }
+  ]
  },
  "d.horse": {
-  "pose": "rire",
-  "emo": "excited",
-  "t": "Quel jeu d'acteur. Il est pas complètement con, ce cheval. C'est même le seul."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Quel jeu d'acteur. Il est pas complètement con, ce cheval. C'est même le seul.",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "d.horse"
+   },
+   {
+    "q": "a",
+    "t": "Hans aussi avait du public.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "d.horse.1"
+   }
+  ]
  },
  "d.giant": {
-  "pose": "surprise",
-  "emo": "whisper",
-  "t": "On parle doucement au monsieur. Très doucement. T'as vu le gourdin ? Fais pas le con."
+  "tours": [
+   {
+    "q": "y",
+    "t": "On parle doucement au monsieur. Très doucement. T'as vu le gourdin ? Fais pas le con.",
+    "pose": "surprise",
+    "emo": "whisper",
+    "f": "d.giant"
+   },
+   {
+    "q": "a",
+    "t": "Aucun risque. S'il lève ce gourdin, il se brise le poignet.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "d.giant.1"
+   },
+   {
+    "q": "y",
+    "t": "Va le lui dire de près, Galilée.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "d.giant.2"
+   }
+  ]
  },
  "d.nazim": {
-  "pose": "sourcil",
-  "emo": "sarcastic",
-  "t": "Mais il va la fermer, oui ? Il y a moyen qu'il la boucle deux minutes, ou pas ?"
+  "tours": [
+   {
+    "q": "y",
+    "t": "Mais il va la fermer, oui ? Il y a moyen qu'il la boucle deux minutes, ou pas ?",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "d.nazim"
+   },
+   {
+    "q": "a",
+    "t": "Pour une fois, on est deux à le penser.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "d.nazim.1"
+   }
+  ]
  },
  "d.farmer": {
-  "pose": "doigt",
-  "emo": "playful",
-  "t": "Cinquante choux. Elle les a comptés. Cette femme mérite une série en huit saisons."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Cinquante choux. Elle les a comptés. Cette femme mérite une série en huit saisons.",
+    "pose": "doigt",
+    "emo": "playful",
+    "f": "d.farmer"
+   },
+   {
+    "q": "a",
+    "t": "Huit saisons sur des choux, et tu les regarderais.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "d.farmer.1"
+   }
+  ]
  },
  "d.gguard": {
-  "pose": "neutre",
-  "emo": "playful",
-  "t": "Un homme blessé, digne jusqu'au bout. Il a un cœur, je vous dis. Il a un cœur."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Un homme blessé, digne jusqu'au bout. Il a un cœur, je vous dis. Il a un cœur.",
+    "pose": "neutre",
+    "emo": "playful",
+    "f": "d.gguard"
+   }
+  ]
  },
  "d.horseman": {
-  "pose": "rire",
-  "emo": "excited",
-  "t": "Écoutez cette voix. Sans tête, et il articule mieux que la moitié du cinéma français."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Écoutez cette voix. Sans tête, et il articule mieux que la moitié du cinéma français.",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "d.horseman"
+   },
+   {
+    "q": "a",
+    "t": "La voix sort du larynx. Pas de cou, pas de larynx. Soit c'est un ventriloque, soit tu t'es fait avoir. Je penche pour les deux.",
+    "pose": "sourcil",
+    "emo": "confident",
+    "f": "d.horseman.1"
+   }
+  ]
  },
  "d.follower": {
-  "pose": "sourcil",
-  "emo": "sarcastic",
-  "t": "Elle a juré de porter vos affaires. T'as entendu le ton ? Mon con, tu vas le payer."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Elle a juré de porter vos affaires. T'as entendu le ton ? Mon con, tu vas le payer.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "d.follower"
+   }
+  ]
  },
  "d.blind": {
-  "pose": "rire",
-  "emo": "laughing",
-  "t": "Il tape la causette à un mec avec un bidule sur la tronche. Normal. Tout va bien."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Il tape la causette à un mec avec un bidule sur la tronche. Normal. Tout va bien.",
+    "pose": "rire",
+    "emo": "laughing",
+    "f": "d.blind"
+   },
+   {
+    "q": "a",
+    "t": "Il parle à quelqu'un qui voit rien et qui l'écoute à moitié. Comme toi en direct.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "d.blind.1"
+   }
+  ]
  },
  "d.s2_11": {
-  "pose": "surprise",
-  "emo": "excited",
-  "t": "Écoutez-moi ces dialogues de pirates. En VF, ce serait un bonheur ineffable."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Écoutez-moi ces dialogues de pirates. En VF, ce serait un bonheur ineffable.",
+    "pose": "surprise",
+    "emo": "excited",
+    "f": "d.s2_11"
+   }
+  ]
  },
  "d.s2_14": {
-  "pose": "neutre",
-  "emo": "playful",
-  "t": "L'aventurier au chapeau. Moi j'en prends. Scientifiquement, bien sûr."
+  "tours": [
+   {
+    "q": "y",
+    "t": "L'aventurier au chapeau. Moi j'en prends. Scientifiquement, bien sûr.",
+    "pose": "neutre",
+    "emo": "playful",
+    "f": "d.s2_14"
+   },
+   {
+    "q": "a",
+    "t": "Scientifiquement, tu n'en prends rien du tout.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "d.s2_14.1"
+   }
+  ]
  },
  "d.s2_15": {
-  "pose": "sourcil",
-  "emo": "playful",
-  "t": "Il parle comme un savant fou. Quand les cheveux sont comme ça, on écoute le monsieur."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Il parle comme un savant fou. Quand les cheveux sont comme ça, on écoute le monsieur.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "d.s2_15"
+   },
+   {
+    "q": "a",
+    "t": "On écoute pas un homme pour ses cheveux. Je le sais, j'attache les miens et on me coupe quand même la parole.",
+    "pose": "sourcil",
+    "emo": "confident",
+    "f": "d.s2_15.1"
+   }
+  ]
  },
  "d.s2_26": {
-  "pose": "rire",
-  "emo": "playful",
-  "t": "Rires enregistrés ! Où sont les rires enregistrés ? Bon, je les fais. Ha ha ha."
+  "tours": [
+   {
+    "q": "y",
+    "t": "Rires enregistrés ! Où sont les rires enregistrés ? Bon, je les fais. Ha ha ha.",
+    "pose": "rire",
+    "emo": "playful",
+    "f": "d.s2_26"
+   },
+   {
+    "q": "a",
+    "t": "Il fait les rires lui-même. Tout le modèle économique de ses vannes.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "d.s2_26.1"
+   }
+  ]
+ },
+ "duo.arrivee": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Bon, il est parti, le prof ?",
+    "pose": "surprise",
+    "emo": "playful",
+    "f": "duo.arrivee.0"
+   },
+   {
+    "q": "a",
+    "t": "Non. J'ai pris une chaise.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "duo.arrivee.1"
+   },
+   {
+    "q": "n",
+    "t": "Personne ne vous a invité.",
+    "pose": "neutral",
+    "emo": "sarcastic",
+    "f": "duo.arrivee.2"
+   },
+   {
+    "q": "a",
+    "t": "Personne t'a demandé de raconter non plus, et pourtant.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "duo.arrivee.3"
+   }
+  ]
+ },
+ "duo.vous1": {
+  "tours": [
+   {
+    "q": "n",
+    "t": "Vous êtes toujours là ?",
+    "pose": "neutral",
+    "emo": "sarcastic",
+    "f": "duo.vous1.0"
+   },
+   {
+    "q": "a",
+    "t": "Tu peux le tutoyer, hein. Il a un seau sur la tête, vous n'êtes plus à ça près.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "duo.vous1.1"
+   },
+   {
+    "q": "n",
+    "t": "Je ne vous permets pas.",
+    "pose": "neutral",
+    "emo": "sarcastic",
+    "f": "duo.vous1.2"
+   },
+   {
+    "q": "a",
+    "t": "Voilà. Vieux con rétrograde.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "duo.vous1.3"
+   }
+  ]
+ },
+ "duo.vous2": {
+  "tours": [
+   {
+    "q": "a",
+    "t": "Dis « tu » une fois. Juste une.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "duo.vous2.0"
+   },
+   {
+    "q": "n",
+    "t": "Un narrateur a des principes.",
+    "pose": "neutral",
+    "emo": "sarcastic",
+    "f": "duo.vous2.1"
+   },
+   {
+    "q": "a",
+    "t": "Le vouvoiement, c'est de la distance.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "duo.vous2.2"
+   },
+   {
+    "q": "n",
+    "t": "C'est exactement ce que je recherche avec vous.",
+    "pose": "neutral",
+    "emo": "sarcastic",
+    "f": "duo.vous2.3"
+   }
+  ]
+ },
+ "duo.vous3": {
+  "tours": [
+   {
+    "q": "n",
+    "t": "Eh bien. Tu as réussi.",
+    "pose": "neutral",
+    "emo": "sarcastic",
+    "f": "duo.vous3.0"
+   },
+   {
+    "q": "a",
+    "t": "Pardon ?",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "duo.vous3.1"
+   },
+   {
+    "q": "n",
+    "t": "Je parlais au héros.",
+    "pose": "neutral",
+    "emo": "sarcastic",
+    "f": "duo.vous3.2"
+   },
+   {
+    "q": "a",
+    "t": "T'as dit « tu ».",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "duo.vous3.3"
+   },
+   {
+    "q": "y",
+    "t": "Il a dit « tu » ! Je chiale !",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "duo.vous3.4"
+   }
+  ]
+ },
+ "duo.portail": {
+  "tours": [
+   {
+    "q": "a",
+    "t": "Un portail dans un seau. Non.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "duo.portail.0"
+   },
+   {
+    "q": "y",
+    "t": "T'es passé dedans, Arnaud.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "duo.portail.1"
+   },
+   {
+    "q": "a",
+    "t": "Je suis tombé dans un seau. J'attends une explication avant de parler de portail.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "duo.portail.2"
+   },
+   {
+    "q": "y",
+    "t": "Ça fait neuf mondes.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "duo.portail.3"
+   },
+   {
+    "q": "a",
+    "t": "J'attends.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "duo.portail.4"
+   }
+  ]
+ },
+ "duo.concede": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Un monstre ! Derrière toi !",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "duo.concede.0"
+   },
+   {
+    "q": "a",
+    "t": "Il y a aucun… Ah si. Là, il a raison. Courez.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "duo.concede.1"
+   },
+   {
+    "q": "y",
+    "t": "Notez la date ! Notez l'heure !",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "duo.concede.2"
+   }
+  ]
+ },
+ "duo.trahison": {
+  "tours": [
+   {
+    "q": "a",
+    "t": "Yann, l'armure qui a bougé, chez la veuve. C'était moi. Avec une ficelle.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "duo.trahison.0"
+   },
+   {
+    "q": "y",
+    "t": "Pardon ?",
+    "pose": "surprise",
+    "emo": "playful",
+    "f": "duo.trahison.1"
+   },
+   {
+    "q": "a",
+    "t": "Expérience sur la crédulité. Tu l'as racontée onze fois. Merci pour ta participation.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "duo.trahison.2"
+   },
+   {
+    "q": "y",
+    "t": "…Elle a quand même très bien bougé.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "duo.trahison.3"
+   }
+  ]
+ },
+ "duo.treve": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Allez, Arnaud. Avoue que c'était bien.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "duo.treve.0"
+   },
+   {
+    "q": "a",
+    "t": "C'était bien.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "duo.treve.1"
+   },
+   {
+    "q": "y",
+    "t": "…Oh putain.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "duo.treve.2"
+   },
+   {
+    "q": "a",
+    "t": "Une réplique. Profites-en.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "duo.treve.3"
+   }
+  ]
+ },
+ "crop.1": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Un cercle dans le champ ! Regardez-moi ça ! Ils sont venus, les gars, ILS SONT VENUS !",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "crop.1.0"
+   },
+   {
+    "q": "a",
+    "t": "Un géant s'est assis.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "crop.1.1"
+   },
+   {
+    "q": "y",
+    "t": "C'est parfaitement rond !",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "crop.1.2"
+   },
+   {
+    "q": "a",
+    "t": "Il a un très beau derrière.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "crop.1.3"
+   }
+  ]
+ },
+ "crop.2": {
+  "tours": [
+   {
+    "q": "a",
+    "t": "J'en ai fait un, de cercle. Une nuit, avec des copains, dans un champ de Moselle.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "crop.2.0"
+   },
+   {
+    "q": "y",
+    "t": "Toi ?!",
+    "pose": "rire",
+    "emo": "excited",
+    "f": "crop.2.1"
+   },
+   {
+    "q": "a",
+    "t": "Le lendemain il y avait la télé, et des gens venus parler aux extraterrestres.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "crop.2.2"
+   },
+   {
+    "q": "y",
+    "t": "Et ils ont répondu ?",
+    "pose": "surprise",
+    "emo": "playful",
+    "f": "crop.2.3"
+   },
+   {
+    "q": "a",
+    "t": "J'ai répondu. Quelques semaines plus tard, en vidéo. Ils étaient moins contents.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "crop.2.4"
+   }
+  ]
+ },
+ "crop.3": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "D'accord, TON cercle était faux. Mais les autres ?",
+    "pose": "surprise",
+    "emo": "playful",
+    "f": "crop.3.0"
+   },
+   {
+    "q": "a",
+    "t": "Une planche, une corde, une nuit. Deux Anglais l'ont avoué en 1991, ils en faisaient depuis des années.",
+    "pose": "sourcil",
+    "emo": "confident",
+    "f": "crop.3.1"
+   },
+   {
+    "q": "y",
+    "t": "Les extraterrestres aussi peuvent avoir une planche.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "crop.3.2"
+   }
+  ]
+ },
+ "crop.4": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Les citrouilles forment un dessin. Un message !",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "crop.4.0"
+   },
+   {
+    "q": "a",
+    "t": "Elles forment un champ. C'est planté en rangs par un type qui voulait les ramasser.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "crop.4.1"
+   }
+  ]
+ },
+ "crop.5": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Il y a des gens très sérieux qui disent que les épis sont pliés par une énergie inconnue.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "crop.5.0"
+   },
+   {
+    "q": "a",
+    "t": "J'étais à côté d'eux pendant qu'ils le disaient. L'énergie inconnue, c'était mon mollet.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "crop.5.1"
+   }
+  ]
+ },
+ "crop.6": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Alors, les petits hommes verts, t'y crois toujours pas ?",
+    "pose": "surprise",
+    "emo": "playful",
+    "f": "crop.6.0"
+   },
+   {
+    "q": "a",
+    "t": "La vie ailleurs, probablement. Qu'elle traverse la galaxie pour écraser du blé en Moselle, non.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "crop.6.1"
+   }
+  ]
+ },
+ "crop.fin": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Un cercle ! En forme de seau ! Alors là, explique !",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "crop.fin.0"
+   },
+   {
+    "q": "a",
+    "t": "C'est pas moi.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "crop.fin.1"
+   },
+   {
+    "q": "y",
+    "t": "…Quoi ?",
+    "pose": "surprise",
+    "emo": "playful",
+    "f": "crop.fin.2"
+   },
+   {
+    "q": "a",
+    "t": "C'est pas moi, cette fois.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "crop.fin.3"
+   },
+   {
+    "q": "n",
+    "t": "Et c'est la fin.",
+    "pose": "neutral",
+    "emo": "sarcastic",
+    "f": "crop.fin.4"
+   },
+   {
+    "q": "a",
+    "t": "Non, attends. Qui a fait ça ?",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "crop.fin.5"
+   }
+  ]
+ },
+ "look.1": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Il le regarde ! Il va se passer un truc !",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "look.1.0"
+   },
+   {
+    "q": "a",
+    "t": "Il va rien se passer. Il regarde.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "look.1.1"
+   }
+  ]
+ },
+ "look.2": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Ça, c'est un indice, je le sens.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "look.2.0"
+   },
+   {
+    "q": "a",
+    "t": "Tu l'as senti sur les quarante derniers objets.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "look.2.1"
+   }
+  ]
+ },
+ "look.3": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Il a le sens de la formule, le gamin.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "look.3.0"
+   },
+   {
+    "q": "a",
+    "t": "Il a un seau. Fixons pas la barre trop haut.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "look.3.1"
+   }
+  ]
+ },
+ "look.4": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Prends-le ! Prends tout !",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "look.4.0"
+   },
+   {
+    "q": "a",
+    "t": "Voilà comment on finit avec un garage plein.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "look.4.1"
+   }
+  ]
+ },
+ "look.5": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Dans un film, ce truc explose au troisième acte.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "look.5.0"
+   },
+   {
+    "q": "a",
+    "t": "Dans la réalité, il prend la poussière.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "look.5.1"
+   }
+  ]
+ },
+ "look.6": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "C'est magnifique.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "look.6.0"
+   },
+   {
+    "q": "a",
+    "t": "C'est un caillou, Yann.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "look.6.1"
+   }
+  ]
+ },
+ "idee.parole": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Mon cousin a vu une soucoupe. Il me l'a JURÉ, les yeux dans les yeux.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "idee.parole.0"
+   },
+   {
+    "q": "a",
+    "t": "Il ne faut jamais, jamais, croire quelqu'un sur parole quand il vous affirme quelque chose d'extraordinaire. Vérifiez TOUJOURS ce qu'on vous dit !",
+    "pose": "outre",
+    "emo": "confident",
+    "f": "idee.parole.1"
+   },
+   {
+    "q": "y",
+    "t": "Tu connais pas mon cousin.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "idee.parole.2"
+   },
+   {
+    "q": "a",
+    "t": "Justement.",
+    "pose": "blase",
+    "emo": "sarcastic",
+    "f": "idee.parole.3"
+   }
+  ]
+ },
+ "idee.cerveau": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Il paraît qu'on se sert que de dix pour cent de notre cerveau.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "idee.cerveau.0"
+   },
+   {
+    "q": "a",
+    "t": "Parle pour toi. Les autres s'en servent en entier, et ça se voit à l'imagerie.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "idee.cerveau.1"
+   }
+  ]
+ },
+ "idee.etoiles": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "La moitié des étoiles qu'on voit sont déjà mortes, c'est beau.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "idee.etoiles.0"
+   },
+   {
+    "q": "a",
+    "t": "Non. Celles que tu vois à l'œil nu sont à quelques milliers d'années-lumière au plus et vivent des millions d'années. Elles vont très bien.",
+    "pose": "doigt",
+    "emo": "confident",
+    "f": "idee.etoiles.1"
+   }
+  ]
+ },
+ "idee.muraille": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "La muraille de Chine, on la voit depuis la Lune !",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "idee.muraille.0"
+   },
+   {
+    "q": "a",
+    "t": "Autant voir un cheveu à trois kilomètres. Les astronautes l'ont dit. Écoute les astronautes.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "idee.muraille.1"
+   }
+  ]
+ },
+ "idee.plate": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Moi je dis pas que la Terre est plate, je pose la question.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "idee.plate.0"
+   },
+   {
+    "q": "a",
+    "t": "La réponse date des Grecs. Deux mille ans de retard, tu peux arrêter de la poser.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "idee.plate.1"
+   }
+  ]
+ },
+ "idee.signe": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Je suis Scorpion, c'est pour ça que je suis comme ça.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "idee.signe.0"
+   },
+   {
+    "q": "a",
+    "t": "Le Soleil traverse treize constellations, pas douze, et les dates ont glissé. T'es probablement Balance. Et t'es comme ça tout seul.",
+    "pose": "neutre",
+    "emo": "confident",
+    "f": "idee.signe.1"
+   }
+  ]
+ },
+ "idee.choco": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Une chocolatine ! Dans un jeu !",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "idee.choco.0"
+   },
+   {
+    "q": "a",
+    "t": "Un pain au chocolat. Je rouvrirai pas le débat. Si. C'est un pain au chocolat.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "idee.choco.1"
+   }
+  ]
  }
 }

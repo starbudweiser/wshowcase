@@ -1,8 +1,10 @@
-/* Yann : un second narrateur qui parasite le premier, dans le jeu et dans les menus (français seulement). Le moteur ne change pas :
-   attach(game) enveloppe quelques méthodes. Répliques et voix : dossier yann/ du dépôt -> assets/pointclick/yann/. */
+/* Le trio (français seulement) : Yann parasite le narrateur, Arnaud démonte Yann. Le moteur ne change pas : attach(game) enveloppe
+   quelques méthodes. Échanges et voix : dev/tools/trio/ -> assets/pointclick/yann/. Arnaud n'apparaît qu'à partir des géants. */
 import { lofi } from './lofi.js';
 
-const A = 'assets/pointclick/yann';
+const A = 'assets/pointclick/yann', AA = 'assets/pointclick/arnaud/img';
+const POSES_A = ['neutre', 'sourcil', 'doigt', 'outre', 'blase', 'surprise'];
+const MODES = ['tout', 'forts', 'non'];   /* réglage « Bavardage » des options */
 const FPS = 50, POSES = ['neutre', 'surprise', 'sourcil', 'doigt', 'rire', 'elfe'];
 const clock = () => performance.now() / 1000;
 
@@ -18,9 +20,13 @@ const CSS = `
 /* geste : le cadre s'agrandit pour montrer les mains, la tête reste à la même place et à la même taille */
 .ya.yann .ya-f.mains{width:calc(var(--u)*79.3px);height:calc(var(--u)*79.3px);right:calc(var(--u)*5px);border-radius:22%}.ya.s1.yann .ya-f.mains{border-radius:0}
 .ya.yann.menu .ya-f{right:calc(var(--u)*16px)}.ya.yann.menu .ya-f.mains{right:calc(var(--u)*4px)}   /* sans toucher le logo */
+.ya.arnaud{--ya-c:#9fe8b0}.ya.arnaud .ya-f{left:calc(var(--u)*5px)}.ya.arnaud .ya-b{left:calc(var(--u)*67px);text-align:left}
+.ya.arnaud .ya-f.mains{width:calc(var(--u)*70.5px);height:calc(var(--u)*70.5px);left:calc(var(--u)*2px);border-radius:22%}.ya.s1.arnaud .ya-f.mains{border-radius:0}
+.ya.arnaud .ya-f.mains~.ya-b{left:calc(var(--u)*80px)}
 .ya.narr{--ya-c:#cfe0ff}.ya.narr .ya-f{left:calc(var(--u)*5px)}.ya.narr .ya-b{left:calc(var(--u)*67px)}
 /* écran d'accueil et menu : le visage et la voix seulement, sans texte (le texte reste si les voix sont coupées) */
 .ya.menu.voix .ya-b{display:none}
+.ya-carte{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:6;image-rendering:pixelated;pointer-events:none}
 @keyframes yapop{from{transform:scale(.4) rotate(8deg);opacity:0}to{transform:none;opacity:1}}`;
 
 let actx = null; const envs = new Map();
@@ -50,7 +56,8 @@ export async function attach(g) {
   const L = await (await fetch(`${A}/repliques.json`)).json();
   const st = document.createElement('style'); st.textContent = CSS; document.head.append(st);
   const imgs = {}, load = (k, src) => { const i = new Image(); i.src = src; imgs[k] = i; };
-  for (const v of ['s1', 's2']) { for (const p of POSES) for (const s of '012b') load(`${v}/y/${p}_${s}`, `${A}/img/${v}/${p}_${s}.png`); for (const s of '012b') load(`${v}/n/${s}`, `assets/pointclick/narr/${v}/neutral_${s}.png`); }
+  for (const v of ['s1', 's2']) { for (const p of POSES) for (const s of '012b') load(`${v}/y/${p}_${s}`, `${A}/img/${v}/${p}_${s}.png`); for (const s of '012b') load(`${v}/n/${s}`, `assets/pointclick/narr/${v}/neutral_${s}.png`); for (const p of POSES_A) for (const s of '012b') load(`${v}/a/${p}_${s}`, `${AA}/${v}/${p}_${s}.png`); }
+  let mode = localStorage.getItem('trio.mode'); if (!MODES.includes(mode)) mode = 'tout';
 
   let cur = null, queue = [], lastScene = null, menuSeen = false, fromMenu = false;
   const seen = new Set(JSON.parse(localStorage.getItem('yann.seen') || '[]'));
@@ -59,31 +66,46 @@ export async function attach(g) {
 
   function close(skipped) {
     const c = cur; if (!c) return; cur = null; if (c.au) c.au.pause(); c.el.remove(); g.lastNarr = g.now;
-    if (!skipped && c.who === 'yann' && L[c.key].rep) show(c.key, 'narr').then(c.done); else c.done();
+    if (!skipped && c.i + 1 < c.turns.length) show(c.key, c.turns, c.i + 1).then(c.done); else c.done();
   }
-  function show(key, who) {
-    const o = L[key]; if (!o || !g.stage || g.lang !== 'fr' || g.alive === false) return Promise.resolve();
-    const text = who === 'narr' ? o.rep : o.t;
+  const NOM = { y: 'yann', a: 'arnaud', n: 'narr' };
+  function show(key, turns, i) {
+    const o = turns[i]; if (!o || !g.stage || g.lang !== 'fr' || g.alive === false) return Promise.resolve();
+    const text = o.t, who = NOM[o.q];
     const ver = g.titleEl || !g.started || (g.scene && g.scene.hd && !g.s2retro) ? 's2' : 's1';
     const el = document.createElement('div'); el.className = `ya ${who} ${ver}${g.titleOn ? ' menu' : ''}${g.voiceOn ? ' voix' : ''}`;
     const f = document.createElement('div'); f.className = 'ya-f'; const cv = document.createElement('canvas'); f.append(cv);
     const b = document.createElement('div'); b.className = 'ya-b'; b.textContent = text; el.append(f, b); g.stage.append(el);
     let au = null;
     if (g.voiceOn) {
-      au = new Audio(`${A}/voix/${who === 'narr' ? 'rep.' : ''}${key}.mp3`); au.volume = g.vvol ?? 0.95;
+      au = new Audio(`${A}/voix/${o.f}.mp3`); au.volume = g.vvol ?? 0.95;
       if (ver === 's1') lofi(au, au.volume);
       au.play().catch(() => {});
     }
     return new Promise(done => {
-      const c = cur = { key, who, o, el, cv, au, ver, done, t0: clock(), dur: Math.max(2.4, text.length * 0.065), env: null, drawn: '', ...phrases(o, text), m: '0', mT: 0, blink: 0, nextBlink: clock() + 1 + Math.random() * 2 };
+      const c = cur = { key, turns, i, who, o, el, cv, au, ver, done, t0: clock(), dur: Math.max(2.4, text.length * 0.065), env: null, drawn: '', ...phrases(o, text), m: '0', mT: 0, blink: 0, nextBlink: clock() + 1 + Math.random() * 2 };
       if (au) envelope(au.src).then(v => { c.env = v; });
     });
   }
-  /* une réplique de Yann coupe tout : le narrateur se tait */
+  /* Arnaud arrive avec les géants (chapitre 3) ; dans les menus, seulement après une première rencontre */
+  const arnaudLa = () => g.titleEl || !g.started ? localStorage.getItem('trio.arnaud') === '1' : !!g.st && !['rue', 'mill'].includes(g.st.scene);
+  function tours(key) {
+    let t = L[key].tours;
+    const i = t.findIndex(x => x.q === 'a');
+    if (i < 0) return t;
+    if (!arnaudLa()) return t.slice(0, i);
+    if (g.started && !g.titleEl) localStorage.setItem('trio.arnaud', '1');
+    if (/^(fail|idle)\./.test(key) && Math.random() < 0.33) return t.slice(0, i);   /* il ne répond pas à tous les coups : on le guette */
+    return t;
+  }
+  /* une réplique du trio coupe tout : le narrateur se tait */
   function say(key) {
-    if (g.hiBusy() || (g.titleOn && g.lowBusy() && !cur)) return Promise.resolve();   /* un personnage parle : Yann se tait */
+    if (mode === 'non' || !L[key]) return Promise.resolve();
+    if (g.started && !g.titleEl && g.st && String(g.st.scene).startsWith('cercle_')) return Promise.resolve();   /* bonus : Yann et Arnaud sont à l'écran en personne */
+    if (g.hiBusy() || (g.titleOn && g.lowBusy() && !cur)) return Promise.resolve();   /* un personnage parle : le trio se tait */
+    const t = tours(key); if (!t.length) return Promise.resolve();
     if (cur) { const c = cur; cur = null; if (c.au) c.au.pause(); c.el.remove(); c.done(); }
-    g.hushNarr(); g.clearBarks(); g.hushVoices(); return show(key, 'yann');
+    g.hushNarr(); g.clearBarks(); g.hushVoices(); return show(key, t, 0);
   }
 
   function draw() {
@@ -101,6 +123,7 @@ export async function attach(g) {
     const eyes = now < c.blink && c.m === '0';
     let id;
     if (c.who === 'narr') id = `${c.ver}/n/${eyes ? 'b' : c.m}`;
+    else if (c.who === 'arnaud') { id = `${c.ver}/a/${c.o.pose}_${eyes ? 'b' : c.m}`; c.cv.parentNode.classList.toggle('mains', c.o.pose === 'doigt'); }
     else {
       /* l'expression change à chaque phrase ; la sienne (souvent un geste) tombe sur la dernière */
       let i = 0; while (i < c.cuts.length && t >= real * c.cuts[i]) i++;
@@ -118,7 +141,7 @@ export async function attach(g) {
   }
 
   const quiet = () => g.started && !g.titleEl && !g.locked && !g.cine && !g.night && !(g.gl && g.gl.run) && !g.bubbles.length && !g.barks.length && !g.narr && !g.nq.length && !g.hiBusy() && !g.coinOpen();
-  const later = (key, delay) => { if (key && L[key] && queue.length < 3 && !queue.some(q => q.key === key)) queue.push({ key, at: clock() + delay, scene: g.st && g.st.scene }); };
+  const later = (key, delay) => { if (key && L[key] && mode !== 'non' && queue.length < 3 && !queue.some(q => q.key === key)) queue.push({ key, at: clock() + delay, scene: g.st && g.st.scene }); };
   const once = (key, delay) => { if (L[key] && !seen.has(key)) later(key, delay); };   /* énigmes, lieux, conversations : une fois par partie */
   const world = id => String(id).replace(/^(s2_\d+[kgh]?)[bc]?$/, '$1');
 
@@ -129,22 +152,32 @@ export async function attach(g) {
     if (cur && (g.teaserEl || (!g.titleEl && g.started && (g.locked || g.cine || g.night || (g.gl && g.gl.run) || g.bubbles.length)))) { const c = cur; cur = null; if (c.au) c.au.pause(); c.el.remove(); c.done(); }
     draw();
     const id = g.started && !g.titleEl && g.st && world(g.st.scene);
-    if (id && id !== lastScene) { lastScene = id; once('s.' + id, 2.5); }
+    if (id && id !== lastScene) {
+      lastScene = id; once('s.' + id, 2.5);
+      if (id === 'meadow') once('crop.1', 14);
+      if (id === 'ford') once('crop.4', 16);
+      if (id === 's2_13') once('duo.vous2', 14);
+      if (id === 's2_19') once('duo.portail', 14);
+    }
     if (!g.titleEl && g.st) queue = queue.filter(q => !q.key.startsWith('s.') || q.scene === g.st.scene);
     const q = queue[0];
     if (q && !cur && clock() >= q.at && quiet()) {
       queue.shift();
-      if (/^[spd]\./.test(q.key)) { seen.add(q.key); localStorage.setItem('yann.seen', JSON.stringify([...seen])); }
+      if (/^([spd]|duo|crop|idee)\./.test(q.key)) { seen.add(q.key); localStorage.setItem('yann.seen', JSON.stringify([...seen])); }
       say(q.key);
     }
   }
 
   /* énigmes : le jeu pose un drapeau ; conversations : après avoir parlé à quelqu'un */
+  let lastLook = 0;
+  const SUITES = { 'p.s2_20.chase': 'duo.concede', 'p.party.lit': 'duo.treve' };
   const set = g.set.bind(g);
-  g.set = (k, v = true) => { set(k, v); if (v === true && g.started) once(`p.${world(g.st.scene)}.${k}`, 1.2); };
+  g.set = (k, v = true) => { set(k, v); if (v === true && g.started) { const key = `p.${world(g.st.scene)}.${k}`; once(key, 1.2); if (SUITES[key]) once(SUITES[key], 4); } };
   const act = g.act.bind(g);
   g.act = async (verb, tg, item) => {
     const sc = g.st && world(g.st.scene), r = await act(verb, tg, item);
+    if (mode === 'tout' && verb === 'look' && tg && clock() - lastLook > 45 && Math.random() < 0.35) { lastLook = clock(); later(pick('look.'), 0.6); }
+    if (verb === 'talk' && sc === 'market') once('idee.choco', 9);
     if (verb === 'talk' && tg) once('d.' + (sc.startsWith('s2_') ? sc : String(tg.id).replace(/^blind_.*/, 'blind')), 0.8);
     return r;
   };
@@ -162,7 +195,15 @@ export async function attach(g) {
   g.nface.show = (b, au, key, text, side) => {
     nshow(b, au, key, text, side);
     if (!key) return;
-    if (key === 'nar.fail' && Math.random() < 0.7) {   /* il lui coupe la parole, mais sur la fin : 80 % de la phrase au moins (10/12) */
+    if (mode !== 'tout' || !g.started) { if (key === 'nar.back') later('back.1', 0.6); return; }
+    const attente = () => {   /* le fil du duo d'abord, puis une attente ou une idée fausse au hasard */
+      const fil = !arnaudLa() ? null : [['duo.vous1'], ['crop.2'], ['crop.3']].map(x => x[0]).find(k => !seen.has(k));
+      if (fil && Math.random() < 0.5) return fil;
+      if (arnaudLa() && Math.random() < 0.5) { const n = ['idee.parole', 'idee.cerveau', 'idee.etoiles', 'idee.muraille', 'idee.plate', 'idee.signe', 'crop.5', ...(String(g.st.scene).startsWith('s2_') ? ['crop.6'] : [])].filter(k => !seen.has(k)); if (n.length) return n[Math.floor(Math.random() * n.length)]; }
+      return pick('idle.');
+    };
+    if (key === 'nar.fail' && arnaudLa() && !seen.has('duo.arrivee')) once('duo.arrivee', 2);
+    else if (key === 'nar.fail' && Math.random() < 0.7) {   /* il lui coupe la parole, mais sur la fin : 80 % de la phrase au moins (10/12) */
       const t0 = clock(), watch = () => {
         if (!g.narr || g.narr.b !== b || g.titleEl || g.bubbles.length || g.locked) return;
         const a = g.narr.au, part = a && a.duration > 0 && !a.error ? a.currentTime / a.duration : (clock() - t0) / Math.max(2, text.length * 0.065);
@@ -170,7 +211,7 @@ export async function attach(g) {
       };
       setTimeout(watch, 80);
     }
-    else if ((key === 'nar.idle' || /\.idle$/.test(key)) && Math.random() < 0.6) later(pick('idle.'), 1);
+    else if ((key === 'nar.idle' || /\.idle$/.test(key)) && Math.random() < 0.6) later(attente(), 1);
     else if (key === 'nar.back') later('back.1', 0.6);
     else if (key === 'nar.lit') later('lit.1', 0.6);
   };
@@ -199,7 +240,13 @@ export async function attach(g) {
     return teaser(n);
   };
   const end = g.end.bind(g);
-  g.end = async pre => { const hd = !!(g.scene && g.scene.hd); const r = await end(pre); await say(hd ? 'end.2' : 'end.1'); return r; };
+  g.end = async pre => { const hd = !!(g.scene && g.scene.hd); const r = await end(pre); for (const k of hd ? ['duo.vous3', 'duo.trahison', 'end.2', 'crop.fin'] : ['end.1']) {
+      const carte = k === 'crop.fin' && mode !== 'non' && g.lang === 'fr' ? Object.assign(document.createElement('img'), { className: 'ya-carte', src: 'assets/pointclick/trio/seau.webp' }) : null;
+      if (carte) g.stage.append(carte);   /* le champ vu du ciel : un seau */
+      await say(k); if (carte) carte.remove();
+    }
+    return r;
+  };
 
   g.root.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('button');
@@ -219,5 +266,6 @@ export async function attach(g) {
   });
 
   requestAnimationFrame(tick);
-  return { say, get current() { return cur; } };
+  const chat = () => mode, nextChat = () => { mode = MODES[(MODES.indexOf(mode) + 1) % MODES.length]; localStorage.setItem('trio.mode', mode); queue = []; if (mode === 'non' && cur) close(true); };
+  return { say, chat, nextChat, get current() { return cur; } };
 }

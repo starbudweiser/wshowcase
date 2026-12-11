@@ -170,3 +170,5 @@
 .pc-stage.txt-c .pc-b.pc-nb,.pc-stage.txt-c .pc-narr,.pc-stage.txt-c .pc-b.pc-sub{margin-top:0;background:rgba(28,16,8,.92);color:#f6e7c2 !important;border-color:#b8925a;box-shadow:calc(var(--u)*2px) calc(var(--u)*2px) 0 rgba(0,0,0,.45);max-width:calc(var(--u)*260px)}
 .pc-stage.txt-c .pc-b:not(.pc-nb):not(.pc-narr):not(.pc-sub):not(.pc-nightb)::after{content:'';position:absolute;left:var(--tail,50%);bottom:calc(var(--u)*-4.6px);width:calc(var(--u)*6px);height:calc(var(--u)*6px);background:#f1e1b8;border-right:calc(var(--u)*1.5px) solid #3a2410;border-bottom:calc(var(--u)*1.5px) solid #3a2410;transform:translateX(-50%) rotate(45deg)}
 .pc-stage.txt-c .pc-ask{background:rgba(28,16,8,.92);border-top:calc(var(--u)*1.5px) solid #b8925a}.pc-stage.txt-c .pc-opt{color:#f6e7c2;text-shadow:none}
+/* options : dix lignes, un peu plus serrées pour ne pas mordre sur le sous-titre (11/12) */
+.pc-tm.opt{margin-bottom:calc(var(--u)*14px)}.pc-tm.opt .pc-ti{font-size:calc(var(--u)*10px)}

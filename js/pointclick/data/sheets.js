@@ -95,6 +95,11 @@ Object.entries(WKSTAND).forEach(([k, n]) => { ANIM['wk.' + k].idleOld = ANIM['wk
 /* aveuglés qui ont retrouvé la vue : sautillement de joie, sur place comme en partant */
 ['pot', 'sack', 'hat', 'cabbage', 'helmet', 'basket', 'boot', 'mushroom', 'banner', 'partyhat'].forEach(k => { lw('lit.' + k, { walk: 'lit_' + k, idle: 'lit_' + k }, 0, 9); ANIM['lit.' + k].fps.idle = 9; });
 export const ITEMS = { bucket: { spr: 'bucket' }, honey: { spr: 'honey' }, carrot: { spr: 'carrot' }, cheese: { spr: 'cheese' }, cabbage: { spr: 'cabbage' }, arrow: { spr: 'arrow' }, pumpkin: { spr: 'pumpkin' }, anvil: { spr: 'anvil' }, lamp: { spr: 'lamp' } };
+/* bonus « Le Cercle de Rivebois » */
+const CC_OBJ = ['cc_pot', 'cc_planche', 'cc_corde', 'cc_traceur', 'cc_plan', 'cc_ruban', 'cc_chocolatine', 'cc_sable', 'cc_loupe', 'cc_toile'];
+CC_OBJ.forEach(k => { ITEMS[k] = { spr: k }; SPR[k] = k; });
+const CC_PERS = ['arnaud', 'yann', 'pelerin', 'sourciere', 'interprete', 'colporteur', 'enqueteur'];
+CC_PERS.forEach(k => { SPR[k] = k; SPR[k + '.idle2'] = k + '_idle2'; SPR[k + '.talk'] = k + '_talk'; });
 
 /* coucher de nuit (tools/sleep_frames.py) : planche assets/pointclick/sleep/<clé>.png de chaque sprite qui sait se coucher, dormir et se réveiller ;
    z = place des « z z z » au-dessus de la tête endormie, en pixels du sprite depuis le point d'ancrage au sol ;
@@ -138,3 +143,7 @@ const CYC = k => Array.from({ length: 12 }, (_, i) => 'intro.' + k + '.' + i);
 ANIM['intro.c3'] = { idle: ['intro.c3.0'], walk: CYC('c3'), fps: { idle: 1, walk: 12 } };
 ANIM['intro.c2'] = { idle: ['intro.c2.0'], walk: CYC('c2'), walkQB: CYC('r2'), fps: { idle: 1, walk: 12 } };
 SPR['intro.c3'] = '../intro/cart3/00'; SPR['intro.c2'] = '../intro/cart2/00';
+
+/* bonus : repos et parole pour tous ; marche pour Yann et Arnaud */
+CC_PERS.forEach(k => { ANIM[k] = { idle: [k, k, k + '.idle2'], talk: [k + '.talk', k], fps: { idle: 0.6, talk: 6 } }; });
+['arnaud', 'yann'].forEach(k => { SPR[k + '.walkA'] = k + '_walkA'; SPR[k + '.walkB'] = k + '_walkB'; SPR[k + '.walkP'] = k + '_walkP'; ANIM[k].walk = [k + '.walkA', k + '.walkP', k + '.walkB', k + '.walkP']; ANIM[k].fps.walk = 6; });

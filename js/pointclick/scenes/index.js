@@ -10,7 +10,9 @@ export const CHAPTERS = [
   { id: 'ford', flags: { armorMoved: true }, inv: ['arrow'] },
   { id: 'wood', flags: { horsemanHappy: true }, inv: ['arrow'] },
   { id: 'hall', flags: {}, inv: ['arrow'] },
-  { id: 'party', flags: { followerGone: true }, inv: ['arrow'] }
+  { id: 'party', flags: { followerGone: true }, inv: ['arrow'] },
+  /* bonus à part : ouvert quand la saison 1 est finie (français seulement), jamais « chapitre suivant » */
+  { id: 'cercle_nuit', extra: 's1', flags: {}, inv: [] }
 ];
 /* Saison 2 (crossover, scènes `hd` 960 × 540) : un chapitre par monde, musique propre ; `inv` : Wabbajack et meules des mondes précédents. `lang` : épisode de rechange selon la langue du jeu
    (17 = Kaamelott en français, Sacré Graal en anglais ; l'autre version jouable en bonus). `built` : scène écrite (scenes/<id>.js). */
@@ -23,3 +25,5 @@ export const CHAPTERS2 = [
   /* bonus commun aux deux langues (`extra` : ouvert quand ce chapitre est atteint, jamais « chapitre suivant ») */
   C2('19h', '19h_hopital', { built: true, extra: 's2_19', inv: ['wabbajack', 'shout', 'septims', 'cheese_nl', 'cheese12', 'cheesecube', 'cheese14', 'cheese15', 'cheese16', 'cheese17k', 'cheese18', 'potion19'] })
 ];
+/* suite du bonus (on y arrive en jouant) : état attendu à l’entrée, pour le vérificateur anti-blocage */
+export const CERCLE = [{ id: 'cercle_jour', flags: {}, inv: ['cc_traceur', 'cc_ruban', 'cc_plan'] }, { id: 'cercle_colline', flags: {}, inv: ['cc_traceur', 'cc_ruban', 'cc_plan'] }];
