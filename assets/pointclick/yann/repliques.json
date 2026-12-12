@@ -2502,5 +2502,115 @@
     "f": "idee.choco.1"
    }
   ]
+ },
+ "menu.back.y1": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Je reviens, hein. Le temps d'une bière. Personne touche à rien, surtout pas au seau.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "menu.back.y1.0"
+   }
+  ]
+ },
+ "menu.back.y2": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Vous êtes diverti, bordel ? Parce que moi, c'est pour ça que je suis payé. Enfin, payé…",
+    "pose": "surprise",
+    "emo": "playful",
+    "f": "menu.back.y2.0"
+   }
+  ]
+ },
+ "menu.back.y3": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Que le seau soit avec vous, jeunes padawans. Et que la poule vous épargne.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "menu.back.y3.0"
+   }
+  ]
+ },
+ "menu.back.y4": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Je vais lui faire une offre qu'il ne pourra pas refuser : un seau, et un fromage.",
+    "pose": "sourcil",
+    "emo": "playful",
+    "f": "menu.back.y4.0"
+   }
+  ]
+ },
+ "menu.back.y5": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Fuyez, pauvres fous ! … Non, restez. Je plaisante. Il y a du fromage.",
+    "pose": "doigt",
+    "emo": "excited",
+    "f": "menu.back.y5.0"
+   }
+  ]
+ },
+ "menu.back.a1": {
+  "tours": [
+   {
+    "q": "a",
+    "t": "Houston, nous avons un problème. Il s'appelle Yann, et il vient de rouvrir le menu.",
+    "pose": "doigt",
+    "emo": "sarcastic",
+    "f": "menu.back.a1.0"
+   }
+  ]
+ },
+ "menu.back.a2": {
+  "tours": [
+   {
+    "q": "a",
+    "t": "Pilule rouge ou pilule bleue ? Ni l'une ni l'autre. Je veux d'abord voir l'étude en double aveugle.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "menu.back.a2.0"
+   }
+  ]
+ },
+ "menu.back.a3": {
+  "tours": [
+   {
+    "q": "a",
+    "t": "J'ai vu des choses que vous ne pourriez pas croire. Des galaxies sans filtre de saturation, par exemple.",
+    "pose": "doigt",
+    "emo": "confident",
+    "f": "menu.back.a3.0"
+   }
+  ]
+ },
+ "menu.back.a4": {
+  "tours": [
+   {
+    "q": "a",
+    "t": "Je suis désolé, Yann, je crains de ne pas pouvoir valider cette affirmation.",
+    "pose": "sourcil",
+    "emo": "sarcastic",
+    "f": "menu.back.a4.0"
+   }
+  ]
+ },
+ "menu.back.a5": {
+  "tours": [
+   {
+    "q": "a",
+    "t": "Pour un premier contact, ils auraient dû envoyer un scientifique. Ils ont envoyé Yann. Voilà.",
+    "pose": "neutre",
+    "emo": "sarcastic",
+    "f": "menu.back.a5.0"
+   }
+  ]
  }
 }

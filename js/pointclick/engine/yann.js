@@ -75,7 +75,7 @@ export async function attach(g) {
   let cur = null, queue = [], lastScene = null, menuSeen = false, fromMenu = false;
   const seen = new Set(JSON.parse(localStorage.getItem('yann.seen') || '[]'));
   const bags = {};
-  const pick = p => { if (!bags[p] || !bags[p].length) bags[p] = Object.keys(L).filter(k => k.startsWith(p)).sort(() => Math.random() - 0.5); return bags[p].pop(); };
+  const pick = p => { if (!bags[p] || !bags[p].length) bags[p] = Object.keys(L).filter(k => k.startsWith(p) && !(L[k].tours[0].q === 'a' && !arnaudLa())).sort(() => Math.random() - 0.5); return bags[p].pop(); };
 
   function close(skipped) {
     const c = cur; if (!c) return; cur = null; if (c.au) c.au.pause(); if (c.el.classList.contains('big') && !skipped) { c.el.classList.add('out'); setTimeout(() => c.el.remove(), 290); } else c.el.remove(); g.lastNarr = g.now;
