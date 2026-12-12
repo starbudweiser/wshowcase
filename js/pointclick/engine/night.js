@@ -1,12 +1,13 @@
 /* Ciel animé (nuages qui dérivent, étoiles) et « mode nuit » : si le joueur ne bouge pas la souris pendant une minute, la nuit tombe par paliers,
    les personnages rentrent chez eux ou s'allongent, le héros vient parler au joueur en gros plan ; au moindre mouvement, tout redevient jour. */
 import { snd } from './sound.js';
-import { CASSE, HERO_N } from '../data/sheets.js';
+import { CASSE, HERO_N, ITEMS } from '../data/sheets.js';
 const W = 480, H = 270, SKY_H = 130, STEPS = [0.2, 0.4, 0.6, 0.78];
 export const IDLE_NIGHT = 60;
 const ease = k => k * k * (3 - 2 * k);
 const hash = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
 const INANIMATE = new Set(['handcart', 'cake', 'mannequin', 'cheese', 'crate']);
+const isObjet = e => !!(ITEMS[e.id] || ITEMS[e.spr]) || /^cc_/.test(e.id);   /* un objet à ramasser ne se couche pas : seuls les êtres vivants dorment */
 
 /* ───── ciel : zone de ciel déduite du décor (parcours depuis le bord haut) ─────
    `strip` = ciel seul (les arbres, falaises et toits sont remplacés par le ciel voisin) que l'on fait défiler en miroir à l'intérieur du masque réduit ;
@@ -182,7 +183,7 @@ export function startNight(g) {
   const h = g.hero; g.clearBarks(); g.hushNarr(); g.nq.length = 0;
   g.night = { t0: g.now, st: 'fall', level: 0, a: 0, hk: 0, ents: [], say: null, nextSay: 0, lineI: 0, cricket: 0, stunned: false, ct0: 0, hid: false, kdone: {}, mirror: Math.random() < 0.5 };   /* côté vers lequel il se tourne, tiré au sort à chaque nuit */
   /* tout le monde se couche sur place : animation image par image (planche du coucher) ; à défaut, en attendant sa planche, le sprite pivote */
-  g.ents.filter(e => !e.isHero && e.visible !== false && e.hot && !e.noHot && !INANIMATE.has(e.id)).sort((a, b) => a.x - b.x).forEach((e, i) => {
+  g.ents.filter(e => !e.isHero && e.visible !== false && e.hot && !e.noHot && !INANIMATE.has(e.id) && !isObjet(e)).sort((a, b) => a.x - b.x).forEach((e, i) => {
     const k = g.sleepKey(e);
     g.night.ents.push({ e, mode: k ? 'anim' : 'lie', k, t: 3 + i * 0.9, sx: e.x, sy: e.y, flip0: e.flip, started: false, done: false, hid: false, side: hash(e.id) % 3 === 0 ? -1 : 1 });
   });

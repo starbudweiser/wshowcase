@@ -5,26 +5,26 @@ const POSABLES = ['cc_pot', 'cc_planche', 'cc_corde', 'cc_chocolatine', 'cc_sabl
 
 export default {
   id: 'cercle_nuit', bg: 'bonus/cercle_nuit.png', persp: [150, 0.5, 268, 1.0], music: 'meadow',
-  walk: [[[0, 168], [46, 168], [110, 205], [160, 228], [205, 248], [290, 248], [372, 218], [462, 148], [476, 152], [432, 200], [396, 236], [372, 268], [140, 268], [100, 228], [60, 202], [0, 182]]],
+  walk: [[[106, 198], [112, 204], [160, 228], [205, 248], [290, 248], [372, 218], [462, 148], [476, 152], [432, 200], [396, 236], [372, 268], [18, 268], [18, 262], [104, 262], [106, 224]]],   /* le puits (8-76 x 168-228) et la pompe ne se montent plus : la bande de gauche passait sur la margelle */
   fg: [],
   start: { x: 190, y: 258, dir: 'r' },
   hot: [
-    { id: 'cc_lune', rect: [345, 15, 400, 72] }, { id: 'cc_ferme', rect: [0, 55, 122, 142], at: [40, 178] },
-    { id: 'cc_epouvantail', rect: [232, 106, 270, 148], at: [300, 236] }, { id: 'cc_puits', rect: [8, 168, 76, 228], at: [106, 220], dir: 'l' },
+    { id: 'cc_lune', rect: [345, 15, 400, 72] }, { id: 'cc_ferme', rect: [0, 55, 122, 142], at: [112, 204] },
+    { id: 'cc_epouvantail', rect: [232, 106, 270, 148], at: [300, 236] }, { id: 'cc_puits', rect: [8, 168, 76, 228], at: [110, 222], dir: 'l' },
     { id: 'cc_champ', rect: [112, 150, 440, 218], at: [250, 244] }
   ],
   ambient: [
     { type: 'puffs', x: 60, y: 34, h: 26, wind: 5, n: 6 }, { type: 'puffs', x: 90, y: 24, h: 24, wind: 5, n: 5 }
   ],
   ents: [
-    { id: 'farmer', spr: 'farmer', x: 108, y: 214, hot: true, at: [136, 232] },
+    { id: 'farmer', spr: 'farmer', x: 121, y: 214, hot: true, at: [140, 232] },
     { id: 'arnaud', spr: 'arnaud', x: 252, y: 253, hot: true, at: [224, 255], dir: 'l' },
     { id: 'guard', spr: 'guard', x: 374, y: 228, hot: true, at: [346, 240] },
-    { id: 'cc_pot', spr: 'cc_pot', x: 40, y: 178, hot: true, at: [100, 220], z: 2 },
-    { id: 'cc_corde', spr: 'cc_corde', x: 112, y: 244, hot: true, at: [140, 250] },
-    { id: 'cc_sable', spr: 'cc_sable', x: 66, y: 233, hot: true, at: [112, 232] },
-    { id: 'cc_planche', spr: 'cc_planche', x: 398, y: 250, hot: true, at: [366, 255] },
-    { id: 'cc_chocolatine', spr: 'cc_chocolatine', x: 434, y: 244, hot: true, at: [372, 232] }
+    { id: 'cc_pot', spr: 'cc_pot_d', x: 30.0, y: 258, z: -42, scale: 1, noShadow: true, hit: [12, 216, 48, 258], hot: true, at: [46,  262] },
+    { id: 'cc_corde', spr: 'cc_corde_d', x: 128.0, y: 262, z: -38, scale: 1, noShadow: true, hit: [101, 224, 155, 262], hot: true, at: [150,  264] },
+    { id: 'cc_sable', spr: 'cc_sable_d', x: 68.0, y: 260, z: -50, scale: 1, noShadow: true, hit: [40, 210, 96, 260], hot: true, at: [82,  264] },
+    { id: 'cc_planche', spr: 'cc_planche_d', x: 390.0, y: 258, z: -32, scale: 1, noShadow: true, hit: [334, 226, 446, 258], hot: true, at: [372,  262] },
+    { id: 'cc_chocolatine', spr: 'cc_chocolatine_d', x: 447.0, y: 258, z: -29, scale: 1, noShadow: true, hit: [428, 229, 466, 258], hot: true, at: [424,  262] }
   ],
 
   async enter(g) {

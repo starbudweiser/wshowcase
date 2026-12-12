@@ -528,6 +528,7 @@ export class Game {
   async walkEnt(id, x, y, speed = 40) { const e = this.ent(id); e.goal = [x, y, speed]; await this.until(() => !e.goal); this.chk(); }
   async say(who, key, vars) {
     this.chk(); this.clearBarks(); this.hushNarr();
+    if (this.gl && this.gl.run) { await this.until(() => !(this.gl && this.gl.run)); this.chk(); }   /* le héros en plein écran (nettoyage de l'écran) : aucun dialogue ne se superpose, il attend la fin */
     if (this.voiceOn && this.hiBusy()) { const w0 = this.now; await this.until(() => !this.hiBusy() || this.now - w0 > 9); this.chk(); }
     const text = key.startsWith('=') ? key.slice(1) : this.T(key, vars), e = who === 'narr' ? null : this.ent(who);
     const b = el('div', 'pc-b', text); b.style.color = COLORS[who] || '#fff'; this.nameTag(b, who); this.ov.append(b); this.bubbles.push(b);
@@ -553,7 +554,7 @@ export class Game {
   clearBubbles() { this.bubbles.forEach(b => b.remove()); this.bubbles = []; }
   /* réplique lancée en passant, sans bloquer le jeu (les aveugles qui répètent « Pourquoi il fait si sombre ? ») */
   bark(who, key, ms = 2800, force = false) {
-    const e = this.ent(who); if (!e || (this.locked && !force) || this.titleEl || this.coinOpen() || this.hiBusy() || this.lowBusy() || this.narr) return;
+    const e = this.ent(who); if (!e || (this.gl && this.gl.run && this.gl.run.hk > 0) || (this.locked && !force) || this.titleEl || this.coinOpen() || this.hiBusy() || this.lowBusy() || this.narr) return;
     const b = el('div', 'pc-b', this.T(key)); b.style.color = COLORS[who] || '#fff'; this.nameTag(b, who); this.ov.append(b);
     const [ax, ay] = this.headPos(e); this.placeBubble(b, ax, ay); const au = this.voicePlay(key, this.T.idx, who), bk = { b, who, end: this.now + ms / 1000, au }; this.barks.push(bk); if (au) au.addEventListener('loadedmetadata', () => { bk.end = Math.max(bk.end, this.now + au.duration + 0.2); });
   }

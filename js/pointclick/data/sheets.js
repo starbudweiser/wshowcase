@@ -98,6 +98,7 @@ export const ITEMS = { bucket: { spr: 'bucket' }, honey: { spr: 'honey' }, carro
 /* bonus « Le Cercle de Rivebois » */
 const CC_OBJ = ['cc_pot', 'cc_planche', 'cc_corde', 'cc_traceur', 'cc_plan', 'cc_ruban', 'cc_chocolatine', 'cc_sable', 'cc_loupe', 'cc_toile'];
 CC_OBJ.forEach(k => { ITEMS[k] = { spr: k }; SPR[k] = k; });
+['pot', 'corde', 'sable', 'planche', 'chocolatine'].forEach(k => { SPR['cc_' + k + '_d'] = 'cc_' + k + '_d'; });   /* les mêmes objets posés dans le décor de nuit : taille vraie, ombre peinte (dev/tools/saison1/cercle_objets_decor.py) ; l'icône d'inventaire reste cc_<objet> */
 const CC_PERS = ['arnaud', 'yann', 'pelerin', 'sourciere', 'interprete', 'colporteur', 'enqueteur'];
 CC_PERS.forEach(k => { SPR[k] = k; SPR[k + '.idle2'] = k + '_idle2'; SPR[k + '.talk'] = k + '_talk'; });
 
