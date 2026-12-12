@@ -1,4 +1,4 @@
-/* Témoignage rapide : envoie un message sur le Discord du kit via un webhook (salon dédié). Garde-fous : champ piège, délai, plafond par jour, aucune mention possible. */
+/* Témoignage rapide : envoie un message au relais Cloudflare (tools/discord-relay), qui le poste sur le Discord du kit. L'adresse du webhook n'est jamais dans le site. Garde-fous : champ piège, délai, plafond par jour ; le relais refuse liens et mentions. */
 import { h } from './util.js';
 import * as wm from './wm.js';
 import { lang } from './i18n.js';
@@ -41,20 +41,15 @@ export async function open() {
       err.textContent = '';
       const text = msg.value.trim();
       if (trap.value) return;
-      if (!CFG.webhook) { err.textContent = T('L’envoi n’est pas encore activé sur ce site.', 'Sending is not enabled on this site yet.'); return; }
+      if (!CFG.endpoint) { err.textContent = T('L’envoi n’est pas encore activé sur ce site.', 'Sending is not enabled on this site yet.'); return; }
       if (text.length < 10) { err.textContent = T('Votre message est un peu court (10 caractères minimum).', 'Your message is a bit short (10 characters minimum).'); return; }
       const log = sent();
       if (log.length >= PER_DAY) { err.textContent = T('Limite atteinte : 3 messages par jour.', 'Limit reached: 3 messages per day.'); return; }
       if (log.length && Date.now() - Math.max(...log) < GAP) { err.textContent = T('Patientez une minute avant un nouvel envoi.', 'Please wait a minute before sending again.'); return; }
       btn.disabled = true; btn.textContent = T('Envoi…', 'Sending…');
-      const fields = [];
-      if (app.value) fields.push({ name: T('Application', 'App'), value: app.value, inline: true });
-      if (rating) fields.push({ name: T('Note', 'Rating'), value: '★'.repeat(rating) + '☆'.repeat(5 - rating), inline: true });
-      fields.push({ name: T('Langue', 'Language'), value: lang().toUpperCase(), inline: true });
       try {
-        const r = await fetch(CFG.webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-          username: 'wSHOWCASE', allowed_mentions: { parse: [] },
-          embeds: [{ title: T('Nouveau témoignage', 'New testimonial'), description: text.slice(0, MAX), color: 0x5865f2, fields, footer: { text: (name.value.trim() || T('Anonyme', 'Anonymous')).slice(0, 32) + ' · wSHOWCASE' } }]
+        const r = await fetch(CFG.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+          message: text, pseudo: name.value.trim(), app: app.value, note: rating, langue: lang(), piege: trap.value
         }) });
         if (!r.ok) throw new Error(r.status);
         remember(); state = 'done'; draw();
