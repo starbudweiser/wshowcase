@@ -260,14 +260,20 @@ export function drawNight(g, c) {
   if (sk && va > 0) {
     c.save(); c.globalAlpha = va; for (const s of sk.stars) { const tw = 0.6 + 0.4 * Math.sin(t * 2 + s.ph); c.globalAlpha = va * tw; c.fillStyle = '#fff8d8'; c.fillRect(s.x, s.y, s.big ? 2 : 1, s.big ? 2 : 1); }
     if (sk.moon) { const [mx, my] = sk.moon, R = sk.moonR || 36;
-      const hg = c.createRadialGradient(mx, my, R * 0.8, mx, my, R * 1.9); hg.addColorStop(0, 'rgba(160,200,255,0.42)'); hg.addColorStop(1, 'rgba(160,200,255,0)'); c.globalAlpha = va; c.fillStyle = hg; c.beginPath(); c.arc(mx, my, R * 1.9, 0, 7); c.fill();
-      const dg = c.createRadialGradient(mx - R * 0.3, my - R * 0.3, R * 0.1, mx, my, R); dg.addColorStop(0, '#f6faff'); dg.addColorStop(1, '#bcd2ee'); c.fillStyle = dg; c.beginPath(); c.arc(mx, my, R, 0, 7); c.fill();
-      c.fillStyle = 'rgba(110,140,185,0.30)'; for (const [fx, fy, fr] of [[-0.35, -0.45, 0.2], [0.2, -0.2, 0.15], [-0.1, 0.25, 0.24], [0.42, 0.3, 0.12], [-0.5, 0.1, 0.1], [0.05, -0.62, 0.1], [0.5, -0.4, 0.09]]) { c.beginPath(); c.arc(mx + fx * R, my + fy * R, fr * R, 0, 7); c.fill(); } }
+      /* halo : la lune renvoie la lumière du soleil, la lumière se diffuse dans l'air autour d'elle (additif, doux, large) */
+      c.globalAlpha = va; c.globalCompositeOperation = 'lighter';
+      const hg = c.createRadialGradient(mx, my, R * 0.9, mx, my, R * 4.2); hg.addColorStop(0, 'rgba(190,215,255,0.50)'); hg.addColorStop(0.18, 'rgba(165,195,245,0.26)'); hg.addColorStop(0.5, 'rgba(120,155,225,0.09)'); hg.addColorStop(1, 'rgba(90,120,200,0)');
+      c.fillStyle = hg; c.beginPath(); c.arc(mx, my, R * 4.2, 0, 7); c.fill();
+      const hc = c.createRadialGradient(mx, my, R * 0.95, mx, my, R * 1.5); hc.addColorStop(0, 'rgba(235,242,255,0.45)'); hc.addColorStop(1, 'rgba(235,242,255,0)');   /* couronne serrée contre le disque */
+      c.fillStyle = hc; c.beginPath(); c.arc(mx, my, R * 1.5, 0, 7); c.fill(); c.globalCompositeOperation = 'source-over';
+      if (!g._lune) { g._lune = 0; g.img('assets/pointclick/sky/moon.png').then(m => { g._lune = m; }); }
+      if (g._lune) { c.imageSmoothingEnabled = true; c.drawImage(g._lune, mx - R, my - R, R * 2, R * 2); }   /* la lune peinte (assets/pointclick/sky/moon.png), plus de disque à cratères en cercles */
+      else { const dg = c.createRadialGradient(mx - R * 0.3, my - R * 0.3, R * 0.1, mx, my, R); dg.addColorStop(0, '#f6faff'); dg.addColorStop(1, '#bcd2ee'); c.fillStyle = dg; c.beginPath(); c.arc(mx, my, R, 0, 7); c.fill(); } }
     c.restore();
   }
   /* le vélo passe dans le ciel, comme la lune : tous deux derrière le décor proche (arbres, falaise, toits), repeint par-dessus */
   flyby(g, c, n, sk);
-  if (sk && sk.moon && va > 0) { const tint = `rgb(${255 - a * 215 | 0},${255 - a * 200 | 0},${255 - a * 120 | 0})`; occludeTint(c, sk, sk.moon[0] - 70, sk.moon[1] - 70, 140, 140, tint); }
+  if (sk && sk.moon && va > 0 && !sk.painted) { const tint = `rgb(${255 - a * 215 | 0},${255 - a * 200 | 0},${255 - a * 120 | 0})`; occludeTint(c, sk, sk.moon[0] - 70, sk.moon[1] - 70, 140, 140, tint); }
   const vg = c.createRadialGradient(W / 2, H / 2, 70, W / 2, H / 2, 300); vg.addColorStop(0, 'rgba(0,0,10,0)'); vg.addColorStop(1, `rgba(0,0,10,${a * 0.55})`); c.fillStyle = vg; c.fillRect(0, 0, W, H);
   /* z z z au-dessus des dormeurs */
   c.save(); c.font = '12px VT323, monospace'; c.fillStyle = '#dfe8ff';

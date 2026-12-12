@@ -4,7 +4,7 @@ const CENTRE = [300, 240];
 const POSABLES = ['cc_pot', 'cc_planche', 'cc_corde', 'cc_chocolatine', 'cc_sable'];
 
 export default {
-  id: 'cercle_nuit', bg: 'bonus/cercle_nuit.png', persp: [150, 0.5, 268, 1.0], music: 'meadow',
+  id: 'cercle_nuit', bg: 'bonus/cercle_nuit.png', moon: [372, 43, 27], persp: [150, 0.5, 268, 1.0], music: 'meadow',
   walk: [[[106, 198], [112, 204], [160, 228], [205, 248], [290, 248], [372, 218], [462, 148], [476, 152], [432, 200], [396, 236], [372, 268], [18, 268], [18, 262], [104, 262], [106, 224]]],   /* le puits (8-76 x 168-228) et la pompe ne se montent plus : la bande de gauche passait sur la margelle */
   fg: [],
   start: { x: 190, y: 258, dir: 'r' },
