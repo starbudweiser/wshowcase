@@ -27,6 +27,18 @@ const CSS = `
 /* écran d'accueil et menu : le visage et la voix seulement, sans texte (le texte reste si les voix sont coupées) */
 .ya.menu.voix .ya-b{display:none}
 .ya-carte{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:6;image-rendering:pixelated;pointer-events:none}
+/* réclame de début d'épisode : le personnage vient en gros plan devant l'écran, puis repart dans son cadre */
+.ya.big{background:rgba(6,4,10,.62);pointer-events:auto;cursor:pointer;animation:yadim .25s}
+.ya.big .ya-f,.ya.big .ya-f.mains{top:50% !important;left:50% !important;right:auto !important;width:calc(var(--u)*140px) !important;height:calc(var(--u)*140px) !important;transform:translate(-50%,-58%);animation:yabig .4s cubic-bezier(.2,1.4,.4,1);transition:none}
+.ya.big .ya-f.mains{width:calc(var(--u)*172px) !important;height:calc(var(--u)*172px) !important}
+.ya.big.out .ya-f{animation:yabigout .28s ease-in forwards}.ya.big.out{animation:yaundim .28s forwards}
+.ya.big.yann{--dx:150%}.ya.big.arnaud,.ya.big.cipe{--dx:-150%}
+.ya.cipe{--ya-c:#ffc77a}.ya.cipe .ya-f{left:calc(var(--u)*17px)}.ya.cipe .ya-b{left:calc(var(--u)*80px)}
+.ya.big::before{content:'RÉCLAME · ' attr(data-prod);position:absolute;top:calc(var(--u)*9px);left:50%;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;font-family:'PCPixel',ui-monospace,Menlo,monospace;font-size:calc(var(--u)*9px);color:#fff;background:#d6322a;border:calc(var(--u)*2px) solid #14100c;padding:calc(var(--u)*2px) calc(var(--u)*8px);box-shadow:calc(var(--u)*2.5px) calc(var(--u)*2.5px) 0 rgba(0,0,0,.5);text-transform:uppercase}
+.pc-stage.pc-stage .ya.big .ya-b{top:auto !important;bottom:calc(var(--u)*9px);left:50% !important;right:auto !important;transform:translateX(-50%);width:calc(var(--u)*360px);max-width:92% !important;font-size:calc(var(--u)*8.2px)}
+@keyframes yadim{from{opacity:0}to{opacity:1}}@keyframes yaundim{to{opacity:0}}
+@keyframes yabig{from{transform:translate(var(--dx),-130%) scale(.37);opacity:0}to{transform:translate(-50%,-58%);opacity:1}}
+@keyframes yabigout{to{transform:translate(var(--dx),-130%) scale(.37);opacity:0}}
 @keyframes yapop{from{transform:scale(.4) rotate(8deg);opacity:0}to{transform:none;opacity:1}}`;
 
 let actx = null; const envs = new Map();
@@ -54,6 +66,7 @@ function phrases(o, text) {
 
 export async function attach(g) {
   const L = await (await fetch(`${A}/repliques.json`)).json();
+  try { Object.assign(L, await (await fetch(`${A}/promos.json`)).json()); } catch (e) { /* sans réclames */ }
   const st = document.createElement('style'); st.textContent = CSS; document.head.append(st);
   const imgs = {}, load = (k, src) => { const i = new Image(); i.src = src; imgs[k] = i; };
   for (const v of ['s1', 's2']) { for (const p of POSES) for (const s of '012b') load(`${v}/y/${p}_${s}`, `${A}/img/${v}/${p}_${s}.png`); for (const s of '012b') load(`${v}/n/${s}`, `assets/pointclick/narr/${v}/neutral_${s}.png`); for (const p of POSES_A) for (const s of '012b') load(`${v}/a/${p}_${s}`, `${AA}/${v}/${p}_${s}.png`); }
@@ -65,17 +78,18 @@ export async function attach(g) {
   const pick = p => { if (!bags[p] || !bags[p].length) bags[p] = Object.keys(L).filter(k => k.startsWith(p)).sort(() => Math.random() - 0.5); return bags[p].pop(); };
 
   function close(skipped) {
-    const c = cur; if (!c) return; cur = null; if (c.au) c.au.pause(); c.el.remove(); g.lastNarr = g.now;
+    const c = cur; if (!c) return; cur = null; if (c.au) c.au.pause(); if (c.el.classList.contains('big') && !skipped) { c.el.classList.add('out'); setTimeout(() => c.el.remove(), 290); } else c.el.remove(); g.lastNarr = g.now;
     if (!skipped && c.i + 1 < c.turns.length) show(c.key, c.turns, c.i + 1).then(c.done); else c.done();
   }
-  const NOM = { y: 'yann', a: 'arnaud', n: 'narr' };
+  const NOM = { y: 'yann', a: 'arnaud', n: 'narr', c: 'cipe' };
   function show(key, turns, i) {
     const o = turns[i]; if (!o || !g.stage || g.lang !== 'fr' || g.alive === false) return Promise.resolve();
     const text = o.t, who = NOM[o.q];
-    const ver = key !== 'menu.new' && g.started && g.scene && g.scene.hd && !g.s2retro ? 's2' : 's1';   /* accueil et nouvelle partie : saison 1 */
-    const el = document.createElement('div'); el.className = `ya ${who} ${ver}${g.titleOn ? ' menu' : ''}${g.voiceOn ? ' voix' : ''}`;
+    const ver = /^promo\./.test(key) ? (+key.slice(6).split('.')[0] >= 11 && !g.s2retro ? 's2' : 's1') : key !== 'menu.new' && g.started && g.scene && g.scene.hd && !g.s2retro ? 's2' : 's1';   /* accueil et nouvelle partie : saison 1 */
+    const el = document.createElement('div'); el.className = `ya ${who} ${ver}${g.titleOn ? ' menu' : ''}${g.voiceOn ? ' voix' : ''}${/^promo\./.test(key) ? ' big' : ''}`;
+    if (/^promo\./.test(key)) { el.dataset.prod = L[key].prod || ''; el.addEventListener('click', () => close(true)); }
     const f = document.createElement('div'); f.className = 'ya-f'; const cv = document.createElement('canvas'); f.append(cv);
-    const b = document.createElement('div'); b.className = 'ya-b'; b.textContent = text; if (b.dataset) b.dataset.nom = who === 'narr' ? 'NARRATEUR' : who.toUpperCase(); el.append(f, b); g.stage.append(el);
+    const b = document.createElement('div'); b.className = 'ya-b'; b.textContent = text; if (b.dataset) b.dataset.nom = who === 'narr' ? 'NARRATEUR' : who === 'cipe' ? 'CIPELOEIL' : who.toUpperCase(); el.append(f, b); g.stage.append(el);
     let au = null;
     if (g.voiceOn) {
       au = new Audio(`${A}/voix/${o.f}.mp3`); au.volume = g.vvol ?? 0.95;
@@ -123,6 +137,11 @@ export async function attach(g) {
     const eyes = now < c.blink && c.m === '0';
     let id;
     if (c.who === 'narr') id = `${c.ver}/n/${eyes ? 'b' : c.m}`;
+    else if (c.who === 'cipe') {   /* Cipeloeil : le visage d'Arnaud, la pose change à chaque phrase */
+      let i = 0; while (i < c.cuts.length && t >= real * c.cuts[i]) i++;
+      const p = i >= c.cuts.length ? c.o.pose : ['neutre', 'sourcil', 'outre'][i % 3];
+      id = `${c.ver}/a/${p}_${eyes ? 'b' : c.m}`; c.cv.parentNode.classList.toggle('mains', p === 'doigt');
+    }
     else if (c.who === 'arnaud') { id = `${c.ver}/a/${c.o.pose}_${eyes ? 'b' : c.m}`; c.cv.parentNode.classList.toggle('mains', c.o.pose === 'doigt'); }
     else {
       /* l'expression change à chaque phrase ; la sienne (souvent un geste) tombe sur la dernière */
@@ -145,11 +164,14 @@ export async function attach(g) {
   const once = (key, delay) => { if (L[key] && !seen.has(key)) later(key, delay); };   /* énigmes, lieux, conversations : une fois par partie */
   const world = id => String(id).replace(/^(s2_\d+[kgh]?)[bc]?$/, '$1');
 
+  /* réclames : une par épisode, à son premier lieu ; impairs Yann, pairs Cipeloeil */
+  const EPS = ['rue', 'mill', 'meadow', 'market', 'gate', 'house', 'ford', 'wood', 'hall', 'party', 's2_11', 's2_12', 's2_13', 's2_14', 's2_15', 's2_16', 's2_17k', 's2_18', 's2_19', 's2_20', 's2_21', 's2_22', 's2_23', 's2_24', 's2_25', 's2_26', 's2_27', 's2_28'];
+  const PROMO = Object.fromEntries(EPS.map((e, i) => [e, 'promo.' + (i + 1)]));
   function tick() {
     if (g.alive === false) { if (cur && cur.au) cur.au.pause(); return; }   /* fenêtre du jeu fermée */
     requestAnimationFrame(tick);
     /* un dialogue ou une cinématique passe devant */
-    if (cur && (g.teaserEl || (!g.titleEl && g.started && (g.locked || g.cine || g.night || (g.gl && g.gl.run) || g.bubbles.length)))) { const c = cur; cur = null; if (c.au) c.au.pause(); c.el.remove(); c.done(); }
+    if (cur && (g.teaserEl || (!/^promo\./.test(cur.key) && !g.titleEl && g.started && (g.locked || g.cine || g.night || (g.gl && g.gl.run) || g.bubbles.length)))) { const c = cur; cur = null; if (c.au) c.au.pause(); c.el.remove(); c.done(); }
     draw();
     const id = g.started && !g.titleEl && g.st && world(g.st.scene);
     if (id && id !== lastScene) {
@@ -180,6 +202,17 @@ export async function attach(g) {
     if (verb === 'talk' && sc === 'market') once('idee.choco', 9);
     if (verb === 'talk' && tg) once('d.' + (sc.startsWith('s2_') ? sc : String(tg.id).replace(/^blind_.*/, 'blind')), 0.8);
     return r;
+  };
+
+  /* la réclame passe avant le début de l'épisode (nouvelle partie, chapitre, chapitre suivant), une fois par partie ; pas à la reprise d'une sauvegarde */
+  const goScene = g.goScene.bind(g);
+  g.goScene = async (id, how = {}) => {
+    const k = PROMO[world(id)];
+    if (how && !how.restored && k && L[k] && !seen.has(k) && mode !== 'non' && g.lang === 'fr' && !g.bonusRun) {
+      seen.add(k); localStorage.setItem('yann.seen', JSON.stringify([...seen]));
+      await say(k);
+    }
+    return goScene(id, how);
   };
 
   /* une seule voix à la fois : le jeu passe devant, et ses répliques secondaires attendent que Yann ait fini */
