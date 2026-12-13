@@ -5,9 +5,7 @@
    (tools/gen_hero_clean.sh, détourées par tools/hero_clean_sprites.py). Il glisse tout entier sous les taches ; à chaque instant la pose retenue est celle
    qui amène le point de contact sur la tache en gardant le héros le plus près du centre de l'écran. Il parle avec les portraits de nuit, alignés sur son visage. */
 import { snd } from './sound.js';
-import { pickPose } from './night.js';
-import { HERO_N } from '../data/sheets.js';
-import { CLEAN } from '../data/clean.js';
+import { CLEAN, ELF_N } from '../data/cleanelf.js';
 const W = 480, H = 270, R = (a, b) => a + Math.random() * (b - a), pick = a => a[(Math.random() * a.length) | 0];
 const ease = k => k * k * (3 - 2 * k);
 
@@ -40,10 +38,11 @@ function flyDraw(c, f, t) {
 }
 
 /* ───── le héros derrière la vitre ───── */
+const FISTC = [88, 131];                            /* poings de knockC dans le sprite (mesurés) */
 const FW = 61;                                    /* largeur du visage à l'écran : celle du portrait de nuit, et celle de toutes les poses de nettoyage */
 const HOME = [W / 2, 112];                        /* où se tient son visage quand il parle */
-const PN = HERO_N.nNeutral, PSC = FW / PN[2];     /* portraits de nuit (même cadrage pour tous) : visage et échelle */
-const FIST = [124 - PN[0], 158 - PN[1]];          /* poing contre la vitre (hero_nKnockC, portraits hp3 du 27/11), par rapport au visage, en pixels du portrait */
+const PN = ELF_N.neutral, PSC = 1;                /* portraits de l'elfe (13/12/2026) : déjà à l'échelle (visage = FW px), chacun avec son propre point de visage */
+const FIST = [FISTC[0] - ELF_N.knockC[0], FISTC[1] - ELF_N.knockC[1]];   /* poings contre la vitre (portrait knockC), par rapport au visage, en pixels */
 const KINDS = {   /* façon de frotter, rayon nettoyé, vitesse du point de contact */
   palm: { move: 'circles', r: 48, v: 190 }, rag: { move: 'zigzag', r: 48, v: 220 }, leaf: { move: 'zigzag', r: 50, v: 180 }, duster: { move: 'flicks', r: 44, v: 280 },
   sleeve: { move: 'strokes', r: 52, v: 220 }, finger: { move: 'scrape', r: 24, v: 150 }, breath: { move: 'circles', r: 52, v: 180 }
@@ -51,7 +50,7 @@ const KINDS = {   /* façon de frotter, rayon nettoyé, vitesse du point de cont
 const RUB = 3;                                    /* durée maximale du frottage, en secondes (les scènes duraient jusqu'à 54 s, 10/12/2026) */
 const TOOL = k => (k === 'breath' ? 'palm' : k);  /* après la buée, il frotte à la paume */
 const POSES = {}; for (const n of Object.keys(CLEAN)) { const t = n.split('_')[0]; (POSES[t] = POSES[t] || []).push(n); }
-const cpath = n => `assets/pointclick/spr/hc_${n}.png`;
+const cpath = n => `assets/pointclick/spr/ec_${n}.png`;
 function cimg(g, n) { const i = g.imgs[cpath(n)]; return i && i.width ? i : null; }
 function loadClean(g) { if (g.hcLoad) return; g.hcLoad = 1; for (const n of Object.keys(CLEAN)) g.img(cpath(n)); }   /* chargées en tâche de fond, pas au démarrage */
 function ready(g, k) { const L = POSES[TOOL(k)] || []; return L.length > 0 && L.every(n => cimg(g, n)) && (k !== 'breath' || ['breath_a', 'breath_b'].every(n => CLEAN[n] && cimg(g, n))); }
@@ -67,14 +66,12 @@ function heroDraw(g, c, run, k, t) {
   else {
     const talking = run.say && run.say.au && !run.say.au.paused && !run.say.au.ended, fl = talking && Math.floor(t * 7) % 2;
     let key;
-    if (run.pose === 'knock') { const tk = t - (run.kt || t); key = tk < 0.25 ? 'KnockA' : tk < 0.33 ? 'KnockB' : 'KnockC'; }   /* élan, coup, poing contre la vitre */
-    else if (run.pose === 'sleepy') key = 'Blink';
+    if (run.pose === 'knock') { const tk = t - (run.kt || t); key = tk < 0.25 ? 'knockA' : tk < 0.33 ? 'knockB' : 'knockC'; }   /* élan, coup, poing contre la vitre */
+    else if (run.pose === 'sleepy') key = 'blink';
     else {
-      const base = run.p && (run.pose === 'neutral' || run.pose === 'talk') ? run.p : null;
-      if (base !== run.pb) { run.pb = base; run.pbT = t; }
-      key = base && g.spr('hero.n' + base) ? (t - run.pbT < 0.14 && g.spr('hero.n' + base + 'A') ? base + 'A' : base) : fl ? 'Talk' : t % 3.7 < 0.14 ? 'Blink' : 'Neutral';
+      key = fl ? 'talk' : t % 3.7 < 0.14 ? 'blink' : 'neutral';
     }
-    im = g.spr('hero.n' + key) || g.spr('hero.nNeutral'); fx = PN[0]; fy = PN[1]; sc = PSC;
+    key = g.spr('elf.' + key) ? key : 'neutral'; im = g.spr('elf.' + key); [fx, fy] = ELF_N[key]; sc = PSC;
   }
   if (!im) return;
   c.save(); c.imageSmoothingEnabled = false; c.globalAlpha = Math.min(1, k * 1.4);
@@ -96,13 +93,13 @@ function handPath(kind, S, fog) {
 }
 
 function say(g, run, key) {
-  const text = g.T(key), idx = g.T.idx, b = document.createElement('div'); b.className = 'pc-b pc-nightb'; b.textContent = text; b.style.color = '#ffe08a'; g.nameTag(b, 'hero'); g.ov.append(b); g.placeBubble(b, W / 2, 40);
-  run.p = pickPose(g, run.p); const au = g.voicePlay(key, idx), s = { b, au, end: g.now + Math.max(2.2, text.length * 0.065) };
+  const text = g.T(key), idx = g.T.idx, b = document.createElement('div'); b.className = 'pc-b pc-nightb'; b.textContent = text; b.style.color = '#d8c9a0'; g.nameTag(b, 'elf'); g.ov.append(b); g.placeBubble(b, W / 2, 40);
+  const au = g.voicePlay(key, idx), s = { b, au, end: g.now + Math.max(2.2, text.length * 0.065) };
   if (au) au.addEventListener('loadedmetadata', () => { s.end = Math.max(s.end, g.now + au.duration + 0.25); }); run.say = s;
 }
 
 /* ───── les scénettes : suites d'étapes {w: attente} {say} {fn} {hero:'in'|'out'} {rag: true} ───── */
-const pMinY = g => { const im = g.spr('hero.nNeutral'); return im ? H + 2 - (im.height - PN[1]) * PSC : HOME[1]; };   /* portrait : plus haut, le bas du buste apparaîtrait */
+const pMinY = g => { const im = g.spr('elf.neutral'); return im ? H + 2 - (im.height - PN[1]) * PSC : HOME[1]; };   /* portrait : plus haut, le bas du buste apparaîtrait */
 const knock = (g, r) => { r.pose = 'knock'; r.kt = g.now; const f = g.gl.fly; if (f) { const mx = f.x > W / 2 ? -1 : 1; r.mirror = mx < 0; r.FT = [f.x - mx * FIST[0] * PSC, Math.max(f.y - FIST[1] * PSC, pMinY(g))]; } };   /* il amène son poing sur la mouche */
 const SC = {
   flySwat: () => [{ fn: (g, r) => spawnFly(g, 'wander') }, { w: 2.5 }, { fn: g => landFly(g) }, { w: 0.7 }, { hero: 'in' }, { say: 'clean.fly.1', pose: 'talk' }, { fn: knock }, { w: 0.33 },
