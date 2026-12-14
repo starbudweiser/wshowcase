@@ -134,7 +134,9 @@
       "mPDF",
       "mDOWN",
       "mTORRENT",
-      "mINFO"
+      "mINFO",
+      "mISO",
+      "mMTP"
      ],
      "color": "#c96f00",
      "short": {
@@ -223,7 +225,10 @@
       "it": "Virtualizzazione"
      },
      "apps": [
-      "TESSERaCT"
+      "TESSERaCT",
+      "mDROÏD",
+      "mDOSBOX",
+      "mSCUMM"
      ],
      "color": "#4a48b8",
      "short": {
@@ -1926,6 +1931,165 @@
      "I tuoi file vengono solo letti."
     ]
    }
+  },
+  {
+   "id": "mDROÏD",
+   "space": "util",
+   "repo": "mDROiD",
+   "accent": "#2fbf71",
+   "kind": "app",
+   "desk": false,
+   "demo": null,
+   "shots": 2,
+   "download": true,
+   "version": "1.1.2",
+   "tag": {
+    "fr": "Lancez et testez vos applis Android dans des fenêtres Mac.",
+    "en": "Run and test your Android apps in Mac windows.",
+    "es": "Ejecuta y prueba tus apps Android en ventanas del Mac.",
+    "it": "Avvia e prova le tue app Android in finestre del Mac."
+   },
+   "features": {
+    "fr": [
+     "Un Android ARM64 local, ou vos émulateurs et téléphones branchés.",
+     "Une fenêtre macOS par appli, au format téléphone, tablette ou pliable.",
+     "Installation d’APK par glisser-déposer et console Logcat en direct.",
+     "Des lanceurs pour le Dock et Spotlight.",
+     "Mac Apple Silicon sous macOS 15 ou plus récent."
+    ],
+    "en": [
+     "A local ARM64 Android, or your emulators and plugged-in phones.",
+     "One macOS window per app, in phone, tablet or foldable size.",
+     "Drag-and-drop APK install and a live Logcat console.",
+     "Launchers for the Dock and Spotlight.",
+     "Apple Silicon Mac with macOS 15 or later."
+    ]
+   }
+  },
+  {
+   "id": "mISO",
+   "space": "util",
+   "repo": "mISO",
+   "accent": "#0a8fb0",
+   "kind": "app",
+   "desk": false,
+   "demo": null,
+   "shots": 0,
+   "download": true,
+   "version": "1.0.0",
+   "tag": {
+    "fr": "Créez, montez, convertissez et ouvrez les images disque.",
+    "en": "Create, mount, convert and open disk images.",
+    "es": "Crea, monta, convierte y abre imágenes de disco.",
+    "it": "Crea, monta, converte e apre le immagini disco."
+   },
+   "features": {
+    "fr": [
+     "ISO, DMG, IMG, BIN/CUE, MDF, NRG et bien d’autres formats.",
+     "Menu au clic droit dans le Finder pour monter, convertir ou extraire.",
+     "Icône dans la barre des menus pour éjecter les volumes montés."
+    ],
+    "en": [
+     "ISO, DMG, IMG, BIN/CUE, MDF, NRG and many other formats.",
+     "Right-click menu in the Finder to mount, convert or extract.",
+     "Menu bar icon to eject mounted volumes."
+    ]
+   }
+  },
+  {
+   "id": "mMTP",
+   "space": "util",
+   "repo": "mMTP",
+   "accent": "#22b573",
+   "kind": "app",
+   "desk": false,
+   "demo": null,
+   "shots": 0,
+   "download": true,
+   "version": "1.0.0",
+   "tag": {
+    "fr": "Vos appareils Android dans le Finder, en USB.",
+    "en": "Your Android devices in the Finder, over USB.",
+    "es": "Tus dispositivos Android en el Finder, por USB.",
+    "it": "I tuoi dispositivi Android nel Finder, via USB."
+   },
+   "features": {
+    "fr": [
+     "Tablettes, téléphones et baladeurs montés comme des disques.",
+     "Aucune extension système, aucun macFUSE, rien à installer sur l’appareil.",
+     "Stockage interne et carte SD."
+    ],
+    "en": [
+     "Tablets, phones and players mounted like drives.",
+     "No kernel extension, no macFUSE, nothing to install on the device.",
+     "Internal storage and SD card."
+    ]
+   }
+  },
+  {
+   "id": "mDOSBOX",
+   "space": "util",
+   "repo": "mDOSBOX",
+   "accent": "#f08c0e",
+   "kind": "app",
+   "desk": false,
+   "demo": null,
+   "shots": 0,
+   "download": true,
+   "version": "1.1.0",
+   "tag": {
+    "fr": "Vos jeux DOS rangés, réglés et lancés avec DOSBox Staging.",
+    "en": "Your DOS games sorted, tuned and launched with DOSBox Staging.",
+    "es": "Tus juegos DOS ordenados, ajustados y lanzados con DOSBox Staging.",
+    "it": "I tuoi giochi DOS ordinati, configurati e avviati con DOSBox Staging."
+   },
+   "features": {
+    "fr": [
+     "Bibliothèque avec favoris, jeux récents et recherche.",
+     "Réglages adaptés au jeu reconnu, en un clic.",
+     "Affichage CRT, Sound Blaster, AdLib, GUS et Roland MT-32.",
+     "Galerie des captures et copies des sauvegardes."
+    ],
+    "en": [
+     "Library with favorites, recent games and search.",
+     "One-click settings matched to the detected game.",
+     "CRT display, Sound Blaster, AdLib, GUS and Roland MT-32.",
+     "Screenshot gallery and save-game backups."
+    ]
+   }
+  },
+  {
+   "id": "mSCUMM",
+   "space": "util",
+   "repo": "mSCUMM",
+   "accent": "#00c23a",
+   "kind": "app",
+   "desk": false,
+   "demo": null,
+   "shots": 0,
+   "download": false,
+   "version": "",
+   "tag": {
+    "fr": "Vos jeux d’aventure avec ScummVM, sur Mac et sur la tablette Huion.",
+    "en": "Your adventure games with ScummVM, on the Mac and the Huion tablet.",
+    "es": "Tus aventuras gráficas con ScummVM, en el Mac y en la tableta Huion.",
+    "it": "Le tue avventure con ScummVM, sul Mac e sul tablet Huion."
+   },
+   "features": {
+    "fr": [
+     "ScummVM intégré, natif Apple Silicon.",
+     "Détection des jeux et réglages automatiques.",
+     "Rendu HD-2D au choix, en plus du rendu d’origine.",
+     "Version Android pour la Huion Note E et son stylet."
+    ],
+    "en": [
+     "Built-in ScummVM, native on Apple Silicon.",
+     "Game detection and automatic settings.",
+     "Optional HD-2D rendering alongside the original look.",
+     "Android version for the Huion Note E and its stylus."
+    ]
+   },
+   "src": false
   }
  ]
 }

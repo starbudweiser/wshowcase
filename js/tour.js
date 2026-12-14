@@ -30,7 +30,7 @@ export function open(app) {
       function loop() { clearInterval(w.timer); w.timer = setInterval(() => go(k + 1), 4200); }
       const bar = h('div', { class: 'tbar' }, h('img', { src: icon(app.id), alt: '', draggable: 'false' }), cap, n > 1 ? h('div', { class: 'tctl' }, prev, dots, next, play) : null,
         h('div', { class: 'tact' },
-          h('a', { class: 'lnk', href: repoUrl(app), target: '_blank', rel: 'noopener' }, 'GitHub'),
+          app.src === false ? null : h('a', { class: 'lnk', href: repoUrl(app), target: '_blank', rel: 'noopener' }, 'GitHub'),
           app.download ? h('button', { class: 'btn pri', onclick: () => download(app) }, t('f.download')) : h('button', { class: 'btn', disabled: true }, t('f.soon'))));
       root.append(stage, bar); go(0); if (playing && n > 1) loop();
       return root;
