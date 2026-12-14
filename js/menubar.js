@@ -6,7 +6,6 @@ import { sfx } from './audio.js';
 import * as wm from './wm.js';
 import { go } from './spaces.js';
 import { openFinder, openSettings, openAbout, power, download } from './apps.js';
-import * as finder from './finder.js';
 import { toggleCC } from './cc.js';
 import { toggleSpot } from './spotlight.js';
 
@@ -19,7 +18,7 @@ function menus() {
   const w = S.active, closeW = () => w && wm.close(w.id);
   const sys = ctx === 'settings' || ctx === 'about';
   const appMenu = app ? [
-    { l: t('m.about', { app: name }), fn: () => finder.open({ select: app.id }) }, { sep: 1 },
+    { l: t('m.about', { app: name }), fn: () => openFinder({ select: app.id }) }, { sep: 1 },
     { l: t('m.download', { app: name }), fn: () => download(app), dis: !app.download }, { sep: 1 },
     { l: t('m.quit', { app: name }), fn: () => wm.byApp(ctx).forEach(x => wm.close(x.id)) }
   ] : [{ l: t('m.aboutFinder'), fn: openAbout }, { sep: 1 }, { l: t('m.settings'), fn: () => openSettings() }];
@@ -28,7 +27,6 @@ function menus() {
     { l: t('m.newFinder'), fn: () => openFinder({ fresh: true }) },
     { l: t('m.close'), fn: closeW, dis: !w }
   ] });
-  if (ctx === 'finder' || !ctx) list.push({ l: t('m.view'), items: ['icons', 'list', 'gallery'].map(v => ({ l: t('f.' + v), check: finder.view() === v, fn: () => finder.setView(v) })) });
   list.push({ l: t('m.go'), items: [
     ...S.spaces.map((sp, i) => ({ l: sp.name[lang()] || sp.name.fr, k: i ? '⌥→' : '⌥←', fn: () => go(sp.id), check: S.cur === sp.id })),
     { sep: 1 }, { l: t('m.search'), k: '⌘K', fn: () => toggleSpot() }
