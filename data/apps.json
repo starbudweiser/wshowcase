@@ -167,7 +167,8 @@
       "mTHEATER",
       "mVIEW",
       "mTALKIE",
-      "mKVMP4"
+      "mKVMP4",
+      "mTRIM"
      ],
      "color": "#8f3fc9",
      "short": {
@@ -1974,7 +1975,7 @@
    "kind": "app",
    "desk": false,
    "demo": null,
-   "shots": 0,
+   "shots": 2,
    "download": true,
    "version": "1.0.0",
    "tag": {
@@ -2004,7 +2005,7 @@
    "kind": "app",
    "desk": false,
    "demo": null,
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.0.0",
    "tag": {
@@ -2034,7 +2035,7 @@
    "kind": "app",
    "desk": false,
    "demo": null,
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.1.0",
    "tag": {
@@ -2066,7 +2067,7 @@
    "kind": "app",
    "desk": false,
    "demo": null,
-   "shots": 0,
+   "shots": 1,
    "download": false,
    "version": "",
    "tag": {

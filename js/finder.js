@@ -48,7 +48,7 @@ export function open(o = {}) {
   const id = o.fresh ? `finder:${Date.now()}` : `finder:${S.cur}`;
   const existing = wm.wins.get(id);
   if (existing && sel) { existing.st.cat = sel.space; existing.st.sel = sel.id; existing.st.q = ''; existing.render(); }
-  return wm.open({ id, appId: 'finder', title: 'Finder', w: 1260, h: 676, x: o.fresh ? undefined : 170, y: o.fresh ? undefined : 98, minw: 860, minh: 460, bare: true, cls: 'fwin',
+  return wm.open({ id, appId: 'finder', title: 'Finder', w: 1260, h: 676, x: o.fresh ? undefined : Math.round((S.W - 1260) / 2), y: o.fresh ? undefined : Math.max(84, Math.round((S.H - 676) / 2)), minw: 860, minh: 460, bare: true, cls: 'fwin',
     onclose: w => finders.delete(w),
     build: w => {
       const st = w.st = { cat: sel ? sel.space : S.cur, sel: sel ? sel.id : null, q: '' };
