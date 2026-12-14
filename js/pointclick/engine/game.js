@@ -33,6 +33,7 @@ Object.assign(ITEMS, S2.ITEMS);
 export const W = 480, H = 270;
 const HOLD_S = 0.32, CHARGE_S = 0.09, DRAWER_H = 46;   // appui long avant la pièce, délai avant l'anneau de chargement, hauteur du tiroir
 const TXT = ['a', 'b', 'c', 'd'];
+const S1_CARTES = ['rue', 'mill', 'meadow', 'market', 'gate', 'house', 'ford', 'wood', 'hall', 'party'];   /* épisodes 1 à 10 : assets/pointclick/cards/ */
 const COLORS = { hero: '#ffe08a', elf: '#d8c9a0', rider: '#ffe08a', merchant: '#ffa45c', guard: '#9ad0ff', horse: '#f0c890', hen: '#ffffff', blind_pot: '#e6e0a0', blind_sack: '#e6e0a0', blind_hat: '#e6e0a0', giant: '#ffb070', nazim: '#c9a8ff', farmer: '#9fe08a', pmerchant: '#ffa45c', pguard: '#9ad0ff', pgiant: '#ffb070', phorseman: '#ff9a5c', gguard: '#9ad0ff', horseman: '#ff9a5c', follower: '#ffb0c8', butterfly: '#9ad8ff', blind_cabbage: '#e6e0a0', blind_helmet: '#e6e0a0', blind_basket: '#e6e0a0', blind_boot: '#e6e0a0', blind_mushroom: '#e6e0a0', blind_banner: '#e6e0a0', blind_partyhat: '#e6e0a0', narr: '#cfe0ff', genie: '#8fd3ff', arnaud: '#9fe8b0', yann: '#ffb066', pelerin: '#e0c39a', sourciere: '#d9a0ff', interprete: '#fff0c0', colporteur: '#b8d88a', enqueteur: '#c8ccd8' };
 Object.assign(COLORS, S2.COLORS);
 const ENV = new Set(ENVERS);   /* répliques dites à l'envers (petit homme en rouge) : toujours sous-titrées, animations à l'envers */
@@ -439,7 +440,9 @@ export class Game {
     if (sc.enter) await sc.enter(this, how);
     this.save();
     this.lastAct = this.now; if (how.restored) this.narrate('nar.back', { delay: 1.5, force: true });
-    if (how.intro && sc.intro) this.run(async () => { await this.cut(() => sc.intro(this, how)); this.lastAct = this.now; this.narrate('nar.' + id + '.enter', { force: true, delay: 1.2 }); });
+    const ep = S1_CARTES.indexOf(id) + 1;   /* saison 1 : vignette d'ouverture de l'épisode, comme en saison 2 (14/12/2026) */
+    if (how.intro && sc.intro && ep) this.fx.fade = { from: 1, to: 1, t0: this.now, ms: 0.01, a: 1 };
+    if (how.intro && sc.intro) this.run(async () => { await this.cut(async () => { if (ep) await this.card(`assets/pointclick/cards/${id}.png`, this.T('ch.' + id), { titre: `assets/pointclick/cards/${this.lang === 'fr' ? 'fr' : 'en'}_${ep}.png` }); await sc.intro(this, how); }); this.lastAct = this.now; this.narrate('nar.' + id + '.enter', { force: true, delay: 1.2 }); });
   }
 
   /* ───────── API pour les scènes ───────── */
@@ -569,7 +572,7 @@ export class Game {
   async card(src, title, o = {}) {
     this.chk(); const lowSrc = src.replace('s2/cards/', 's2/90/cards/').replace(/\.webp$/, '.png'), up = o.upgrade && !this.s2low;
     const [hi, lo] = await Promise.all([this.s2low ? null : this.img(src), this.s2low ? this.img(lowSrc) : null]);
-    const tid = String(o.id || this.st.scene).replace('s2_', ''), tlang = this.lang === 'fr' ? 'fr' : 'en', tim = await this.img(this.s2low ? `assets/pointclick/s2/90/titles/${tlang}_${tid}.png` : `assets/pointclick/s2/titles/${tlang}_${tid}.webp`); this.chk();
+    const tid = String(o.id || this.st.scene).replace('s2_', ''), tlang = this.lang === 'fr' ? 'fr' : 'en', tim = await this.img(o.titre ? o.titre : this.s2low ? `assets/pointclick/s2/90/titles/${tlang}_${tid}.png` : `assets/pointclick/s2/titles/${tlang}_${tid}.webp`); this.chk();
     const d = el('div', 'pc-s2card'); if (tim) d.setAttribute('aria-label', title); else d.append(el('h2', '', title)); d.onpointerdown = () => { this.skip = true; };
     try {
       if (up && hi) {
