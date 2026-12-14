@@ -497,7 +497,7 @@
    "kind": "app",
    "desk": false,
    "demo": "hERALD",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.11.5",
    "tag": {
@@ -533,7 +533,7 @@
    "kind": "menubar",
    "desk": false,
    "demo": "mCLEAN",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.4.1",
    "tag": {
@@ -551,7 +551,7 @@
    "kind": "app",
    "desk": false,
    "demo": "hdCLEANER",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.9.2",
    "tag": {
@@ -569,7 +569,7 @@
    "kind": "menubar",
    "desk": false,
    "demo": "mSILENCE",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.0.1",
    "tag": {
@@ -587,7 +587,7 @@
    "kind": "menubar",
    "desk": false,
    "demo": "mDESK",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.0.3",
    "tag": {
@@ -605,7 +605,7 @@
    "kind": "menubar",
    "desk": false,
    "demo": "mSPACES",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.0.4",
    "tag": {
@@ -623,7 +623,7 @@
    "kind": "menubar",
    "desk": false,
    "demo": "mLINKS",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.1.6",
    "tag": {
@@ -641,7 +641,7 @@
    "kind": "app",
    "desk": false,
    "demo": "ARCHiVES",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.0.3",
    "tag": {
@@ -659,7 +659,7 @@
    "kind": "menubar",
    "desk": false,
    "demo": "mBACKUP",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.1.3",
    "tag": {
@@ -677,7 +677,7 @@
    "kind": "app",
    "desk": false,
    "demo": "qLOOKS",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.5.0",
    "tag": {
@@ -695,7 +695,7 @@
    "kind": "app",
    "desk": false,
    "demo": "wCLAUDE",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.4.3",
    "tag": {
@@ -713,7 +713,7 @@
    "kind": "app",
    "desk": false,
    "demo": "MiCONE",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "2.2.4",
    "tag": {
@@ -731,7 +731,7 @@
    "kind": "app",
    "desk": false,
    "demo": "iCONIQ",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.1.5",
    "tag": {
@@ -749,7 +749,7 @@
    "kind": "app",
    "desk": false,
    "demo": "mSIZER",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.4.0",
    "tag": {
@@ -767,7 +767,7 @@
    "kind": "app",
    "desk": false,
    "demo": "mSTAGRAM",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.1.1",
    "tag": {
@@ -785,7 +785,7 @@
    "kind": "app",
    "desk": false,
    "demo": "mSTICK",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.1.3",
    "tag": {
@@ -803,7 +803,7 @@
    "kind": "app",
    "desk": false,
    "demo": "qNOTES",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.0.5",
    "tag": {
@@ -879,7 +879,7 @@
    "kind": "menubar",
    "desk": false,
    "demo": "engine",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.0.13",
    "tag": {
@@ -1063,7 +1063,7 @@
    "kind": "app",
    "desk": true,
    "demo": "mCASTING",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "2.7.3",
    "tag": {
@@ -1409,7 +1409,7 @@
    "kind": "app",
    "desk": false,
    "demo": "mTORRENT",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.1.0",
    "tag": {
@@ -1855,7 +1855,7 @@
    "kind": "app",
    "desk": false,
    "demo": "mTRIM",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.2.0",
    "tag": {
@@ -1889,7 +1889,7 @@
    "kind": "app",
    "desk": false,
    "demo": "mINFO",
-   "shots": 0,
+   "shots": 1,
    "download": true,
    "version": "1.1.0",
    "tag": {
