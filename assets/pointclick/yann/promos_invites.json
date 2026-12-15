@@ -61,7 +61,12 @@
       "img": "g3b",
       "t": 0.9
      }
-    ]
+    ],
+    "pied": {
+     "img": "g_cunegonde_pied",
+     "from": 0.25,
+     "to": 0.5
+    }
    }
   ]
  },

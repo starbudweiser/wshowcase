@@ -8,7 +8,17 @@
     "t": "Avant que l'épisode commence : cette partie est sponsorisée par Seauplex. Tu as un seau ? Il y a un Seauplex. Tu n'as pas de seau ? Faut te faire soigner. Regardez-moi ça : fixation magnétique, pas de trou, pas de marteau, pas de dignité. Livré en quatre à cinq jours ouvrés, et en plus c'est une poule qui conduit.",
     "pose": "rire",
     "emo": "excited",
-    "f": "promo.1"
+    "f": "promo.1",
+    "med": [
+     {
+      "img": "p01a",
+      "t": 0.12
+     },
+     {
+      "img": "p01b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -21,7 +31,17 @@
     "t": "Bonjour pisseurs, c'est Cipeloeil. Aujourd'hui une réclame pour Farinex, la farine déjà moulue. Le meunier, il moud pour Monsieur. Farinex, elle est déjà moulue pour Madame, et pour le voisin aussi. So Yann, arrête de moudre, achète le sac. Farinex : le moulin, c'est fini, le chemin, c'est pour la marche.",
     "pose": "outre",
     "emo": "playful",
-    "f": "promo.2"
+    "f": "promo.2",
+    "med": [
+     {
+      "img": "p02a",
+      "t": 0.12
+     },
+     {
+      "img": "p02b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -34,7 +54,17 @@
     "t": "Cette quête est sponsorisée par Gigantex, le tailleur pour géants. Tu es grand ? Il y a une chemise. Tu es très grand ? Il y a une chemise à manches de six mètres. Tu es petit ? Faut te faire soigner, mais il y a aussi une chemise, pour faire une tente. Regardez-moi ça. Et en plus, le bouton est un rocher.",
     "pose": "surprise",
     "emo": "excited",
-    "f": "promo.3"
+    "f": "promo.3",
+    "med": [
+     {
+      "img": "p03a",
+      "t": 0.12
+     },
+     {
+      "img": "p03b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -47,7 +77,17 @@
     "t": "Bonjour pisseurs, c'est Cipeloeil. Une réclame pour Choucroutex, la choucroute en tube. Tu prends le tube, tu appuies, ça sort la choucroute, avec la saucisse déjà dedans, c'est la science. Mon voisin il a mangé trois tubes, et maintenant il comprend les choux. Pas moi. Mais lui oui. So Yann, mange le tube.",
     "pose": "blase",
     "emo": "playful",
-    "f": "promo.4"
+    "f": "promo.4",
+    "med": [
+     {
+      "img": "p04a",
+      "t": 0.12
+     },
+     {
+      "img": "p04b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -60,7 +100,17 @@
     "t": "Messieurs dames, cet épisode est sponsorisé par Portex, la porte qui s'ouvre toute seule. Question : est-ce que vous savez ce que c'est, une porte sans garde ? Ça ressemble à ça. Regardez-moi cette beauté. Tu kiffes les portes, il y a une porte. Tu kiffes pas les gardes, tu as un problème avec le règlement. Livraison : elle arrive, elle se pose, elle se ferme. Et en plus, elle chante.",
     "pose": "doigt",
     "emo": "excited",
-    "f": "promo.5"
+    "f": "promo.5",
+    "med": [
+     {
+      "img": "p05a",
+      "t": 0.12
+     },
+     {
+      "img": "p05b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -73,7 +123,17 @@
     "t": "Bonjour pisseurs, c'est Cipeloeil. Encore une réclame pour Holskern. La dernière fois, je vous ai montré les montres de AstronoKick. Aujourd'hui, les bijoux de la veuve : Holskern il fait des montres pour Monsieur, mais aussi pour Madame, et pour la veuve, avec le cadran noir. So AstronoKick, montre le cadran noir que tu as acheté pour ta Madame.",
     "pose": "sourcil",
     "emo": "playful",
-    "f": "promo.6"
+    "f": "promo.6",
+    "med": [
+     {
+      "img": "p06a",
+      "t": 0.12
+     },
+     {
+      "img": "p06b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -86,7 +146,17 @@
     "t": "Avant de traverser, cette partie est sponsorisée par Gué-Pass, la botte étanche pour gués. Tu traverses un gué ? Il y a une botte. Tu rencontres un cavalier avec une citrouille à la place de la tête ? Faut te faire soigner. Mais il y a aussi une botte. Regardez-moi ça : étanche jusqu'aux genoux, et au-delà de la dignité. Et en plus, c'est un cheval qui conduit.",
     "pose": "sourcil",
     "emo": "excited",
-    "f": "promo.7"
+    "f": "promo.7",
+    "med": [
+     {
+      "img": "p07a",
+      "t": 0.12
+     },
+     {
+      "img": "p07b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -99,7 +169,17 @@
     "t": "Bonjour pisseurs, c'est Cipeloeil. Une réclame pour Papillonex, le spray contre les papillons. Le papillon, il est beau pour Monsieur. Mais le papillon, il est dans l'oreille pour Madame. Papillonex : un pschitt et ils sont tous partis. Mon voisin il a pschitté tout le bois, maintenant il y a plus de bois. So Yann, pschitte-toi.",
     "pose": "doigt",
     "emo": "playful",
-    "f": "promo.8"
+    "f": "promo.8",
+    "med": [
+     {
+      "img": "p08a",
+      "t": 0.12
+     },
+     {
+      "img": "p08b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -112,7 +192,17 @@
     "t": "Les gars, le dragon, ça vous manque, hein ? Alors Dragonette, le dragon de poche, vous avez compris : il tient dans la poche. Regardez-moi ça, il crache des flammes. Bon, des flammèches. Bon, un peu de buée. Mais c'est ce qu'on appelle un dragon d'intérieur, parfait pour une longue salle. Livraison offerte, sauf si vous habitez une grotte. Et si vous habitez une grotte, on se parle.",
     "pose": "doigt",
     "emo": "excited",
-    "f": "promo.9"
+    "f": "promo.9",
+    "med": [
+     {
+      "img": "p09a",
+      "t": 0.12
+     },
+     {
+      "img": "p09b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -125,7 +215,17 @@
     "t": "Bonjour pisseurs, c'est Cipeloeil. Aujourd'hui une réclame pour Bougiex, les bougies qui s'éteignent jamais. Quinze ans, quinze bougies, quinze ans de plus de bonheur pour Monsieur. Mais pour Madame, il y en a trente, c'est plus beau. Bougiex : tu souffles, ça repart. So Yann, souffle comme un grand, et appelle les pompiers.",
     "pose": "doigt",
     "emo": "playful",
-    "f": "promo.10"
+    "f": "promo.10",
+    "med": [
+     {
+      "img": "p10a",
+      "t": 0.12
+     },
+     {
+      "img": "p10b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -138,7 +238,17 @@
     "t": "Cette partie est sponsorisée par Insultex, le dictionnaire d'insultes en 4 000 pages. Tu as une insulte ? Il y a un Insultex. Tu n'as pas d'insulte ? Faut te faire soigner, espèce de gros… non, je préfère vous laisser la surprise. Regardez-moi ça : classées par ordre alphabétique, par niveau de gras, et par région. Livré dans une enveloppe. Et en plus, l'enveloppe t'insulte aussi.",
     "pose": "rire",
     "emo": "excited",
-    "f": "promo.11"
+    "f": "promo.11",
+    "med": [
+     {
+      "img": "p11a",
+      "t": 0.12
+     },
+     {
+      "img": "p11b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -151,7 +261,17 @@
     "t": "Bonjour pisseurs, c'est Cipeloeil. Une réclame pour Fromagex. La dernière fois, le Wabbajack il change le fromage en poule. Sauf que le Wabbajack il fait que des poules pour Monsieur, mais Fromagex il fait aussi des meules pour Madame, des grosses. So Yann, montre la meule que tu as acheté pour ta Madame.",
     "pose": "outre",
     "emo": "playful",
-    "f": "promo.12"
+    "f": "promo.12",
+    "med": [
+     {
+      "img": "p12a",
+      "t": 0.12
+     },
+     {
+      "img": "p12b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -164,7 +284,17 @@
     "t": "Messieurs dames, cet épisode est sponsorisé par Cubex. Question : est-ce que vous savez ce qu'est un cube ? Ça ressemble à ça. Regardez-moi cette beauté, c'est carré de partout. Tu kiffes les cubes, il y a un cube. Tu kiffes les ronds, tu as un problème. Plus de 2 millions de cubes, tu peux tout empiler, y compris ton ex. Et en plus, il y a un pic à creuser.",
     "pose": "surprise",
     "emo": "excited",
-    "f": "promo.13"
+    "f": "promo.13",
+    "med": [
+     {
+      "img": "p13a",
+      "t": 0.12
+     },
+     {
+      "img": "p13b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -177,7 +307,17 @@
     "t": "Bonjour pisseurs, c'est Cipeloeil. Aujourd'hui une réclame pour Idolex, les idoles dorées. Tu prends l'idole, tu la poses sur ton étagère, tu as la chance pour Monsieur. Mais pour Madame, il faut un socle, c'est plus cher. Idolex : sans piège à boulet. Sauf le boulet. So Yann, cours, ça arrive.",
     "pose": "blase",
     "emo": "playful",
-    "f": "promo.14"
+    "f": "promo.14",
+    "med": [
+     {
+      "img": "p14a",
+      "t": 0.12
+     },
+     {
+      "img": "p14b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -190,7 +330,17 @@
     "t": "Cette partie est sponsorisée par Lieuex-Express, la chaussette qui va à 88 lieues à l'heure. Tu es en retard ? Il y a une chaussette. Tu es en avance ? Faut te faire soigner, mais il y a aussi une chaussette. Regardez-moi ça : un éclair, un clou, un seau qui vole. Garantie : tu arrives avant d'être parti. Et en plus, c'est une poule qui conduit.",
     "pose": "doigt",
     "emo": "excited",
-    "f": "promo.15"
+    "f": "promo.15",
+    "med": [
+     {
+      "img": "p15a",
+      "t": 0.12
+     },
+     {
+      "img": "p15b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -203,7 +353,17 @@
     "t": "Bonjour pisseurs, c'est Cipeloeil. Une réclame pour Chapeaulex, le chapeau qui parle. Il te dit pour Monsieur dans quelle maison tu vas. Il te dit pour Madame dans quelle maison tu restes. Mais le seau, c'est lui qui choisit. So Yann, ne mets pas le seau sur le chapeau, ça fait des histoires.",
     "pose": "sourcil",
     "emo": "playful",
-    "f": "promo.16"
+    "f": "promo.16",
+    "med": [
+     {
+      "img": "p16a",
+      "t": 0.12
+     },
+     {
+      "img": "p16b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -216,7 +376,17 @@
     "t": "Les gars, cet épisode est sponsorisé par Rondex, la table ronde carrée. Regardez-moi ça. Tu as douze chevaliers ? Il y a une table. Tu as treize chevaliers ? Faut te faire soigner, et rajouter un coin. Livrée en kit, avec une notice en vieux français. Et en plus, quand elle est montée, elle est déjà plus haute que le roi. Comme quoi.",
     "pose": "sourcil",
     "emo": "excited",
-    "f": "promo.17"
+    "f": "promo.17",
+    "med": [
+     {
+      "img": "p17a",
+      "t": 0.12
+     },
+     {
+      "img": "p17b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -229,7 +399,17 @@
     "t": "Bonjour pisseurs, c'est Cipeloeil. Aujourd'hui une réclame pour Roulex, l'huile de roue. La roue de la douleur, elle grince pour Monsieur. Avec Roulex, elle grince plus, mais la douleur, elle reste. Pour Madame, c'est pareil, c'est la même douleur. So Yann, mets de l'huile, et tourne en silence.",
     "pose": "doigt",
     "emo": "playful",
-    "f": "promo.18"
+    "f": "promo.18",
+    "med": [
+     {
+      "img": "p18a",
+      "t": 0.12
+     },
+     {
+      "img": "p18b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -242,7 +422,17 @@
     "t": "Cette partie est sponsorisée par Placebex, le médicament qui soigne tout, sauf ce que tu as. Tu as mal à la tête ? Il y a un Placebex. Tu n'as rien ? Tu as quand même un Placebex. Tu penses que c'est le lupus ? C'est jamais le lupus. Regardez-moi ça : une pilule blanche, une pilule bleue, et une pilule de bon sens. Et en plus, c'est du sucre.",
     "pose": "doigt",
     "emo": "excited",
-    "f": "promo.19"
+    "f": "promo.19",
+    "med": [
+     {
+      "img": "p19a",
+      "t": 0.12
+     },
+     {
+      "img": "p19b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -255,7 +445,17 @@
     "t": "Bonjour pisseurs, c'est Cipeloeil. Une réclame pour Seau-Massage, le seau vibrant. Tu le poses sur la tête, ça vibre pour Monsieur. Tu le poses sur le dos, ça vibre pour Madame, et ça fait du bien. Dans le seau, tu fais ce que tu veux : le seau il juge pas. So Yann, mets pas le seau dans la machine à laver.",
     "pose": "doigt",
     "emo": "playful",
-    "f": "promo.20"
+    "f": "promo.20",
+    "med": [
+     {
+      "img": "p20a",
+      "t": 0.12
+     },
+     {
+      "img": "p20b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -268,7 +468,17 @@
     "t": "Messieurs dames, cet épisode est sponsorisé par Murex, la peinture à mots. Question : est-ce que vous savez écrire sur un mur sans que ça se voit ? Eh bien non. Ça ressemble à ça. Regardez-moi cette beauté, trente mots au mètre carré. Tu kiffes les murs, il y a un mur. Tu kiffes pas les mots, tu as un problème avec le mur. Et en plus, il se relit tout seul.",
     "pose": "rire",
     "emo": "excited",
-    "f": "promo.21"
+    "f": "promo.21",
+    "med": [
+     {
+      "img": "p21a",
+      "t": 0.12
+     },
+     {
+      "img": "p21b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -281,7 +491,17 @@
     "t": "Bonjour pisseurs, c'est Cipeloeil. Aujourd'hui une réclame pour Rideaulex, les rideaux rouges. Un rideau rouge, c'est du mystère pour Monsieur. Deux rideaux rouges, c'est de la lumière pour Madame. Trois rideaux rouges, c'est une pièce que personne ne comprend. Rideaulex : on ouvre, on ferme, on a peur. So Yann, ferme les rideaux.",
     "pose": "outre",
     "emo": "playful",
-    "f": "promo.22"
+    "f": "promo.22",
+    "med": [
+     {
+      "img": "p22a",
+      "t": 0.12
+     },
+     {
+      "img": "p22b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -294,7 +514,17 @@
     "t": "Cette partie est sponsorisée par Éclaboussex, la bâche de protection pour éclaboussures. Tu as une éclaboussure ? Il y a une bâche. Tu n'as pas d'éclaboussure ? Faut te faire soigner, ça va venir. Regardez-moi ça : lavable, réutilisable, et marron de naissance. Une bâche pour toute la famille. Et en plus, c'est un chien qui conduit.",
     "pose": "surprise",
     "emo": "excited",
-    "f": "promo.23"
+    "f": "promo.23",
+    "med": [
+     {
+      "img": "p23a",
+      "t": 0.12
+     },
+     {
+      "img": "p23b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -307,7 +537,17 @@
     "t": "Bonjour pisseurs, c'est Cipeloeil. Une réclame pour Potionex. La rouge, elle est pour Monsieur. La bleue, elle est pour Madame. Mais la violette, elle est pour tout le monde, avec le goût de la vie, un peu. Potionex : tu bois, tu vois, tu sais pas. So Yann, prends la violette. Et attention, elle bouge.",
     "pose": "blase",
     "emo": "playful",
-    "f": "promo.24"
+    "f": "promo.24",
+    "med": [
+     {
+      "img": "p24a",
+      "t": 0.12
+     },
+     {
+      "img": "p24b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -320,7 +560,17 @@
     "t": "Les gars, cet épisode est sponsorisé par Passex, le laissez-passer universel. Tu veux passer ? Il y a un Passex. Tu ne veux pas passer ? Faut te faire soigner, mais il y a aussi un Passex. Regardez-moi ça : tamponné par les nains, les elfes et les ponts. Valable sur tous les ponts, sauf les ponts qui s'effondrent. Et en plus, un balrog qui t'applaudit.",
     "pose": "doigt",
     "emo": "excited",
-    "f": "promo.25"
+    "f": "promo.25",
+    "med": [
+     {
+      "img": "p25a",
+      "t": 0.12
+     },
+     {
+      "img": "p25b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -333,7 +583,17 @@
     "t": "Bonjour pisseurs, c'est Cipeloeil. Aujourd'hui une réclame pour Meulefinder, le GPS à fromage. Il trouve la meule pour Monsieur, il trouve la meule pour Madame, il trouve la meule qui n'existe pas. Meulefinder : tu tournes à droite, tu as du fromage, tu tournes à gauche, tu as aussi du fromage. So Yann, arrête de chercher, c'est dans ta poche.",
     "pose": "sourcil",
     "emo": "playful",
-    "f": "promo.26"
+    "f": "promo.26",
+    "med": [
+     {
+      "img": "p26a",
+      "t": 0.12
+     },
+     {
+      "img": "p26b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -346,7 +606,17 @@
     "t": "Cette partie est sponsorisée par Criex, le mégaphone à cri de dragon. Tu veux crier ? Il y a un Criex. Tu veux murmurer ? Faut te faire soigner, mais il y a aussi un Criex. Regardez-moi ça : trois niveaux, cri, hurlement et voisin qui frappe au mur. Livré sans notice, parce que personne ne l'entendrait. Et en plus, il fait la basse.",
     "pose": "sourcil",
     "emo": "excited",
-    "f": "promo.27"
+    "f": "promo.27",
+    "med": [
+     {
+      "img": "p27a",
+      "t": 0.12
+     },
+     {
+      "img": "p27b",
+      "t": 0.55
+     }
+    ]
    }
   ]
  },
@@ -359,7 +629,17 @@
     "t": "Bonjour pisseurs, c'est Cipeloeil. Pour la dernière fois, une réclame pour Gâteaulex, le gâteau garanti vrai. Il est vrai pour Monsieur. Il est vrai pour Madame. Il est tellement vrai que même le menteur il veut le manger. So Yann, dis la vérité : le gâteau, il est où ?",
     "pose": "doigt",
     "emo": "playful",
-    "f": "promo.28"
+    "f": "promo.28",
+    "med": [
+     {
+      "img": "p28a",
+      "t": 0.12
+     },
+     {
+      "img": "p28b",
+      "t": 0.55
+     }
+    ]
    },
    {
     "q": "y",
