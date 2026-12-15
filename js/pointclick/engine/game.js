@@ -3,6 +3,7 @@
    dessinée en pixel art sur un canvas d'interface à la même résolution), besace et tiroir d'inventaire, étiquette sous le curseur,
    bulles en HTML. Clic court = aller, clic maintenu = pièce des verbes, clic droit = besace (ou reposer l'objet tenu). */
 import { Scaler } from './scaler.js';
+import { Loading } from './loading.js';
 import { COIN, drawCoin, coinSector, drawCharge, crossCursor, itemCursor, bagCanvas } from './coin.js';
 import { updateWinks, drawWinks } from './winks.js';
 import { updateGlass, drawGlass } from './glass.js';
@@ -58,8 +59,10 @@ export class Game {
 
   /* ───────── démarrage ───────── */
   async init() {
+    this.loader = new Loading(this.root, !String(lang() || document.documentElement.lang).startsWith('en'));   /* écran de chargement, tout de suite */
+    setTimeout(() => this.loader && this.loader.finish(), 40000);   /* garde-fou : jamais bloqué */
     await this.setLang(lang(), true);
-    this.build(); this.setTxt(store.get('pc.style', 'd')); this.setCmt(store.get('pc.cmt', true)); this.accTxt = store.get('pc.acctxt', true);
+    this.build(); this.root.append(this.loader.el); this.setTxt(store.get('pc.style', 'd')); this.setCmt(store.get('pc.cmt', true)); this.accTxt = store.get('pc.acctxt', true);
     await Promise.all(Object.values(SPR).map(n => this.img(`assets/pointclick/spr/${n}.png`)));
     try { this.animIdx = await (await fetch('assets/pointclick/anim/index.json')).json(); } catch { this.animIdx = {}; }
     try { this.sleepIdx = await (await fetch('assets/pointclick/sleep/index.json')).json(); } catch { this.sleepIdx = {}; }
@@ -77,7 +80,7 @@ export class Game {
     if (!first && this.scene && this.scene.hd && this.scene.bgNow) this.applyLook();   /* décor qui porte du texte */
     if (!first) { this.renderPanel(); this.renderLine(); if (this.titleEl) { const ig = this.titleIn; this.showTitle(ig, 'opt'); } }
   }
-  img(src) { return this.imgs[src] || (this.imgs[src] = new Promise(res => { const i = new Image(); i.onload = () => { if (src.includes('/s2/') && !src.includes('/s2/90/')) i.dens = 2; this.imgs[src] = i; res(i); }; i.onerror = () => res(null); i.src = src; }).then(i => (this.imgs[src] = i))); }
+  img(src) { return this.imgs[src] || (this.imgs[src] = new Promise(res => { const L = this.loader; L && L.add(); const i = new Image(); i.onload = () => { L && L.tick1(); if (src.includes('/s2/') && !src.includes('/s2/90/')) i.dens = 2; this.imgs[src] = i; res(i); }; i.onerror = () => { L && L.tick1(); res(null); }; i.src = src; }).then(i => (this.imgs[src] = i))); }
   /* image d'animation d'un personnage selon son état : repos, parole, déplacement */
   /* image du héros : orientation (profil, face, dos) x état (marche, parole, repos) ; les images manquantes sont ignorées */
   heroFrame(h, moving, s) {

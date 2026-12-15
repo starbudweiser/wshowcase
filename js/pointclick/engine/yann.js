@@ -34,7 +34,12 @@ const CSS = `
 .ya.big .ya-f,.ya.big .ya-f.mains{top:50% !important;left:50% !important;right:auto !important;width:calc(var(--u)*140px) !important;height:calc(var(--u)*140px) !important;transform:translate(-50%,-58%);animation:yabig .4s cubic-bezier(.2,1.4,.4,1);transition:none}
 .ya.big .ya-f.mains{width:calc(var(--u)*172px) !important;height:calc(var(--u)*172px) !important}
 .ya.big.out .ya-f{animation:yabigout .28s ease-in forwards}.ya.big.out{animation:yaundim .28s forwards}
-.ya.big.yann{--dx:150%}.ya.big.arnaud,.ya.big.cipe{--dx:-150%}
+.ya.big.yann,.ya.big.gontran,.ya.big.aubin{--dx:150%}.ya.big.arnaud,.ya.big.cipe,.ya.big.cunegonde{--dx:-150%}
+.ya.gontran{--ya-c:#ffd27a}.ya.cunegonde{--ya-c:#ffb3a0}.ya.aubin{--ya-c:#d9b8ff}
+/* Cunégonde : la photo « avant » (mince) accompagne son témoignage */
+.ya-avant{position:absolute;left:calc(var(--u)*34px);top:50%;width:calc(var(--u)*62px);transform:translateY(-70%) rotate(-6deg);background:#f3ecd8;padding:calc(var(--u)*3px) calc(var(--u)*3px) calc(var(--u)*10px);box-shadow:calc(var(--u)*2px) calc(var(--u)*2px) 0 rgba(0,0,0,.5);animation:yapop .4s .35s both cubic-bezier(.2,1.6,.4,1)}
+.ya-avant img{width:100%;display:block;image-rendering:pixelated}
+.ya-avant::after{content:'AVANT';position:absolute;left:0;right:0;bottom:calc(var(--u)*1px);text-align:center;font-family:'PCPixel',ui-monospace,Menlo,monospace;font-size:calc(var(--u)*6px);color:#3a2a20}
 .ya.cipe{--ya-c:#ffc77a}.ya.cipe .ya-f{left:calc(var(--u)*17px)}.ya.cipe .ya-b{left:calc(var(--u)*80px)}
 .ya.big::before{content:'RÉCLAME · ' attr(data-prod);position:absolute;top:calc(var(--u)*9px);left:50%;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;font-family:'PCPixel',ui-monospace,Menlo,monospace;font-size:calc(var(--u)*9px);color:#fff;background:#d6322a;border:calc(var(--u)*2px) solid #14100c;padding:calc(var(--u)*2px) calc(var(--u)*8px);box-shadow:calc(var(--u)*2.5px) calc(var(--u)*2.5px) 0 rgba(0,0,0,.5);text-transform:uppercase}
 .pc-stage.pc-stage .ya.big .ya-b{top:auto !important;bottom:calc(var(--u)*9px);left:50% !important;right:auto !important;transform:translateX(-50%);width:calc(var(--u)*360px);max-width:92% !important;font-size:calc(var(--u)*8.2px)}
@@ -69,8 +74,10 @@ function phrases(o, text) {
 export async function attach(g) {
   const L = await (await fetch(`${A}/repliques.json`)).json();
   try { Object.assign(L, await (await fetch(`${A}/promos.json`)).json()); } catch (e) { /* sans réclames */ }
+  try { Object.assign(L, await (await fetch(`${A}/promos_invites.json`)).json()); } catch (e) { /* sans invités */ }
   const st = document.createElement('style'); st.textContent = CSS; document.head.append(st);
   const imgs = {}, load = (k, src) => { const i = new Image(); i.src = src; imgs[k] = i; };
+  for (const n of ['gontran', 'cunegonde', 'aubin']) for (const s of '012b') load(`s1/g/${n}_${s}`, `${A}/img/s1/g_${n}_${s}.png`);   /* invités des réclames (saison 1) */
   for (const v of ['s1', 's2']) { for (const p of POSES_P) for (const s of '012b') load(`${v}/p/${p}_${s}`, `${A}/img/${v}/ph_${p}_${s}.png`); for (const p of POSES) for (const s of '012b') load(`${v}/y/${p}_${s}`, `${A}/img/${v}/${p}_${s}.png`); for (const s of '012b') load(`${v}/n/${s}`, `assets/pointclick/narr/${v}/neutral_${s}.png`); for (const p of POSES_A) for (const s of '012b') load(`${v}/a/${p}_${s}`, `${AA}/${v}/${p}_${s}.png`); }
   let mode = localStorage.getItem('trio.mode'); if (!MODES.includes(mode)) mode = 'tout';
 
@@ -83,7 +90,7 @@ export async function attach(g) {
     const c = cur; if (!c) return; cur = null; if (c.au) c.au.pause(); if (c.el.classList.contains('big') && !skipped) { c.el.classList.add('out'); setTimeout(() => c.el.remove(), 290); } else c.el.remove(); g.lastNarr = g.now;
     if (!skipped && c.i + 1 < c.turns.length) show(c.key, c.turns, c.i + 1).then(c.done); else c.done();
   }
-  const NOM = { y: 'yann', a: 'arnaud', n: 'narr', c: 'cipe', p: 'ph' };
+  const NOM = { y: 'yann', a: 'arnaud', n: 'narr', c: 'cipe', p: 'ph', g: 'gontran', k: 'cunegonde', d: 'aubin' }, NOMS = { cunegonde: 'CUNÉGONDE' };
   function show(key, turns, i) {
     const o = turns[i]; if (!o || !g.stage || g.lang !== 'fr' || g.alive === false) return Promise.resolve();
     const text = o.t, who = NOM[o.q];
@@ -91,7 +98,7 @@ export async function attach(g) {
     const el = document.createElement('div'); el.className = `ya ${who} ${ver}${g.titleOn ? ' menu' : ''}${g.voiceOn ? ' voix' : ''}${/^promo\./.test(key) ? ' big' : ''}`;
     if (/^promo\./.test(key)) { el.dataset.prod = L[key].prod || ''; el.addEventListener('click', () => close(true)); }
     const f = document.createElement('div'); f.className = 'ya-f'; const cv = document.createElement('canvas'); f.append(cv);
-    const b = document.createElement('div'); b.className = 'ya-b'; b.textContent = text; if (b.dataset) b.dataset.nom = who === 'narr' ? 'NARRATEUR' : who === 'cipe' ? 'CIPELOEIL' : who.toUpperCase(); el.append(f, b); g.stage.append(el);
+    const b = document.createElement('div'); b.className = 'ya-b'; b.textContent = text; if (b.dataset) b.dataset.nom = who === 'narr' ? 'NARRATEUR' : who === 'cipe' ? 'CIPELOEIL' : NOMS[who] || who.toUpperCase(); el.append(f, b); if (who === 'cunegonde') { const av = document.createElement('div'); av.className = 'ya-avant'; av.innerHTML = `<img src="${A}/img/s1/g_cunegonde_avant.png" alt="">`; el.append(av); } g.stage.append(el);
     let au = null;
     if (g.voiceOn) {
       au = new Audio(`${A}/voix/${o.f}.mp3`); au.volume = g.vvol ?? 0.95;
@@ -145,6 +152,7 @@ export async function attach(g) {
       const p = i >= c.cuts.length ? c.o.pose : ['neutre', 'sourcil', 'outre'][i % 3];
       id = `${c.ver}/a/${p}_${eyes ? 'b' : c.m}`; c.cv.parentNode.classList.toggle('mains', p === 'doigt');
     }
+    else if (c.who === 'gontran' || c.who === 'cunegonde' || c.who === 'aubin') id = `s1/g/${c.who}_${eyes ? 'b' : c.m}`;   /* invités : une seule pose, bouche et clignement */
     else if (c.who === 'ph') id = `${c.ver}/p/${c.o.pose}_${eyes ? 'b' : c.m}`;
     else if (c.who === 'arnaud') { id = `${c.ver}/a/${c.o.pose}_${eyes ? 'b' : c.m}`; c.cv.parentNode.classList.toggle('mains', c.o.pose === 'doigt'); }
     else {
@@ -171,6 +179,7 @@ export async function attach(g) {
   /* réclames : une par épisode, à son premier lieu ; impairs Yann, pairs Cipeloeil */
   const EPS = ['rue', 'mill', 'meadow', 'market', 'gate', 'house', 'ford', 'wood', 'hall', 'party', 's2_11', 's2_12', 's2_13', 's2_14', 's2_15', 's2_16', 's2_17k', 's2_18', 's2_19', 's2_20', 's2_21', 's2_22', 's2_23', 's2_24', 's2_25', 's2_26', 's2_27', 's2_28'];
   const PROMO = Object.fromEntries(EPS.map((e, i) => [e, 'promo.' + (i + 1)]));
+  const GUEST = { meadow: 'promo.g1', house: 'promo.g3', ford: 'promo.g2', wood: 'promo.g4' };   /* Gontran ×2, Cunégonde, Aubin (leurs colis échangés) */
   function tick() {
     if (g.alive === false) { if (cur && cur.au) cur.au.pause(); return; }   /* fenêtre du jeu fermée */
     requestAnimationFrame(tick);
@@ -216,6 +225,11 @@ export async function attach(g) {
     if (how && !how.restored && k && L[k] && !seen.has(k) && mode !== 'non' && g.lang === 'fr' && !g.bonusRun) {
       seen.add(k); localStorage.setItem('yann.seen', JSON.stringify([...seen]));
       await say(k);
+    }
+    const kg = GUEST[world(id)];   /* épisodes 3, 6, 7 et 8 : un invité passe aussi */
+    if (how && !how.restored && kg && L[kg] && !seen.has(kg) && mode !== 'non' && g.lang === 'fr' && !g.bonusRun) {
+      seen.add(kg); localStorage.setItem('yann.seen', JSON.stringify([...seen]));
+      await say(kg);
     }
     return goScene(id, how);
   };

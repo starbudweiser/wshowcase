@@ -23,7 +23,7 @@ export class TitleArt {
     const g = this.g; this.bg = await g.img('assets/pointclick/title/bg.png');
     await this.setLang(lang);
     this.arr = new Arrivee(g); await this.arr.load();
-    this.ready = true;
+    this.ready = true; if (g.loader) g.loader.finish();   /* l'écran de chargement s'efface */
   }
   async setLang(lang) { this.logo = await this.g.img(`assets/pointclick/title/logo_${lang === 'fr' ? 'fr' : 'en'}.png`); this.shineCv = null; }
   replayLogo() { this.logoT = 0; }
