@@ -44,10 +44,10 @@ const CSS = `
 .ya.big.pied .ya-f{visibility:hidden}
 /* téléachat : l'objet vendu se pose devant une bulle d'onomatopée pop-art (POW, BAM…), l'un après l'autre, à droite du visage */
 .ya-med{position:absolute;right:calc(var(--u)*4px);width:calc(var(--u)*112px);height:calc(var(--u)*88px);display:none;--r:-6deg}
-.ya-med[data-k='0']{top:calc(var(--u)*20px)}.ya-med[data-k='1']{top:calc(var(--u)*112px);--r:5deg}.ya-med.on{display:block}
+.ya-med[data-k='0']{top:calc(var(--u)*14px);right:calc(var(--u)*6px)}.ya-med[data-k='1']{top:calc(var(--u)*104px);right:calc(var(--u)*62px);width:calc(var(--u)*94px);height:calc(var(--u)*74px);--r:7deg}.ya-med.on{display:block}
 .ya-ono{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;filter:drop-shadow(calc(var(--u)*2px) calc(var(--u)*2px) 0 rgba(0,0,0,.55))}
 .ya-med.on .ya-ono{animation:yaono .5s both,yaonoidle .8s steps(3) .5s infinite alternate}
-.ya-ob{position:absolute;left:24%;right:-6%;bottom:calc(var(--u)*-7px);height:78%;display:flex;justify-content:center;opacity:0}
+.ya-ob{position:absolute;left:9%;right:9%;top:3%;bottom:3%;display:flex;justify-content:center;opacity:0}
 .ya-med.on .ya-ob{animation:yaobj .55s .2s both}
 .ya-mi{height:100%;aspect-ratio:1}.ya-mi img{width:100%;height:100%;display:block;image-rendering:pixelated}
 .a-bob{animation:yabob .6s steps(4) infinite alternate}.a-wobble{animation:yawobble .55s steps(5) infinite alternate}.a-pulse{animation:yapulse .5s steps(4) infinite alternate}
@@ -99,7 +99,7 @@ function bgDraw(b, t) {
   b.ctx.fillStyle = '#fff'; for (const [sx, sy, ph] of b.stars) { const a = Math.sin(t * 3 + ph); if (a > 0.3) { const r = a > 0.8 ? 2 : 1, X = Math.floor(sx * w), Y = Math.floor(sy * h); b.ctx.fillRect(X - r, Y, 2 * r + 1, 1); b.ctx.fillRect(X, Y - r, 1, 2 * r + 1); } }
 }
 
-const ONO = ['pow', 'bam', 'wow', 'zap', 'boum', 'paf', 'wham', 'pew'];   /* bulles d'onomatopées pop-art (img/ono_<mot>.png) */
+const BULLES = 8;   /* bulles d'action pop-art sans mot (img/bulle_<n>.png) */
 const ANIM = { g1a: 'hop', g1b: 'hop', g2a: 'swing', g2b: 'wobble', g3a: 'swing', g3b: 'swing', g4a: 'pulse', g4b: 'pulse', p20a: 'shake', p20b: 'shake', p27a: 'shake', p08a: 'shake', p18b: 'shake', p19b: 'pulse', p10a: 'pulse', p09a: 'hop', p15a: 'hop', p01b: 'hop', p05a: 'swing', p22a: 'wobble', p24b: 'pulse', p13b: 'wobble', p16a: 'wobble', p14a: 'bob' };
 const animFor = (name, k) => ANIM[name] || ['bob', 'wobble', 'pulse', 'swing', 'hop'][([...name].reduce((a, c) => a + c.charCodeAt(0), 0) + k) % 5];
 
@@ -155,7 +155,7 @@ export async function attach(g) {
     let bg = null; if (/^promo\./.test(key)) { el.dataset.prod = L[key].prod || ''; el.addEventListener('click', () => close(true)); bg = bgInit(key, ver); el.append(bg.cv); }
     const f = document.createElement('div'); f.className = 'ya-f'; const cv = document.createElement('canvas'); f.append(cv);
     const b = document.createElement('div'); b.className = 'ya-b'; b.textContent = text; if (b.dataset) b.dataset.nom = who === 'narr' ? 'NARRATEUR' : who === 'cipe' ? 'CIPELOEIL' : NOMS[who] || who.toUpperCase(); el.append(f, b); if (who === 'cunegonde') { const av = document.createElement('div'); av.className = 'ya-avant'; av.innerHTML = `<img src="${A}/img/s1/g_cunegonde_avant.png" alt="">`; el.append(av); } g.stage.append(el);
-    const meds = (o.med || []).map((m, k) => { const d = document.createElement('div'); d.className = 'ya-med'; d.dataset.k = k; d.innerHTML = `<img class="ya-ono" src="${A}/img/ono_${ONO[([...m.img].reduce((a, ch) => a + ch.charCodeAt(0), 0) + k) % ONO.length]}.png" alt=""><div class="ya-ob"><div class="ya-mi a-${animFor(m.img, k)}"><img src="${A}/img/s1/obj_${m.img}.png" alt=""></div></div>`; el.append(d); return { el: d, t: m.t, on: false }; });
+    const meds = (o.med || []).map((m, k) => { const d = document.createElement('div'); d.className = 'ya-med'; d.dataset.k = k; d.innerHTML = `<img class="ya-ono" src="${A}/img/bulle_${([...m.img].reduce((a, ch) => a + ch.charCodeAt(0), 0) + k * 3) % BULLES}.png" alt=""><div class="ya-ob"><div class="ya-mi a-${animFor(m.img, k)}"><img src="${A}/img/s1/obj_${m.img}.png" alt=""></div></div>`; el.append(d); return { el: d, t: m.t, on: false }; });
     let pied = null; if (o.pied) { pied = { el: document.createElement('div'), a: o.pied.from, b: o.pied.to, on: false }; pied.el.className = 'ya-pied'; pied.el.innerHTML = `<img src="${A}/img/s1/${o.pied.img}.png" alt="">`; el.append(pied.el); }
     let au = null;
     if (g.voiceOn) {
