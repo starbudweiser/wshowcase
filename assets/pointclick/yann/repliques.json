@@ -2612,5 +2612,227 @@
     "f": "menu.back.a5.0"
    }
   ]
+ },
+ "fail.7": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Évidemment que ça rate. C’est PH. C’est PH qui a touché au code, j’en mettrais ma main au feu.",
+    "pose": "doigt",
+    "emo": "furious, accusing, shouting",
+    "f": "fail.7"
+   },
+   {
+    "q": "p",
+    "t": "Yann, je sais même pas coder. J’ai failli casser mon micro en le branchant.",
+    "pose": "calme",
+    "emo": "calm, deadpan, amused",
+    "f": "fail.7.1"
+   },
+   {
+    "q": "y",
+    "t": "Voilà ! Il avoue le sabotage !",
+    "pose": "rire",
+    "emo": "triumphant, shouting",
+    "f": "fail.7.2"
+   }
+  ]
+ },
+ "fail.8": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Encore raté ! PH, je sais que tu m’écoutes, sors de ta cachette !",
+    "pose": "surprise",
+    "emo": "shouting, paranoid, accusing",
+    "f": "fail.8"
+   },
+   {
+    "q": "p",
+    "t": "Je suis chez moi, je règle une montre. Elle dit que je suis innocent.",
+    "pose": "malin",
+    "emo": "smug, relaxed, smiling",
+    "f": "fail.8.1"
+   },
+   {
+    "q": "a",
+    "t": "Il a un alibi horloger. Ça se respecte.",
+    "pose": "blase",
+    "emo": "dry, deadpan",
+    "f": "fail.8.2"
+   }
+  ]
+ },
+ "idle.8": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Il se passe rien. Je vous le dis : PH a débranché quelque chose.",
+    "pose": "neutre",
+    "emo": "suspicious whisper",
+    "f": "idle.8"
+   },
+   {
+    "q": "a",
+    "t": "Le joueur réfléchit. Ça arrive. Personne n’a rien débranché.",
+    "pose": "blase",
+    "emo": "flat, tired",
+    "f": "idle.8.1"
+   },
+   {
+    "q": "y",
+    "t": "C’est exactement ce qu’il veut qu’on pense !",
+    "pose": "doigt",
+    "emo": "dramatic, triumphant",
+    "f": "idle.8.2"
+   }
+  ]
+ },
+ "idle.9": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Quand ça traîne comme ça, il y a toujours PH derrière. Il fait exprès de me pourrir mon épisode.",
+    "pose": "sourcil",
+    "emo": "bitter, muttering, accusing",
+    "f": "idle.9"
+   },
+   {
+    "q": "p",
+    "t": "Moi, je regarde ça avec un bubble tea litchi pastèque. Et franchement, tu devrais te détendre.",
+    "pose": "rire",
+    "emo": "relaxed, amused, sipping tone",
+    "f": "idle.9.1"
+   },
+   {
+    "q": "y",
+    "t": "Un bubble tea ! Évidemment ! Il savoure !",
+    "pose": "surprise",
+    "emo": "outraged, shouting",
+    "f": "idle.9.2"
+   }
+  ]
+ },
+ "look.7": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Il regarde le truc ! C’est PH qui l’a mis là exprès, j’en suis sûr !",
+    "pose": "doigt",
+    "emo": "excited, accusing",
+    "f": "look.7"
+   },
+   {
+    "q": "p",
+    "t": "Ce que tu appelles le truc, c’est un tonneau. Scientifiquement, il était déjà là.",
+    "pose": "malin",
+    "emo": "pedantic, calm, teasing",
+    "f": "look.7.1"
+   }
+  ]
+ },
+ "ph.market": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Cinquante choux ? C’est suspect. Un marché qui vend des choux, c’est PH en dessous, je le sens.",
+    "pose": "sourcil",
+    "emo": "suspicious, muttering",
+    "f": "ph.market"
+   },
+   {
+    "q": "p",
+    "t": "Je vulgarise la science, Yann. Je vends pas de choux. Ou alors en bonus, pour les abonnés.",
+    "pose": "malin",
+    "emo": "deadpan, amused",
+    "f": "ph.market.1"
+   }
+  ]
+ },
+ "ph.ford": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Un cavalier sans tête ! Je parie que PH lui a dit où était sa tête, pour le mettre en colère.",
+    "pose": "doigt",
+    "emo": "excited, conspiratorial",
+    "f": "ph.ford"
+   },
+   {
+    "q": "p",
+    "t": "Un cavalier sans tête, c’est un gars qui a pris une décision sans réfléchir. Ça te rappelle quelqu’un ?",
+    "pose": "malin",
+    "emo": "sly, teasing",
+    "f": "ph.ford.1"
+   },
+   {
+    "q": "y",
+    "t": "Hé ! Je suis là, je vous entends !",
+    "pose": "surprise",
+    "emo": "offended, shouting",
+    "f": "ph.ford.2"
+   }
+  ]
+ },
+ "ph.s2_18": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "De la fondue ! Je suis sûr que PH a mis du kirsch dedans pour me piéger.",
+    "pose": "doigt",
+    "emo": "excited, accusing",
+    "f": "ph.s2_18"
+   },
+   {
+    "q": "p",
+    "t": "Je t’ai jamais mis de kirsch dans ta fondue. Je te l’ai juste conseillé. Pour la science.",
+    "pose": "rire",
+    "emo": "innocent, laughing",
+    "f": "ph.s2_18.1"
+   }
+  ]
+ },
+ "ph.s2_22": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Des poules ! PH a une poule, j’en suis certain. Il a une tête à avoir une poule.",
+    "pose": "sourcil",
+    "emo": "suspicious, muttering",
+    "f": "ph.s2_22"
+   },
+   {
+    "q": "p",
+    "t": "J’ai un chat. Il te veut aucun mal. Il est plus adulte que toi.",
+    "pose": "calme",
+    "emo": "calm, pince-sans-rire",
+    "f": "ph.s2_22.1"
+   }
+  ]
+ },
+ "end.ph": {
+  "tours": [
+   {
+    "q": "y",
+    "t": "Et PH dans tout ça ? Dites-moi qu’il est dans le jeu. Je veux le voir payer.",
+    "pose": "doigt",
+    "emo": "furious, theatrical",
+    "f": "end.ph"
+   },
+   {
+    "q": "p",
+    "t": "Je suis dedans. En spectateur, avec un bubble tea. Et je te rappelle que c’est toi qui as lu le message.",
+    "pose": "rire",
+    "emo": "amused, smug, laughing",
+    "f": "end.ph.1"
+   },
+   {
+    "q": "y",
+    "t": "Ah. Oui. Non, c’est faux.",
+    "pose": "neutre",
+    "emo": "embarrassed, mumbling",
+    "f": "end.ph.2"
+   }
+  ]
  }
 }

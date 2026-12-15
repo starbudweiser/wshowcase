@@ -3,6 +3,7 @@
 import { lofi } from './lofi.js';
 
 const A = 'assets/pointclick/yann', AA = 'assets/pointclick/arnaud/img';
+const POSES_P = ['calme', 'malin', 'rire', 'choque'];   /* PH (Le Point Genius) : visages des avatars, bouche 0, 1, 2 */
 const POSES_A = ['neutre', 'sourcil', 'doigt', 'outre', 'blase', 'surprise'];
 const MODES = ['tout', 'forts', 'non'];   /* réglage « Bavardage » des options */
 const FPS = 50, POSES = ['neutre', 'surprise', 'sourcil', 'doigt', 'rire', 'elfe'];
@@ -23,6 +24,7 @@ const CSS = `
 .ya.arnaud{--ya-c:#9fe8b0}.ya.arnaud .ya-f{left:calc(var(--u)*17px)}.ya.arnaud .ya-b{left:calc(var(--u)*80px);text-align:left}
 .ya.arnaud .ya-f.mains{width:calc(var(--u)*70.5px);height:calc(var(--u)*70.5px);left:calc(var(--u)*10px);border-radius:22%}.ya.s1.arnaud .ya-f.mains{border-radius:0}
 .ya.arnaud .ya-f.mains~.ya-b{left:calc(var(--u)*88px)}
+.ya.ph{--ya-c:#ff9c85}.ya.ph .ya-f{left:calc(var(--u)*17px)}.ya.ph .ya-b{left:calc(var(--u)*80px)}
 .ya.narr{--ya-c:#cfe0ff}.ya.narr .ya-f{left:calc(var(--u)*17px)}.ya.narr .ya-b{left:calc(var(--u)*80px)}
 /* écran d'accueil et menu : le visage et la voix seulement, sans texte (le texte reste si les voix sont coupées) */
 .ya.menu.voix .ya-b{display:none}
@@ -69,7 +71,7 @@ export async function attach(g) {
   try { Object.assign(L, await (await fetch(`${A}/promos.json`)).json()); } catch (e) { /* sans réclames */ }
   const st = document.createElement('style'); st.textContent = CSS; document.head.append(st);
   const imgs = {}, load = (k, src) => { const i = new Image(); i.src = src; imgs[k] = i; };
-  for (const v of ['s1', 's2']) { for (const p of POSES) for (const s of '012b') load(`${v}/y/${p}_${s}`, `${A}/img/${v}/${p}_${s}.png`); for (const s of '012b') load(`${v}/n/${s}`, `assets/pointclick/narr/${v}/neutral_${s}.png`); for (const p of POSES_A) for (const s of '012b') load(`${v}/a/${p}_${s}`, `${AA}/${v}/${p}_${s}.png`); }
+  for (const v of ['s1', 's2']) { for (const p of POSES_P) for (const s of '012b') load(`${v}/p/${p}_${s}`, `${A}/img/${v}/ph_${p}_${s}.png`); for (const p of POSES) for (const s of '012b') load(`${v}/y/${p}_${s}`, `${A}/img/${v}/${p}_${s}.png`); for (const s of '012b') load(`${v}/n/${s}`, `assets/pointclick/narr/${v}/neutral_${s}.png`); for (const p of POSES_A) for (const s of '012b') load(`${v}/a/${p}_${s}`, `${AA}/${v}/${p}_${s}.png`); }
   let mode = localStorage.getItem('trio.mode'); if (!MODES.includes(mode)) mode = 'tout';
 
   let cur = null, queue = [], lastScene = null, menuSeen = false, fromMenu = false;
@@ -81,7 +83,7 @@ export async function attach(g) {
     const c = cur; if (!c) return; cur = null; if (c.au) c.au.pause(); if (c.el.classList.contains('big') && !skipped) { c.el.classList.add('out'); setTimeout(() => c.el.remove(), 290); } else c.el.remove(); g.lastNarr = g.now;
     if (!skipped && c.i + 1 < c.turns.length) show(c.key, c.turns, c.i + 1).then(c.done); else c.done();
   }
-  const NOM = { y: 'yann', a: 'arnaud', n: 'narr', c: 'cipe' };
+  const NOM = { y: 'yann', a: 'arnaud', n: 'narr', c: 'cipe', p: 'ph' };
   function show(key, turns, i) {
     const o = turns[i]; if (!o || !g.stage || g.lang !== 'fr' || g.alive === false) return Promise.resolve();
     const text = o.t, who = NOM[o.q];
@@ -114,6 +116,7 @@ export async function attach(g) {
   }
   /* une réplique du trio coupe tout : le narrateur se tait */
   function say(key) {
+    if (/^menu\.(?!pause)/.test(key)) return Promise.resolve();   /* plus de bavardage sur l'écran d'accueil : on y entend Yann et Arnaud au loin (14/12) */
     if (mode === 'non' || !L[key]) return Promise.resolve();
     if (g.started && !g.titleEl && g.st && String(g.st.scene).startsWith('cercle_')) return Promise.resolve();   /* bonus : Yann et Arnaud sont à l'écran en personne */
     if (g.hiBusy() || (g.titleOn && g.lowBusy() && !cur)) return Promise.resolve();   /* un personnage parle : le trio se tait */
@@ -142,6 +145,7 @@ export async function attach(g) {
       const p = i >= c.cuts.length ? c.o.pose : ['neutre', 'sourcil', 'outre'][i % 3];
       id = `${c.ver}/a/${p}_${eyes ? 'b' : c.m}`; c.cv.parentNode.classList.toggle('mains', p === 'doigt');
     }
+    else if (c.who === 'ph') id = `${c.ver}/p/${c.o.pose}_${eyes ? 'b' : c.m}`;
     else if (c.who === 'arnaud') { id = `${c.ver}/a/${c.o.pose}_${eyes ? 'b' : c.m}`; c.cv.parentNode.classList.toggle('mains', c.o.pose === 'doigt'); }
     else {
       /* l'expression change à chaque phrase ; la sienne (souvent un geste) tombe sur la dernière */
@@ -176,6 +180,7 @@ export async function attach(g) {
     const id = g.started && !g.titleEl && g.st && world(g.st.scene);
     if (id && id !== lastScene) {
       lastScene = id; once('s.' + id, 2.5);
+      if (['market', 'ford', 's2_18', 's2_22'].includes(id)) once('ph.' + id, 22);   /* PH accusé, une fois par lieu */
       if (id === 'meadow') once('crop.1', 14);
       if (id === 'ford') once('crop.4', 16);
       if (id === 's2_13') once('duo.vous2', 14);
@@ -185,7 +190,7 @@ export async function attach(g) {
     const q = queue[0];
     if (q && !cur && clock() >= q.at && quiet()) {
       queue.shift();
-      if (/^([spd]|duo|crop|idee)\./.test(q.key)) { seen.add(q.key); localStorage.setItem('yann.seen', JSON.stringify([...seen])); }
+      if (/^([spd]|ph|duo|crop|idee)\./.test(q.key)) { seen.add(q.key); localStorage.setItem('yann.seen', JSON.stringify([...seen])); }
       say(q.key);
     }
   }
@@ -273,7 +278,7 @@ export async function attach(g) {
     return teaser(n);
   };
   const end = g.end.bind(g);
-  g.end = async pre => { const hd = !!(g.scene && g.scene.hd); const r = await end(pre); for (const k of hd ? ['duo.vous3', 'duo.trahison', 'end.2', 'crop.fin'] : ['end.1']) {
+  g.end = async pre => { const hd = !!(g.scene && g.scene.hd); const r = await end(pre); for (const k of hd ? ['duo.vous3', 'duo.trahison', 'end.2', 'end.ph', 'crop.fin'] : ['end.1', 'end.ph']) {
       const carte = k === 'crop.fin' && mode !== 'non' && g.lang === 'fr' ? Object.assign(document.createElement('img'), { className: 'ya-carte', src: 'assets/pointclick/trio/seau.webp' }) : null;
       if (carte) g.stage.append(carte);   /* le champ vu du ciel : un seau */
       await say(k); if (carte) carte.remove();

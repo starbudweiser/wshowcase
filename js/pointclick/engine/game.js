@@ -41,7 +41,7 @@ const ENV = new Set(ENVERS);   /* répliques dites à l'envers (petit homme en r
 const isCheese = id => id.startsWith('cheese');
 const dn = im => (im && im.dens) || 1, iw = im => im.width / dn(im), ih = im => im.height / dn(im);
 /* saison 2 ouverte : fin de la saison 1 atteinte (ou chapitre 10 atteint, pour les parties d'avant le 27/11/2026), ou adresse avec ?s2 (essais en local) */
-const TEASERS = { 1: 'assets/pointclick/teaser/s1_fr.mp4', 2: 'assets/pointclick/s2/teaser/teaser_fr.mp4' };
+const TEASERS = { 1: 'assets/pointclick/teaser/s1_fr.mp4', 2: 'assets/pointclick/s2/teaser/teaser_fr.mp4', intro: 'assets/pointclick/teaser/intro_fr.mp4' };
 const s2Open = () => store.get('pc.s1done', false) || reached().includes('party') || /[?&]s2\b/.test(location.search), s2All = () => /[?&]s2\b/.test(location.search);
 class Cancel {}
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -59,7 +59,7 @@ export class Game {
   /* ───────── démarrage ───────── */
   async init() {
     await this.setLang(lang(), true);
-    this.build(); this.setTxt(store.get('pc.style', 'd')); this.setCmt(store.get('pc.cmt', true));
+    this.build(); this.setTxt(store.get('pc.style', 'd')); this.setCmt(store.get('pc.cmt', true)); this.accTxt = store.get('pc.acctxt', true);
     await Promise.all(Object.values(SPR).map(n => this.img(`assets/pointclick/spr/${n}.png`)));
     try { this.animIdx = await (await fetch('assets/pointclick/anim/index.json')).json(); } catch { this.animIdx = {}; }
     try { this.sleepIdx = await (await fetch('assets/pointclick/sleep/index.json')).json(); } catch { this.sleepIdx = {}; }
@@ -308,7 +308,7 @@ export class Game {
       teaser1: this.teaserOk() ? async () => { this.hideTitle(); await this.playTeaser(1); if (inGame) this.musicOverride(null); this.showTitle(inGame); } : null,
       fullscreen: () => this.toggleFullscreen(),
       chat: this.yann && (() => this.yann.chat()), nextChat: () => this.yann.nextChat(),
-      cmt: () => this.cmt, setCmt: v => this.setCmt(v),
+      cmt: () => this.cmt, setCmt: v => this.setCmt(v), acc: () => this.accTxt, setAcc: v => { this.accTxt = !!v; store.set('pc.acctxt', this.accTxt); if (!v && this.titleArt && this.titleArt.arr) this.titleArt.arr.rm(); },
       txt: () => this.txt, nextTxt: () => this.setTxt(TXT[(TXT.indexOf(this.txt) + 1) % TXT.length]),
       filter: this.scaler ? () => this.filter : null, nextFilter: () => this.setFilter(L[(L.indexOf(this.filter) + 1) % L.length], true),
       music: () => snd.musicOn !== false, setMusic: v => { this.setMusic(v); if (v && !inGame) snd.music(true, 'title'); },
@@ -369,7 +369,7 @@ export class Game {
     this.narr = { b, au: this.voicePlay(q.key, idx), end: this.now + Math.max(3, text.length * 0.065) }; this.nface.show(b, this.narr.au, q.key, text);
     if (this.narr.au) this.narr.au.addEventListener('loadedmetadata', () => { if (this.narr) this.narr.end = Math.max(this.narr.end, this.now + this.narr.au.duration + 0.3); });
   }
-  hideTitle() { if (this.titleEl) { this.titleEl.remove(); this.titleEl = null; } if (this.titleOn) { this.titleOn = false; if (this.titleIn && this.started && this.scene) snd.music(snd.musicOn !== false, this.scene.music || this.scene.id); } }
+  hideTitle() { if (this.titleEl) { this.titleEl.remove(); this.titleEl = null; } if (this.titleArt && this.titleArt.arr) this.titleArt.arr.stop(); if (this.titleOn) { this.titleOn = false; if (this.titleIn && this.started && this.scene) snd.music(snd.musicOn !== false, this.scene.music || this.scene.id); } }
 
   /* ───────── parties ───────── */
   async newGame() {
@@ -378,6 +378,9 @@ export class Game {
     /* intro « Quinze ans plus tard » (intro.js) : aucune scène chargée pendant qu'elle se joue */
     this.scene = null; this.bg = null; this.ents = []; this.hero = null; this.hot = []; this.amb = null; this.night = null; this.ambId = null; snd.ambStop(); this.clearBarks(); this.hushNarr(); this.renderPanel(); this.renderLine();
     if (this.teaserFirst(1)) await this.playTeaser(1);
+    if (!this.alive) return;
+    /* enlèvement de Yann et d'Arnaud (vidéo, zapping compris), puis carton titre ; un clic la passe (14/12) */
+    await this.playTeaser('intro');
     if (!this.alive) return;
     const done = await playIntro(this);
     if (!this.alive) return; this.lastAct = this.now;   /* l'intro n'est pas de l'inactivité du joueur */

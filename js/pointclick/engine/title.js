@@ -2,6 +2,7 @@
    fenêtres du village, dragon qui passe), logo par langue qui tombe puis brille, menu HTML (souris, flèches + Entrée, Échap).
    Images : tools/intro_build.py (titre). */
 import { snd } from './sound.js';
+import { Arrivee } from './arrivee.js';
 
 const W = 480, H = 270;
 /* fenêtres de la maison de gauche dans title/bg.png : x, y, largeur, hauteur, rayon du halo (à revoir si le tableau change ;
@@ -21,12 +22,14 @@ export class TitleArt {
   async load(lang) {
     const g = this.g; this.bg = await g.img('assets/pointclick/title/bg.png');
     await this.setLang(lang);
+    this.arr = new Arrivee(g); await this.arr.load();
     this.ready = true;
   }
   async setLang(lang) { this.logo = await this.g.img(`assets/pointclick/title/logo_${lang === 'fr' ? 'fr' : 'en'}.png`); this.shineCv = null; }
   replayLogo() { this.logoT = 0; }
   update(dt) {
     this.t += dt; this.logoT += dt;
+    if (this.arr && this.ready && !this.g.titleIn) this.arr.update(dt);   /* arrivée de Yann et Arnaud : accueil seulement */
     for (const f of this.snow) { f.y += f.v * dt; f.x += Math.sin(this.t * 0.8 + f.ph) * 6 * dt + 3 * dt; if (f.y > H) { f.y = -2; f.x = R(-10, W); } if (f.x > W + 2) f.x = -2; }
     if (!this.dragon && this.t > this.dragonAt) { const l = Math.random() < 0.5; this.dragon = { t: 0, dir: l ? 1 : -1, y: R(26, 70), k: R(0.32, 0.42), sp: ['dragon', 'ember', 'frost', 'moss'][Math.floor(R(0, 4))] }; }
     if (this.dragon) { this.dragon.t += dt; if (this.dragon.t > 9) { this.dragon = null; this.dragonAt = this.t + R(10, 18); } }
@@ -34,6 +37,7 @@ export class TitleArt {
   draw(c) {
     const t = this.t;
     if (!this.bg) { c.fillStyle = '#0c1220'; c.fillRect(0, 0, W, H); } else c.drawImage(this.bg, 0, 0);
+    if (this.arr && !this.g.titleIn) this.arr.drawDecor(c);
     /* aurore : voiles verts qui ondulent (mélange additif léger) */
     c.save(); c.globalCompositeOperation = 'lighter';
     for (let i = 0; i < 7; i++) {
@@ -60,6 +64,7 @@ export class TitleArt {
       const nm = d.sp === 'dragon' ? 'dragon' : d.sp, frames = ['up', 'mid1', 'down', 'mid2'].map(q => this.g.spr(nm + '.' + q)), im = frames[Math.floor(t * 8) % 4];
       if (im) { const p = d.t / 9, x = d.dir > 0 ? -40 + p * (W + 80) : W + 40 - p * (W + 80), y = d.y + Math.sin(p * 9) * 5; c.save(); c.translate(Math.round(x), Math.round(y)); c.scale(d.dir > 0 ? -d.k : d.k, d.k); c.drawImage(im, -im.width / 2, -im.height / 2); c.restore(); }
     }
+    if (this.arr && !this.g.titleIn) this.arr.draw(c);
     /* neige */
     c.fillStyle = 'rgba(240,246,255,0.85)'; for (const f of this.snow) c.fillRect(Math.round(f.x), Math.round(f.y), f.s, f.s);
     this.drawLogo(c);
@@ -86,7 +91,7 @@ export function buildMenu(g, o) {
   root.append(box, foot);
   let list = [], sel = 0, page = o.page || 'main', rows = 0;
   const render = () => {
-    box.innerHTML = ''; list = []; rows = 0; box.classList.remove('grid'); box.classList.toggle('opt', page === 'opt');
+    root.classList.toggle('bande', !o.inGame && page === 'main'); box.innerHTML = ''; list = []; rows = 0; box.classList.remove('grid'); box.classList.toggle('opt', page === 'opt');
     const add = (label, fn, cls) => { const b = el('button', 'pc-ti' + (cls ? ' ' + cls : ''), label); if (cls !== 'lock') { b.onclick = () => { snd.unlock(); snd.click(); fn(b); }; b.onmouseenter = () => focus(list.indexOf(b)); } box.append(b); list.push(b); return b; };
     if (page === 'main') {
       if (o.inGame) add(T('ui.resume'), o.resume);
@@ -104,6 +109,7 @@ export function buildMenu(g, o) {
       add(txt(), b => { o.nextTxt(); b.textContent = txt(); });
       const tog = (k, get, set) => add(T(get() ? k + 'On' : k + 'Off'), b => { set(!get()); b.textContent = T(get() ? k + 'On' : k + 'Off'); });
       tog('ui.cmt', o.cmt, o.setCmt);
+      if (o.acc && !o.inGame) { const acc = () => (g.lang === 'fr' ? 'Sous-titres de l’accueil : ' : 'Home screen subtitles: ') + (o.acc() ? (g.lang === 'fr' ? 'oui' : 'on') : (g.lang === 'fr' ? 'non' : 'off')); add(acc(), b => { o.setAcc(!o.acc()); b.textContent = acc(); }); }
       if (o.chat && g.lang === 'fr') { const chat = () => 'Bavardage : ' + { tout: 'tout', forts: 'les moments forts', non: 'silence' }[o.chat()]; add(chat(), b => { o.nextChat(); b.textContent = chat(); }); }
       tog('ui.music', o.music, o.setMusic); tog('ui.voice', o.voice, o.setVoice); tog('ui.amb', o.amb, o.setAmb);
       if (o.retro) tog('ui.retro', o.retro, o.setRetro);   /* saison 2 : rendu années 90 ou années 2000 */

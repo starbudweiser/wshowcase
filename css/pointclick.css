@@ -186,3 +186,8 @@
 .pc-stage.txt-d .pc-ask{background:#ffe27a;border-top:calc(var(--u)*2px) solid #14100c}.pc-stage.txt-d .pc-opt{color:#14100c;text-shadow:none}.pc-stage.txt-d .pc-opt:hover,.pc-stage.txt-d .pc-opt:focus-visible{color:#ffe27a;background:#14100c}
 .pc-stage.txt-d .pc-cap{left:50%;right:auto;transform:translate(-50%,-50%);width:max-content;max-width:80%;color:#14100c;background:#ffe27a;border:calc(var(--u)*2.5px) solid #14100c;box-shadow:calc(var(--u)*3.5px) calc(var(--u)*3.5px) 0 rgba(0,0,0,.5);padding:calc(var(--u)*6px) calc(var(--u)*14px);text-shadow:none;font-size:calc(var(--u)*15px)}
 .pc-stage.txt-d .pc-cap *{color:inherit;text-shadow:none}
+/* accueil : menu principal sur une ligne, en bandeau en bas ; le centre est laissé à l’arrivée de Yann et Arnaud */
+.pc-title.pc-tmenu.bande .pc-tm{flex-direction:row;width:100%;justify-content:center;gap:calc(var(--u)*6px);margin:0 0 calc(var(--u)*10px);padding:calc(var(--u)*2px) 0;border-radius:0;background:rgba(8,10,20,.72)}
+.pc-title.pc-tmenu.bande .pc-ti{font-size:calc(var(--u)*10px)}
+.acc-t{position:absolute;z-index:6;transform:translate(-50%,-100%);max-width:36%;text-align:center;font:600 calc(var(--u)*8px)/1.22 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;padding:calc(var(--u)*2px) calc(var(--u)*5px);border-radius:calc(var(--u)*3px);background:rgba(8,10,20,.86);text-shadow:1px 1px 0 #000;pointer-events:none}
+.acc-t.y{color:#ffe08a}.acc-t.a{color:#a8ecff}.acc-t.p{color:#ff9c85}
