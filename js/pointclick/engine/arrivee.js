@@ -147,8 +147,10 @@ export class Arrivee {
   }
   /* dessiné juste après le décor : le viking respire en boucle, puis serre son fromage (pixels nets du décor déplacés selon le mouvement mesuré) */
   drawDecor(c) {
-    const geste = this.viking && this.t >= this.viking && this.man.viking, nom = geste ? 'viking' : 'viking_respire', m = this.man[nom], im = this.im[nom]; if (!m || !im) return;
-    const f = geste ? Math.min(m.n - 1, Math.floor((this.t - this.viking) * IPS)) : Math.floor(Math.max(0, this.t) * IPS) % m.n;
+    const T = this.t - this.viking, geste = this.viking && T >= 0 && this.man.viking, fin = geste && this.man.viking_serre_respire && T * IPS >= this.man.viking.n - 1;
+    const nom = fin ? 'viking_serre_respire' : geste ? 'viking' : 'viking_respire', m = this.man[nom], im = this.im[nom]; if (!m || !im) return;
+    /* repos : il respire ; geste vers le fromage ; puis il serre la salade et le fromage en respirant encore */
+    const f = fin ? Math.floor((T - (this.man.viking.n - 1) / IPS) * IPS) % m.n : geste ? Math.min(m.n - 1, Math.floor(T * IPS)) : Math.floor(Math.max(0, this.t) * IPS) % m.n;
     c.save(); c.imageSmoothingEnabled = false; c.drawImage(im, f * m.w, 0, m.w, m.h, 40 + m.ax, 80 + m.ay, m.w, m.h); c.restore();
   }
   draw(c) {
