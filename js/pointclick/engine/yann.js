@@ -30,7 +30,7 @@ const CSS = `
 .ya.menu.voix .ya-b{display:none}
 .ya-carte{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:6;image-rendering:pixelated;pointer-events:none}
 /* réclame de début d'épisode : le personnage vient en gros plan devant l'écran, puis repart dans son cadre */
-.ya.big{background:rgba(6,4,10,.62);pointer-events:auto;cursor:pointer;animation:yadim .25s}
+.ya.big{background:#06040a;pointer-events:auto;cursor:pointer;animation:yadim .25s}
 .ya.big .ya-f,.ya.big .ya-f.mains{top:50% !important;left:50% !important;right:auto !important;width:calc(var(--u)*140px) !important;height:calc(var(--u)*140px) !important;transform:translate(-50%,-58%);animation:yabig .4s cubic-bezier(.2,1.4,.4,1);transition:none}
 .ya.big .ya-f.mains{width:calc(var(--u)*172px) !important;height:calc(var(--u)*172px) !important}
 .ya.big.out .ya-f{animation:yabigout .28s ease-in forwards}.ya.big.out{animation:yaundim .28s forwards}
@@ -90,6 +90,7 @@ export async function attach(g) {
     const c = cur; if (!c) return; cur = null; if (c.au) c.au.pause(); if (c.el.classList.contains('big') && !skipped) { c.el.classList.add('out'); setTimeout(() => c.el.remove(), 290); } else c.el.remove(); g.lastNarr = g.now;
     if (!skipped && c.i + 1 < c.turns.length) show(c.key, c.turns, c.i + 1).then(c.done); else c.done();
   }
+  const playing = a => !!a && !a.paused && !a.ended && !a.error, others = () => (g.narr && playing(g.narr.au)) || g.barks.some(k => playing(k.au));   /* voix du jeu hors trio */
   const NOM = { y: 'yann', a: 'arnaud', n: 'narr', c: 'cipe', p: 'ph', g: 'gontran', k: 'cunegonde', d: 'aubin' }, NOMS = { cunegonde: 'CUNÉGONDE' };
   function show(key, turns, i) {
     const o = turns[i]; if (!o || !g.stage || g.lang !== 'fr' || g.alive === false) return Promise.resolve();
@@ -126,10 +127,9 @@ export async function attach(g) {
     if (/^menu\.(?!pause)/.test(key)) return Promise.resolve();   /* plus de bavardage sur l'écran d'accueil : on y entend Yann et Arnaud au loin (14/12) */
     if (mode === 'non' || !L[key]) return Promise.resolve();
     if (g.started && !g.titleEl && g.st && String(g.st.scene).startsWith('cercle_')) return Promise.resolve();   /* bonus : Yann et Arnaud sont à l'écran en personne */
-    if (g.hiBusy() || (g.titleOn && g.lowBusy() && !cur)) return Promise.resolve();   /* un personnage parle : le trio se tait */
+    if (g.hiBusy() || others() || cur || g.sayWait > 0) return Promise.resolve();   /* une voix parle (dialogue, narrateur, aboiement, trio) : on ne lui coupe jamais la parole, la réplique saute */
     const t = tours(key); if (!t.length) return Promise.resolve();
-    if (cur) { const c = cur; cur = null; if (c.au) c.au.pause(); c.el.remove(); c.done(); }
-    g.hushNarr(); g.clearBarks(); g.hushVoices(); return show(key, t, 0);
+    g.hushNarr(); g.clearBarks(); g.hushVoices(); return show(key, t, 0);   /* rien ne parle : seuls d'éventuels textes sans voix sont retirés */
   }
 
   function draw() {
@@ -171,7 +171,7 @@ export async function attach(g) {
     if (over || t > Math.max(c.dur, real) + 6) close(false);
   }
 
-  const quiet = () => g.started && !g.titleEl && !g.locked && !g.cine && !g.night && !(g.gl && g.gl.run) && !g.bubbles.length && !g.barks.length && !g.narr && !g.nq.length && !g.hiBusy() && !g.coinOpen();
+  const quiet = () => g.started && !g.titleEl && !g.locked && !g.cine && !g.night && !(g.gl && g.gl.run) && !g.bubbles.length && !g.barks.length && !g.narr && !g.nq.length && !g.hiBusy() && !g.coinOpen() && !(g.sayWait > 0);
   const later = (key, delay) => { if (key && L[key] && mode !== 'non' && queue.length < 3 && !queue.some(q => q.key === key)) queue.push({ key, at: clock() + delay, scene: g.st && g.st.scene }); };
   const once = (key, delay) => { if (L[key] && !seen.has(key)) later(key, delay); };   /* énigmes, lieux, conversations : une fois par partie */
   const world = id => String(id).replace(/^(s2_\d+[kgh]?)[bc]?$/, '$1');
@@ -184,7 +184,7 @@ export async function attach(g) {
     if (g.alive === false) { if (cur && cur.au) cur.au.pause(); return; }   /* fenêtre du jeu fermée */
     requestAnimationFrame(tick);
     /* un dialogue ou une cinématique passe devant */
-    if (cur && (g.teaserEl || (!/^promo\./.test(cur.key) && !g.titleEl && g.started && (g.locked || g.cine || g.night || (g.gl && g.gl.run) || g.bubbles.length)))) { const c = cur; cur = null; if (c.au) c.au.pause(); c.el.remove(); c.done(); }
+    if (cur && (g.teaserEl || (!/^promo\./.test(cur.key) && !g.titleEl && g.started && !playing(cur.au) && (g.locked || g.cine || g.night || (g.gl && g.gl.run) || g.bubbles.length)))) {   /* jamais en pleine phrase : seule une réplique sans voix cède la place */ const c = cur; cur = null; if (c.au) c.au.pause(); c.el.remove(); c.done(); }
     draw();
     const id = g.started && !g.titleEl && g.st && world(g.st.scene);
     if (id && id !== lastScene) {
@@ -218,28 +218,27 @@ export async function attach(g) {
     return r;
   };
 
-  /* la réclame passe avant le début de l'épisode (nouvelle partie, chapitre, chapitre suivant), une fois par partie ; pas à la reprise d'une sauvegarde */
-  const goScene = g.goScene.bind(g);
-  g.goScene = async (id, how = {}) => {
-    const k = PROMO[world(id)];
-    if (how && !how.restored && k && L[k] && !seen.has(k) && mode !== 'non' && g.lang === 'fr' && !g.bonusRun) {
+  /* l'épisode s'ouvre toujours dans cet ordre : écran titre, réclame (sur fond noir), puis l'épisode. La réclame est jouée par la vignette
+     d'ouverture (game.card, option between), une fois par partie ; pas à la reprise d'une sauvegarde (pas de vignette non plus) */
+  const card = g.card.bind(g);
+  g.card = (src, title, o = {}) => card(src, title, { ...o, between: async () => {
+    const sc = world(g.st.scene);
+    for (const k of [PROMO[sc], GUEST[sc]]) {
+      if (!k || !L[k] || seen.has(k) || mode === 'non' || g.lang !== 'fr' || g.bonusRun) continue;
       seen.add(k); localStorage.setItem('yann.seen', JSON.stringify([...seen]));
       await say(k);
     }
-    const kg = GUEST[world(id)];   /* épisodes 3, 6, 7 et 8 : un invité passe aussi */
-    if (how && !how.restored && kg && L[kg] && !seen.has(kg) && mode !== 'non' && g.lang === 'fr' && !g.bonusRun) {
-      seen.add(kg); localStorage.setItem('yann.seen', JSON.stringify([...seen]));
-      await say(kg);
-    }
-    return goScene(id, how);
-  };
+  } });
 
   /* une seule voix à la fois : le jeu passe devant, et ses répliques secondaires attendent que Yann ait fini */
   const stop = () => { const c = cur; if (!c) return; cur = null; if (c.au) c.au.pause(); c.el.remove(); c.done(); };
   const low = g.lowBusy.bind(g); g.lowBusy = () => !!cur || low();
-  const gsay = g.say.bind(g); g.say = (...a) => { stop(); return gsay(...a); };
-  const voice = g.voicePlay.bind(g); g.voicePlay = (...a) => { stop(); return voice(...a); };
-  const bark = g.bark.bind(g); g.bark = (who, key, ms, force) => { if (force && !g.hiBusy()) stop(); return bark(who, key, ms, force); };   /* réplique prévue par la scène */
+  const gsay = g.say.bind(g); g.say = (...a) => { if (!g.voiceOn) stop(); return gsay(...a); };   /* avec la voix, g.say attend la fin de la réplique du trio (lowBusy) */
+  const voice = g.voicePlay.bind(g); g.voicePlay = (...a) => { if (cur && playing(cur.au)) return null; stop(); return voice(...a); };
+  const bark = g.bark.bind(g); g.bark = (who, key, ms, force) => {   /* réplique prévue par la scène : elle attend la fin de la voix du trio */
+    if (!cur) return bark(who, key, ms, force);
+    if (force) { const w = setInterval(() => { if (!cur) { clearInterval(w); bark(who, key, ms, force); } }, 150); }
+  };
 
   /* le narrateur du jeu : Yann attend son tour… ou pas */
   const pump = g.pumpNarr.bind(g); g.pumpNarr = () => { if (!cur) pump(); };
@@ -255,11 +254,11 @@ export async function attach(g) {
       return pick('idle.');
     };
     if (key === 'nar.fail' && arnaudLa() && !seen.has('duo.arrivee')) once('duo.arrivee', 2);
-    else if (key === 'nar.fail' && Math.random() < 0.7) {   /* il lui coupe la parole, mais sur la fin : 80 % de la phrase au moins (10/12) */
-      const t0 = clock(), watch = () => {
-        if (!g.narr || g.narr.b !== b || g.titleEl || g.bubbles.length || g.locked) return;
-        const a = g.narr.au, part = a && a.duration > 0 && !a.error ? a.currentTime / a.duration : (clock() - t0) / Math.max(2, text.length * 0.065);
-        if (part >= 0.8) say(pick('fail.')); else setTimeout(watch, 80);
+    else if (key === 'nar.fail' && Math.random() < 0.7) {   /* il ne lui coupe plus la parole : il réplique dès que le narrateur a fini sa phrase */
+      const watch = () => {
+        if (g.titleEl || g.bubbles.length || g.locked) return;
+        if (g.narr && g.narr.b === b) { setTimeout(watch, 80); return; }
+        say(pick('fail.'));
       };
       setTimeout(watch, 80);
     }

@@ -34,7 +34,9 @@ Object.assign(ITEMS, S2.ITEMS);
 export const W = 480, H = 270;
 const HOLD_S = 0.32, CHARGE_S = 0.09, DRAWER_H = 46;   // appui long avant la pièce, délai avant l'anneau de chargement, hauteur du tiroir
 const TXT = ['a', 'b', 'c', 'd'];
-const S1_CARTES = ['rue', 'mill', 'meadow', 'market', 'gate', 'house', 'ford', 'wood', 'hall', 'party'];   /* épisodes 1 à 10 : assets/pointclick/cards/ */
+const S1_CARTES = ['rue', 'mill', 'meadow', 'market', 'gate', 'house', 'ford', 'wood', 'hall', 'party'];
+/* premiers lieux de chaque épisode : l'écran reste noir dès le premier instant (jamais le décor avant l'écran titre), puis écran titre, réclame, épisode */
+const EP_START = new Set([...S1_CARTES, 's2_11', 's2_12', 's2_13', 's2_14', 's2_15', 's2_16', 's2_17k', 's2_17g', 's2_18', 's2_19', 's2_19h', 's2_20', 's2_21', 's2_22', 's2_23', 's2_24', 's2_25', 's2_26', 's2_27', 's2_28']);   /* épisodes 1 à 10 : assets/pointclick/cards/ */
 const COLORS = { hero: '#ffe08a', elf: '#d8c9a0', rider: '#ffe08a', merchant: '#ffa45c', guard: '#9ad0ff', horse: '#f0c890', hen: '#ffffff', blind_pot: '#e6e0a0', blind_sack: '#e6e0a0', blind_hat: '#e6e0a0', giant: '#ffb070', nazim: '#c9a8ff', farmer: '#9fe08a', pmerchant: '#ffa45c', pguard: '#9ad0ff', pgiant: '#ffb070', phorseman: '#ff9a5c', gguard: '#9ad0ff', horseman: '#ff9a5c', follower: '#ffb0c8', butterfly: '#9ad8ff', blind_cabbage: '#e6e0a0', blind_helmet: '#e6e0a0', blind_basket: '#e6e0a0', blind_boot: '#e6e0a0', blind_mushroom: '#e6e0a0', blind_banner: '#e6e0a0', blind_partyhat: '#e6e0a0', narr: '#cfe0ff', genie: '#8fd3ff', arnaud: '#9fe8b0', yann: '#ffb066', pelerin: '#e0c39a', sourciere: '#d9a0ff', interprete: '#fff0c0', colporteur: '#b8d88a', enqueteur: '#c8ccd8' };
 Object.assign(COLORS, S2.COLORS);
 const ENV = new Set(ENVERS);   /* répliques dites à l'envers (petit homme en rouge) : toujours sous-titrées, animations à l'envers */
@@ -363,9 +365,9 @@ export class Game {
   pumpNarr() {
     if (this.night || (this.gl && this.gl.run) || this.cine) return;
     const n = this.narr;
-    if (n && (this.bubbles.length || this.locked || this.hiBusy())) { this.hushNarr(); return; }
+    if (n && (this.bubbles.length || this.locked || this.hiBusy()) && !Game.playing(n.au)) { this.hushNarr(); return; }   /* jamais en pleine phrase : il finit, le dialogue attend */
     if (n) { const playing = n.au && !n.au.ended && !n.au.error && !n.au.paused; if (this.now > n.end && !playing) { n.b.remove(); this.narr = null; this.lastNarr = this.now; } return; }
-    if (!this.started || this.titleEl || this.locked || this.coinOpen() || this.bubbles.length || this.barks.length || this.hiBusy() || this.lowBusy()) return;
+    if (!this.started || this.titleEl || this.locked || this.coinOpen() || this.bubbles.length || this.barks.length || this.hiBusy() || this.lowBusy() || this.sayWait > 0) return;
     if (!this.nq.length && this.now - this.lastAct > 45 && this.scene && !this.cineEnd) {   /* jamais de remarque d'attente entre deux cinématiques (elle serait coupée aussitôt) */ this.lastAct = this.now; const k = (this.scene && this.scene.idleKey && this.scene.idleKey(this)) || 'nar.' + this.st.scene + '.idle'; this.narrate(this.idleN++ % 3 === 2 || !this.T.has(k) ? 'nar.idle' : k); }
     const q = this.nq[0]; if (!q || this.now < q.t || (!q.force && this.now - this.lastNarr < 8)) return; this.nq.shift();
     const text = this.T(q.key), idx = this.T.idx, b = el('div', 'pc-b pc-narr', text); b.style.color = COLORS.narr; this.ov.append(b);
@@ -428,7 +430,10 @@ export class Game {
   /* jamais de sauvegarde au milieu d'une cinématique (objet retiré, drapeau pas encore posé : partie bloquée après rechargement) : elle attend la fin */
   save() { if (this.bonusRun) return;   /* bonus : la partie en cours n'est jamais remplacée */ if (this.cutN > 0) { this.saveLater = true; return; } if (this.st && this.started) writeSave({ scene: this.st.scene, flags: this.st.flags, inv: this.st.inv, hero: this.hero ? { x: this.hero.x, y: this.hero.y, dir: this.hero.dir } : null }); }
   async goScene(id, how = {}) {
+    const epStart = !!how.intro && !how.restored && EP_START.has(id);
+    if (epStart) this.fx.fade = { from: 1, to: 1, t0: this.now, ms: 0.01, a: 1 };   /* avant tout chargement : le décor de l'épisode n'est jamais vu avant son écran titre */
     const sc = (await import(`../scenes/${id}.js`)).default; this.st.scene = id;
+    if (epStart && !sc.intro) this.fade(0, 400);
     const bg = await this.casseBg(id, await this.img(this.bgPath(sc))); this.scene = sc; this.bg = bg; this.ambNext = this.now + 4; this.wk = null; this.wkAt = Math.max(this.wkAt ?? 0, this.now + 45); this.night = null; this.sky = sc.interior || sc.hd ? null : ((k, m) => { if (k && m) { k.moon = [m[0], m[1]]; k.moonR = m[2]; k.moonClear = true; k.painted = true; try { const o = k.occ.getContext('2d'); o.save(); o.globalCompositeOperation = 'destination-out'; o.beginPath(); o.arc(m[0], m[1], m[2] + 3, 0, 7); o.fill(); o.restore(); } catch (e) { /* le vélo passe devant la lune peinte : le disque n'est plus un obstacle */ } } return k; })(buildSky(bg), sc.moon);   /* sc.moon = [x, y, rayon] : la lune déjà peinte dans le décor sert de lune de nuit (pas de seconde lune) */ this.lastMove = this.now;
     if (sc.hd) { await Promise.all([...S2.PRELOAD, ...(sc.preload || []), ...(sc.ents || []).map(e => e.spr)].filter(n => n && /^s2a?:/.test(n)).map(n => Promise.resolve(this.img(this.sprPath(n))).catch(() => {})));
       this.s2ready = {}; S2.lifeBases(sc).forEach(b => this.loadLife(b)); this.startVideos(sc); }
@@ -536,7 +541,9 @@ export class Game {
   }
   async walkEnt(id, x, y, speed = 40) { const e = this.ent(id); e.goal = [x, y, speed]; await this.until(() => !e.goal); this.chk(); }
   async say(who, key, vars) {
-    this.chk(); this.clearBarks(); this.hushNarr();
+    this.chk();
+    if (this.voiceOn) { this.sayWait = (this.sayWait || 0) + 1; try { await this.until(() => !this.hiBusy() && !this.lowBusy()); } finally { this.sayWait--; } this.chk(); }   /* on ne coupe jamais la parole : la voix en cours (narrateur, aboiement, Yann) finit d'abord */
+    this.clearBarks(); this.hushNarr();
     if (this.gl && this.gl.run) { await this.until(() => !(this.gl && this.gl.run)); this.chk(); }   /* le héros en plein écran (nettoyage de l'écran) : aucun dialogue ne se superpose, il attend la fin */
     if (this.voiceOn && this.hiBusy()) { const w0 = this.now; await this.until(() => !this.hiBusy() || this.now - w0 > 9); this.chk(); }
     const text = key.startsWith('=') ? key.slice(1) : this.T(key, vars), e = who === 'narr' ? null : this.ent(who);
@@ -563,7 +570,7 @@ export class Game {
   clearBubbles() { this.bubbles.forEach(b => b.remove()); this.bubbles = []; }
   /* réplique lancée en passant, sans bloquer le jeu (les aveugles qui répètent « Pourquoi il fait si sombre ? ») */
   bark(who, key, ms = 2800, force = false) {
-    const e = this.ent(who); if (!e || (this.gl && this.gl.run && this.gl.run.hk > 0) || (this.locked && !force) || this.titleEl || this.coinOpen() || this.hiBusy() || this.lowBusy() || this.narr) return;
+    const e = this.ent(who); if (!e || (this.gl && this.gl.run && this.gl.run.hk > 0) || (this.locked && !force) || this.titleEl || this.coinOpen() || this.hiBusy() || this.lowBusy() || this.narr || this.sayWait > 0) return;
     const b = el('div', 'pc-b', this.T(key)); b.style.color = COLORS[who] || '#fff'; this.nameTag(b, who); this.ov.append(b);
     const [ax, ay] = this.headPos(e); this.placeBubble(b, ax, ay); const au = this.voicePlay(key, this.T.idx, who), bk = { b, who, end: this.now + ms / 1000, au }; this.barks.push(bk); if (au) au.addEventListener('loadedmetadata', () => { bk.end = Math.max(bk.end, this.now + au.duration + 0.2); });
   }
@@ -594,6 +601,11 @@ export class Game {
       }
       if (tim) this.cardFx.title = { im: tim, t0: this.now, cx: tid === '28' ? 0.79 : 0.5 };   /* 28 : à droite, pour laisser voir la meule */   /* titre dessiné (même lettrage que l'écran titre) : il tombe, rebondit, puis un reflet passe */
       this.skip = false; const t1 = this.now; await this.until(() => this.now - t1 > (up ? 3 : 4.5) || (this.skip && this.now - t1 > 0.6)); this.skip = false; this.chk();
+      if (o.between) {   /* écran titre, puis (réclame) sur fond noir, puis seulement l'épisode : la vignette s'éteint sur le noir, pas sur le décor */
+        this.fx.fade = { from: 1, to: 1, t0: this.now, ms: 0.01, a: 1 }; d.classList.remove('on'); const tb = this.now;
+        await this.until(() => { this.cardFx.a = Math.max(0, 1 - (this.now - tb) / 0.5); return this.cardFx.a <= 0; }); this.chk();
+        await o.between(); this.chk();
+      }
       d.classList.remove('on'); const t2 = this.now; this.fade(0, 800);
       await this.until(() => { this.cardFx.a = Math.max(0, 1 - (this.now - t2) / 0.8); return this.cardFx.a <= 0; });
     } finally { d.remove(); this.cardFx = null; }
