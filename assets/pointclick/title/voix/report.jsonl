@@ -19,3 +19,39 @@
 {"key": "yb10", "score": 1.0, "relief": 8.72, "text": "Il a parlé à PH. C'est sûr.", "heard": " Il a parlé à PH, c'est sûr !"}
 {"key": "yb9", "score": 1.0, "relief": 4.77, "text": "Il y a une maison. Avec un peu de chance, du fromage.", "heard": " Il y a une maison avec un peu de chance du fromage."}
 {"key": "ab7", "score": 0.857, "relief": 7.78, "text": "Le gros à cornes a tout pris.", "heard": " Le gros à cornes à tout prix."}
+{"key": "yc1", "score": 1.0, "relief": 5.99, "text": "Arnaud ! On a traversé un portail !", "heard": " Arnaud ! On a traversé un portail !"}
+{"key": "ac1", "score": 1.0, "relief": 10.2, "text": "J'ai vu. J'ai surtout vu le sol.", "heard": " J'ai vu. J'ai surtout vu le sol."}
+{"key": "yc2", "score": 1.0, "relief": 6.2, "text": "Regarde ces montagnes ! On est dans le jeu !", "heard": " Regarde ces montagnes ! On est dans le jeu !"}
+{"key": "ac2", "score": 1.0, "relief": 5.9, "text": "L'hypothermie aussi est dans le jeu ?", "heard": " L'hypothermie aussi est dans le jeu ?"}
+{"key": "ac3", "score": 1.0, "relief": 5.44, "text": "Rappelle-moi comment on a atterri ici.", "heard": " Rappelle-moi comment on a atterri ici."}
+{"key": "yc3", "score": 1.0, "relief": 3.71, "text": "J'ai lu le message à voix haute. Celui qui disait : ne pas lire à voix haute.", "heard": " J'ai lu le message à voix haute, celui qui disait « Ne pas lire à voix haute »."}
+{"key": "ac4", "score": 1.0, "relief": 7.28, "text": "Et les panneaux peinture fraîche, tu les touches aussi ?", "heard": " Et les panneaux peinture fraîche, tu les touches aussi ?"}
+{"key": "yc4", "score": 1.0, "relief": 5.63, "text": "Ça m'a été envoyé par PH ! C'est un piège !", "heard": " Ça m'a été envoyé par PH ! C'est un piège !"}
+{"key": "ac5", "score": 1.0, "relief": 7.25, "text": "PH. Évidemment.", "heard": " pH, évidemment."}
+{"key": "yc5", "score": 1.0, "relief": 6.04, "text": "La neige, c'est lui ! Le froid, c'est lui ! La gravité, c'est lui !", "heard": " La neige, c'est lui. Le froid, c'est lui. La gravité, c'est lui !"}
+{"key": "pc1", "score": 1.0, "relief": 6.65, "text": "Moi ? J'étais même pas là !", "heard": " Moi ? J'étais même pas là !"}
+{"key": "yc6", "score": 1.0, "relief": 5.85, "text": "Il écoute ! Espèce de fourbe !", "heard": " Il écoute ! Espèce de fourbe !"}
+{"key": "pc2", "score": 1.0, "relief": 7.96, "text": "Yann, la gravité, c'est Newton. Moi, c'est le bubble tea. Bisous !", "heard": " Yann, la gravité, c'est Newton. Moi, c'est le bubble tea. Bisous !"}
+{"key": "yc7", "score": 1.0, "relief": 4.57, "text": "PH ! Reviens !", "heard": " PH, reviens !"}
+{"key": "yc8", "score": 1.0, "relief": 5.2, "text": "Monsieur ! Vous avez une flèche dans la jambe !", "heard": " Monsieur ! Vous avez une flèche dans la jambe !"}
+{"key": "ac6", "score": 1.0, "relief": 13.5, "text": "Ne lui parle pas. C'est comme ça que commencent les quêtes.", "heard": " Ne lui parle pas. C'est comme ça que commencent les quêtes."}
+{"key": "yc9", "score": 1.0, "relief": 5.85, "text": "Une maison ! Avec un peu de chance, du fromage.", "heard": " Une maison avec un peu de chance du fromage."}
+{"key": "ac7", "score": 0.857, "relief": 13.36, "text": "Le gros à cornes a tout pris.", "heard": " Le gros à cornes à tout prix."}
+{"key": "yc10", "score": 1.0, "relief": 10.08, "text": "PH lui a tout vendu, c'est sûr.", "heard": " PH lui a tout vendu, c'est sûr !"}
+{"key": "yc1", "score": 1.0, "relief": 5.18, "text": "Arnaud ! Mais attends, on vient de traverser un portail, là ! Un portail, bordel !", "heard": " Arnaud, mais attends, on vient de traverser un portail, là ! Un portail, bordel !"}
+{"key": "yc2", "score": 1.0, "relief": 6.09, "text": "Non mais regarde ça, regarde ces montagnes ! On est dans le jeu, ça y est, on est dedans !", "heard": " Non mais regarde ça, regarde ces montagnes ! On est dans le jeu, ça y est, on est dedans !"}
+{"key": "yc3", "score": 1.0, "relief": 6.23, "text": "Bah j'ai lu le message à voix haute, quoi ! Celui où c'était écrit : ne pas lire à voix haute !", "heard": " Bah j'ai lu le message à voix haute quoi. Celui où c'était écrit « Ne pas lire à voix haute »."}
+{"key": "yc4", "score": 1.0, "relief": 5.15, "text": "Mais c'est PH, c'est PH qui m'a envoyé le truc ! Évidemment que c'est un piège, c'est PH !", "heard": " Mais c'est PH ! C'est PH qui m'a envoyé le truc ! Évidemment que c'est un piège ! C'est PH !"}
+{"key": "yc5", "score": 1.0, "relief": 6.19, "text": "Mais c'est lui ! La neige, c'est lui, le froid, c'est lui, et la gravité, bordel, c'est encore lui !", "heard": " Mais c'est lui ! La neige, c'est lui ! Le froid, c'est lui ! Et la gravité, bordel ! C'est encore lui !"}
+{"key": "yc6", "score": 1.0, "relief": 6.42, "text": "Il écoute ! Mais il écoute, le fourbe ! Espèce de fourbe, va !", "heard": " Il écoute, mais il écoute le fourbe ! Espèce de fourbe, va !"}
+{"key": "yc7", "score": 1.0, "relief": 5.06, "text": "PH ! Mais reviens, bordel ! PH !", "heard": " PH ! Mais reviens, bordel ! PH !"}
+{"key": "yc8", "score": 1.0, "relief": 4.2, "text": "Monsieur ! Monsieur, vous avez une flèche dans la jambe, là !", "heard": " Monsieur ! Monsieur, vous avez une flèche dans la jambe, là !"}
+{"key": "yc9", "score": 0.929, "relief": 6.93, "text": "Oh, une maison ! Bah avec un peu de chance, y aura du fromage, quoi !", "heard": " Oh, une maison ! Avec un peu de chance, il y aura du fromage, quoi !"}
+{"key": "yc10", "score": 1.0, "relief": 6.2, "text": "Ça y est, PH lui a tout vendu, j'en suis sûr, c'est lui !", "heard": " Ça y est, PH lui a tout vendu, j'en suis sûr, c'est lui !"}
+{"key": "ac1", "score": 1.0, "relief": 8.27, "text": "Oui, j'ai vu. En vrai, j'ai surtout vu le sol. De très près.", "heard": " Oui, j'ai vu. En vrai, j'ai surtout vu le sol. De très près."}
+{"key": "ac2", "score": 1.0, "relief": 6.2, "text": "Bon. Et l'hypothermie, elle est dans le jeu aussi, ou c'est juste pour nous ?", "heard": " Bon, et l'hypothermie, elle est dans le jeu aussi ou c'est juste pour nous ?"}
+{"key": "ac3", "score": 1.0, "relief": 7.94, "text": "Bon. Rappelle-moi comment on a atterri ici, en vrai.", "heard": " Bon, rappelle moi comment on a atterri ici en vrai."}
+{"key": "ac4", "score": 1.0, "relief": 6.16, "text": "Et les panneaux « peinture fraîche », j'imagine que tu les touches aussi. Par principe.", "heard": " Et les panneaux peinture fraîche, j'imagine que tu les touches aussi, par principe."}
+{"key": "ac5", "score": 1.0, "relief": 9.24, "text": "PH. Évidemment. Je ne sais pas pourquoi je pose encore la question.", "heard": " PH, évidemment. Je ne sais pas pourquoi je pose encore la question."}
+{"key": "ac6", "score": 1.0, "relief": 8.1, "text": "Ne lui parle pas. En vrai, c'est comme ça que commencent toutes les quêtes. Et toutes les arnaques.", "heard": " Ne lui parle pas. En vrai, c'est comme ça que commencent toutes les quêtes. Et toutes les arnaques."}
+{"key": "ac7", "score": 1.0, "relief": 8.78, "text": "Évidemment. Le gros à cornes a tout pris. Il fallait s'y attendre.", "heard": " Évidemment, le gros à cornes a tout pris. Il fallait s'y attendre."}

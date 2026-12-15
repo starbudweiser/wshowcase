@@ -7,27 +7,27 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const DIR = 'assets/pointclick/title/scene/', VOIX = 'assets/pointclick/title/voix/';
 const YX = 232, AX = 288, SOL = 247, PORTE = [273, 211], CHEMIN = [[250, 246], [258, 240], [266, 232], [270, 226], [268, 219], [272, 213], [273, 210]]   /* le chemin sombre du décor, jusqu'à la porte de la maison du milieu */, PX = 243, PY = 134, H = 72, IPS = 12;
-/* [voix, mouvement de celui qui parle (PH : sa tête à la sortie du portail), français, anglais] */
+/* [voix, mouvement de celui qui parle (PH : la pose de son médaillon), français, anglais] */
 const REPLIQUES = [
-  ['yb1', 'y_parle', 'Arnaud ! Arnaud, on a traversé un portail !', 'Arnaud! Arnaud, we went through a portal!'],
-  ['ab1', 'a_parle', 'J’ai vu. J’ai surtout vu le sol.', 'I saw. Mostly I saw the ground.'],
-  ['yb2', 'y_montre', 'Regarde ces montagnes ! On est dans le jeu !', 'Look at those mountains! We are in the game!'],
-  ['ab2', 'a_parle', 'L’hypothermie aussi est dans le jeu ?', 'Is hypothermia in the game too?'],
-  ['ab3', 'a_parle', 'Tu as lu à voix haute un message marqué « NE PAS LIRE À VOIX HAUTE » !', 'You read aloud a message marked "DO NOT READ ALOUD"!'],
-  ['yb4', 'y_parle', 'Mais c’est PH qui me l’a envoyé !', 'But PH sent it to me!'],
-  ['ab4', 'a_parle', 'PH. Évidemment.', 'PH. Of course.'],
-  ['yb5', 'y_montre', 'C’est toujours lui ! La neige, c’est lui. La flèche, c’est lui. Le sol, c’est lui !', 'It is always him! The snow, him. The arrow, him. The ground, him!'],
-  ['pb1', 'ph_surpris', 'Moi ? J’étais même pas là !', 'Me? I was not even there!'],
-  ['yb6', 'y_montre', 'PH ! Espèce de fourbe ! Tu frises l’indécence !', 'PH! You weasel! This borders on indecency!'],
-  ['pb2', 'ph_malin', 'Tu peux te calmer ? Scientifiquement, c’est toi qui as lu.', 'Can you calm down? Scientifically, you read it.'],
-  ['ab5', 'a_compte', 'Point un, il a raison. Point deux, ça m’énerve.', 'One, he is right. Two, that annoys me.'],
-  ['pb3', 'ph_joie', 'Bon, je vous laisse, j’ai un bubble tea qui m’attend. Bisous !', 'Well, I will leave you, a bubble tea is waiting. Kisses!'],
-  ['yb7', 'y_hele', 'PH ! Reviens ! PH !', 'PH! Come back! PH!'],
-  ['yb8', 'y_hele', 'Monsieur ! Vous avez une flèche dans la jambe !', 'Sir! You have an arrow in your leg!'],
-  ['ab6', 'a_parle', 'Ne lui parle pas. C’est comme ça que commencent les quêtes.', 'Do not talk to him. That is how quests start.'],
-  ['yb9', 'y_froid', 'Il y a une maison. Avec un peu de chance, du fromage.', 'There is a house. With luck, some cheese.'],
-  ['ab7', 'a_froid', 'Le gros à cornes a tout pris.', 'The big one with horns took it all.'],
-  ['yb10', 'y_froid', 'Il a parlé à PH. C’est sûr.', 'He talked to PH. For sure.']];
+  ['yc1', 'y_parle', 'Arnaud ! Mais attends, on vient de traverser un portail, là ! Un portail, bordel !', 'Arnaud! Wait, we just went through a portal! A portal, damn it!'],
+  ['ac1', 'a_parle', 'Oui, j’ai vu. En vrai, j’ai surtout vu le sol. De très près.', 'Yes, I saw. Honestly, mostly I saw the ground. Up close.'],
+  ['yc2', 'y_montre', 'Non mais regarde ça, regarde ces montagnes ! On est dans le jeu, ça y est, on est dedans !', 'Look at that, look at those mountains! We are in the game, we made it, we are inside!'],
+  ['ac2', 'a_parle', 'Bon. Et l’hypothermie, elle est dans le jeu aussi, ou c’est juste pour nous ?', 'Right. And is hypothermia in the game too, or just for us?'],
+  ['ac3', 'a_parle', 'Bon. Rappelle-moi comment on a atterri ici, en vrai.', 'Right. Remind me how we actually ended up here.'],
+  ['yc3', 'y_parle', 'Bah j’ai lu le message à voix haute, quoi ! Celui où c’était écrit : ne pas lire à voix haute !', 'Well I read the message aloud, okay! The one saying: do not read aloud!'],
+  ['ac4', 'a_parle', 'Et les panneaux « peinture fraîche », j’imagine que tu les touches aussi. Par principe.', 'And the "wet paint" signs, I assume you touch those too. On principle.'],
+  ['yc4', 'y_parle', 'Mais c’est PH, c’est PH qui m’a envoyé le truc ! Évidemment que c’est un piège, c’est PH !', 'But it is PH, PH sent me the thing! Of course it is a trap, it is PH!'],
+  ['ac5', 'a_parle', 'PH. Évidemment. Je ne sais pas pourquoi je pose encore la question.', 'PH. Of course. I do not know why I still ask.'],
+  ['yc5', 'y_montre', 'Mais c’est lui ! La neige, c’est lui, le froid, c’est lui, et la gravité, bordel, c’est encore lui !', 'It is him! The snow, him, the cold, him, and gravity, damn it, again him!'],
+  ['pc1', 'choque', 'Moi ? J’étais même pas là !', 'Me? I was not even there!'],
+  ['yc6', 'y_montre', 'Il écoute ! Mais il écoute, le fourbe ! Espèce de fourbe, va !', 'He is listening! He is listening, the weasel! You weasel!'],
+  ['pc2', 'malin', 'Yann, la gravité, c’est Newton. Moi, c’est le bubble tea. Bisous !', 'Yann, gravity is Newton. I am more of a bubble tea guy. Kisses!'],
+  ['yc7', 'y_hele', 'PH ! Mais reviens, bordel ! PH !', 'PH! Come back, damn it! PH!'],
+  ['yc8', 'y_hele', 'Monsieur ! Monsieur, vous avez une flèche dans la jambe, là !', 'Sir! Sir, you have an arrow in your leg, there!'],
+  ['ac6', 'a_parle', 'Ne lui parle pas. En vrai, c’est comme ça que commencent toutes les quêtes. Et toutes les arnaques.', 'Do not talk to him. Honestly, that is how every quest starts. And every scam.'],
+  ['yc9', 'y_froid', 'Oh, une maison ! Bah avec un peu de chance, y aura du fromage, quoi !', 'Oh, a house! Well with luck, there will be cheese, you know!'],
+  ['ac7', 'a_froid', 'Évidemment. Le gros à cornes a tout pris. Il fallait s’y attendre.', 'Of course. The big one with horns took it all. We should have expected it.'],
+  ['yc10', 'y_froid', 'Ça y est, PH lui a tout vendu, j’en suis sûr, c’est lui !', 'That is it, PH sold him everything, I am sure, it is him!']];
 const T_DIALOGUE = 10;
 
 export class Arrivee {
@@ -36,7 +36,7 @@ export class Arrivee {
     try { this.man = await (await fetch(DIR + 'index.json')).json(); } catch { return; }
     await Promise.all([...Object.keys(this.man).map(async n => { this.im[n] = await this.g.img(DIR + n + '.png'); }),
       ...['ei_portail', 'ei_yann_vol', 'ei_arnaud_vol'].map(async n => { this.im[n] = await this.g.img(`assets/pointclick/spr/${n}.png`); }),
-      ...['ph_surpris', 'ph_malin', 'ph_joie'].map(async n => { this.im[n] = await this.g.img(DIR + n + '.png'); })]);
+      ...['choque', 'malin', 'rire'].flatMap(p => '012'.split('').map(async m => { this.im[`ph_${p}_${m}`] = await this.g.img(`assets/pointclick/yann/img/s1/ph_${p}_${m}.png`); }))]);
   }
   son(nom, t, vol, cle = nom) {
     if (this.t < t || this.sons.has(cle)) return; this.sons.add(cle);
@@ -47,8 +47,8 @@ export class Arrivee {
   /* sous-titre en HTML (net à l'écran, désactivable dans les options) */
   txt(cle, fr, en) {
     this.rm(); const g = this.g; if (g.accTxt === false || !g.stage) return;
-    const q = cle[0], d = document.createElement('div'); d.className = 'acc-t ' + q; d.textContent = g.lang === 'fr' ? fr : en;
-    d.style.left = clamp((q === 'p' ? PX : q === 'y' ? YX : AX) / 480 * 100, 20, 80) + '%'; d.style.top = ((q === 'p' ? PY - 16 : SOL - H - 9) / 270 * 100) + '%';
+    const q = cle[0], d = document.createElement('div'); d.className = 'acc-t ' + q; d.dataset.nom = q === 'y' ? 'YANN' : q === 'a' ? 'ARNAUD' : 'PH'; d.textContent = g.lang === 'fr' ? fr : en;
+    d.style.left = clamp((q === 'p' ? PX : q === 'y' ? YX : AX) / 480 * 100, 20, 80) + '%'; d.style.top = ((q === 'p' ? PY - 20 : SOL - H - 10) / 270 * 100) + '%';
     g.stage.append(d); this.el = d;
   }
   update(dt) {
@@ -59,12 +59,12 @@ export class Arrivee {
     this.stop();
     if (++this.i >= REPLIQUES.length) { this.marche = this.t + 0.7; return; }
     const [cle, , fr, en] = REPLIQUES[this.i]; this.txt(cle, fr, en);
-    if (cle === 'pb1') { this.ph = this.t; this.phFin = 1e9; this.son('portail_flash', 0, 0.2, 'ph'); }   /* le portail se rouvre : PH passe la tête */
-    if (cle === 'yb7') { this.phFin = this.t + 0.3; this.son('portail_flash', 0, 0.2, 'adieu'); } this.debut = this.t; this.fin = this.t + Math.max(2.3, fr.length * 0.065);
-    if (cle === 'yb9') this.viking = this.t + 1.2;   /* « du fromage » : le viking serre le sien */
+    if (cle === 'pc1') { this.ph = this.t; this.phFin = 1e9; this.son('portail_flash', 0, 0.2, 'ph'); }   /* le portail se rouvre : PH passe la tête */
+    if (cle === 'yc7') { this.phFin = this.t + 0.3; this.son('portail_flash', 0, 0.2, 'adieu'); } this.debut = this.t; this.fin = this.t + Math.max(1.6, fr.length * 0.055);
+    if (cle === 'yc9') this.viking = this.t + 1.2;   /* « du fromage » : le viking serre le sien */
     if (this.g.voiceOn && this.g.lang === 'fr') {
       const a = new Audio(VOIX + cle + '.mp3'); a.volume = 0.45;   /* au loin */
-      a.onloadedmetadata = () => { this.fin = Math.max(this.fin, this.t + a.duration + 0.35); }; a.play().catch(() => {}); this.au = a;
+      a.onloadedmetadata = () => { this.fin = this.t + a.duration + 0.1; }; a.play().catch(() => {}); this.au = a;
     }
   }
   /* image i de la planche nom, pieds en (x, y) */
@@ -85,16 +85,22 @@ export class Arrivee {
     c.save(); c.translate(0, SOL); c.scale(1, 0.3); c.translate(0, -SOL); c.fillStyle = g; c.fillRect(PX - 70, SOL - 90, 180, 180); c.restore(); c.restore();
     c.save(); c.translate(PX, PY); c.scale(1, 0.46); c.rotate(t * 2.2); c.drawImage(im, -w / 2, -w / 2 * im.height / im.width, w, w * im.height / im.width); c.restore();
   }
-  /* PH : le portail se rouvre, sa tête en sort, il repart */
+  /* PH : le portail se rouvre et son médaillon (cadre blanc et noir comme celui du trio) en jaillit, éclairé par la lueur du portail */
   visitePH(c, t) {
     if (!this.ph) return;
-    const o = clamp((t - this.ph) / 0.4) * (1 - clamp((t - this.phFin) / 0.5)); if (o <= 0) return;
+    const o = clamp((t - this.ph) / 0.4) * (1 - clamp((t - this.phFin) / 0.4)); if (o <= 0) return;
     this.portail(c, t, o);
-    const r = REPLIQUES[this.i], nom = r && r[0][0] === 'p' ? r[1] : this.phVu || 'ph_surpris', im = this.im[nom]; if (!im) return; this.phVu = nom;
-    const k = clamp((t - this.ph - 0.2) / 0.3) * (1 - clamp((t - this.phFin + 0.2) / 0.3)); if (k <= 0) return;
-    const parle = r && r[0][0] === 'p', dy = parle && Math.floor(t * 7) % 2 ? 1 : 0;
-    c.save(); c.beginPath(); c.rect(PX - 40, PY - 4, 80, 66); c.clip();   /* il sort par la gueule, tournée vers le sol */
-    c.drawImage(im, Math.round(PX - im.width / 2), Math.round(PY - 4 - im.height * (1 - k) + dy)); c.restore();
+    const r = REPLIQUES[this.i], parle = r && r[0][0] === 'p'; if (parle) this.phVu = r[1];
+    const pose = this.phVu || 'choque', bouche = parle ? [0, 1, 2, 1][Math.floor(t * 9) % 4] : 0, im = this.im[`ph_${pose}_${bouche}`]; if (!im) return;
+    const e = clamp((t - this.ph - 0.15) / 0.35), pop = (1 + 2.7 * Math.pow(e - 1, 3) + 1.7 * Math.pow(e - 1, 2)) * (1 - clamp((t - this.phFin + 0.15) / 0.35));   /* sort en rebondissant */
+    if (pop <= 0) return;
+    const w = 34 * pop, cx = PX + 6, cy = PY + 20 + Math.sin(t * 2.4) * 1.2;
+    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.translate(cx, cy); c.rotate(-0.06 + Math.sin(t * 2.1) * 0.025);
+    c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(0, 0, w * .3, 0, 0, w * 1.1); g.addColorStop(0, 'rgba(255,110,30,.35)'); g.addColorStop(1, 'rgba(255,80,0,0)'); c.fillStyle = g; c.fillRect(-w * 1.2, -w * 1.2, w * 2.4, w * 2.4); c.globalCompositeOperation = 'source-over';
+    c.fillStyle = 'rgba(0,0,0,.45)'; c.fillRect(-w / 2 - 1, -w / 2 + 2, w + 4, w + 4);
+    c.fillStyle = '#14100c'; c.fillRect(-w / 2 - 2, -w / 2 - 2, w + 4, w + 4); c.fillStyle = '#fff'; c.fillRect(-w / 2 - 1, -w / 2 - 1, w + 2, w + 2);
+    c.drawImage(im, -w / 2, -w / 2, w, w);
+    c.globalCompositeOperation = 'multiply'; c.fillStyle = 'rgba(255,205,165,.3)'; c.fillRect(-w / 2, -w / 2, w, w); c.restore();
   }
   chute(c, nom, x, d, sens) {   /* 0,6 s entre le portail et la neige */
     const im = this.im[nom]; if (!im || d < 0 || d >= 0.6) return;
