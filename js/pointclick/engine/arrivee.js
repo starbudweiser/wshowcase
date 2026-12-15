@@ -145,11 +145,10 @@ export class Arrivee {
     this.ombre(c, x, y, 13 * k, 0.45 * al);
     this.plan(c, nom, i, x, y, k, al);
   }
-  /* dessiné juste après le décor : le viking */
+  /* dessiné juste après le décor : le viking respire en boucle, puis serre son fromage (pixels nets du décor déplacés selon le mouvement mesuré) */
   drawDecor(c) {
-    if (!this.viking || this.t < this.viking) return;
-    const m = this.man.viking, im = this.im.viking; if (!m || !im) return;
-    const f = Math.min(m.n - 1, Math.floor((this.t - this.viking) * IPS));
+    const geste = this.viking && this.t >= this.viking && this.man.viking, nom = geste ? 'viking' : 'viking_respire', m = this.man[nom], im = this.im[nom]; if (!m || !im) return;
+    const f = geste ? Math.min(m.n - 1, Math.floor((this.t - this.viking) * IPS)) : Math.floor(Math.max(0, this.t) * IPS) % m.n;
     c.save(); c.imageSmoothingEnabled = false; c.drawImage(im, f * m.w, 0, m.w, m.h, 40 + m.ax, 80 + m.ay, m.w, m.h); c.restore();
   }
   draw(c) {
