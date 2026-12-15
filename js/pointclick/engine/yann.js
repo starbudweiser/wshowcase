@@ -28,6 +28,7 @@ const CSS = `
 .ya.narr{--ya-c:#cfe0ff}.ya.narr .ya-f{left:calc(var(--u)*17px)}.ya.narr .ya-b{left:calc(var(--u)*80px)}
 /* écran d'accueil et menu : le visage et la voix seulement, sans texte (le texte reste si les voix sont coupées) */
 .ya.menu.voix .ya-b{display:none}
+.ya-bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}.ya.s1 .ya-bg{image-rendering:pixelated}
 .ya-carte{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:6;image-rendering:pixelated;pointer-events:none}
 /* réclame de début d'épisode : le personnage vient en gros plan devant l'écran, puis repart dans son cadre */
 .ya.big{background:#06040a;pointer-events:auto;cursor:pointer;animation:yadim .25s}
@@ -36,6 +37,12 @@ const CSS = `
 .ya.big.out .ya-f{animation:yabigout .28s ease-in forwards}.ya.big.out{animation:yaundim .28s forwards}
 .ya.big.yann,.ya.big.gontran,.ya.big.aubin{--dx:150%}.ya.big.arnaud,.ya.big.cipe,.ya.big.cunegonde{--dx:-150%}
 .ya.gontran{--ya-c:#ffd27a}.ya.cunegonde{--ya-c:#ffb3a0}.ya.aubin{--ya-c:#d9b8ff}
+/* téléachat : l'objet vendu apparaît dans un médaillon BD, l'un après l'autre, à droite du visage */
+.ya-med{position:absolute;right:calc(var(--u)*14px);width:calc(var(--u)*84px);height:calc(var(--u)*84px);display:none;transform:rotate(5deg)}
+.ya-med.on{display:block;animation:yamed .45s cubic-bezier(.2,1.7,.4,1)}.ya-med[data-k='0']{top:calc(var(--u)*26px)}.ya-med[data-k='1']{top:calc(var(--u)*118px);transform:rotate(-5deg)}
+.ya-med img{width:100%;height:100%;display:block;image-rendering:pixelated;filter:drop-shadow(calc(var(--u)*2px) calc(var(--u)*2px) 0 rgba(0,0,0,.55))}
+.ya-med::after{content:attr(data-tag);position:absolute;left:calc(var(--u)*-14px);bottom:calc(var(--u)*-4px);padding:calc(var(--u)*3px) calc(var(--u)*7px);font-family:'PCPixel',ui-monospace,Menlo,monospace;font-size:calc(var(--u)*6.5px);color:#14100c;background:#ffe14a;border:calc(var(--u)*1.5px) solid #14100c;transform:rotate(-8deg);white-space:nowrap;box-shadow:calc(var(--u)*1.5px) calc(var(--u)*1.5px) 0 rgba(0,0,0,.5)}
+@keyframes yamed{from{transform:scale(.2) rotate(-25deg);opacity:0}to{opacity:1}}
 /* Cunégonde : la photo « avant » (mince) accompagne son témoignage */
 .ya-avant{position:absolute;left:calc(var(--u)*34px);top:36%;width:calc(var(--u)*62px);transform:translateY(-70%) rotate(-6deg);background:#f3ecd8;padding:calc(var(--u)*3px) calc(var(--u)*3px) calc(var(--u)*10px);box-shadow:calc(var(--u)*2px) calc(var(--u)*2px) 0 rgba(0,0,0,.5);animation:yapop .4s .35s both cubic-bezier(.2,1.6,.4,1)}
 .ya-avant img{width:100%;display:block;image-rendering:pixelated}
@@ -47,6 +54,35 @@ const CSS = `
 @keyframes yabig{from{transform:translate(var(--dx),-130%) scale(.37);opacity:0}to{transform:translate(-50%,-58%);opacity:1}}
 @keyframes yabigout{to{transform:translate(var(--dx),-130%) scale(.37);opacity:0}}
 @keyframes yapop{from{transform:scale(.4) rotate(8deg);opacity:0}to{transform:none;opacity:1}}`;
+
+/* fonds animés des réclames (téléachat) : rayons qui tournent, bandes, anneaux, damier, vagues ; deux tons par réclame, en gros pixels pour la saison 1 */
+const PAL = [['#d8321f', '#ffcf2e'], ['#1f7fd8', '#9fe6ff'], ['#e8499a', '#ffb347'], ['#7b3fc4', '#f5d36b'], ['#1fa864', '#b8f27a'], ['#e07a1f', '#ffe08a']];
+const hexc = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+function bgInit(key, ver) {
+  const g = /^promo\.g(\d)/.exec(key), n = g ? 100 + +g[1] : +key.slice(6).split('.')[0] || 1, w = ver === 's1' ? 192 : 384, h = ver === 's1' ? 108 : 216;
+  const cv = document.createElement('canvas'); cv.className = 'ya-bg'; cv.width = w; cv.height = h; const ctx = cv.getContext('2d'), img = ctx.createImageData(w, h);
+  const ang = new Float32Array(w * h), rad = new Float32Array(w * h); let mx = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = x - w / 2, dy = y - h / 2, i = y * w + x; ang[i] = Math.atan2(dy, dx) + Math.PI; rad[i] = Math.hypot(dx, dy); if (rad[i] > mx) mx = rad[i]; }
+  const pal = g ? PAL[+g[1] - 1] : PAL[n % PAL.length], stars = Array.from({ length: 16 }, (_, k) => [((k * 97 + n * 31) % 100) / 100, ((k * 53 + n * 17) % 100) / 100, k * 0.7]);
+  return { cv, ctx, img, w, h, ang, rad, mx, c1: hexc(pal[0]), c2: hexc(pal[1]), pat: g ? [0, 1, 2, 3][+g[1] - 1] : n % 5, stars, s1: ver === 's1', last: -1 };
+}
+function bgDraw(b, t) {
+  if (t - b.last < 0.05) return; b.last = t; const { w, h, ang, rad, mx, c1, c2, img } = b, d = img.data, u = h / 8;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x; let v;
+    switch (b.pat) {
+      case 0: v = Math.floor((ang[i] + t * 0.3) / (Math.PI * 2) * 18) & 1; break;
+      case 1: v = Math.floor((x + y) * 0.7 / (u * 0.9) - t * 1.3) & 1; break;
+      case 2: v = Math.floor(rad[i] / u - t * 1.6) & 1; break;
+      case 3: v = (Math.floor(x / u + t * 0.9) + Math.floor(y / u - t * 0.6)) & 1; break;
+      default: v = Math.sin(x * 0.07 + t * 2) + Math.sin(y * 0.11 - t * 1.5) > 0 ? 1 : 0;
+    }
+    const k = (0.42 + 0.4 * (1 - rad[i] / mx)) * (v ? 1 : 0.8), c = v ? c1 : c2, o = i * 4;   /* au centre plus clair, aux bords plus sombre : le visage reste lisible */
+    d[o] = c[0] * k; d[o + 1] = c[1] * k; d[o + 2] = c[2] * k; d[o + 3] = 255;
+  }
+  b.ctx.putImageData(img, 0, 0);
+  b.ctx.fillStyle = '#fff'; for (const [sx, sy, ph] of b.stars) { const a = Math.sin(t * 3 + ph); if (a > 0.3) { const r = a > 0.8 ? 2 : 1, X = Math.floor(sx * w), Y = Math.floor(sy * h); b.ctx.fillRect(X - r, Y, 2 * r + 1, 1); b.ctx.fillRect(X, Y - r, 1, 2 * r + 1); } }
+}
 
 let actx = null; const envs = new Map();
 function envelope(url) {
@@ -97,9 +133,10 @@ export async function attach(g) {
     const text = o.t, who = NOM[o.q];
     const ver = /^promo\./.test(key) ? (+key.slice(6).split('.')[0] >= 11 && !g.s2retro ? 's2' : 's1') : key !== 'menu.new' && g.started && g.scene && g.scene.hd && !g.s2retro ? 's2' : 's1';   /* accueil et nouvelle partie : saison 1 */
     const el = document.createElement('div'); el.className = `ya ${who} ${ver}${g.titleOn ? ' menu' : ''}${g.voiceOn ? ' voix' : ''}${/^promo\./.test(key) ? ' big' : ''}`;
-    if (/^promo\./.test(key)) { el.dataset.prod = L[key].prod || ''; el.addEventListener('click', () => close(true)); }
+    let bg = null; if (/^promo\./.test(key)) { el.dataset.prod = L[key].prod || ''; el.addEventListener('click', () => close(true)); bg = bgInit(key, ver); el.append(bg.cv); }
     const f = document.createElement('div'); f.className = 'ya-f'; const cv = document.createElement('canvas'); f.append(cv);
     const b = document.createElement('div'); b.className = 'ya-b'; b.textContent = text; if (b.dataset) b.dataset.nom = who === 'narr' ? 'NARRATEUR' : who === 'cipe' ? 'CIPELOEIL' : NOMS[who] || who.toUpperCase(); el.append(f, b); if (who === 'cunegonde') { const av = document.createElement('div'); av.className = 'ya-avant'; av.innerHTML = `<img src="${A}/img/s1/g_cunegonde_avant.png" alt="">`; el.append(av); } g.stage.append(el);
+    const meds = (o.med || []).map((m, k) => { const d = document.createElement('div'); d.className = 'ya-med'; d.dataset.k = k; d.dataset.tag = k ? 'PROMO !' : 'NOUVEAU !'; d.innerHTML = `<img src="${A}/img/s1/med_${m.img}.png" alt="">`; el.append(d); return { el: d, t: m.t, on: false }; });
     let au = null;
     if (g.voiceOn) {
       au = new Audio(`${A}/voix/${o.f}.mp3`); au.volume = g.vvol ?? 0.95;
@@ -107,7 +144,7 @@ export async function attach(g) {
       au.play().catch(() => {});
     }
     return new Promise(done => {
-      const c = cur = { key, turns, i, who, o, el, cv, au, ver, done, t0: clock(), dur: Math.max(2.4, text.length * 0.065), env: null, drawn: '', ...phrases(o, text), m: '0', mT: 0, blink: 0, nextBlink: clock() + 1 + Math.random() * 2 };
+      const c = cur = { key, turns, i, who, o, el, cv, au, ver, done, t0: clock(), dur: Math.max(2.4, text.length * 0.065), env: null, drawn: '', meds, bg, ...phrases(o, text), m: '0', mT: 0, blink: 0, nextBlink: clock() + 1 + Math.random() * 2 };
       if (au) envelope(au.src).then(v => { c.env = v; });
     });
   }
@@ -141,6 +178,8 @@ export async function attach(g) {
     if (playing && c.env) { const i = Math.floor(au.currentTime * FPS); lv = ((c.env[i] || 0) + (c.env[i + 1] || 0)) / 2; }
     else if (playing && !c.env) lv = 0.25 + 0.6 * Math.abs(Math.sin(t * 13.7) * Math.sin(t * 5.3));
     else if (!au && t < c.dur) lv = Math.max(0, Math.sin(t * 15.1) * Math.sin(t * 6.7 + 1));
+    if (c.bg) bgDraw(c.bg, t);
+    for (const m of c.meds) if (!m.on && t >= real * m.t) { m.on = true; m.el.classList.add('on'); }   /* les objets vendus arrivent au fil de la réclame */
     const now = clock(), want = lv < 0.13 ? '0' : lv < 0.62 ? '1' : '2';
     if (want !== c.m && now - c.mT > 0.065) { c.m = want; c.mT = now; }   /* chaque forme de bouche tient 65 ms au moins */
     if (now > c.nextBlink) { c.blink = now + 0.13; c.nextBlink = now + 2 + Math.random() * 3; }

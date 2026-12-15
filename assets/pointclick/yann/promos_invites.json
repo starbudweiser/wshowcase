@@ -1,6 +1,90 @@
 {
- "promo.g1": {"n": 101, "prod": "Bottes Enfile-Tout", "tours": [{"q": "g", "t": "Quand j'ai commencé la danse, ça ressemblait à ça. Premier jour de répétition. Alors j'ai enfilé mes bottes Enfile-Tout. Sans les mains, sans me baisser. À mon âge, se baisser, c'est un match retour. Je peux m'entraîner des heures. Enfin, des minutes. Essayez les Enfile-Tout. Merci.", "emo": "excited", "f": "promo.g1"}]},
- "promo.g2": {"n": 102, "prod": "Troc-Balai", "tours": [{"q": "g", "t": "Salut, c'est Gontran Tacle. Vous voulez savoir combien vaut votre balai ? Allez chez Troc-Balai. Vous décrivez votre balai, les poils, le manche, les kilomètres, et vous recevez son prix. Trois navets. C'est toujours trois navets. Ensuite vous le vendez chez nous et vous rentrez à pied. On s'occupe de tout. Sauf du retour.", "emo": "excited", "f": "promo.g2"}]},
- "promo.g3": {"n": 103, "prod": "Régime Louche-Pleine", "tours": [{"q": "k", "t": "Avant Louche-Pleine, je pesais soixante-huit kilos. J'ai réagi. J'ai appelé le service client. Et voilà : cinquante-sept kilos en plus. Je ne les ai pas perdus, je les ai trouvés. Depuis, je fais des choses que je ne faisais plus : la sieste, la deuxième sieste, et le tour de la table. Testez la première semaine et payez plus tard. En saucisses.", "emo": "playful", "f": "promo.g3"}]},
- "promo.g4": {"n": 104, "prod": "Régime Bedaine Royale", "tours": [{"q": "d", "t": "Regardez-moi. Non, regardez mieux, je suis de profil, on ne me voit pas. Avant Bedaine Royale, j'étais mince. Aujourd'hui… je suis toujours mince. Mais j'ai confiance. Calculez votre indice de bedaine, ça prend une minute, et croyez-moi, vous serez surpris du résultat. Moi, c'était zéro. Bedaine Royale : grossissez avec élégance.", "emo": "playful", "f": "promo.g4"}]}
+ "promo.g1": {
+  "n": 101,
+  "prod": "Bottes Enfile-Tout",
+  "tours": [
+   {
+    "q": "g",
+    "t": "Quand j'ai commencé la danse, ça ressemblait à ça. Premier jour de répétition. Alors j'ai enfilé mes bottes Enfile-Tout. Sans les mains, sans me baisser. À mon âge, se baisser, c'est un match retour. Je peux m'entraîner des heures. Enfin, des minutes. Essayez les Enfile-Tout. Merci.",
+    "emo": "excited",
+    "f": "promo.g1",
+    "med": [
+     {
+      "img": "g1a",
+      "t": 0.2
+     },
+     {
+      "img": "g1b",
+      "t": 0.55
+     }
+    ]
+   }
+  ]
+ },
+ "promo.g2": {
+  "n": 102,
+  "prod": "Troc-Balai",
+  "tours": [
+   {
+    "q": "g",
+    "t": "Salut, c'est Gontran Tacle. Vous voulez savoir combien vaut votre balai ? Allez chez Troc-Balai. Vous décrivez votre balai, les poils, le manche, les kilomètres, et vous recevez son prix. Trois navets. C'est toujours trois navets. Ensuite vous le vendez chez nous et vous rentrez à pied. On s'occupe de tout. Sauf du retour.",
+    "emo": "excited",
+    "f": "promo.g2",
+    "med": [
+     {
+      "img": "g2a",
+      "t": 0.08
+     },
+     {
+      "img": "g2b",
+      "t": 0.5
+     }
+    ]
+   }
+  ]
+ },
+ "promo.g3": {
+  "n": 103,
+  "prod": "Régime Louche-Pleine",
+  "tours": [
+   {
+    "q": "k",
+    "t": "Avant Louche-Pleine, je pesais soixante-huit kilos. J'ai réagi. J'ai appelé le service client. Et voilà : cinquante-sept kilos en plus. Je ne les ai pas perdus, je les ai trouvés. Depuis, je fais des choses que je ne faisais plus : la sieste, la deuxième sieste, et le tour de la table. Testez la première semaine et payez plus tard. En saucisses.",
+    "emo": "playful",
+    "f": "promo.g3",
+    "med": [
+     {
+      "img": "g3a",
+      "t": 0.05
+     },
+     {
+      "img": "g3b",
+      "t": 0.9
+     }
+    ]
+   }
+  ]
+ },
+ "promo.g4": {
+  "n": 104,
+  "prod": "Régime Bedaine Royale",
+  "tours": [
+   {
+    "q": "d",
+    "t": "Regardez-moi. Non, regardez mieux, je suis de profil, on ne me voit pas. Avant Bedaine Royale, j'étais mince. Aujourd'hui… je suis toujours mince. Mais j'ai confiance. Calculez votre indice de bedaine, ça prend une minute, et croyez-moi, vous serez surpris du résultat. Moi, c'était zéro. Bedaine Royale : grossissez avec élégance.",
+    "emo": "playful",
+    "f": "promo.g4",
+    "med": [
+     {
+      "img": "g4b",
+      "t": 0.1
+     },
+     {
+      "img": "g4a",
+      "t": 0.68
+     }
+    ]
+   }
+  ]
+ }
 }
