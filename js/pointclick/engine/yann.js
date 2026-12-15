@@ -37,7 +37,7 @@ const CSS = `
 .ya.big.yann,.ya.big.gontran,.ya.big.aubin{--dx:150%}.ya.big.arnaud,.ya.big.cipe,.ya.big.cunegonde{--dx:-150%}
 .ya.gontran{--ya-c:#ffd27a}.ya.cunegonde{--ya-c:#ffb3a0}.ya.aubin{--ya-c:#d9b8ff}
 /* Cunégonde : la photo « avant » (mince) accompagne son témoignage */
-.ya-avant{position:absolute;left:calc(var(--u)*34px);top:50%;width:calc(var(--u)*62px);transform:translateY(-70%) rotate(-6deg);background:#f3ecd8;padding:calc(var(--u)*3px) calc(var(--u)*3px) calc(var(--u)*10px);box-shadow:calc(var(--u)*2px) calc(var(--u)*2px) 0 rgba(0,0,0,.5);animation:yapop .4s .35s both cubic-bezier(.2,1.6,.4,1)}
+.ya-avant{position:absolute;left:calc(var(--u)*34px);top:36%;width:calc(var(--u)*62px);transform:translateY(-70%) rotate(-6deg);background:#f3ecd8;padding:calc(var(--u)*3px) calc(var(--u)*3px) calc(var(--u)*10px);box-shadow:calc(var(--u)*2px) calc(var(--u)*2px) 0 rgba(0,0,0,.5);animation:yapop .4s .35s both cubic-bezier(.2,1.6,.4,1)}
 .ya-avant img{width:100%;display:block;image-rendering:pixelated}
 .ya-avant::after{content:'AVANT';position:absolute;left:0;right:0;bottom:calc(var(--u)*1px);text-align:center;font-family:'PCPixel',ui-monospace,Menlo,monospace;font-size:calc(var(--u)*6px);color:#3a2a20}
 .ya.cipe{--ya-c:#ffc77a}.ya.cipe .ya-f{left:calc(var(--u)*17px)}.ya.cipe .ya-b{left:calc(var(--u)*80px)}
