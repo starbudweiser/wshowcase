@@ -8,6 +8,8 @@ import { wabZap, wabSwap, sheoPops, nextChapter, mid, tip, wakeIn } from './s2_c
 const PIT = [[148, 160], [341, 160], [412, 219], [272, 219], [267, 213], [204, 213], [200, 219], [74, 218]];          /* ouverture de la fosse : serpents et saucisses n'apparaissent que dedans */
 const PATH = [[200, 156], [290, 156], [296, 228], [194, 228]];        /* passage à travers la fosse une fois pleine de saucisses */
 const CHEESES = ['cheese_nl', 'cheese12', 'cheesecube'];
+/* les serpents deviennent des saucisses : le tas qui grouille laisse la place aux deux tas découpés à l'ouverture de la fosse */
+const saucisses = g => { Object.assign(g.ent('snakes'), { spr: 's2:p_sausages14', x: 166, y: 232, clip: PIT }); g.ent('snakes2').visible = true; };
 
 export default {
   cheeses: CHEESES,
@@ -24,9 +26,9 @@ export default {
   ],
   preload: ['s2:indy_d', 's2:p_sausages14', 's2:p_hen14', 's2:p_boulder14', 's2:p_wheel14', 's2:i_dart14', 's2:indy_eel', 's2:indy_horned', 's2:indy_guard'],
   ents: [
-    /* la fosse remplie par deux tas à taille réelle (un seul tas agrandi donnait des serpents et des saucisses géants) */
-    { id: 'snakes', spr: 's2:p_snakes14', x: 166, y: 232, scale: 1.0, hot: false, noShadow: true, solid: false, clip: PIT, z: -100 },
-    { id: 'snakes2', spr: 's2:p_snakes14', x: 322, y: 234, scale: 1.0, hot: false, noShadow: true, solid: false, clip: PIT, z: -101, flip: true, ph: 1.3 },
+    /* la fosse : un seul tas qui grouille au fond (tools/saison2/anim_serpents.py) ; snakes2 ne sert qu'aux saucisses (deux tas à taille réelle) */
+    { id: 'snakes', spr: 's2:p_snakepit14', x: 243.5, y: 218.5, scale: 1.0, hot: false, noShadow: true, solid: false, z: -100 },
+    { id: 'snakes2', spr: 's2:p_sausages14', x: 322, y: 234, scale: 1.0, hot: false, visible: false, noShadow: true, solid: false, clip: PIT, z: -101, flip: true },
     { id: 'indy', spr: 's2:indy', x: 330, y: 240, hot: true, at: [296, 246] },
     { id: 'indyhat', x: 330, y: 241, hot: true, hit: [320, 122, 342, 134], solid: false, noShadow: true, at: [296, 246] },
     { id: 'indywhip', x: 330, y: 242, hot: true, hit: [318, 170, 340, 196], solid: false, noShadow: true, at: [296, 246] },
@@ -37,7 +39,7 @@ export default {
 
   async enter(g, how) {
     const F = k => g.flag(k);
-    if (F('sausages')) { for (const id of ['snakes', 'snakes2']) g.ent(id).spr = 's2:p_sausages14'; g.addWalk(PATH.map(p => p.slice())); }
+    if (F('sausages')) { saucisses(g); g.addWalk(PATH.map(p => p.slice())); }
     if (F('idolSwap')) g.ents = g.ents.filter(e => e.id !== 'idol');
     if (how.intro) g.fx.fade = { from: 1, to: 1, t0: g.now, ms: 0.01, a: 1 };
   },
@@ -110,7 +112,7 @@ export default {
     switch (id) {
       case 's14pit': {   /* les serpents deviennent des saucisses : il traverse en mangeant */
         if (g.flag('sausages')) break;
-        await zap(g, 243, 196, { from: tip(g), peak: () => { for (const id2 of ['snakes', 'snakes2']) g.ent(id2).spr = 's2:p_sausages14'; }, cols: ['#ff9a5a', '#ffd166', '#ffffff'] }); g.chk();
+        await zap(g, 243, 196, { from: tip(g), peak: () => saucisses(g), cols: ['#ff9a5a', '#ffd166', '#ffffff'] }); g.chk();
         g.set('sausages'); g.addWalk(PATH.map(p => p.slice()));
         await g.say('hero', 'c14.wab.snakes.1'); await g.walkTo(244, 152); await g.walkTo(286, 150); await g.say('indy', 'c14.wab.snakes.2'); await g.say('narr', 'c14.wab.snakes.narr'); return;
       }

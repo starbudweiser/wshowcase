@@ -118,6 +118,7 @@ export class Game {
   frame(e) {
     const L = S2.LIFE[e.spr]; if (L && this.scene && this.scene.hd) {   /* e.rev (petit homme en rouge) : toutes ses boucles à l'envers, sauf e.fwd (sous Wabbajack) */
       const t = this.now + (e.ph || 0), r = (e.rev || e.revLine) && !e.fwd;
+      if (S2.LOOP.has(L.idle)) return this.lifeAt(L.idle, t) || e.spr;
       if (e.goal && L.walk) { const w = this.lifeAt(L.walk, t, r); if (w) return w; }   /* en marche : sa boucle de marche */
       const f = e.talk && L.talk ? this.lifeAt(L.talk, t, r) || this.lifeIdle(L.idle, t, e.ph, r) : L.idle && this.lifeIdle(L.idle, t, e.ph, r); return f || e.spr;
     }
