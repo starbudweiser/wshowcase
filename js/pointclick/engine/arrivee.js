@@ -1,5 +1,5 @@
 /* Écran d'accueil : un portail s'ouvre au-dessus du village, gueule vers le sol, et crache Yann et Arnaud. Ils se relèvent, se
-   chamaillent (le viking se méfie pour son fromage) puis partent se chauffer. Mouvements dessinés pour la scène : planches de
+   chamaillent (le viking se méfie pour son fromage, en paroles) puis partent se chauffer. Mouvements dessinés pour la scène : planches de
    assets/pointclick/title/scene/ (dev/tools/intro_ingame/planches_accueil.py). Une fois par chargement de page ; le menu reste actif. */
 import { sfx } from '../host.js';
 
@@ -31,7 +31,7 @@ const REPLIQUES = [
 const T_DIALOGUE = 10;
 
 export class Arrivee {
-  constructor(g) { this.g = g; this.im = {}; this.man = {}; this.t = -1.5; this.i = -1; this.debut = 0; this.fin = 0; this.au = null; this.sons = new Set(); this.marche = 0; this.viking = 0; this.ph = 0; this.phFin = 0; this.el = null; }
+  constructor(g) { this.g = g; this.im = {}; this.man = {}; this.t = -1.5; this.i = -1; this.debut = 0; this.fin = 0; this.au = null; this.sons = new Set(); this.marche = 0; this.ph = 0; this.phFin = 0; this.el = null; }
   async load() {
     try { this.man = await (await fetch(DIR + 'index.json')).json(); } catch { return; }
     await Promise.all([...Object.keys(this.man).map(async n => { this.im[n] = await this.g.img(DIR + n + '.png'); }),
@@ -61,7 +61,6 @@ export class Arrivee {
     const [cle, , fr, en] = REPLIQUES[this.i]; this.txt(cle, fr, en);
     if (cle === 'pc1') { this.ph = this.t; this.phFin = 1e9; this.son('portail_flash', 0, 0.2, 'ph'); }   /* le portail se rouvre : PH passe la tête */
     if (cle === 'yc7') { this.phFin = this.t + 0.3; this.son('portail_flash', 0, 0.2, 'adieu'); } this.debut = this.t; this.fin = this.t + Math.max(1.6, fr.length * 0.055);
-    if (cle === 'yc9') this.viking = this.t + 1.2;   /* « du fromage » : le viking serre le sien */
     if (this.g.voiceOn && this.g.lang === 'fr') {
       const a = new Audio(VOIX + cle + '.mp3'); a.volume = 0.45;   /* au loin */
       a.onloadedmetadata = () => { this.fin = this.t + a.duration + 0.1; }; a.play().catch(() => {}); this.au = a;
@@ -145,15 +144,14 @@ export class Arrivee {
     this.ombre(c, x, y, 13 * k, 0.45 * al);
     this.plan(c, nom, i, x, y, k, al);
   }
-  /* dessiné juste après le décor : le viking respire en boucle, puis serre son fromage (pixels nets du décor déplacés selon le mouvement mesuré) */
+  /* dessiné juste après le décor : le viking et le soldat respirent, discrètement (planches_souffle.py) */
   drawDecor(c) {
-    const ms = this.man.soldat, is = this.im.soldat;   /* le soldat à la flèche dans le genou : vraie vidéo, il crie et pointe du doigt en boucle */
-    if (ms && is) { const f = Math.floor(Math.max(0, this.t) * IPS) % ms.n; c.save(); c.imageSmoothingEnabled = false; c.drawImage(is, f * ms.w, 0, ms.w, ms.h, ms.ax, ms.ay, ms.w, ms.h); c.restore(); }
-    const T = this.t - this.viking, geste = this.viking && T >= 0 && this.man.viking, fin = geste && this.man.viking_serre_respire && T * IPS >= this.man.viking.n - 1;
-    const nom = fin ? 'viking_serre_respire' : geste ? 'viking' : 'viking_respire', m = this.man[nom], im = this.im[nom]; if (!m || !im) return;
-    /* repos : il respire ; geste vers le fromage ; puis il serre la salade et le fromage en respirant encore */
-    const f = fin ? Math.floor((T - (this.man.viking.n - 1) / IPS) * IPS) % m.n : geste ? Math.min(m.n - 1, Math.floor(T * IPS)) : Math.floor(Math.max(0, this.t) * IPS) % m.n;
-    c.save(); c.imageSmoothingEnabled = false; c.drawImage(im, f * m.w, 0, m.w, m.h, 40 + m.ax, 80 + m.ay, m.w, m.h); c.restore();
+    c.save(); c.imageSmoothingEnabled = false;
+    for (const [nom, ox, oy] of [['soldat', 0, 0], ['viking_respire', 40, 80]]) {
+      const m = this.man[nom], im = this.im[nom]; if (!m || !im) continue;
+      const f = Math.floor(Math.max(0, this.t) * (m.fps || IPS)) % m.n; c.drawImage(im, f * m.w, 0, m.w, m.h, ox + m.ax, oy + m.ay, m.w, m.h);
+    }
+    c.restore();
   }
   draw(c) {
     const t = this.t; if (t < 0) return;
