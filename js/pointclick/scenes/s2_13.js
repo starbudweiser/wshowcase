@@ -10,6 +10,7 @@ const SHEEP = ['#ff5a5a', '#5a8cff', '#58d36a', '#ffd84a', '#c46bff', '#ff9a3c']
 
 export default {
   id: 's2_13', hd: true, bg: 's2/d_mine_a.webp', music: 's2_13_blocs', amb: ['forest', 0.3], steps: 'dirt',
+  ambient: [{ type: 'frames', id: 's2_cascade', fps: 12, offset: 0.0, boucle: true }],   /* petites vies du décor (tools/decor_boucle.py) */
   persp: [160, 0.33, 268, 0.66], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#fff0c8', k: 0.1 },
   walk: [[[10, 170], [95, 165], [95, 224], [196, 224], [196, 165], [322, 158], [326, 206], [478, 212], [478, 268], [10, 268]]],

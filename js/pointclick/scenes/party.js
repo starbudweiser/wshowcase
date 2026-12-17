@@ -14,9 +14,9 @@ export default {
   ambient: [
     { type: 'dragon', mode: 'perch', kind: 'frost', x: 300, y: 56, dir: -1, scale: 0.6 },
     { type: 'flock', n: 3, y0: 40, y1: 90, speed: 8, seed: 51 },
-    { type: 'frames', id: 'party_fw_l', fps: 1.6 },
-    { type: 'frames', id: 'party_fw_r', fps: 1.6, offset: 0.5 },
-    { type: 'frames', id: 'party_lamp', fps: 4, seq: [0, 1, 2, 1] }
+    { type: 'frames', id: 'party_fw_l', fps: 12, offset: 0.5, boucle: true },
+    { type: 'frames', id: 'party_fw_r', fps: 12, offset: 1.7, boucle: true },
+    { type: 'frames', id: 'party_lamp', fps: 12, offset: 2.4, boucle: true }
   ],
   ents: [
     { id: 'cake', spr: 'cake', x: CAKE[0], y: CAKE[1], hot: true, at: [CAKE[0], 258], scale: 0.9, z: 2 },

@@ -8,6 +8,7 @@ const CAVE = [414, 182], CRAG = [36, 26];
 
 export default {
   id: 's2_17gb', hd: true, bg: 's2/d_gorge17.webp', music: 's2_17_table_en', amb: ['forest', 0.35], steps: 'dirt',
+  ambient: [{ type: 'frames', id: 's2_torrent', fps: 12, offset: 0.0, boucle: true }],   /* petites vies du décor (tools/decor_boucle.py) */
   persp: [146, 0.42, 268, 0.85], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#fff2dc', k: 0.06 },
   /* le pont (en diagonale depuis le premier plan) puis la clairière ; le chevalier noir bouche le bout du pont */

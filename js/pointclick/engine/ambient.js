@@ -66,6 +66,10 @@ const KINDS = {
     return {
       draw(g, c, t) {
         const A = g.animIdx && g.animIdx[o.id]; if (!A) return;
+        if (o.boucle) {   /* vraie boucle vidéo (tools/decor_boucle.py) : une image après l'autre, sans fondu, toutes chargées d'avance */
+          const ims = Array.from({ length: A.n }, (_, i) => g.animImg(o.id, i)); if (ims.some(i => !i)) return;
+          c.drawImage(ims[Math.floor((t + (o.offset || 0)) * (o.fps || 12)) % A.n], A.x, A.y, A.w, A.h); return;
+        }
         const seq = o.seq || [-1, ...Array.from({ length: A.n }, (_, i) => i), ...Array.from({ length: Math.max(0, A.n - 2) }, (_, i) => A.n - 2 - i)];
         /* fondu enchaîné entre deux images successives : le mouvement devient continu même avec peu d'images */
         const fp = (t + (o.offset || 0)) * (o.fps || 3), k = Math.floor(fp), f = o.fade === false ? 1 : fp - k, ease = f * f * (3 - 2 * f), i = seq[k % seq.length], j = seq[(k + 1) % seq.length];

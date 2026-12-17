@@ -13,9 +13,9 @@ export default {
     { id: 'hrug', rect: [200, 190, 410, 268], at: [300, 250] }, { id: 'hchest', rect: [22, 206, 88, 262], at: [116, 250], dir: 'l' }
   ],
   ambient: [
-    { type: 'frames', id: 'hall_torch_l', fps: 7, seq: [0, 1, 2, 1] },
-    { type: 'frames', id: 'hall_torch_r', fps: 7, seq: [0, 1, 2, 1], offset: 0.3 }
-  ],
+    { type: 'frames', id: 'hall_torch_l', fps: 12, offset: 1.46, boucle: true },
+    { type: 'frames', id: 'hall_torch_r', fps: 12, offset: 2.19, boucle: true },
+    { type: 'frames', id: 'hall_torch_b', fps: 12, offset: 0.9, boucle: true }, { type: 'frames', id: 'hall_torch_c', fps: 12, offset: 1.7, boucle: true }, { type: 'frames', id: 'hall_torch_d', fps: 12, offset: 2.3, boucle: true } ],
   ents: [
     { id: 'follower', spr: 'follower', x: DOOR[0], y: DOOR[1], hot: true, at: [DOOR[0] - 22, DOOR[1] + 10] },
     blindEnt(BL)

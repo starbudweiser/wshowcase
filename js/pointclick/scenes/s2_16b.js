@@ -8,6 +8,7 @@ const RIM = [124, 146];   /* bord du chaudron */
 
 export default {
   id: 's2_16b', hd: true, bg: 's2/d_potions.webp', music: 's2_16_sorciers', amb: ['dungeon', 0.32], steps: 'stone',
+  ambient: [{ type: 'frames', id: 's2_chaudron', fps: 12, offset: 0.0, boucle: true }],   /* petites vies du décor (tools/decor_boucle.py) */
   persp: [192, 0.45, 268, 0.78], walkK: 1.9, blockR: [16, 6],
   /* cachot : teinte verdâtre et sombre, le feu du chaudron et la bougie du bureau réchauffent */
   light: { tint: '#9fb39a', k: 0.24, lamps: [{ x: 122, y: 214, r: 130, col: '#ff9a40', k: 0.75 }, { x: 405, y: 146, r: 90, col: '#ffc46a', k: 0.45 }, { x: 343, y: 52, r: 150, col: '#9dff9a', k: 0.2 }] },

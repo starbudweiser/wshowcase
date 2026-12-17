@@ -13,9 +13,8 @@ export default {
     { id: 'hshelf', rect: [326, 78, 382, 210], at: [352, 224] }, { id: 'hdoor', rect: [384, 56, 456, 232], at: [414, 240] }
   ],
   ambient: [
-    { type: 'frames', id: 'house_fire', fps: 7, seq: [0, 1, 2, 1] },
-    { type: 'frames', id: 'house_candle', fps: 6, seq: [0, 1, 2, 1], offset: 0.2 }
-  ],
+    { type: 'frames', id: 'house_fire', fps: 12, offset: 0.0, boucle: true },
+    { type: 'frames', id: 'house_candle', fps: 12, offset: 0.73, boucle: true } ],
   ents: [
     { id: 'mannequin', spr: 'mannequin', x: MAN[0], y: MAN[1], hot: true, at: [MAN[0] - 40, MAN[1] + 8] },
     blindEnt(BL)

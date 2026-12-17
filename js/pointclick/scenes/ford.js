@@ -14,10 +14,9 @@ export default {
   ambient: [
     { type: 'dragon', mode: 'perch', kind: 'ember', x: 255, y: 101, dir: -1, scale: 0.6 },
     { type: 'flock', n: 5, y0: 20, y1: 80, speed: 8, seed: 31 },
-    { type: 'frames', id: 'ford_water', fps: 1.8 },
+    { type: 'frames', id: 'ford_water', fps: 12, offset: 2.11, boucle: true },
     { type: 'fish', water: [140, 148, 290, 205], k: 1.3, every: 5, seed: 33 },
-    { type: 'frames', id: 'ford_mist', fps: 0.9 }
-  ],
+    { type: 'frames', id: 'ford_mist', fps: 12, offset: 0.41, boucle: true } ],
   ents: [
     { id: 'horseman', spr: 'horseman', x: 340, y: 216, hot: true, at: [296, 232] },
     blindEnt(BL)

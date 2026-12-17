@@ -134,8 +134,11 @@ export class Game {
     return fr[Math.floor(this.now * fps + (e.ph || 0)) % fr.length];
   }
   /* image d'une zone du décor animée par images (assets/pointclick/anim/<id>_<n>.png), chargée à la demande */
+  animPath(id, i) {   /* saison 2 : boucles de décor en double définition, avec leur version années 90 */
+    const A = this.animIdx && this.animIdx[id]; return A && A.s2 ? `assets/pointclick/s2/${this.s2retro ? '90/' : ''}anim_decor/${id}/${i}.${this.s2retro ? 'png' : 'webp'}` : `assets/pointclick/anim/${id}_${i}.png`;
+  }
   animImg(id, i) {
-    const p = `assets/pointclick/anim/${id}_${i}.png`, im = this.imgs[p]; if (im && im.width) return im;
+    const p = this.animPath(id, i), im = this.imgs[p]; if (im && im.width) return im;
     this._ld = this._ld || {}; if (!this._ld[p]) { this._ld[p] = 1; Promise.resolve(this.img(p)).catch(() => {}); } return null;
   }
   /* saison 2 en rendu années 90 : mêmes images converties comme celles de la saison 1 (s2/90/, tools/s2_retro.py), canevas 480 × 270 */
@@ -440,7 +443,7 @@ export class Game {
       this.s2ready = {}; S2.lifeBases(sc).forEach(b => this.loadLife(b)); this.startVideos(sc); }
     this.walk = new Walk(sc.walk.map(p => p.slice()), W, H, sc.noWalk); this.fgExtra = null;
     this.hot = sc.hot || []; this.amb = makeAmbient(sc.ambient);
-    await Promise.all((sc.ambient || []).filter(o => o.type === 'frames' && this.animIdx[o.id]).flatMap(o => Array.from({ length: this.animIdx[o.id].n }, (_, i) => Promise.resolve(this.img(`assets/pointclick/anim/${o.id}_${i}.png`)).catch(() => {}))));
+    await Promise.all((sc.ambient || []).filter(o => o.type === 'frames' && this.animIdx[o.id]).flatMap(o => Array.from({ length: this.animIdx[o.id].n }, (_, i) => Promise.resolve(this.img(this.animPath(o.id, i))).catch(() => {}))));
     this.ents = (sc.ents || []).map(e => ({ visible: true, ph: Math.random() * 5, ...e }));
     this.ents.forEach(e => { const k = this.sleepKey(e), t = this.sleepConf(e).thr; if (k) Promise.resolve(this.img(`assets/pointclick/sleep/${k}.png`)).catch(() => {}); if (k && t) Promise.resolve(this.img(t.img)).catch(() => {}); });   /* planches du coucher de nuit, prêtes bien avant la nuit */
     const st = how.restored && this.st.hero ? this.st.hero : sc.start;

@@ -14,6 +14,7 @@ const saucisses = g => { Object.assign(g.ent('snakes'), { spr: 's2:p_sausages14'
 export default {
   cheeses: CHEESES,
   id: 's2_14', hd: true, bg: 's2/d_temple.webp', music: 's2_14_archeo', amb: ['forest', 0.25], steps: 'dirt',
+  ambient: [{ type: 'frames', id: 's2_temple_g', fps: 12, offset: 0.0, boucle: true }, { type: 'frames', id: 's2_temple_d', fps: 12, offset: 0.83, boucle: true }],   /* petites vies du décor (tools/decor_boucle.py) */
   persp: [140, 0.34, 268, 0.68], walkK: 1.9, blockR: [16, 6],
   /* temple sombre éclairé par deux torches */
   light: { tint: '#c8a888', k: 0.32, lamps: [{ x: 36, y: 30, r: 230, col: '#ffa040', k: 0.85 }, { x: 446, y: 30, r: 230, col: '#ffa040', k: 0.85 }] },

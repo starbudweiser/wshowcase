@@ -15,9 +15,8 @@ export default {
   ambient: [
     { type: 'dragon', mode: 'perch', kind: 'moss', x: 168, y: 46, dir: -1, scale: 0.7 },
     { type: 'flock', n: 3, y0: 8, y1: 40, speed: 9, seed: 21 },
-    { type: 'frames', id: 'gate_banner_l', fps: 2.4 },
-    { type: 'frames', id: 'gate_banner_r', fps: 2.4, offset: 0.7 }
-  ],
+    { type: 'frames', id: 'gate_banner_l', fps: 12, offset: 1.95, boucle: true },
+    { type: 'frames', id: 'gate_banner_r', fps: 12, offset: 2.68, boucle: true } ],
   ents: [
     { id: 'gguard', spr: 'guard', x: 262, y: 236, hot: true, at: [236, 242] },
     blindEnt(BL)

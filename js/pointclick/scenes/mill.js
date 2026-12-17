@@ -24,11 +24,10 @@ export default {
     { type: 'flock', n: 4, y0: 20, y1: 90, speed: 11, seed: 8 },
     /* roue à aubes : 16 images calculées depuis la roue d'origine du décor (tools/gen_wheel.py), sens horaire, boucle sans fondu */
     { type: 'frames', id: 'mill_wheel', fps: 12, seq: Array.from({ length: 16 }, (_, i) => i), fade: false },
-    { type: 'frames', id: 'mill_river', fps: 2.2 },
+    { type: 'frames', id: 'mill_river', fps: 12, offset: 2.84, boucle: true },
     { type: 'fish', water: [296, 170, 480, 240], k: 1.3, every: 3.5, seed: 12 },
     { type: 'puffs', x: 103, y: 50, h: 32, wind: 12, n: 7 },
-    { type: 'frames', id: 'mill_garden', fps: 1.2 }, { type: 'frames', id: 'mill_grass', fps: 1.1, offset: 0.8 }
-  ],
+    { type: 'frames', id: 'mill_garden', fps: 12, offset: 1.22, boucle: true }, { type: 'frames', id: 'mill_grass', fps: 12, offset: 0.49, boucle: true } ],
   ents: [
     { id: 'horse', spr: 'horse', x: 252, y: 226, hot: true, at: [214, 236] },
     { id: 'cheese', spr: 'cheese', x: LEDGE.x, y: LEDGE.y + 2, scale: 0.8, hot: true, at: [BASE[0], BASE[1] + 4], z: -2 },

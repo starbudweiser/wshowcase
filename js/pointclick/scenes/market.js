@@ -17,7 +17,7 @@ export default {
     { type: 'dragon', mode: 'perch', kind: 'gold', x: 452, y: 22, dir: -1, scale: 0.6 },
     { type: 'flock', n: 4, y0: 14, y1: 70, speed: 10, seed: 14 },
     { type: 'puffs', x: 54, y: 16, h: 30, wind: 9, n: 6 },
-    { type: 'frames', id: 'market_stream', fps: 2.2 },
+    { type: 'frames', id: 'market_stream', fps: 12, offset: 0.57, boucle: true },
     { type: 'frames', id: 'market_lamp', fps: 6, seq: [0, 1, 2, 1] }
   ],
   ents: [
