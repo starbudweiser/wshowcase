@@ -168,7 +168,8 @@
       "mVIEW",
       "mTALKIE",
       "mKVMP4",
-      "mTRIM"
+      "mTRIM",
+      "kYNEDIT"
      ],
      "color": "#8f3fc9",
      "short": {
@@ -1864,6 +1865,24 @@
      "Exports to Final Cut Pro, DaVinci Resolve or Premiere Pro, or as an assembled video.",
      "Original files are never modified."
     ]
+   }
+  },
+  {
+   "id": "kYNEDIT",
+   "space": "util",
+   "repo": "kynedit",
+   "accent": "#ff9f0a",
+   "kind": "app",
+   "desk": false,
+   "demo": "kYNEDIT",
+   "shots": 4,
+   "download": true,
+   "version": "1.0.1",
+   "tag": {
+    "fr": "Explorateur média et transcodeur rapide, export vers DaVinci Resolve.",
+    "en": "Fast media browser and transcoder, export to DaVinci Resolve.",
+    "es": "Explorador multimedia y transcodificador rápido, con exportación a DaVinci Resolve.",
+    "it": "Browser multimediale e transcoder veloce, con export verso DaVinci Resolve."
    }
   },
   {
