@@ -66,7 +66,7 @@ const KINDS = {
     return {
       draw(g, c, t) {
         const A = g.animIdx && g.animIdx[o.id]; if (!A) return;
-        if (o.boucle) {   /* vraie boucle vidéo (tools/decor_boucle.py) : une image après l'autre, sans fondu, toutes chargées d'avance */
+        if (o.boucle) {   /* vraie boucle vidéo (tools/commun/decor_boucle.py) : une image après l'autre, sans fondu, toutes chargées d'avance */
           const ims = Array.from({ length: A.n }, (_, i) => g.animImg(o.id, i)); if (ims.some(i => !i)) return;
           c.drawImage(ims[Math.floor((t + (o.offset || 0)) * (o.fps || 12)) % A.n], A.x, A.y, A.w, A.h); return;
         }

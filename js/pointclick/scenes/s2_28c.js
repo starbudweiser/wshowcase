@@ -9,7 +9,7 @@ const PORT = { x: 250, y: 132, rx: 26, ry: 40 };
 
 export default {
   id: 's2_28c', hd: true, bg: 's2/d_party28.webp', music: 's2_28_labo', amb: ['party', 0.3], steps: 'dirt',
-  ambient: [{ type: 'frames', id: 's2_aurore', fps: 12, offset: 0.0, boucle: true }, { type: 'frames', id: 's2_marmite', fps: 12, offset: 0.83, boucle: true }],   /* petites vies du décor (tools/decor_boucle.py) */
+  ambient: [{ type: 'frames', id: 's2_aurore', fps: 12, offset: 0.0, boucle: true }, { type: 'frames', id: 's2_marmite', fps: 12, offset: 0.83, boucle: true }],   /* petites vies du décor (tools/commun/decor_boucle.py) */
   persp: [186, 0.66, 268, 0.88], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#ffd8a8', k: 0.12, lamps: [{ x: 248, y: 190, r: 180, col: '#ffb060', a: 0.35 }] },
   walk: [[[4, 268], [4, 226], [200, 222], [300, 222], [476, 228], [476, 268]]],

@@ -13,7 +13,7 @@ const put = (D, y) => { D.y = y; D.z = 120 - y; D.hit = y < UP + 40 ? HIT : [0, 
 
 export default {
   id: 's2_25', hd: true, bg: 's2/d_bridge25.webp', music: 's2_25_comte', amb: ['dungeon', 0.35], steps: 'stone',
-  ambient: [{ type: 'frames', id: 's2_lave', fps: 12, offset: 0.0, boucle: true }],   /* petites vies du décor (tools/decor_boucle.py) */
+  ambient: [{ type: 'frames', id: 's2_lave', fps: 12, offset: 0.0, boucle: true }],   /* petites vies du décor (tools/commun/decor_boucle.py) */
   persp: [176, 0.56, 268, 0.88], walkK: 1.9, blockR: [16, 6],
   light: { tint: '#ffb27a', k: 0.2 },
   walk: [[[4, 238], [120, 220], [250, 204], [380, 188], [476, 178], [476, 194], [400, 210], [330, 224], [250, 242], [170, 260], [130, 268], [4, 268]]],

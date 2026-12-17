@@ -91,5 +91,27 @@
     ]
    }
   ]
+ },
+ "promo.g5": {
+  "n": 105,
+  "prod": "mPIXELS",
+  "tours": [
+   {
+    "q": "d",
+    "t": "Aubin de Bellebedaine. Mon dernier portrait m'a demandé trois ans de pose. Le peintre est parti avec la toile. Aujourd'hui, j'ai mPIXELS. Je donne mon visage, je choisis un style, j'appuie sur un bouton. Me voici en héros de bande dessinée. Me voici en petits carrés, comme dans les jeux. Je n'ai jamais été aussi ressemblant. Le peintre est revenu : il voulait le bouton. mPIXELS. Votre tête, en mieux.",
+    "emo": "playful",
+    "f": "promo.g5",
+    "med": [
+     {
+      "img": "g5a",
+      "t": 0.51
+     },
+     {
+      "img": "g5b",
+      "t": 0.6
+     }
+    ]
+   }
+  ]
  }
 }

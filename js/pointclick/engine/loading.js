@@ -30,5 +30,5 @@ export class Loading {
     if (this.fin && this.shown >= 1 && now - this.t0 > 900) { this.el.classList.add('out'); setTimeout(() => this.el.remove(), 450); return; }
     this.raf = requestAnimationFrame(() => this.tick());
   }
-  finish() { this.fin = true; }
+  finish() { this.fin = true; setTimeout(() => this.el.classList.add('out'), Math.max(600, 1100 - (performance.now() - this.t0))); setTimeout(() => this.el.remove(), 2200); }   /* filet : même si l'onglet est en arrière-plan (pas d'animation) */
 }
