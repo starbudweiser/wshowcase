@@ -1,5 +1,5 @@
 /* Écran d'accueil : un portail s'ouvre au-dessus du village, gueule vers le sol, et crache Yann et Arnaud. Ils se relèvent, se
-   chamaillent (le viking se méfie pour son fromage, en paroles) puis partent se chauffer. Mouvements dessinés pour la scène : planches de
+   chamaillent (le viking se méfie pour son fromage) puis partent se chauffer. Mouvements dessinés pour la scène : planches de
    assets/pointclick/title/scene/ (dev/tools/intro_ingame/planches_accueil.py). Une fois par chargement de page ; le menu reste actif. */
 import { sfx } from '../host.js';
 
@@ -9,13 +9,13 @@ const DIR = 'assets/pointclick/title/scene/', VOIX = 'assets/pointclick/title/vo
 const YX = 232, AX = 288, SOL = 247, PORTE = [273, 211], CHEMIN = [[250, 246], [258, 240], [266, 232], [270, 226], [268, 219], [272, 213], [273, 210]]   /* le chemin sombre du décor, jusqu'à la porte de la maison du milieu */, PX = 243, PY = 134, H = 72, IPS = 12;
 /* [voix, mouvement de celui qui parle (PH : la pose de son médaillon), français, anglais] */
 const REPLIQUES = [
-  ['yc1', 'y_parle', 'Arnaud ! Arnaud, un portail ! Comme dans Stargate, mec ! On vient de traverser un putain de portail !', 'Arnaud! Arnaud, a portal! Like in Stargate, man! We just went through a freaking portal!'],
-  ['ac1', 'a_parle', 'J’ai surtout traversé quatre mètres de vide. Ça fait trente kilomètres-heure à l’arrivée. Mon coccyx confirme.', 'Mostly I went through four metres of nothing. That is thirty kilometres an hour on arrival. My tailbone confirms.'],
-  ['yc2', 'y_montre', 'Non mais regarde ces montagnes, bordel ! Le Seigneur des Anneaux, en vrai ! On est dans le jeu, mec, on est dedans !', 'Look at those mountains, damn it! Lord of the Rings, for real! We are in the game, man, we are inside!'],
-  ['ac2', 'a_parle', 'Super. Sauf que le froid, lui, il n’est pas en pixels. Dans quelques minutes, on ne sent plus les doigts.', 'Great. Except the cold is not made of pixels. In a few minutes, we will not feel our fingers.'],
+  ['yc1', 'y_parle', 'Arnaud ! Mais attends, on vient de traverser un portail, là ! Un portail, bordel !', 'Arnaud! Wait, we just went through a portal! A portal, damn it!'],
+  ['ac1', 'a_parle', 'Oui, j’ai vu. En vrai, j’ai surtout vu le sol. De très près.', 'Yes, I saw. Honestly, mostly I saw the ground. Up close.'],
+  ['yc2', 'y_montre', 'Non mais regarde ça, regarde ces montagnes ! On est dans le jeu, ça y est, on est dedans !', 'Look at that, look at those mountains! We are in the game, we made it, we are inside!'],
+  ['ac2', 'a_parle', 'Bon. Et l’hypothermie, elle est dans le jeu aussi, ou c’est juste pour nous ?', 'Right. And is hypothermia in the game too, or just for us?'],
   ['ac3', 'a_parle', 'Bon. Rappelle-moi comment on a atterri ici, en vrai.', 'Right. Remind me how we actually ended up here.'],
-  ['yc3', 'y_parle', 'Bah j’ai lu le message à voix haute, quoi ! Celui où c’était écrit : ne pas lire à voix haute ! Moi, on me dit pas ça !', 'Well I read the message aloud, okay! The one saying: do not read aloud! Nobody tells me that!'],
-  ['ac4', 'a_parle', 'Et les panneaux « peinture fraîche », tu les touches aussi. Par principe. Pour vérifier.', 'And the "wet paint" signs, you touch those too. On principle. To check.'],
+  ['yc3', 'y_parle', 'Bah j’ai lu le message à voix haute, quoi ! Celui où c’était écrit : ne pas lire à voix haute !', 'Well I read the message aloud, okay! The one saying: do not read aloud!'],
+  ['ac4', 'a_parle', 'Et les panneaux « peinture fraîche », j’imagine que tu les touches aussi. Par principe.', 'And the "wet paint" signs, I assume you touch those too. On principle.'],
   ['yc4', 'y_parle', 'Mais c’est PH, c’est PH qui m’a envoyé le truc ! Évidemment que c’est un piège, c’est PH !', 'But it is PH, PH sent me the thing! Of course it is a trap, it is PH!'],
   ['ac5', 'a_parle', 'PH. Évidemment. Je ne sais pas pourquoi je pose encore la question.', 'PH. Of course. I do not know why I still ask.'],
   ['yc5', 'y_montre', 'Mais c’est lui ! La neige, c’est lui, le froid, c’est lui, et la gravité, bordel, c’est encore lui !', 'It is him! The snow, him, the cold, him, and gravity, damn it, again him!'],
@@ -23,15 +23,15 @@ const REPLIQUES = [
   ['yc6', 'y_montre', 'Il écoute ! Mais il écoute, le fourbe ! Espèce de fourbe, va !', 'He is listening! He is listening, the weasel! You weasel!'],
   ['pc2', 'malin', 'Yann, la gravité, c’est Newton. Moi, c’est le bubble tea. Bisous !', 'Yann, gravity is Newton. I am more of a bubble tea guy. Kisses!'],
   ['yc7', 'y_hele', 'PH ! Mais reviens, bordel ! PH !', 'PH! Come back, damn it! PH!'],
-  ['yc8', 'y_hele', 'Monsieur ! Monsieur, vous avez une flèche dans le genou, là ! Monsieur !', 'Sir! Sir, you have an arrow in your knee, there! Sir!'],
-  ['ac6', 'a_parle', 'Tu n’y touches pas. Un objet planté, ça bouche le trou : on ne retire rien, on stabilise. Premiers secours, première leçon.', 'Do not touch it. An object that is stuck plugs the hole: you remove nothing, you stabilise. First aid, lesson one.'],
-  ['yc9', 'y_froid', 'Oh, une maison ! Une lumière ! Avec un peu de chance, y aura du fromage, bordel !', 'Oh, a house! A light! With luck, there will be cheese, damn it!'],
-  ['ac7', 'a_froid', 'Le gros à cornes a tout pris. Et pour info, les vikings n’ont jamais porté de casque à cornes. C’est un déguisement.', 'The big one with horns took it all. And for the record, vikings never wore horned helmets. That is a costume.'],
+  ['yc8', 'y_hele', 'Monsieur ! Monsieur, vous avez une flèche dans la jambe, là !', 'Sir! Sir, you have an arrow in your leg, there!'],
+  ['ac6', 'a_parle', 'Ne lui parle pas. En vrai, c’est comme ça que commencent toutes les quêtes. Et toutes les arnaques.', 'Do not talk to him. Honestly, that is how every quest starts. And every scam.'],
+  ['yc9', 'y_froid', 'Oh, une maison ! Bah avec un peu de chance, y aura du fromage, quoi !', 'Oh, a house! Well with luck, there will be cheese, you know!'],
+  ['ac7', 'a_froid', 'Évidemment. Le gros à cornes a tout pris. Il fallait s’y attendre.', 'Of course. The big one with horns took it all. We should have expected it.'],
   ['yc10', 'y_froid', 'Ça y est, PH lui a tout vendu, j’en suis sûr, c’est lui !', 'That is it, PH sold him everything, I am sure, it is him!']];
 const T_DIALOGUE = 10;
 
 export class Arrivee {
-  constructor(g) { this.g = g; this.im = {}; this.man = {}; this.t = -1.5; this.i = -1; this.debut = 0; this.fin = 0; this.au = null; this.sons = new Set(); this.marche = 0; this.ph = 0; this.phFin = 0; this.el = null; }
+  constructor(g) { this.g = g; this.im = {}; this.man = {}; this.t = -1.5; this.i = -1; this.debut = 0; this.fin = 0; this.au = null; this.sons = new Set(); this.marche = 0; this.viking = 0; this.ph = 0; this.phFin = 0; this.el = null; }
   async load() {
     try { this.man = await (await fetch(DIR + 'index.json')).json(); } catch { return; }
     await Promise.all([...Object.keys(this.man).map(async n => { this.im[n] = await this.g.img(DIR + n + '.png'); }),
@@ -61,6 +61,7 @@ export class Arrivee {
     const [cle, , fr, en] = REPLIQUES[this.i]; this.txt(cle, fr, en);
     if (cle === 'pc1') { this.ph = this.t; this.phFin = 1e9; this.son('portail_flash', 0, 0.2, 'ph'); }   /* le portail se rouvre : PH passe la tête */
     if (cle === 'yc7') { this.phFin = this.t + 0.3; this.son('portail_flash', 0, 0.2, 'adieu'); } this.debut = this.t; this.fin = this.t + Math.max(1.6, fr.length * 0.055);
+    if (cle === 'yc9') this.viking = this.t + 1.2;   /* « du fromage » : le viking serre le sien */
     if (this.g.voiceOn && this.g.lang === 'fr') {
       const a = new Audio(VOIX + cle + '.mp3'); a.volume = 0.45;   /* au loin */
       a.onloadedmetadata = () => { this.fin = this.t + a.duration + 0.1; }; a.play().catch(() => {}); this.au = a;
@@ -144,14 +145,12 @@ export class Arrivee {
     this.ombre(c, x, y, 13 * k, 0.45 * al);
     this.plan(c, nom, i, x, y, k, al);
   }
-  /* dessiné juste après le décor : le viking et le soldat respirent, discrètement (planches_souffle.py) */
+  /* dessiné juste après le décor : le viking */
   drawDecor(c) {
-    c.save(); c.imageSmoothingEnabled = false;
-    for (const [nom, ox, oy] of [['soldat', 0, 0], ['viking_respire', 40, 80]]) {
-      const m = this.man[nom], im = this.im[nom]; if (!m || !im) continue;
-      const f = Math.floor(Math.max(0, this.t) * (m.fps || IPS)) % m.n; c.drawImage(im, f * m.w, 0, m.w, m.h, ox + m.ax, oy + m.ay, m.w, m.h);
-    }
-    c.restore();
+    if (!this.viking || this.t < this.viking) return;
+    const m = this.man.viking, im = this.im.viking; if (!m || !im) return;
+    const f = Math.min(m.n - 1, Math.floor((this.t - this.viking) * IPS));
+    c.save(); c.imageSmoothingEnabled = false; c.drawImage(im, f * m.w, 0, m.w, m.h, 40 + m.ax, 80 + m.ay, m.w, m.h); c.restore();
   }
   draw(c) {
     const t = this.t; if (t < 0) return;

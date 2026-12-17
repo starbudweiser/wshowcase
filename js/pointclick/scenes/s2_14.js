@@ -27,7 +27,7 @@ export default {
   preload: ['s2:indy_d', 's2:p_sausages14', 's2:p_hen14', 's2:p_boulder14', 's2:p_wheel14', 's2:i_dart14', 's2:indy_eel', 's2:indy_horned', 's2:indy_guard'],
   ents: [
     /* la fosse : un seul tas qui grouille au fond (tools/saison2/anim_serpents.py) ; snakes2 ne sert qu'aux saucisses (deux tas à taille réelle) */
-    { id: 'snakes', spr: 's2:p_snakepit14', x: 243.5, y: 218.5, scale: 1.0, hot: false, noShadow: true, solid: false, z: -100 },
+    { id: 'snakes', spr: 's2:p_snakepit14', x: 242.5, y: 221.5, scale: 1.0, hot: false, noShadow: true, solid: false, z: -100 },
     { id: 'snakes2', spr: 's2:p_sausages14', x: 322, y: 234, scale: 1.0, hot: false, visible: false, noShadow: true, solid: false, clip: PIT, z: -101, flip: true },
     { id: 'indy', spr: 's2:indy', x: 330, y: 240, hot: true, at: [296, 246] },
     { id: 'indyhat', x: 330, y: 241, hot: true, hit: [320, 122, 342, 134], solid: false, noShadow: true, at: [296, 246] },
