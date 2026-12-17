@@ -6,7 +6,7 @@ import { brand, wm } from './kit.js';
 import { lang } from '../i18n.js';
 import { on } from '../core.js';
 const CSS = 'css/demos/mSCUMM.css';
-const VERSION = '1.0.11';
+const VERSION = '1.0.14';
 
 const CATS = {
   SCUMM: ['#7DD3E8', '#092C36'], SCI: ['#8EE6AD', '#0E331C'], Revolution: ['#B8A9FF', '#20164D'],
