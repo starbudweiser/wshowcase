@@ -59,7 +59,8 @@ export function showMenu(anchor, items, align = 'left') {
   $('#layer').append(m);
   const r = anchor.getBoundingClientRect(), s = $('#stage').getBoundingClientRect();
   const x = (r.left - s.left) / S.scale, y = (r.bottom - s.top) / S.scale + 2, mw = m.offsetWidth;
-  m.style.left = (align === 'right' ? Math.min(S.W - mw - 8, x + r.width / S.scale - mw) : x) + 'px'; m.style.top = y + 'px';
+  const mh = m.offsetHeight, left = align === 'right' ? x + r.width / S.scale - mw : x;
+  m.style.left = Math.max(8, Math.min(S.W - mw - 8, left)) + 'px'; m.style.top = Math.max(0, Math.min(S.H - mh - 8, y)) + 'px';
   anchor.classList.add('open'); open = { anchor, m };
   setTimeout(() => addEventListener('pointerdown', away, { once: true, capture: true }), 0);
 }
