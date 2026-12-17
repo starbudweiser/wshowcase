@@ -169,7 +169,8 @@
       "mTALKIE",
       "mKVMP4",
       "mTRIM",
-      "kYNEDIT"
+      "kYNEDIT",
+      "mRING"
      ],
      "color": "#8f3fc9",
      "short": {
@@ -192,7 +193,8 @@
       "mPASTE",
       "mPARLE",
       "mKOBO",
-      "mSIGNS"
+      "mSIGNS",
+      "mRING"
      ],
      "color": "#1f8750",
      "short": {
