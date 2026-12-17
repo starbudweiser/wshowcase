@@ -74,6 +74,19 @@ export class Game {
     this.raf = requestAnimationFrame(tick);
     try { this.yann = await (await import('./yann.js')).attach(this); } catch (e) { console.warn(e); }   /* second narrateur, qui coupe la parole au premier */
     this.showTitle();
+    if (!store.get('pc.disc')) this.discAfterLoader();   /* avertissement de parodie : une seule fois, juste après l'écran de chargement */
+  }
+  async discAfterLoader() {
+    for (let i = 0; i < 450 && this.alive && this.loader && this.loader.el.isConnected; i++) await new Promise(r => setTimeout(r, 100));
+    if (this.alive && !this.discEl) this.showDisclaimer();
+  }
+  showDisclaimer() {
+    if (this.discEl) return; store.set('pc.disc', true); const T = this.T;
+    const d = el('div', 'pc-disc'), c = el('div', 'pc-dcard'), bar = el('i');
+    c.append(el('h2', '', T('disc.title')), el('p', '', T('disc.1')), el('p', '', T('disc.2')), el('p', '', T('disc.v')), el('p', '', T('disc.u')), el('p', '', T('disc.3')), el('div', 'pc-dfoot', T('disc.ok')), el('div', 'pc-dbar')); c.lastChild.append(bar); d.append(c);
+    let tm = 0; const close = () => { clearTimeout(tm); if (this.discEl !== d) return; this.discEl = null; d.classList.remove('on'); setTimeout(() => d.remove(), 650); };
+    d.close = close; d.onpointerdown = close; this.discEl = d; this.stage.append(d);
+    requestAnimationFrame(() => { d.classList.add('on'); bar.style.transition = 'transform 32s linear'; bar.style.transform = 'scaleX(0)'; }); tm = setTimeout(close, 32000);
   }
   destroy() { document.removeEventListener('pointermove', this._mv); document.removeEventListener('pointerdown', this._pd); document.removeEventListener('keydown', this._pd); this.alive = false; cancelAnimationFrame(this.raf); this.ro && this.ro.disconnect(); snd.stop(); }
   async setLang(l, first) {
@@ -315,7 +328,7 @@ export class Game {
       chapters2: s2Open() ? this.s2Chapters(rs) : null, s2Locked: !s2Open(),
       teaser: s2Open() && this.teaserOk() ? async () => { this.hideTitle(); await this.playTeaser(); if (inGame) { this.musicOverride(null); this.showTitle(true, 'chap2'); } else this.showTitle(false, 'chap2'); } : null,
       teaser1: this.teaserOk() ? async () => { this.hideTitle(); await this.playTeaser(1); if (inGame) this.musicOverride(null); this.showTitle(inGame); } : null,
-      fullscreen: () => this.toggleFullscreen(),
+      fullscreen: () => this.toggleFullscreen(), disc: () => this.showDisclaimer(),
       chat: this.yann && (() => this.yann.chat()), nextChat: () => this.yann.nextChat(),
       cmt: () => this.cmt, setCmt: v => this.setCmt(v), acc: () => this.accTxt, setAcc: v => { this.accTxt = !!v; store.set('pc.acctxt', this.accTxt); if (!v && this.titleArt && this.titleArt.arr) this.titleArt.arr.rm(); },
       txt: () => this.txt, nextTxt: () => this.setTxt(TXT[(TXT.indexOf(this.txt) + 1) % TXT.length]),
@@ -868,6 +881,7 @@ export class Game {
     const key = k.find(x => T.has(x)); await this.say('hero', key); if (key.startsWith('def.') && Math.random() < 0.4 && this.now - this.lastNarr > 20) this.narrate('nar.fail');
   }
   key(e) {
+    if (this.discEl) { if (['Escape', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); this.discEl.close(); } return; }
     if (this.teaserEl) { if (['Escape', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); this.teaserEl.end(); } return; }   /* bande-annonce : Échap la passe sans sauter l'intro du chapitre */
     if (this.titleEl) { if (this.titleEl.key) this.titleEl.key(e); return; }
     if (this.cine || this.cineEnd) { if (e.key === 'Escape') this.cineSkip(); else if (e.key === ' ' || e.key === 'Enter') { this.skip = true; e.preventDefault(); } return; }

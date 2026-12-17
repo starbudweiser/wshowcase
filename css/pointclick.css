@@ -208,3 +208,13 @@
 .pc-ld-p{font-size:clamp(12px,2.6vmin,22px);color:#e9c46a}
 .pc-ld-m{font-size:clamp(12px,2.6vmin,22px);color:#8ea0c8;min-height:1.2em}
 @keyframes pcldb{0%{transform:translateY(0)}100%{transform:translateY(-4px)}}
+
+/* avertissement de parodie : carte parchemin, une seule fois puis dans Options */
+.pc-disc{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:rgba(6,3,2,.86);opacity:0;transition:opacity .6s;cursor:pointer;font-family:'PCPixel',ui-monospace,Menlo,monospace}
+.pc-disc.on{opacity:1}
+.pc-dcard{width:min(calc(var(--u)*270px),92%);max-height:94%;overflow:auto;box-sizing:border-box;padding:calc(var(--u)*8px) calc(var(--u)*12px);background:#f1e1b8;color:#2a1808;text-align:center;border:calc(var(--u)*1.5px) solid #3a2410;box-shadow:inset 0 0 0 calc(var(--u)*1px) #b8925a,calc(var(--u)*3px) calc(var(--u)*3px) 0 rgba(0,0,0,.5)}
+.pc-dcard h2{margin:0 0 calc(var(--u)*5px);font-size:calc(var(--u)*13px);letter-spacing:.08em;font-weight:400}
+.pc-dcard p{margin:0 0 calc(var(--u)*3.5px);font-size:calc(var(--u)*7.8px);line-height:1.15}
+.pc-dfoot{margin-top:calc(var(--u)*6px);font-size:calc(var(--u)*7px);opacity:.65}
+.pc-dbar{margin-top:calc(var(--u)*3px);height:calc(var(--u)*1.5px);background:rgba(58,36,16,.2)}
+.pc-dbar i{display:block;height:100%;background:#3a2410;transform-origin:left;transform:scaleX(1)}

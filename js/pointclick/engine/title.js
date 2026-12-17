@@ -114,6 +114,7 @@ export function buildMenu(g, o) {
       tog('ui.music', o.music, o.setMusic); tog('ui.voice', o.voice, o.setVoice); tog('ui.amb', o.amb, o.setAmb);
       if (o.retro) tog('ui.retro', o.retro, o.setRetro);   /* saison 2 : rendu années 90 ou années 2000 */
       add(g.lang === 'fr' ? 'English' : 'Français', o.toggleLang);
+      if (o.disc) add(T('ui.disc'), o.disc);
       add(T('ui.back'), () => { page = 'main'; sel = 0; render(); }, 'back');
     } else if (page === 'chap' || page === 'chap2') {
       const chs = page === 'chap' ? o.chapters : o.chapters2, n = chs.length; box.classList.remove('dense');
