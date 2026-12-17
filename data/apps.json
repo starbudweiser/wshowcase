@@ -189,6 +189,7 @@
      "apps": [
       "wCLAUDE",
       "qNOTES",
+      "MAiLS",
       "mSTICK",
       "mPASTE",
       "mPARLE",
@@ -2130,6 +2131,42 @@
      "Local generation with FLUX, Z-Image or FIBO; the cloud stays optional.",
      "Pose sheets and character troupes that keep the same face.",
      "Command line and MCP server so an AI can drive it."
+    ]
+   }
+  },
+  {
+   "id": "MAiLS",
+   "space": "util",
+   "repo": "MAiLS",
+   "accent": "#7db7e8",
+   "kind": "app",
+   "desk": false,
+   "demo": "MAiLS",
+   "shots": 3,
+   "download": true,
+   "version": "1.12.5",
+   "tag": {
+    "fr": "Un client mail natif pour iCloud, Gmail et IMAP : texte brut par défaut, hameçonnage signalé, envoi annulable.",
+    "en": "A native mail client for iCloud, Gmail and IMAP: plain text by default, phishing flagged, sends you can undo.",
+    "es": "Un cliente de correo nativo para iCloud, Gmail e IMAP: texto sin formato por defecto, phishing señalado y envíos que se pueden deshacer.",
+    "it": "Un client di posta nativo per iCloud, Gmail e IMAP: testo semplice di default, phishing segnalato e invii annullabili."
+   },
+   "features": {
+    "fr": [
+     "Messages en texte brut par défaut ; la vue HTML d'origine n'exécute aucun script et ne charge rien du réseau.",
+     "Un message suspect est signalé avec les raisons et ses liens sont désactivés. Les publicités ont leur propre vue.",
+     "Archiver ou mettre à la corbeille attend 8 secondes avant de toucher le serveur : le temps d'annuler.",
+     "Rédaction avec annulation d'envoi, envoi différé et boîte d'envoi ; recherche par from:, to: et is:unread.",
+     "Studio de signatures : 26 modèles, photo recadrable, export vers Apple Mail, Gmail, Outlook, Thunderbird et iPhone.",
+     "Plusieurs comptes, mot de passe dans le Trousseau, mise à jour automatique. Mac Apple Silicon sous macOS 15 ou plus récent."
+    ],
+    "en": [
+     "Messages open as plain text by default; the original HTML view runs no scripts and loads nothing from the network.",
+     "A suspicious message is flagged with the reasons and its links are disabled. Ads get their own view.",
+     "Archiving or trashing waits 8 seconds before touching the server, so you have time to undo.",
+     "Write with undo send, scheduled send and an outbox; search with from:, to: and is:unread.",
+     "Signature studio: 26 templates, a photo you can crop, export for Apple Mail, Gmail, Outlook, Thunderbird and iPhone.",
+     "Several accounts, password kept in the Keychain, automatic updates. Apple Silicon Mac with macOS 15 or later."
     ]
    }
   }
