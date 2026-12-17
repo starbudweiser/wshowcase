@@ -50,10 +50,10 @@ const gl = (k, s = 24) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" a
 const dir = (fr, en) => ({ k: 'folder', name: [fr, en] }), doc = (fr, en) => ({ k: 'file', name: [fr, en] });
 const PRESETS = [
   { id: 'essentials', n: ['Essentiels macOS', 'macOS essentials'], items: ['mTAB', 'mDESK', 'mSPACES', 'mLINKS', 'mCLEAN', 'mBACKUP', 'mCLOUD', 'mSILENCE', 'qNOTES', 'mPDF', dir('Téléchargements', 'Downloads')] },
-  { id: 'video', n: ['Création vidéo', 'Video creation'], items: ['kYNEDIT', 'mSIZER', 'qLOOKS', 'ARCHiVES', 'iCONIQ', 'MiCONE', 'mBACKUP', dir('Rushes', 'Rushes')] },
+  { id: 'video', n: ['Création vidéo', 'Video creation'], items: ['mSIZER', 'qLOOKS', 'ARCHiVES', 'iCONIQ', 'MiCONE', 'mBACKUP', dir('Rushes', 'Rushes')] },
   { id: 'dev', n: ['Développement', 'Development'], items: ['wCLAUDE', 'ARCHiVES', 'mLINKS', 'mTAB', 'mSILENCE', 'hdCLEANER', 'mCLEAN', 'qNOTES', doc('LISEZMOI.md', 'README.md')] },
   { id: 'office', n: ['Bureautique', 'Office'], items: ['mPDF', 'qNOTES', 'mSTICK', 'CAREERDeSK', 'HORIZONs', 'mLINKS', 'ARCHiVES', 'mCLOUD', 'qLOOKS', dir('Documents', 'Documents')] },
-  { id: 'design', n: ['Photo et design', 'Photo and design'], items: ['mSIZER', 'MiCONE', 'iCONIQ', 'qLOOKS', 'kYNEDIT', 'mSTAGRAM', 'mPDF', dir('Images', 'Pictures')] },
+  { id: 'design', n: ['Photo et design', 'Photo and design'], items: ['mSIZER', 'MiCONE', 'iCONIQ', 'qLOOKS', 'mSTAGRAM', 'mPDF', dir('Images', 'Pictures')] },
   { id: 'talk', n: ['Communication', 'Communication'], items: ['SOCiALS', 'mSTAGRAM', 'CAREERDeSK', 'qNOTES', 'mLINKS', 'mSTICK'] }
 ];
 const PROFILES = [

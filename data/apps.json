@@ -945,24 +945,6 @@
    }
   },
   {
-   "id": "kYNEDIT",
-   "space": "pro",
-   "repo": "kynedit",
-   "accent": "#ff9f0a",
-   "kind": "app",
-   "desk": false,
-   "demo": "kYNEDIT",
-   "shots": 4,
-   "download": true,
-   "version": "1.0.1",
-   "tag": {
-    "fr": "Explorateur média et transcodeur rapide, export vers DaVinci Resolve.",
-    "en": "Fast media browser and transcoder, export to DaVinci Resolve.",
-    "es": "Explorador multimedia y transcodificador rápido, con exportación a DaVinci Resolve.",
-    "it": "Browser multimediale e transcoder veloce, con export verso DaVinci Resolve."
-   }
-  },
-  {
    "id": "mHUB",
    "space": "util",
    "repo": "mHUB",
@@ -1425,7 +1407,7 @@
      "Téléchargements avec Transmission : choix des fichiers, limites de débit et de partage, notification à la fin.",
      "Portails par catégorie, bandes-annonces, historique et suivi des séries.",
      "Sous-titres OpenSubtitles par clic droit sur un film ou une série.",
-   "Conversion MKV vers MP4, livres et BD vers EPUB ou KEPUB, envoi vers Kobo.",
+     "Conversion MKV vers MP4, livres et BD vers EPUB ou KEPUB, envoi vers Kobo.",
      "Mise à jour automatique. Mac Apple Silicon sous macOS 27 ou plus récent."
     ],
     "en": [
@@ -1433,7 +1415,7 @@
      "Downloads with Transmission: file selection, speed and seeding limits, a notification when done.",
      "Category portals, trailers, history and followed series.",
      "Subtitles from OpenSubtitles by right-clicking a film or series.",
-   "MKV to MP4, books and comics to EPUB or KEPUB, Kobo transfer.",
+     "MKV to MP4, books and comics to EPUB or KEPUB, Kobo transfer.",
      "Automatic updates. Apple Silicon Mac with macOS 27 or later."
     ]
    }
