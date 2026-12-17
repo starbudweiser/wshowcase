@@ -1,5 +1,5 @@
 /* Réplique interactive de mTORRENT : recherche sur plusieurs sources, filtres, tri, inspecteur, téléchargements animés, portails, bande-annonce,
-   convertisseurs MKV → MP4 et EPUB, état des sources, section Android, historique, recherches suivies, choix des fichiers,
+   sous-titres, convertisseurs MKV → MP4 et EPUB, état des sources, section Android, historique, recherches suivies, choix des fichiers,
    réglages et « À propos ». Catalogue d'exemple : images Linux, films ouverts de la Blender
    Foundation, films et livres du domaine public. Rien n'est cherché ni téléchargé. */
 import { css, h, T } from './tk.js';
@@ -23,16 +23,19 @@ const DATA = [
   R('Prelinger Archives: American documentaries', 'docs', 88, 11, 5.4e9, ['Knaben'], []),
   R('The Jack Benny Program, public domain shows', 'tv', 64, 5, 2.8e9, ['TPB'], []),
   R('Jules Verne, 20 000 lieues sous les mers EPUB FR', 'books', 142, 3, 2.4e6, ['Knaben', 'Torrent9'], ['EPUB'], { trusted: true, fr: true }),
-  R('Pepper&Carrot, intégrale CBZ (CC-BY)', 'books', 231, 9, 412e6, ['Nyaa'], ['CBZ'], { fr: true }),
+  R('Pepper&Carrot, intégrale CBZ (CC-BY)', 'books', 231, 9, 412e6, ['Nyaa', 'OxTorrent'], ['CBZ'], { fr: true }),
+  R('Maurice Leblanc, Arsène Lupin gentleman-cambrioleur PDF FR', 'books', 64, 2, 5.1e6, ['OxTorrent'], ['PDF'], { fr: true }),
+  R('Gaston Leroux, Le Mystère de la chambre jaune EPUB FR', 'books', 83, 3, 1.1e6, ['OxTorrent', 'Torrent9'], ['EPUB'], { fr: true }),
   R('Mary Shelley, Frankenstein PDF', 'books', 77, 2, 3.8e6, ['Knaben'], ['PDF']),
   R('LibriVox, Pride and Prejudice M4B', 'books', 118, 7, 331e6, ['Knaben'], ['M4B']),
   R('VLC for Android 3.6 APK (GPL)', 'android', 342, 12, 41e6, ['BitSearch', 'Knaben'], [], { trusted: true }),
-  R('F-Droid 1.21 APK, open source store', 'android', 188, 7, 12e6, ['TPB', 'TorrentCSV'], []),
-  R('Organic Maps Android APK (open source)', 'android', 96, 4, 118e6, ['TheRARBG', 'TorrentDL'], [])
+  R('F-Droid 1.21 APK, open source store', 'android', 188, 7, 12e6, ['TPB', 'TorrentCSV', 'LimeTorrents'], []),
+  R('Organic Maps Android APK (open source)', 'android', 96, 4, 118e6, ['TheRARBG', 'TorrentDL', 'BT4G'], []),
+  R('NewPipe 0.28 APK (GPL)', 'android', 57, 3, 11e6, ['LimeTorrents', 'BT4G'], [])
 ];
 const SCOPES = [['all', 'Général', 'All', '▦'], ['movies', 'Films', 'Movies', '🎬'], ['series', 'Séries TV', 'TV Shows', '📺'], ['docs', 'Documentaires', 'Documentaries', '🌍'],
   ['tv', 'Émissions TV', 'TV Programs', '🎙'], ['pc', 'Jeux PC', 'PC Games', '🖥'], ['mac', 'Jeux Mac', 'Mac Games', '⌘'], ['books', 'Livres, BD & Audio', 'Books, Comics & Audio', '📚'], ['android', 'Android (APK)', 'Android (APK)', '📱']];
-const PORTALS = ['Knaben', 'Torrent9', 'TPB', 'YTS', 'Nyaa', 'TorrentCSV', 'TheRARBG', 'BitSearch', 'TorrentDL'];
+const PORTALS = ['Knaben', 'Torrent9', 'TPB', 'YTS', 'Nyaa', 'TorrentCSV', 'TheRARBG', 'BitSearch', 'TorrentDL', 'OxTorrent', 'LimeTorrents', 'BT4G'];
 const size = n => { const u = T('o,Ko,Mo,Go', 'B,KB,MB,GB').split(','); let i = 0; while (n >= 1000 && i < 3) { n /= 1000; i++; } const s = n >= 100 || !i ? String(Math.round(n)) : n.toFixed(1); return T(s.replace('.', ','), s) + ' ' + u[i]; };
 const hash = s => { let a = 2166136261, out = ''; while (out.length < 40) { for (const c of s) a = Math.imul(a ^ c.charCodeAt(0), 16777619) >>> 0; out += a.toString(16).padStart(8, '0'); s += '.'; } return out.slice(0, 40); };
 
@@ -108,6 +111,21 @@ function build(app, w) {
       h('div', { class: 'mt-list' }, ...parts.map(f => h('div', { class: 'mt-line' }, check(f.on, f.n, v => f.on = v), h('span', { class: 'mt-dim' }, size(f.size))))),
       h('div', { class: 'mt-foot' }, btn(T('Fermer', 'Close'), '', () => m.remove()), btn(T('Appliquer', 'Apply'), 'pri', () => { m.remove(); say(T('Sélection appliquée (simulation).', 'Selection applied (simulation).')); })));
   };
+  const LANGS = [['fr', 'Français', 'French'], ['en', 'Anglais', 'English'], ['it', 'Italien', 'Italian'], ['es', 'Espagnol', 'Spanish'], ['de', 'Allemand', 'German'], ['pt', 'Portugais', 'Portuguese']];
+  const subtitles = x => {
+    const langs = new Set(['fr', 'en']), picked = new Set(), list = h('div', { class: 'mt-list' }), foot = h('div', { class: 'mt-foot' });
+    const base = x.d.title.replace(/\s*\(\d{4}\).*$/, '');
+    const found = () => [...langs].flatMap((l, i) => [0, 1].map(k => ({ id: l + k, l, name: `${base}.${l}.${k ? 'sdh' : '1080p'}.srt`, exact: !k, sdh: !!k, dl: 4200 - i * 700 - k * 1500 })));
+    const fill = () => {
+      const rows = found();
+      list.replaceChildren(...(rows.length ? rows.map(r => h('div', { class: 'mt-line' }, check(picked.has(r.id), r.name, v => { v ? picked.add(r.id) : picked.delete(r.id); fill(); }),
+        h('span', { class: 'mt-dim' }, [r.exact ? T('Correspond au fichier', 'Matches the file') : '', r.sdh ? 'SDH' : '', `↓ ${r.dl}`].filter(Boolean).join(' · ')))) : [h('p', { class: 'mt-dim' }, T('Choisissez au moins une langue.', 'Pick at least one language.'))]));
+      foot.replaceChildren(btn(T('Fermer', 'Close'), '', () => m.remove()), btn(T(`Télécharger (${picked.size})`, `Download (${picked.size})`), picked.size ? 'pri' : 'off', () => { if (!picked.size) return; m.remove(); say(T(`${picked.size} sous-titre(s) enregistré(s) à côté de la vidéo (simulation).`, `${picked.size} subtitle file(s) saved next to the video (simulation).`)); }));
+    };
+    const chips = h('div', { class: 'mt-chips' }, ...LANGS.map(([id, fr, en]) => { const b = h('button', { class: 'mt-chip' + (langs.has(id) ? ' on' : ''), onclick: () => { langs.has(id) ? langs.delete(id) : langs.add(id); b.classList.toggle('on'); sfx.tick(); fill(); } }, T(fr, en)); return b; }));
+    const m = sheet('mid', h('h4', {}, T('Sous-titres', 'Subtitles')), h('p', { class: 'mt-dim' }, x.d.title), chips, list, foot);
+    fill();
+  };
   const doctor = () => {
     const rows = h('div', { class: 'mt-list' });
     const m = sheet('mid', h('h4', {}, T('État des sources', 'Source status')), rows, h('div', { class: 'mt-foot' }, btn(T('Fermer', 'Close'), '', () => m.remove())));
@@ -134,7 +152,7 @@ function build(app, w) {
   const choice = (label, key, values) => h('div', { class: 'mt-line' }, h('span', {}, label), h('select', { class: 'mt-select', 'aria-label': label, onchange: e => { st[key] = +e.target.value; if (key === 'text') root.style.zoom = [1, 1.08, 1.15, 1.22][st.text]; } }, ...values.map((v, i) => h('option', { value: i, selected: st[key] === i || null }, v))));
   const settings = () => {
     const status = h('span', { class: 'mt-dim' });
-    const text = () => status.textContent = st.upd === 'checking' ? T('Recherche en cours…', 'Checking…') : st.upd === 'ok' ? T(`mTORRENT est à jour (version ${app.version || '1.1.0'}).`, `mTORRENT is up to date (version ${app.version || '1.1.0'}).`) : T(`Version installée : ${app.version || '1.1.0'}`, `Installed version: ${app.version || '1.1.0'}`);
+    const text = () => status.textContent = st.upd === 'checking' ? T('Recherche en cours…', 'Checking…') : st.upd === 'ok' ? T(`mTORRENT est à jour (version ${app.version || '1.2.5'}).`, `mTORRENT is up to date (version ${app.version || '1.2.5'}).`) : T(`Version installée : ${app.version || '1.2.5'}`, `Installed version: ${app.version || '1.2.5'}`);
     const sw = h('button', { class: 'mt-sw' + (st.auto ? ' on' : ''), role: 'switch', 'aria-checked': String(st.auto), onclick: () => { st.auto = !st.auto; sw.classList.toggle('on', st.auto); sw.setAttribute('aria-checked', String(st.auto)); sfx.tick(); } }, h('i'));
     const m = sheet('mid', h('h4', {}, T('Réglages', 'Settings')),
       h('small', { class: 'mt-h' }, T('Affichage', 'Display')), h('div', { class: 'mt-group' }, choice(T('Taille du texte', 'Text size'), 'text', ['100 %', '115 %', '130 %', '150 %'])),
@@ -146,7 +164,7 @@ function build(app, w) {
       h('div', { class: 'mt-foot' }, btn(T('À propos de mTORRENT', 'About mTORRENT'), '', () => { m.remove(); about(); }), btn(T('Fermer', 'Close'), 'pri', () => m.remove())));
     text();
   };
-  const about = () => { const m = sheet('about', h('img', { class: 'mt-ic', src: icon(app.id), alt: '' }), h('h3', {}, name()), h('p', { class: 'mt-dim' }, `Version ${app.version || '1.1.0'}`),
+  const about = () => { const m = sheet('about', h('img', { class: 'mt-ic', src: icon(app.id), alt: '' }), h('h3', {}, name()), h('p', { class: 'mt-dim' }, `Version ${app.version || '1.2.5'}`),
     h('p', {}, T('Cherche des torrents sur plusieurs sources et les télécharge avec Transmission.', 'Searches several sources for torrents and downloads them with Transmission.')), h('p', {}, h('b', {}, 'Starbudweiser & Claude Code (Anthropic)')), h('p', {}, T('Licence MIT. © 2026 Starbudweiser.', 'MIT License. © 2026 Starbudweiser.')),
     h('p', { class: 'mt-dim' }, T('Fourni en l’état, sans garantie. Vous êtes responsable des contenus que vous téléchargez et du respect des droits d’auteur.', 'Provided as is, without warranty. You are responsible for what you download and for respecting copyright.')),
     h('p', { class: 'mt-dim' }, T('Portage de tork (melqtx, MIT). DESKTOP MAC TOOLKIT.', 'Port of tork (melqtx, MIT). DESKTOP MAC TOOLKIT.')),
@@ -207,7 +225,7 @@ function build(app, w) {
   const drawDrawer = () => {
     drawer.hidden = !st.drawer; if (!st.drawer) return;
     drawer.replaceChildren(h('div', { class: 'mt-line' }, h('b', {}, `${T('Téléchargements', 'Downloads')} (${st.dl.length})`), h('span', { class: 'mt-dim' }, 'Transmission 4.1.4 · 📁 mTORRENT'), btn(T('Masquer', 'Hide'), 'cap', () => { st.drawer = false; draw(); })),
-      st.dl.length ? h('div', { class: 'mt-dls' }, ...st.dl.map(x => h('div', { class: 'mt-dl' }, h('div', { class: 'mt-line' }, h('span', {}, x.d.title), h('span', {}, btn('☑', 'sq sm', () => files(x)), x.p < 1 ? btn(x.paused ? '▶' : '❚❚', 'sq sm', () => { x.paused = !x.paused; drawDrawer(); tick(); }) : null, btn('✕', 'sq sm', () => { st.dl = st.dl.filter(y => y !== x); drawDrawer(); drawTop(); }))),
+      st.dl.length ? h('div', { class: 'mt-dls' }, ...st.dl.map(x => h('div', { class: 'mt-dl' }, h('div', { class: 'mt-line' }, h('span', {}, x.d.title), h('span', {}, x.d.scope === 'books' && x.p === 1 ? btn('EPUB', 'cap', () => converter(false)) : null, x.d.movie || x.d.scope === 'series' ? btn('CC', 'sq sm', () => subtitles(x)) : null, btn('☑', 'sq sm', () => files(x)), x.p < 1 ? btn(x.paused ? '▶' : '❚❚', 'sq sm', () => { x.paused = !x.paused; drawDrawer(); tick(); }) : null, btn('✕', 'sq sm', () => { st.dl = st.dl.filter(y => y !== x); drawDrawer(); drawTop(); }))),
         h('div', { class: 'mt-prog' + (x.p === 1 ? ' done' : '') }, h('i', { style: { width: x.p * 100 + '%' } })),
         h('small', {}, x.p === 1 ? T('Terminé • En partage', 'Completed • Seeding') : `${x.paused ? T('En pause', 'Paused') : T('Téléchargement', 'Downloading')} · ${(x.p * 100).toFixed(1)} % · ${size(x.d.size)}${x.paused ? '' : ` · ↓ ${size(x.rate)}/s`}`))))
         : h('div', { class: 'mt-empty' }, h('b', {}, T('Aucun téléchargement actif', 'No active downloads')), h('p', {}, T('Sélectionnez un résultat et cliquez sur « Télécharger ».', 'Select a result and click “Download”.'))));
