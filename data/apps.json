@@ -209,7 +209,8 @@
      },
      "apps": [
       "mCASTING",
-      "mUGGINFACE"
+      "mUGGINFACE",
+      "mPIXELS"
      ],
      "color": "#c73f37",
      "short": {
@@ -2093,6 +2094,41 @@
     ]
    },
    "src": false
+  },
+  {
+   "id": "mPIXELS",
+   "space": "util",
+   "repo": "mPIXELS",
+   "accent": "#ff8a1f",
+   "kind": "app",
+   "desk": true,
+   "demo": "mPIXELS",
+   "shots": 3,
+   "download": true,
+   "version": "1.2.2",
+   "guest": true,
+   "tag": {
+    "fr": "Des images en pixel art, ligne claire, comics ou dessin animé, créées en local sur votre Mac.",
+    "en": "Pixel art, clear line, comics or cartoon images, made locally on your Mac.",
+    "es": "Imágenes en pixel art, línea clara, cómic o dibujos animados, creadas en local en tu Mac.",
+    "it": "Immagini in pixel art, linea chiara, fumetto o cartone animato, create in locale sul tuo Mac."
+   },
+   "features": {
+    "fr": [
+     "Deux interfaces : Leisure (une photo, un style, un bouton) et Experte (recettes, rendus, variantes).",
+     "Huit modules de style, du pixel art des années 90 à la fiche personnage.",
+     "Génération locale avec FLUX, Z-Image ou FIBO ; le cloud reste facultatif.",
+     "Planche de poses et troupe de personnages qui gardent le même visage.",
+     "Ligne de commande et serveur MCP pour la piloter depuis une IA."
+    ],
+    "en": [
+     "Two interfaces: Leisure (one photo, one style, one button) and Expert (recipes, renders, variants).",
+     "Eight style modules, from 90s pixel art to character sheets.",
+     "Local generation with FLUX, Z-Image or FIBO; the cloud stays optional.",
+     "Pose sheets and character troupes that keep the same face.",
+     "Command line and MCP server so an AI can drive it."
+    ]
+   }
   }
  ]
 }

@@ -192,6 +192,7 @@ body.portrait .rotate{display:block}
 .fc:hover,.fapp:hover{background:var(--ctl)}.fc.on,.fapp.on{background:var(--ctl-h)}
 .fc .fhead>img,.fapp>img{width:40px;height:40px;flex:none}
 .fc b,.fapp b{display:block;font-size:13.5px}
+.fc,.fapp{position:relative}.fguest{position:absolute;top:6px;right:8px;font:600 9.5px/1 system-ui,sans-serif;font-style:normal;letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:6px;background:#ff8a1f;color:#1a1020}
 .fc small,.fapp small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.35;color:var(--ink2)}
 .fshot{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/10;flex:none;border:0;padding:0;border-radius:12px;overflow:hidden;background:var(--ctl)}
 .fc .fshot{aspect-ratio:16/9}

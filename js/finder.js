@@ -71,7 +71,7 @@ export function open(o = {}) {
       const card = (a, featured) => {
         const txt = h('span', {}, h('b', { html: brand(a.id, a.accent) }), h('small', {}, tag(a)));
         const el = h('button', { class: featured ? 'fc' : 'fapp', role: 'option', 'data-app': a.id, onclick: () => select(a.id, el), ondblclick: () => launch(a.id) },
-          featured ? [shotBox(a), h('span', { class: 'fhead' }, img(a.id), txt)] : [img(a.id), txt]);
+          featured ? [shotBox(a), h('span', { class: 'fhead' }, img(a.id), txt)] : [img(a.id), txt], a.guest ? h('i', { class: 'fguest' }, t('f.guest')) : null);
         return el;
       };
 
@@ -135,6 +135,7 @@ function renderInsp(el, app, launchSel) {
     h('div', { class: 'fhead' }, img(app.id, false), h('div', {}, h('h3', { html: brand(app.id, app.accent) }), h('div', { class: 'k' }, cat ? dot(cat) : null, cat ? cat.name : sname(sp)))),
     h('div', { class: 'finfo' },
       app.featured ? h('div', { class: 'k' }, '★ ' + t('f.featured')) : null,
+      app.guest ? h('div', { class: 'k' }, '✦ ' + t('f.guestNote')) : null,
       h('p', {}, tag(app)),
       f.length ? h('ul', {}, f.map(x => h('li', {}, x))) : null,
       h('div', { class: 'k' }, h('span', {}, kindOf(app), verEl)),
