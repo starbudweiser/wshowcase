@@ -2147,7 +2147,7 @@
    "version": "1.12.5",
    "tag": {
     "fr": "Un client mail natif pour iCloud, Gmail et IMAP : texte brut par défaut, hameçonnage signalé, envoi annulable.",
-    "en": "A native mail client for iCloud, Gmail and IMAP: plain text by default, phishing flagged, sends you can undo.",
+    "en": "A native mail client for iCloud, Gmail and IMAP: plain text by default, phishing flagged, undoable sends.",
     "es": "Un cliente de correo nativo para iCloud, Gmail e IMAP: texto sin formato por defecto, phishing señalado y envíos que se pueden deshacer.",
     "it": "Un client di posta nativo per iCloud, Gmail e IMAP: testo semplice di default, phishing segnalato e invii annullabili."
    },
