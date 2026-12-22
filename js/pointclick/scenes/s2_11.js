@@ -65,9 +65,9 @@ export default {
   async intro(g) {
     g.hero.front = true;
     if (g.teaserFirst()) { await g.playTeaser(); g.chk(); g.musicOverride(null); }   /* première entrée dans la saison 2 : la bande-annonce, une seule fois */
+    const guy = g.ent('guybrush'), up = await wakeIn(g, { x: 185, y: 216, down: { guybrush: 's2:guybrush_d' } }); g.cinePos = { hero: [185, 186] };   /* 22/12 : réveil installé AVANT la vignette, sinon le décor apparaît une fois avec le héros debout */
     await g.card('assets/pointclick/s2/cards/r_monkey.webp', g.T('ch.s2_11'), { upgrade: true });   /* début de la saison 2 : années 90 -> années 2000 */
     if (!g.s2retro) await g.say('narr', 'nar.s2up');
-    const guy = g.ent('guybrush'), up = await wakeIn(g, { x: 185, y: 216, down: { guybrush: 's2:guybrush_d' } }); g.cinePos = { hero: [185, 186] };   /* endormi sur le quai, dessiné dans le décor */
     await g.say('guybrush', 'c11.wake.1'); await g.say('hero', 'c11.wake.2'); await g.wait(700); g.cinePos = null; await up(); g.face(guy.x); await g.say('narr', 'c11.wake.3');
     await g.say('guybrush', 'c11.wake.4'); await g.say('hero', 'c11.wake.5');
   },

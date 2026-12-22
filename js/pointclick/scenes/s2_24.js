@@ -43,8 +43,8 @@ export default {
   },
   async intro(g) {
     g.hero.front = true;
-    await g.card('assets/pointclick/s2/cards/r_matrix.webp', g.T('ch.s2_24'));
     const M = g.ent('morpheus'), h = g.hero, up = await wakeIn(g, { x: 205, y: 160, x0: 200, y0: 214 }); g.cinePos = { hero: [205, 116] };   /* endormi dans le fauteuil rouge, dessiné dans le décor */
+    await g.card('assets/pointclick/s2/cards/r_matrix.webp', g.T('ch.s2_24'));   /* 22/12 : réveil installé AVANT la vignette, sinon le décor apparaît une fois avec le héros debout */
     await g.say('morpheus', 'c24.wake.1'); await g.say('morpheus', 'c24.wake.2'); await g.say('hero', 'c24.wake.3'); g.cinePos = null; await up(); g.face(M.x);
     const [x, y] = mid(g, h); twinkle(g, x - 6, y - 10, '#ff4d4d'); twinkle(g, x + 6, y - 10, '#4db8ff'); g.sfx('pop');   /* les deux fioles, cul sec */
     await g.say('morpheus', 'c24.gag.1'); await g.say('hero', 'c24.gag.2'); await g.say('narr', 'c24.wake.narr'); await g.say('morpheus', 'c24.wake.4'); await g.say('hero', 'c24.wake.5');

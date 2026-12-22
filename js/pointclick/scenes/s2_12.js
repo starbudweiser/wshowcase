@@ -27,10 +27,11 @@ export default {
   },
   async intro(g) {
     g.hero.front = true;
-    await g.card('assets/pointclick/s2/cards/r_sammax.webp', g.T('ch.s2_12'));
-    const max = g.ent('max'), sam = g.ent('sam'); g.shake(250, 2);
+    const max = g.ent('max'), sam = g.ent('sam');
     const up = await wakeIn(g, { x: 162, y: 236, down: { max: 's2:max_d' } }), m0 = { x: max.x, y: max.y, float: max.float, noTurn: max.noTurn, flip: max.flip }; g.cinePos = { hero: [165, 200] };   /* endormi dans le sable, dessiné dans le décor */   /* Max debout sur son ventre */
     Object.assign(max, { x: 134, y: 238, float: 11, noTurn: true, flip: false });   /* il regarde le héros (sa tête, à droite), pas Sam */
+    await g.card('assets/pointclick/s2/cards/r_sammax.webp', g.T('ch.s2_12'));   /* 22/12 : réveil installé AVANT la vignette, sinon le décor apparaît une fois avec le héros debout */
+    g.shake(250, 2);
     await g.say('max', 'c12.wake.1'); await g.say('hero', 'c12.wake.2'); Object.assign(max, m0); g.cinePos = null; await up(); g.face(sam.x); await g.say('sam', 'c12.wake.3');
     await g.say('max', 'c12.wake.4'); g.face(max.x); await g.say('hero', 'c12.wake.5'); await g.say('narr', 'c12.wake.6');
     g.face(sam.x); await g.say('sam', 'c12.wake.7'); await g.say('hero', 'c12.wake.8');

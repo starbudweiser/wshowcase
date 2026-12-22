@@ -47,10 +47,10 @@ export default {
   },
   async intro(g) {
     g.hero.front = true;
-    await g.card('assets/pointclick/s2/cards/r_house.webp', g.T('ch.s2_19'));
     const H = g.ent('house'), h = g.hero;
     /* réveil allongé dans la longueur du lit du décor (05/12, retour de Stéphan : il était debout) ; il se lève après ses deux répliques */
     const up = await wakeIn(g, { x: 70, y: 128 }); g.cinePos = { hero: [76, 104] };   /* il dort dans le lit, dessiné dans le décor */
+    await g.card('assets/pointclick/s2/cards/r_house.webp', g.T('ch.s2_19'));   /* 22/12 : réveil installé AVANT la vignette, sinon le décor apparaît une fois avec le héros debout */
     await g.say('house', 'c19.wake.1'); await g.say('house', 'c19.wake.2'); await g.say('narr', 'c19.wake.3'); await g.say('hero', 'c19.wake.4'); await g.say('hero', 'c19.wake.5');
     g.cinePos = null; await up(); g.face(H.x);
   },

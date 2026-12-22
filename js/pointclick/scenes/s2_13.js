@@ -45,8 +45,8 @@ export default {
   async intro(g, how) {
     if (how.fall) return this.fall(g);
     g.hero.front = true;
-    await g.card('assets/pointclick/s2/cards/r_minecraft.webp', g.T('ch.s2_13'));
     const v = g.ent('villager'), up = await wakeIn(g, { x: 206, y: 238, down: { villager: 's2:villager_d' } }); g.cinePos = { hero: [206, 204] };   /* endormi dans l'herbe, dessiné dans le décor */
+    await g.card('assets/pointclick/s2/cards/r_minecraft.webp', g.T('ch.s2_13'));   /* 22/12 : réveil installé AVANT la vignette, sinon le décor apparaît une fois avec le héros debout */
     await g.say('villager', 'c13.wake.1'); await g.say('hero', 'c13.wake.2'); await g.wait(700); g.cinePos = null; await up(); g.face(v.x); await g.say('narr', 'c13.wake.3');
     await g.say('hero', 'c13.wake.4'); await g.say('villager', 'c13.wake.5'); g.face(394, 60); await g.say('hero', 'c13.look.tower');
   },

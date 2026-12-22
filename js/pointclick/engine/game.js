@@ -399,17 +399,16 @@ export class Game {
     this.st = { scene: 'rue', flags: {}, inv: ['lamp'], hero: null }; this.started = true;
     /* intro « Quinze ans plus tard » (intro.js) : aucune scène chargée pendant qu'elle se joue */
     this.scene = null; this.bg = null; this.ents = []; this.hero = null; this.hot = []; this.amb = null; this.night = null; this.ambId = null; snd.ambStop(); this.clearBarks(); this.hushNarr(); this.renderPanel(); this.renderLine();
-    if (this.teaserFirst(1)) await this.playTeaser(1);
-    if (!this.alive) return;
     /* enlèvement de Yann et d'Arnaud (vidéo, zapping compris), puis carton titre ; un clic la passe (14/12) */
     await this.playTeaser('intro');
     if (!this.alive) return;
+    store.set('pc.intro', true);   /* le joueur sait d'où sortent Yann et Arnaud : leur arrivée peut se jouer à l'accueil (arrivee.js) */
     const done = await playIntro(this);
     if (!this.alive) return; this.lastAct = this.now;   /* l'intro n'est pas de l'inactivité du joueur */
     const go = this.goScene('rue', { intro: done ? 'cart' : true }); this.fade(0, 900); await go;
   }
   /* passe l'intro : plans dessinés (intro.js) ou arrivée de la charrette dans la rue (rue.js) */
-  /* bandes-annonces (vidéos, voix française : jouées seulement en français) : celle de la saison 1 à la première « Nouvelle partie »,
+  /* bandes-annonces (vidéos, voix française : jouées seulement en français) : celle de la saison 1 seulement depuis le menu (22/12/2026),
      celle de la saison 2 à la fin de la saison 1 (à défaut à la première entrée dans la saison 2) ; les deux se revoient au menu.
      Un clic, Échap, Espace ou Entrée la passe ; vidéo absente ou refusée par le navigateur : on continue sans elle.
      La musique est coupée pendant la vidéo ; c'est l'appelant qui la relance. */
@@ -623,8 +622,8 @@ export class Game {
         await this.until(() => { this.cardFx.a = Math.max(0, 1 - (this.now - tb) / 0.5); return this.cardFx.a <= 0; }); this.chk();
         await o.between(); this.chk();
       }
-      d.classList.remove('on'); const t2 = this.now; this.fade(0, 800);
-      await this.until(() => { this.cardFx.a = Math.max(0, 1 - (this.now - t2) / 0.8); return this.cardFx.a <= 0; });
+      d.classList.remove('on'); const t2 = this.now, a2 = o.between ? 0 : 1; this.fade(0, 800);   /* déjà éteinte avant la réclame : elle ne réapparaît pas (22/12) */
+      await this.until(() => { const u = Math.min(1, (this.now - t2) / 0.8); this.cardFx.a = a2 * (1 - u); return u >= 1; }); this.clairA = this.now;
     } finally { d.remove(); this.cardFx = null; }
   }
   /* faux CD-ROM des années 90 : fenêtre d'installation grise, le disque glisse dans la fenêtre et tourne, la barre de progression
@@ -694,7 +693,13 @@ export class Game {
     await this.until(() => this.choice !== null); const c = this.choice; this.choice = null; this.askEl.innerHTML = ''; this.chk(); return c;
   }
   shake(ms = 500, amp = 3) { this.fx.shake = { end: this.now + ms / 1000, amp }; }
-  async fade(to, ms = 600) { const from = this.fx.fade ? this.fx.fade.a : (to ? 0 : 1); this.fx.fade = { from, to, t0: this.now, ms: ms / 1000, a: from }; await this.until(() => !this.fx.fade || this.fx.fade.a === to); }
+  /* une mise en scène annulée pendant un fondu (chapitre choisi au menu) s'arrête là : sinon sa suite rallumait l'écran noir de l'épisode suivant (22/12) */
+  fade(to, ms = 600) {
+    if (!to && !this.fx.fade && this.now - (this.clairA ?? -9) < 0.5) return Promise.resolve();   /* l'écran titre vient de révéler le décor : pas de second fondu depuis le noir (clignotement) */
+    const tk = this.tok, scene = this.cutN > 0 && this.runTok === tk, from = this.fx.fade ? this.fx.fade.a : (to ? 0 : 1); this.fx.fade = { from, to, t0: this.now, ms: ms / 1000, a: from };
+    const p = this.until(() => !this.fx.fade || this.fx.fade.a === to).then(() => { if (scene && this.tok !== tk) throw new Cancel(); });
+    p.catch(() => {}); return p;   /* fondu lancé sans être attendu : pas d'erreur orpheline */
+  }
   /* objet lancé : de (x0,y0) vers (x1,y1) avec un arc */
   async fly(sprName, [x0, y0], [x1, y1], ms = 500, arc = 30, spin = 0, scale = 1) {
     const e = { id: 'fly', spr: sprName, x: x0, y: y0, scale, visible: true, fly: true, rot: 0, noHot: true, flip: FACE_L.has(sprName) && x1 > x0 }; this.ents.push(e);   /* un dragon vole tête en avant */

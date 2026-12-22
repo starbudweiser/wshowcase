@@ -1,14 +1,16 @@
 /* Écran d'accueil : un portail s'ouvre au-dessus du village, gueule vers le sol, et crache Yann et Arnaud. Ils se relèvent, se
    chamaillent (le viking se méfie pour son fromage, en paroles) puis partent se chauffer. Mouvements dessinés pour la scène : planches de
-   assets/pointclick/title/scene/ (dev/tools/intro_ingame/planches_accueil.py). Une fois par chargement de page ; le menu reste actif. */
-import { sfx } from '../host.js';
+   assets/pointclick/title/scene/ (dev/tools/intro_ingame/planches_accueil.py). Le menu reste actif.
+   Jouée UNE SEULE FOIS, au premier retour à l'accueil après l'intro (22/12/2026) : avant, le joueur ne sait pas encore d'où ils sortent, et
+   le premier lancement était trop chargé. Le reste du temps, l'accueil est calme. */
+import { sfx, store } from '../host.js';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const DIR = 'assets/pointclick/title/scene/', VOIX = 'assets/pointclick/title/voix/';
 const YX = 232, AX = 288, SOL = 247, PORTE = [273, 211], CHEMIN = [[250, 246], [258, 240], [266, 232], [270, 226], [268, 219], [272, 213], [273, 210]]   /* le chemin sombre du décor, jusqu'à la porte de la maison du milieu */, PX = 243, PY = 134, H = 72, IPS = 12;
 /* [voix, mouvement de celui qui parle (PH : la pose de son médaillon), français, anglais] */
-const REPLIQUES = [
+const TOUTES = [
   ['yc1', 'y_parle', 'Arnaud ! Arnaud, un portail ! Comme dans Stargate, mec ! On vient de traverser un putain de portail !', 'Arnaud! Arnaud, a portal! Like in Stargate, man! We just went through a freaking portal!'],
   ['ac1', 'a_parle', 'J’ai surtout traversé quatre mètres de vide. Ça fait trente kilomètres-heure à l’arrivée. Mon coccyx confirme.', 'Mostly I went through four metres of nothing. That is thirty kilometres an hour on arrival. My tailbone confirms.'],
   ['yc2', 'y_montre', 'Non mais regarde ces montagnes, bordel ! Le Seigneur des Anneaux, en vrai ! On est dans le jeu, mec, on est dedans !', 'Look at those mountains, damn it! Lord of the Rings, for real! We are in the game, man, we are inside!'],
@@ -28,10 +30,12 @@ const REPLIQUES = [
   ['yc9', 'y_froid', 'Oh, une maison ! Une lumière ! Avec un peu de chance, y aura du fromage, bordel !', 'Oh, a house! A light! With luck, there will be cheese, damn it!'],
   ['ac7', 'a_froid', 'Le gros à cornes a tout pris. Et pour info, les vikings n’ont jamais porté de casque à cornes. C’est un déguisement.', 'The big one with horns took it all. And for the record, vikings never wore horned helmets. That is a costume.'],
   ['yc10', 'y_froid', 'Ça y est, PH lui a tout vendu, j’en suis sûr, c’est lui !', 'That is it, PH sold him everything, I am sure, it is him!']];
+/* version courte (22/12/2026) : 7 répliques, 40 s au lieu de 1 min 42 ; les autres restent ci-dessus et dans les fichiers de voix */
+const REPLIQUES = ['yc1', 'ac1', 'ac3', 'yc4', 'yc5', 'pc2', 'yc9'].map(k => TOUTES.find(r => r[0] === k));
 const T_DIALOGUE = 10;
 
 export class Arrivee {
-  constructor(g) { this.g = g; this.im = {}; this.man = {}; this.t = -1.5; this.i = -1; this.debut = 0; this.fin = 0; this.au = null; this.sons = new Set(); this.marche = 0; this.ph = 0; this.phFin = 0; this.el = null; }
+  constructor(g) { this.g = g; this.im = {}; this.man = {}; this.joue = false; this.tv = 0; this.t = -1.5; this.i = -1; this.debut = 0; this.fin = 0; this.au = null; this.sons = new Set(); this.marche = 0; this.ph = 0; this.phFin = 0; this.el = null; }
   async load() {
     try { this.man = await (await fetch(DIR + 'index.json')).json(); } catch { return; }
     await Promise.all([...Object.keys(this.man).map(async n => { this.im[n] = await this.g.img(DIR + n + '.png'); }),
@@ -51,7 +55,12 @@ export class Arrivee {
     d.style.left = clamp((q === 'p' ? PX : q === 'y' ? YX : AX) / 480 * 100, 20, 80) + '%'; d.style.top = ((q === 'p' ? PY - 20 : SOL - H - 10) / 270 * 100) + '%';
     g.stage.append(d); this.el = d;
   }
+  /* à jouer : l'intro a été vue, l'arrivée pas encore, et le trio n'est pas coupé dans les options */
+  due() { return !this.joue && store.get('pc.intro') && !store.get('pc.arrivee') && localStorage.getItem('trio.mode') !== 'non'; }
+  enCours() { return this.joue && !(this.marche && this.t > this.marche + 9); }
   update(dt) {
+    this.tv += dt;
+    if (!this.joue) { if (!this.due() || this.g.discEl || (this.g.loader && this.g.loader.el.isConnected)) return; this.joue = true; store.set('pc.arrivee', true); }
     this.t += dt;
     this.son('portail_ouverture', 0, 0.35); this.son('portail_flash', 1.2, 0.25);
     if (this.t < T_DIALOGUE || this.marche) return;
@@ -59,8 +68,8 @@ export class Arrivee {
     this.stop();
     if (++this.i >= REPLIQUES.length) { this.marche = this.t + 0.7; return; }
     const [cle, , fr, en] = REPLIQUES[this.i]; this.txt(cle, fr, en);
-    if (cle === 'pc1') { this.ph = this.t; this.phFin = 1e9; this.son('portail_flash', 0, 0.2, 'ph'); }   /* le portail se rouvre : PH passe la tête */
-    if (cle === 'yc7') { this.phFin = this.t + 0.3; this.son('portail_flash', 0, 0.2, 'adieu'); } this.debut = this.t; this.fin = this.t + Math.max(1.6, fr.length * 0.055);
+    if (cle === 'pc2') { this.ph = this.t; this.phFin = 1e9; this.son('portail_flash', 0, 0.2, 'ph'); }   /* le portail se rouvre : PH passe la tête */
+    if (cle === 'yc9') { this.phFin = this.t + 0.3; this.son('portail_flash', 0, 0.2, 'adieu'); } this.debut = this.t; this.fin = this.t + Math.max(1.6, fr.length * 0.055);
     if (this.g.voiceOn && this.g.lang === 'fr') {
       const a = new Audio(VOIX + cle + '.mp3'); a.volume = 0.45;   /* au loin */
       a.onloadedmetadata = () => { this.fin = this.t + a.duration + 0.1; }; a.play().catch(() => {}); this.au = a;
@@ -149,12 +158,12 @@ export class Arrivee {
     c.save(); c.imageSmoothingEnabled = false;
     for (const [nom, ox, oy] of [['soldat', 0, 0], ['viking_respire', 40, 80]]) {
       const m = this.man[nom], im = this.im[nom]; if (!m || !im) continue;
-      const f = Math.floor(Math.max(0, this.t) * (m.fps || IPS)) % m.n; c.drawImage(im, f * m.w, 0, m.w, m.h, ox + m.ax, oy + m.ay, m.w, m.h);
+      const f = Math.floor(this.tv * (m.fps || IPS)) % m.n; c.drawImage(im, f * m.w, 0, m.w, m.h, ox + m.ax, oy + m.ay, m.w, m.h);
     }
     c.restore();
   }
   draw(c) {
-    const t = this.t; if (t < 0) return;
+    const t = this.t; if (t < 0 || !this.joue) return;
     c.save(); c.imageSmoothingEnabled = false;
     this.portail(c, t);
     this.visitePH(c, t);

@@ -45,8 +45,8 @@ export default {
   },
   async intro(g) {
     g.hero.front = true;
-    await g.card('assets/pointclick/s2/cards/r_anneaux.webp', g.T('ch.s2_25'));
     const W = g.ent('wizard'), D = g.ent('demon'), up = await wakeIn(g, { x: 165, y: 225, x0: 130, y0: 252, down: { wizard: 's2:wizard_d' } }); g.cinePos = { hero: [170, 186] };   /* assommé sur le pont, dessiné dans le décor */
+    await g.card('assets/pointclick/s2/cards/r_anneaux.webp', g.T('ch.s2_25'));   /* 22/12 : réveil installé AVANT la vignette, sinon le décor apparaît une fois avec le héros debout */
     await g.say('wizard', 'c25.wake.1'); g.sfx('rumble'); this.burst(g); await g.say('demon', 'c25.wake.2'); g.cinePos = null; await up();
     g.face(D.x); await g.say('hero', 'c25.wake.3'); await this.cry(g); await this.fall(g);
     g.face(W.x); await g.say('wizard', 'c25.wake.4'); await g.say('hero', 'c25.wake.5'); await g.say('narr', 'c25.wake.narr');

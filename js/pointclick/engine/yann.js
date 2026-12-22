@@ -239,6 +239,7 @@ export async function attach(g) {
   /* réclames : une par épisode, à son premier lieu ; impairs Yann, pairs Cipeloeil */
   const EPS = ['rue', 'mill', 'meadow', 'market', 'gate', 'house', 'ford', 'wood', 'hall', 'party', 's2_11', 's2_12', 's2_13', 's2_14', 's2_15', 's2_16', 's2_17k', 's2_18', 's2_19', 's2_20', 's2_21', 's2_22', 's2_23', 's2_24', 's2_25', 's2_26', 's2_27', 's2_28'];
   const PROMO = Object.fromEntries(EPS.map((e, i) => [e, 'promo.' + (i + 1)]));
+  delete PROMO.rue;   /* pas de réclame à l'épisode 1 : le joueur prend la main juste après l'intro (22/12/2026) */
   const GUEST = { meadow: 'promo.g1', market: 'promo.g5', house: 'promo.g3', ford: 'promo.g2', wood: 'promo.g4' };   /* Gontran ×2, Cunégonde, Aubin ×2 (leurs colis échangés ; au marché, Aubin vante mPIXELS) */
   function tick() {
     if (g.alive === false) { if (cur && cur.au) cur.au.pause(); return; }   /* fenêtre du jeu fermée */
