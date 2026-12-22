@@ -58,7 +58,7 @@
 /* ---- couleurs et formes de l'application (mREVIEW 1.7) ---- */
 .mfr{--ac:#0369a1;--pn:#1c1c1f;--pn2:#232327;--pn3:#2c2c31;background:#131316}
 .mfr>section,.mfr>aside{border-radius:12px}.mfr-cv{background:#131316!important}
-.mfr-tools{border-radius:12px;align-items:center}.mfr-tools button{border-radius:9px}.mfr-tools button.on{background:#0369a1}.mfr-tools em{width:1px;height:18px;background:#4a4a4e}.mfr-tools span{font-size:12px;color:var(--tm);padding:0 4px;white-space:nowrap}
+.mfr-tools{border-radius:12px;align-items:center}.mfr-tools button{border-radius:9px}.mfr-tools button.on{background:#0369a1}.mfr-tools em{width:1px;height:18px;background:#4a4a4e}.mfr-tools>span:not(.mfr-ic){font-size:12px;color:var(--tm);padding:0 4px;white-space:nowrap}
 .mfr-new .tk-btn{border-radius:9px;background:#fbbf24;color:#1c180e;font-weight:600}
 .mfr-fh .tk-btn{border-radius:9px;background:#276038;color:#fff}
 .mfr-rep{border-radius:12px}.mfr-rep button{border-radius:9px;background:#0369a1}.mfr-rep button.mic{background:#3a3a3f;font-size:12px}
@@ -72,3 +72,42 @@
 :root[data-theme="light"] .mfr-head .nav,:root[data-theme="light"] .mfr-head .cap{background:#f7f1e3}
 :root[data-theme="light"] .mfr-tools em{background:#cfc2a3}:root[data-theme="light"] .mfr-rep button.mic{background:#cfc2a3}:root[data-theme="light"] .mfr-m.me .bub{background:#0369a1;color:#fff}
 .mfr .mfr-fh .tk-btn.pri{background:#276038;color:#fff}.tk:has(.mfr) .tk-btn.pri{background:#0369a1;color:#fff}.tk:has(.mfr) .mfr-fh .tk-btn.pri{background:#276038}
+
+/* ---- 1.8 : clients, projets, archives, états, icônes vectorielles ---- */
+.tk:has(.mfr){position:relative}
+.mfr-ic{display:inline-grid;place-items:center;width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}.mfr-ic svg{width:100%;height:100%}
+.toReview{--sc:#38bdf8}.reviewed{--sc:#ff9f0a}.approved{--sc:#30d158}.rejected{--sc:#ff6961}
+:root[data-theme="light"] .toReview{--sc:#075985}:root[data-theme="light"] .reviewed{--sc:#8a4b00}:root[data-theme="light"] .approved{--sc:#1a6b31}:root[data-theme="light"] .rejected{--sc:#b3231a}
+.mfr-pj{padding:10px}
+.mfr-brand{text-align:center;font-size:18px;font-weight:700;padding:0 0 8px}.mfr-brand span{color:#2dd4bf}:root[data-theme="light"] .mfr-brand span{color:#0d9488}
+.mfr-search{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:8px;background:var(--pn2);color:var(--tm);flex:none}.mfr-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--t);font:inherit}
+.mfr-list{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:3px}
+.mfr-list>*{flex:none}
+.mfr-cl{display:flex;align-items:center;gap:6px;margin:8px 0 0;padding:4px 6px;border:0;border-radius:9px;background:none;text-align:left;cursor:default;font:700 10px/1.4 inherit;letter-spacing:.06em}
+.mfr-list .chev{width:9px;height:9px}
+.mfr-f{display:flex;align-items:center;gap:8px;min-height:30px;padding:0 6px;border-radius:9px;color:var(--t);cursor:default}.mfr-f:hover{background:var(--pn2)}.mfr-f b{flex:1;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mfr-f small{color:var(--tm);font-size:11px}.mfr-f .fo,.mfr-f .chev{color:var(--tm)}.mfr-f>.mfr-ic.toReview,.mfr-f>.mfr-ic.reviewed,.mfr-f>.mfr-ic.approved,.mfr-f>.mfr-ic.rejected{color:var(--sc)}
+.mfr-f .add{width:20px;height:20px;padding:3px;border:0;border-radius:6px;background:none;color:var(--tm)}.mfr-f .add .mfr-ic{width:100%;height:100%}
+.mfr-list .drop{background:rgba(56,189,248,.22)}
+.mfr-empty{margin:0;padding:3px 0 3px 40px;color:var(--tm);font-size:11.5px}
+.mfr-p{padding:6px 10px;border-radius:9px}.mfr-p>div{min-width:0;flex:1}.mfr-p b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mfr-p.in{margin-left:14px;width:calc(100% - 14px)}
+.mfr-p i .mfr-ic{width:15px;height:15px}:root[data-theme="light"] .mfr-p i{color:#fff}
+.mfr-p small{display:flex;align-items:center;gap:4px;color:var(--sc);font-weight:600;font-size:11px;white-space:nowrap}.mfr-p small>span:not(.mfr-ic){color:var(--tm);font-weight:400}
+.mfr-p .bd{margin:0;background:var(--pn3);color:var(--t);border-radius:8px}
+.mfr-v.in{margin-left:38px;width:calc(100% - 38px)}.mfr-v>.mfr-ic{color:var(--sc)}.mfr-v .bd{color:var(--tm)}
+.mfr-new{margin-top:6px}.mfr-new .tk-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px}.mfr-new .tk-btn.prj{background:var(--pn2);color:var(--t)}
+.mfr-head .state{display:flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:0;border-radius:9px;background:var(--pn2,#232327);color:var(--sc);font:600 12px/1 inherit;white-space:nowrap}.mfr-head .state .chev{width:9px;height:9px}
+:root[data-theme="light"] .mfr-head .state{background:#f7f1e3}
+.mfr-head .nav button .mfr-ic{width:12px;height:12px}.mfr-head .cap i .mfr-ic{width:13px;height:13px}
+.mfr-tools button{display:grid;place-items:center}.mfr-tools button .mfr-ic{width:16px;height:16px}
+.mfr-art .vid>.mfr-ic{width:56px;height:56px;position:relative}
+.mfr-pl .ct button{display:grid;place-items:center}
+.mfr-fh .tk-btn{display:flex;align-items:center;gap:6px}
+.mfr-m .meta button{display:flex;align-items:center;gap:4px}
+.mfr-rep button{display:grid;place-items:center;flex:none}.mfr-rep button .mfr-ic{width:15px;height:15px}
+.mfr-verdict{align-self:center;display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:color-mix(in srgb,var(--sc) 14%,transparent);color:var(--sc);font-size:11.5px;font-weight:600}
+.mfr-menu{position:absolute;z-index:40;min-width:200px;max-width:300px;padding:5px;border-radius:12px;background:#2c2c31;color:#f2f2f4;box-shadow:0 12px 32px rgba(0,0,0,.45);display:flex;flex-direction:column;font-size:12.5px}
+.mfr-menu button{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 8px;border:0;border-radius:7px;background:none;color:inherit;font:inherit;text-align:left;cursor:default}.mfr-menu button:hover{background:#0369a1;color:#fff}.mfr-menu button:hover .mfr-ic{color:#fff}.mfr-menu .mfr-ic{color:var(--sc,currentColor)}.mfr-menu hr{width:100%;border:0;border-top:1px solid rgba(255,255,255,.14);margin:4px 0}
+:root[data-theme="light"] .mfr-menu{background:#f7f1e3;color:#1c180e}:root[data-theme="light"] .mfr-menu hr{border-color:#d6c9ab}
+
+.tk:has(.mfr) .tk-bar>b{display:none}
+:root[data-theme="light"] .mfr .mfr-m .meta .tr{background:none;color:var(--tm)}

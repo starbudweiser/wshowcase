@@ -1012,17 +1012,19 @@
    "demo": "mREVIEW",
    "shots": 2,
    "download": true,
-   "version": "1.7.0",
+   "version": "1.8.0",
    "tag": {
-    "fr": "Review et annotation en direct avec un client : vidéo, audio, images, PDF, chiffré de bout en bout.",
-    "en": "Live review and annotation with a client: video, audio, images, PDF, end-to-end encrypted.",
-    "es": "Revisión y anotación en directo con un cliente: vídeo, audio, imágenes, PDF, cifrado de extremo a extremo.",
-    "it": "Revisione e annotazione in diretta con un cliente: video, audio, immagini, PDF, cifratura end-to-end."
+    "fr": "Review et annotation en direct avec un client : vidéo, audio, images, PDF, validation par document, chiffré de bout en bout.",
+    "en": "Live review and annotation with a client: video, audio, images, PDF, per-document sign-off, end-to-end encrypted.",
+    "es": "Revisión y anotación en directo con un cliente: vídeo, audio, imágenes, PDF, validación por documento, cifrado de extremo a extremo.",
+    "it": "Revisione e annotazione in diretta con un cliente: video, audio, immagini, PDF, approvazione per documento, cifratura end-to-end."
    },
    "featured": true,
    "features": {
     "fr": [
      "Review en direct : le prestataire invite son client par code, QR code ou lien ; annotations, réponses et « Suivez-moi » circulent en pair-à-pair, chiffrés de bout en bout.",
+     "Plusieurs documents par projet, rangés sous un client, avec des archives ; une seule invitation ouvre tout le projet.",
+     "Chaque document est à reviewer, reviewé, validé ou rejeté, avec une couleur par état ; le prestataire comme le client en décide, y compris dans le navigateur.",
      "Client sans installation : un simple lien ouvre la review dans n’importe quel navigateur ; le secret ne quitte jamais le lien.",
      "Vidéo, audio, images, PDF, PSD et AI : proxys légers, originaux jamais envoyés, reprise des transferts et vérification d’empreinte.",
      "Épingles et zones sur l’image, sur une image de la vidéo ou une page de PDF, y compris dans le navigateur ; sur un son, un clic marque un instant et un glissé un passage ; réponses en bulles, statut ouvert / résolu.",
@@ -1032,6 +1034,8 @@
     ],
     "en": [
      "Live review: the provider invites the client by code, QR code or link; annotations, replies and “Follow me” travel peer to peer, end-to-end encrypted.",
+     "Several documents per project, filed under a client, with an archive; one invitation opens the whole project.",
+     "Each document is to review, reviewed, approved or rejected, with a color per status; both the provider and the client can set it, in the browser too.",
      "No install for the client: a plain link opens the review in any browser; the secret never leaves the link.",
      "Video, audio, images, PDF, PSD and AI: light proxies, originals never sent, resumable transfers with hash checks.",
      "Pins and zones on the image, on a video frame or a PDF page, in the browser too; on audio, a click marks a moment and a drag marks a passage; threaded replies, open / resolved status.",
