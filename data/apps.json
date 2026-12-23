@@ -324,7 +324,7 @@
    "demo": "sKYCRASH",
    "shots": 3,
    "download": true,
-   "version": "2.2.4",
+   "version": "2.3.0",
    "tag": {
     "fr": "Analyse vos crash logs Skyrim et désigne le coupable.",
     "en": "Reads your Skyrim crash logs and names the culprit.",

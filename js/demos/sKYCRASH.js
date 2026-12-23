@@ -1,4 +1,4 @@
-/* Réplique interactive de sKYCRASH (interface Socle) : analyse rapide des journaux, audit approfondi, lecture d'un journal, assistant IA, export, purge, réglages.
+/* Réplique interactive de sKYCRASH 2.3.0 (bandeau Rapport / Scripts, trois panneaux, thème Sable / Sombre) : analyse rapide, audit approfondi, vue Scripts avec pex, lecture d'un journal, assistant IA, export, purge, réglages.
    Les journaux et les réponses de l'assistant sont des exemples écrits d'avance : rien n'est lu, rien n'est envoyé. */
 import { h, brand, esc, wait, reduced, T, wm, sfx, icon, toast, css } from './kit.js';
 import { setLang, lang } from '../i18n.js';
@@ -40,7 +40,11 @@ function makeLogs() {
       [0, T('Mémoire unifiée : la « VRAM » annoncée n’est pas dédiée', 'Unified memory: the reported “VRAM” is not dedicated'), T('Le GPU partage la RAM du Mac (21.33 Go annoncés pour 16.00 Go de RAM) : seule la RAM compte.', 'The GPU shares the Mac’s RAM (21.33 GB reported for 16.00 GB of RAM): only RAM counts.'), [], T('Surveiller la pression mémoire de macOS ; fermer les applications gourmandes.', 'Watch macOS memory pressure; close demanding applications.')]] }),
     ln('Papyrus.0.log', '09/11 21:14', '[11/09/2026 - 09:14:02PM] error: Cannot open store for class "sethirelingrehire3dnpc", missing file?', plain(
       '[11/09/2026 - 09:09:44PM] Papyrus log opened (PC)', '[11/09/2026 - 09:09:45PM] Update budget: 1.200000ms (Extra tasklet budget: 1.200000ms, Load screen budget: 500.000000ms)', '[11/09/2026 - 09:09:45PM] Memory page: 128 (min) 512 (max) 153600 (max total)',
-      '[11/09/2026 - 09:12:31PM] VM is freezing...', '[11/09/2026 - 09:12:31PM] VM is frozen', '[11/09/2026 - 09:12:31PM] Saving game...', '[11/09/2026 - 09:12:32PM] VM is thawing...', '[11/09/2026 - 09:14:02PM] error: Cannot open store for class "sethirelingrehire3dnpc", missing file?')),
+      '[11/09/2026 - 09:12:31PM] VM is freezing...', '[11/09/2026 - 09:12:31PM] VM is frozen', '[11/09/2026 - 09:12:31PM] Saving game...', '[11/09/2026 - 09:12:32PM] VM is thawing...',
+      '[11/09/2026 - 09:13:20PM] error: Cannot call SetOutfit() on a None object, aborting function call', 'stack:', '\t[alias Wearer on quest CCA_OutfitQuest (3D005A21)].CCA_OutfitManager.OnUpdate() - "CCA_OutfitManager.psc" Line 48',
+      '[11/09/2026 - 09:13:41PM] error: Unable to bind script SRL_DremoraLordAlias to Dremora Lord (FE0A2C94) because their base types do not match',
+      '[11/09/2026 - 09:13:58PM] warning: Stack depth reached 4 000 frames', 'stack:', '\t[Dremora Lord (FE0A2C94)].SummonController.OnUpdate() - "SummonController.psc" Line 112', '\t[Dremora Lord (FE0A2C94)].SummonController.Resummon() - "SummonController.psc" Line 87',
+      '[11/09/2026 - 09:14:02PM] error: Cannot open store for class "sethirelingrehire3dnpc", missing file?')),
     ln('TrueDirectionalMovement.log', '09/11 21:09', '[00:12:09.274] [ 268 ] [W] Failed to obtain IDRC API', plain('[00:12:09.201] [ 268 ] [I] True Directional Movement 2.3.6 loaded', '[00:12:09.226] [ 268 ] [I] Found SmoothCam API', '[00:12:09.274] [ 268 ] [W] Failed to obtain IDRC API')),
     ln('SmoothCam.log', '09/11 21:09', '[00:12:09.162] [ 268 ] [W] Failed to dispatch API message to \'hdtsmp64\'', plain('[00:12:09.098] [ 268 ] [I] SmoothCam 2.0.5 loaded', '[00:12:09.140] [ 268 ] [I] Registered API with TrueDirectionalMovement', '[00:12:09.162] [ 268 ] [W] Failed to dispatch API message to \'hdtsmp64\'')),
     ln('skse64.log', '09/11 21:09', null, plain(
@@ -159,103 +163,194 @@ function hotkeys(w, root, fn) {
   addEventListener('keydown', on); return () => removeEventListener('keydown', on);
 }
 
+/* ---- scripts cités par les logs (vue Scripts) : sources et risques d'exemple, écrits pour la démo ---- */
+const SCRIPTS = () => [
+  { id: 'SummonController', kind: 'stack', st: 'risk', sub: T('pile d’appels · OnUpdate()', 'call stack · OnUpdate()'),
+    why: [T('pile d’appels · 2×', 'call stack · 2×'), 'warning: Stack depth reached 4 000 frames', '  → OnUpdate() · Line 112', '  → Resummon() · Line 87', T('crash-2026-11-08-18-40-12.log : cité 3×', 'crash-2026-11-08-18-40-12.log: cited 3×')],
+    chips: [T('mod (fichier libre)', 'mod (loose file)')], path: 'Data/Scripts/SummonController.pex', prov: T('Summoners Reloaded · seul fournisseur', 'Summoners Reloaded · only provider'),
+    src: ['Scriptname SummonController extends ObjectReference', '{Keeps a summoned creature next to its caster}', '', 'Actor Property Caster Auto', 'Float Property CheckInterval = 0.5 Auto', 'Int resummons = 0', '',
+      'Event OnLoad()', '    RegisterForSingleUpdate(CheckInterval)', 'EndEvent', '', 'Function Resummon()', '    resummons += 1', '    MoveTo(Caster, 64.0, 0.0, 0.0)', '    OnUpdate()', 'EndFunction', '',
+      'Event OnUpdate()', '    If GetDistance(Caster) > 2048.0', '        Resummon()', '    EndIf', '    RegisterForSingleUpdate(CheckInterval)', 'EndEvent', '', 'Event OnUnload()', '    UnregisterForUpdate()', 'EndEvent'],
+    hl: [[12, 16], [18, 23]],
+    risks: [['warning', T('Resummon() appelle OnUpdate() directement, et OnUpdate() rappelle Resummon() : la pile grossit tant que la créature reste loin.', 'Resummon() calls OnUpdate() directly, and OnUpdate() calls Resummon() again: the stack grows while the creature stays far away.'), 'Line 15'],
+      ['warning', T('OnUpdate() se réinscrit sans condition d’arrêt : le script tourne encore si le mod est retiré en cours de partie.', 'OnUpdate() registers itself again with no exit condition: the script keeps running if the mod is removed mid-playthrough.'), 'Line 22']] },
+  { id: 'CCA_OutfitManager', kind: 'stack', st: 'risk', sub: T('pile d’appels · OnUpdate()', 'call stack · OnUpdate()'),
+    why: [T('pile d’appels · 1×', 'call stack · 1×'), 'Error: Cannot call SetOutfit() on a None object, aborting function call', '  → OnUpdate() · Line 48'],
+    chips: [T('mod (archive)', 'mod (archive)'), 'Common Clothes and Armors.bsa'], path: 'Data/Scripts/CCA_OutfitManager.pex', prov: T('Common Clothes and Armors · seul fournisseur', 'Common Clothes and Armors · only provider'),
+    src: ['Scriptname CCA_OutfitManager extends ReferenceAlias', '{Swaps the wearer’s outfit when the weather changes}', '', 'Outfit Property ColdOutfit Auto', 'Outfit Property WarmOutfit Auto', 'GlobalVariable Property CCA_Enabled Auto', '',
+      'Event OnInit()', '    RegisterForUpdate(5.0)', 'EndEvent', '', 'Event OnUpdate()', '    If CCA_Enabled.GetValue() == 0', '        Return', '    EndIf', '    Actor wearer = GetActorReference()', '    If Weather.GetCurrentWeather().GetClassification() == 3',
+      '        wearer.SetOutfit(ColdOutfit)', '    Else', '        wearer.SetOutfit(WarmOutfit)', '    EndIf', 'EndEvent'],
+    hl: [[12, 22]],
+    risks: [['warning', T('GetActorReference() peut renvoyer None quand l’alias est vide ; le résultat est utilisé sans vérification.', 'GetActorReference() can return None when the alias is empty; the result is used without a check.'), 'Line 16'],
+      ['warning', T('RegisterForUpdate(5.0) n’est jamais annulé : la mise à jour continue même quand CCA_Enabled vaut 0.', 'RegisterForUpdate(5.0) is never cancelled: the update keeps running even when CCA_Enabled is 0.'), 'Line 9']] },
+  { id: 'SRL_DremoraLordAlias', kind: 'type', st: 'ok', sub: T('type différent · Summoners Reloaded.bsa', 'different type · Summoners Reloaded.bsa'),
+    why: [T('type différent · 1×', 'different type · 1×'), 'Error: Unable to bind script SRL_DremoraLordAlias to Dremora Lord (FE0A2C94) because their base types do not match',
+      T('La source montre que ce script dérive de ReferenceAlias : il doit être posé sur un alias de quête, pas directement sur le PNJ.', 'The source shows this script derives from ReferenceAlias: it belongs on a quest alias, not directly on the NPC.')],
+    chips: [T('mod (archive)', 'mod (archive)'), 'Summoners Reloaded.bsa'], path: 'Data/Scripts/SRL_DremoraLordAlias.pex', prov: T('Summoners Reloaded · seul fournisseur', 'Summoners Reloaded · only provider'),
+    src: ['Scriptname SRL_DremoraLordAlias extends ReferenceAlias', '{Dremora Lord follower behaviour}', '', 'Event OnCombatStateChanged(Actor akTarget, Int aeCombatState)', '    If aeCombatState == 1', '        GetActorReference().SetAV("Aggression", 2)', '    EndIf', 'EndEvent'],
+    hl: [[1, 1]], risks: [] },
+  { id: 'sethirelingrehire3dnpc', kind: 'miss', st: 'miss', sub: T('non lié · rien à lire', 'not bound · nothing to read'),
+    why: [T('non lié · 1×', 'not bound · 1×'), 'error: Cannot open store for class "sethirelingrehire3dnpc", missing file?', T('Le script est demandé par la sauvegarde mais aucun fichier ne le fournit : un mod a été retiré en cours de partie.', 'The save asks for this script but no file provides it: a mod was removed mid-playthrough.')],
+    chips: [], path: '', prov: T('Aucun mod ni archive ne fournit ce script.', 'No mod or archive provides this script.'), src: null, hl: [], risks: [] }
+];
+const PSC_KW = /\b(Scriptname|extends|Event|EndEvent|Function|EndFunction|If|ElseIf|Else|EndIf|Return|Property|Auto|While|EndWhile|Int|Float|Bool|String|Actor|Outfit|GlobalVariable|ObjectReference|ReferenceAlias|Self|None|True|False)\b/g;
+const pscLine = s => esc(s).replace(/(\{.*\})/, '<i class="c">$1</i>').replace(/(&quot;[^&]*&quot;)/g, '<i class="q">$1</i>').replace(PSC_KW, '<i class="kw">$1</i>');
+
 export function open(app) {
   css('css/demos/sKYCRASH.css');
-  return wm.open({ id: 'app:' + app.id, appId: app.id, title: app.id, w: 1080, h: 680, minw: 920, minh: 540, bare: true, cls: 'socle', onclose: w => { w.dead = true; w.cleanup && w.cleanup(); },
+  return wm.open({ id: 'app:' + app.id, appId: app.id, title: app.id, w: 1180, h: 720, minw: 980, minh: 580, bare: true, cls: 'socle', onclose: w => { w.dead = true; w.cleanup && w.cleanup(); },
     build: w => {
       const alive = () => !w.dead && root.isConnected;
-      let logs = makeLogs(), mode = 'scan', busy = false, auditBusy = false, chatBusy = false, auditDone = false, think = 0, lastFile = null, kbBusy = false;
-      const cfg = { lang: 'auto', gameDir: GAME_DIR, watch: true, mortex: true, folders: [GAME_DIR.replace('Skyrim Special Edition/', '') + 'Skyrim Special Edition/SKSE', '/Users/Shared/Skyrim/Documents/My Games/Skyrim Special Edition/Logs/Script'], provider: 'gemini', gmodel: 'gemini-2.5-flash', gkey: '', ourl: 'http://localhost:11434', omodel: 'llama3.1', jev: '', skills: true, web: false, anon: true, kbAuto: true };
+      let logs = makeLogs(), mode = 'scan', auditBusy = false, chatBusy = false, auditDone = false, think = 0, kbBusy = false, view = 'report', selScript = 'SummonController', full = false, pex = false, pexBusy = '';
+      let sand = document.documentElement.dataset.theme === 'light';
+      const cfg = { lang: 'auto', gameDir: GAME_DIR, watch: true, mortex: true, folders: [GAME_DIR + 'SKSE', '/Users/Shared/Skyrim/Documents/My Games/Skyrim Special Edition/Logs/Script'], provider: 'gemini', gmodel: 'gemini-2.5-flash', gkey: '', ourl: 'http://localhost:11434', omodel: 'llama3.1', jev: '', skills: true, web: false, anon: true, kbAuto: true };
       const kb = { n: 22, when: '02/11 21:07', failed: 1 };
-      const root = h('div', { class: 'skycrash', tabindex: '-1' });
-      const rep = h('div', { class: 'k-rep', role: 'region', tabindex: '0', 'aria-label': T('Rapport', 'Report') });
-      const list = h('div', { class: 'k-logs' });
-      const chat = h('div', { class: 'k-chat', role: 'log', tabindex: '0', 'aria-label': T('Conversation avec l’assistant', 'Conversation with the assistant') });
+      const scripts = SCRIPTS();
+      const root = h('div', { class: 'skycrash' + (sand ? ' sand' : ' dark'), tabindex: '-1' });
+      const page = h('div', { class: 'k-page' });
       const kbEl = h('span', { class: 'k-kb' });
+      const chat = h('div', { class: 'k-chat', role: 'log', tabindex: '0', 'aria-label': T('Conversation avec l’assistant', 'Conversation with the assistant') });
       const input = h('input', { class: 'k-in', type: 'text', placeholder: T('Votre question…', 'Your question…'), 'aria-label': T('Votre question', 'Your question'), autocomplete: 'off', onkeydown: e => { if (e.key === 'Enter') { e.preventDefault(); send(); } } });
       const sendBtn = h('button', { class: 'sbtn acc', onclick: () => send() }, T('Envoyer', 'Send'));
-      const analyzeBtn = h('button', { class: 'sbtn act', onclick: () => analyze() }, T('Analyser les logs', 'Analyze logs'));
-      const auditBtn = h('button', { class: 'sbtn acc', onclick: () => runAudit() }, T('Audit approfondi', 'Deep audit'));
       const explainBtn = h('button', { class: 'sbtn', onclick: () => explain() }, T('Expliquer le crash', 'Explain the crash'));
-      const exportBtn = h('button', { class: 'sbtn', title: T('Un seul fichier avec tout le contexte du plantage, à transmettre (⌘E)', 'One file with the whole crash context, to share (⌘E)'), onclick: () => exportDiag() }, T('Exporter le diagnostic…', 'Export diagnostic…'));
-      const purgeBtn = h('button', { class: 'sbtn dgr', title: T('Supprime les .log / .log0 des répertoires configurés', 'Deletes the .log / .log0 files of the configured folders'), onclick: () => purge() }, T('Purger les logs', 'Purge logs'));
-      root.append(
-        h('div', { class: 'k-tb', 'data-drag': '' }, wm.lights(w), h('div', { class: 'k-tt', html: brand(app.id, app.accent) })),
-        h('div', { class: 'k-main' },
-          h('div', { class: 'k-left' },
-            h('div', { class: 'k-btns' }, analyzeBtn, auditBtn, h('button', { class: 'sbtn', onclick: () => pickFile() }, T('Fichier…', 'File…')), h('button', { class: 'sbtn', title: T('Langue, dossiers de logs, IA, base de connaissances (⌘,)', 'Language, log folders, AI, knowledge base (⌘,)'), onclick: () => settings() }, T('Réglages…', 'Settings…'))),
-            rep, list, h('div', { class: 'k-bot' }, exportBtn, purgeBtn)),
-          h('div', { class: 'k-right' }, h('div', { class: 'k-ah' }, h('h3', {}, T('Assistant IA', 'AI Assistant')), kbEl), chat, h('div', { class: 'k-ask' }, input, sendBtn), explainBtn)));
+      const assistant = h('section', { class: 'k-pan k-ai' }, h('div', { class: 'k-ph2' }, h('span', {}, T('ASSISTANT IA', 'AI ASSISTANT')), kbEl), chat, h('div', { class: 'k-ask' }, input, sendBtn), explainBtn);
+      const segR = h('button', { role: 'tab', onclick: () => go('report') }, T('Rapport', 'Report'));
+      const segS = h('button', { role: 'tab', onclick: () => go('scripts') }, `Scripts · ${scripts.length}`);
+      const themeBtn = h('button', { class: 'k-tbtn', onclick: () => { sand = !sand; root.classList.toggle('sand', sand); root.classList.toggle('dark', !sand); drawTheme(); sfx.tick(); } });
+      const drawTheme = () => { themeBtn.textContent = sand ? T('☾ Sombre', '☾ Dark') : T('☀ Sable', '☀ Sand'); };
+      root.append(h('div', { class: 'k-band', 'data-drag': '' }, wm.lights(w), h('div', { class: 'k-brand' }, h('b', { html: brand(app.id, app.accent) }), h('small', {}, '2.3.0')),
+        h('div', { class: 'k-seg', role: 'tablist' }, segR, segS), h('div', { class: 'k-bright' }, themeBtn, h('button', { class: 'k-tbtn', title: T('Langue, dossiers de logs, IA, base de connaissances (⌘,)', 'Language, log folders, AI, knowledge base (⌘,)'), onclick: () => settings() }, T('Réglages', 'Settings')))), page);
+      function go(v) { if (view === v) return; view = v; sfx.tick(); paint(); }
+
+      /* ---- titre de page et boutons ---- */
+      const btn = (label, cls, fn, title) => h('button', { class: 'sbtn ' + cls, title: title || '', onclick: fn }, label);
+      const head = (title, sub, ...btns) => h('div', { class: 'k-head' }, h('h2', {}, title), h('span', { class: 'k-sub', title: cfg.gameDir }, sub), h('div', { class: 'k-btns' }, ...btns));
+
+      /* ---- panneau des journaux ---- */
+      function logsPanel(fresh) {
+        const list = h('div', { class: 'k-logs' });
+        if (!logs.length) list.append(h('div', { class: 'k-none' }, h('p', {}, T('Aucun journal pour le moment. Au prochain crash, la surveillance des dossiers le signalera.', 'No log yet. At the next crash, folder monitoring will flag it.')), h('button', { class: 'k-link', onclick: () => simulateCrash() }, T('Démo : simuler un crash', 'Demo: simulate a crash'))));
+        logs.forEach(l => list.append(h('button', { class: 'k-lr' + (fresh === l ? ' new' : ''), title: l.n, onclick: () => viewLog(l) }, h('span', { class: 'k-dot' + (l.err ? ' err' : '') }), h('span', { class: 'k-ln2' }, h('b', {}, l.n), h('small', {}, 'SKYRIM')), h('small', { class: 'k-when' }, l.when))));
+        return h('section', { class: 'k-pan k-left' }, h('div', { class: 'k-ph2' }, h('span', {}, T(`LOGS · ${logs.length}`, `LOGS · ${logs.length}`))), list,
+          h('div', { class: 'k-bot' }, btn(T('Exporter le diagnostic…', 'Export diagnostic…'), '', () => exportDiag(), T('Un seul fichier avec tout le contexte du plantage, à transmettre (⌘E)', 'One file with the whole crash context, to share (⌘E)')), btn(T('Purger les logs', 'Purge logs'), 'dgr', () => purge(), T('Supprime les .log / .log0 des répertoires configurés', 'Deletes the .log / .log0 files of the configured folders'))));
+      }
 
       /* ---- rapport ---- */
-      const line = (parts, i) => h('div', { class: 'k-ln', style: { '--i': i } }, ...(Array.isArray(parts) ? parts : [parts]).map(p => (typeof p === 'string' ? p : h('span', { class: p[1] || '' }, p[0]))));
-      const setRep = lines => { rep.replaceChildren(...lines.map((l, i) => line(l, i))); rep.scrollTop = 0; };
       const crashes = () => logs.filter(l => l.crash);
-      function scanLines() {
-        const out = [[['● SKYRIM', 'w b']]]; const err = [...logs.filter(l => l.crash), ...logs.filter(l => !l.crash)].filter(l => l.err);
-        if (!logs.length) out.push([[T('  Aucun fichier .log trouvé. Configurez les dossiers dans Réglages… > Dossiers de logs.', '  No .log file found. Set up the folders in Settings… > Log folders.'), '']]);
-        else if (!err.length) out.push([['  ✅ ' + T('Aucun problème détecté.', 'No problem detected.'), 'o']]);
-        else err.forEach(l => out.push([`  • [SKSE] ${l.n} : `, [l.err, 'd']]));
-        return out;
-      }
-      function analyze() { if (auditBusy) return; sfx.click(); mode = 'scan'; lastFile = null; setRep(scanLines()); }
-      function auditLines() {
-        const cs = crashes(); const sus = new Map(), finds = [];
+      function audit() {
+        const sus = new Map(), finds = [];
         const pool = logs.map(l => (l.n === 'skse64.log' ? { ...l, aud: SKSE_AUD() } : l));
         pool.forEach(l => (l.aud ? l.aud.sus.forEach(([n, sc, why]) => { const e = sus.get(n) || { n, sc: 0, why: why + ` (${l.n})` }; e.sc += sc; sus.set(n, e); }) : null));
-        cs.forEach((l, i) => finds.push([2, T(`Crash détecté : EXCEPTION_ACCESS_VIOLATION${i === 0 ? ' (le plus récent)' : ''}`, `Crash detected: EXCEPTION_ACCESS_VIOLATION${i === 0 ? ' (most recent)' : ''}`), l.n, [l.err], T('Analyser le module fautif et la pile d’appels ci-dessous.', 'Analyze the faulty module and the call stack below.'), T(`Fichier ${l.n}`, `File ${l.n}`)]));
+        crashes().forEach((l, i) => finds.push([2, T(`Crash détecté : EXCEPTION_ACCESS_VIOLATION${i === 0 ? ' (le plus récent)' : ''}`, `Crash detected: EXCEPTION_ACCESS_VIOLATION${i === 0 ? ' (most recent)' : ''}`), l.n, [l.err], T('Analyser le module fautif et la pile d’appels ci-dessous.', 'Analyze the faulty module and the call stack below.'), T(`Fichier ${l.n}`, `File ${l.n}`)]));
         pool.forEach(l => (l.aud ? l.aud.finds.forEach(f => finds.push([f[0], f[1], l.n, f[3], f[4], f[2]])) : null));
-        const ranked = [...sus.values()].sort((a, b) => b.sc - a.sc).slice(0, 8);
-        const out = [[[T(`AUDIT — suspect principal : ${ranked[0].n}`, `AUDIT — main suspect: ${ranked[0].n}`), 'w b']], [[T(`Installation : ${cfg.gameDir}`, `Installation: ${cfg.gameDir}`), 's']], []];
-        out.push([[T('Suspects classés', 'Ranked suspects'), 'b t']]);
-        ranked.forEach((s, i) => out.push([[`  ${i + 1}. ${s.n} `, i === 0 ? 'd' : ''], [T(`(score ${s.sc}) ${s.why}`, `(score ${s.sc}) ${s.why}`), 's']]));
-        out.push([]);
-        finds.sort((a, b) => b[0] - a[0]).forEach(f => {
-          out.push([[`[${SEV[f[0]][lang() === 'fr' ? 0 : 1]}] `, SEV[f[0]][2] + ' b'], `${f[1]} — ${f[2]}`]);
-          if (f[5]) out.push([['    ' + f[5], 'm']]);
-          f[3].slice(0, 2).forEach(e => out.push([['    > ' + e, 's']]));
-          if (f[4]) out.push([['    ' + T(`Piste : ${f[4]}`, `Lead: ${f[4]}`), 'a']]);
-        });
-        return out;
+        return { ranked: [...sus.values()].sort((a, b) => b.sc - a.sc).slice(0, 8), finds: finds.sort((a, b) => b[0] - a[0]) };
       }
+      const card = (sev, title, file, sub, ev, lead, i) => h('div', { class: 'k-card', style: { '--i': i } }, h('div', { class: 'k-ct' }, sev != null ? h('span', { class: 'k-sev ' + SEV[sev][2] }, SEV[sev][lang() === 'fr' ? 0 : 1]) : null, h('b', {}, title), file ? h('small', { title: file }, file) : null),
+        sub ? h('div', { class: 'k-cs' }, sub) : null, ev && ev.length ? h('div', { class: 'k-ev' }, ...ev.slice(0, 2).map(e => h('div', {}, e))) : null, lead ? h('div', { class: 'k-lead' }, T(`Piste : ${lead}`, `Lead: ${lead}`)) : null);
+      function reportBody() {
+        if (mode === 'busy') return h('div', { class: 'k-empty' }, h('div', { class: 'k-ecard' }, h('span', { class: 'k-spin' }), h('b', {}, T('Audit en cours…', 'Audit in progress…')), h('p', {}, T('Lecture des rapports de crash, de SKSE et de Papyrus.', 'Reading the crash, SKSE and Papyrus reports.'))));
+        if (!logs.length) return h('div', { class: 'k-empty' }, h('div', { class: 'k-ecard' }, h('b', {}, T('Aucun journal à analyser', 'No log to analyze')), h('p', {}, T('Configurez les dossiers dans Réglages > Dossiers de logs, ou jouez jusqu’au prochain crash.', 'Set up the folders in Settings > Log folders, or play until the next crash.'))));
+        if (mode === 'audit') {
+          const { ranked, finds } = audit();
+          return h('div', { class: 'k-rep', tabindex: '0', role: 'region', 'aria-label': T('Rapport', 'Report') },
+            h('div', { class: 'k-verdict' }, h('b', {}, T(`Suspect principal : ${ranked[0].n}`, `Main suspect: ${ranked[0].n}`)), h('small', {}, T(`${logs.length} logs analysés`, `${logs.length} logs analysed`))),
+            h('div', { class: 'k-cap' }, T('SUSPECTS CLASSÉS', 'RANKED SUSPECTS')),
+            h('div', { class: 'k-sus' }, ...ranked.map((s, i) => h('div', { class: 'k-sr' + (i === 0 ? ' top' : ''), style: { '--i': i } }, h('i', {}, i + 1), h('span', {}, h('b', {}, s.n), h('small', {}, ' · ' + s.why)), h('em', {}, `score ${s.sc}`)))),
+            h('div', { class: 'k-cap' }, T('CONSTATS', 'FINDINGS')),
+            ...finds.map((f, i) => card(f[0], f[1], f[2], f[5], f[3], f[4], i)));
+        }
+        if (mode === 'file' && fileRes) return h('div', { class: 'k-rep', tabindex: '0', role: 'region', 'aria-label': T('Rapport', 'Report') },
+          h('div', { class: 'k-verdict ' + (fileRes.err ? '' : 'ok') }, h('b', {}, fileRes.err ? T(`Erreur dans ${fileRes.n}`, `Error in ${fileRes.n}`) : T(`Aucun problème détecté dans ${fileRes.n}`, `No problem detected in ${fileRes.n}`)), h('small', {}, T('Fichier ouvert à part', 'File opened on its own'))),
+          fileRes.err ? card(1, fileRes.n, null, null, [fileRes.err], null, 0) : null);
+        const err = [...crashes(), ...logs.filter(l => !l.crash)].filter(l => l.err);
+        return h('div', { class: 'k-rep', tabindex: '0', role: 'region', 'aria-label': T('Rapport', 'Report') },
+          h('div', { class: 'k-verdict ' + (err.length ? '' : 'ok') }, h('b', {}, err.length ? T(`${err.length} journaux signalent une erreur`, `${err.length} logs report an error`) : T('Aucun problème détecté', 'No problem detected')), h('small', {}, T('Analyse rapide. L’audit approfondi classe les suspects.', 'Quick scan. The deep audit ranks the suspects.'))),
+          h('div', { class: 'k-cap' }, T('ERREURS RELEVÉES', 'ERRORS FOUND')),
+          ...err.map((l, i) => card(l.crash ? 2 : 1, l.n, l.when, null, [l.err], null, i)));
+      }
+      function analyze() { if (auditBusy) return; sfx.click(); mode = 'scan'; paint(); }
       async function runAudit() {
         if (auditBusy) return; sfx.click();
-        if (!logs.length) { mode = 'none'; setRep([[T('Aucun log à auditer. Configurez les dossiers dans Réglages… > Dossiers de logs.', 'No log to audit. Set up the folders in Settings… > Log folders.')]]); return; }
-        auditBusy = true; auditBtn.disabled = true; mode = 'busy'; setRep([[T('Audit en cours…', 'Audit in progress…')]]);
+        if (!logs.length) { mode = 'none'; paint(); return; }
+        auditBusy = true; mode = 'busy'; paint();
         await wait(reduced() ? 0 : 1100); if (!alive()) return;
-        auditBusy = false; auditBtn.disabled = false; auditDone = true; mode = 'audit'; setRep(auditLines()); sfx.done();
+        auditBusy = false; auditDone = true; mode = 'audit'; paint(); sfx.done();
       }
 
-      /* ---- liste des journaux ---- */
-      function drawList(fresh) {
-        list.replaceChildren();
-        if (!logs.length) {
-          list.append(h('div', { class: 'k-none' }, h('p', {}, T('Aucun journal pour le moment. Au prochain crash, la surveillance des dossiers le signalera.', 'No log yet. At the next crash, folder monitoring will flag it.')), h('button', { class: 'k-link', onclick: () => simulateCrash() }, T('Démo : simuler un crash', 'Demo: simulate a crash'))));
-          return;
+      /* ---- vue Scripts ---- */
+      function scriptsView() {
+        const s = scripts.find(x => x.id === selScript) || scripts[0];
+        const list = h('div', { class: 'k-slist' }, ...scripts.map(x => h('button', { class: 'k-srow' + (x.id === s.id ? ' on' : ''), onclick: () => { selScript = x.id; sfx.tick(); paint(); } },
+          h('span', { class: 'k-dot ' + (x.st === 'miss' ? 'off' : x.st === 'risk' && pex ? 'wn' : 'ok') }), h('span', { class: 'k-ln2' }, h('b', {}, x.id), h('small', {}, x.sub)),
+          h('small', { class: 'k-when' }, x.st === 'miss' ? T('absent', 'missing') : pex ? String(x.risks.length) : ''))));
+        let center;
+        if (!s.src) center = h('div', { class: 'k-empty' }, h('div', { class: 'k-ecard' }, h('b', {}, T('Rien à lire', 'Nothing to read')), h('p', {}, T('Aucun fichier .pex ne fournit ce script dans l’installation.', 'No .pex file in the installation provides this script.'))));
+        else if (!pex) {
+          const dl = h('button', { class: 'sbtn acc', disabled: !!pexBusy, onclick: () => installPex() }, pexBusy || T('Télécharger pex', 'Download pex'));
+          center = h('div', { class: 'k-empty' }, h('div', { class: 'k-ecard k-offer' }, h('b', {}, T('Lire et auditer les scripts avec pex', 'Read and audit scripts with pex')),
+            h('p', {}, T('pex, de cecell (licence GPL-3.0), reconstruit la source des scripts cités et relève leurs risques. C’est un programme séparé : sKYCRASH le télécharge depuis GitHub seulement si vous cliquez, puis vérifie son empreinte.', 'pex, by cecell (GPL-3.0 licence), rebuilds the source of the cited scripts and points out their risks. It is a separate program: sKYCRASH downloads it from GitHub only when you click, then checks its checksum.')), dl,
+            h('small', {}, T('Sans pex, sKYCRASH fonctionne comme avant. Il se retire dans Réglages.', 'Without pex, sKYCRASH works as before. You can remove it in Settings.'))));
+        } else {
+          const n = s.src.length, inHl = i => s.hl.some(([a, b]) => i >= a && i <= b), hdr = Math.max(0, s.src.findIndex(l => /^(Event|Function)\b/.test(l)));
+          const rows = []; let hidden = 0;
+          const flush = () => { if (hidden) rows.push(h('div', { class: 'k-gap' }, T(`; ${hidden} lignes masquées`, `; ${hidden} lines hidden`))); hidden = 0; };
+          s.src.forEach((l, k) => { const i = k + 1; if (full || i <= hdr || inHl(i)) { flush(); rows.push(h('div', { class: 'k-cl' + (inHl(i) ? ' hl' : '') }, h('i', { class: 'n' }, i), h('span', { html: pscLine(l) || ' ' }))); } else hidden++; });
+          flush();
+          center = h('div', { class: 'k-code' }, h('div', { class: 'k-codeh' }, h('b', {}, s.id + '.psc'), ...s.chips.map(c => h('span', { class: 'k-chip' }, c)),
+            h('div', { class: 'k-seg sm' }, h('button', { class: full ? '' : 'on', onclick: () => { full = false; sfx.tick(); paint(); } }, T('Fonction citée', 'Cited function')), h('button', { class: full ? 'on' : '', onclick: () => { full = true; sfx.tick(); paint(); } }, T('Tout le script', 'Whole script')))),
+            h('div', { class: 'k-src', tabindex: '0', role: 'region', 'aria-label': s.id }, ...rows),
+            h('p', { class: 'k-foot' }, T('Les numéros de ligne du log renvoient à la source d’origine de l’auteur ; la source reconstruite est numérotée autrement, d’où le repérage par fonction.', 'Line numbers in the log refer to the author’s original source. The rebuilt source is numbered differently, so functions are found by name.')));
         }
-        logs.forEach(l => list.append(h('button', { class: 'k-lr' + (fresh === l ? ' new' : ''), title: l.n, onclick: () => viewLog(l) }, h('span', { class: 'k-dot' + (l.err ? ' err' : '') }), h('b', {}, l.n), h('small', {}, `SKYRIM · SKSE · ${l.when}`))));
+        const risks = !pex ? h('p', { class: 'k-note' }, T('pex n’est pas installé.', 'pex is not installed.')) : !s.src ? h('p', { class: 'k-note' }, T('Rien à auditer.', 'Nothing to audit.'))
+          : s.risks.length ? h('div', { class: 'k-risks' }, ...s.risks.map(([lv, t, at]) => h('div', { class: 'k-risk' }, h('span', { class: 'k-sev w' }, lv.toUpperCase()), h('span', {}, t, h('small', {}, ' · ' + at)))))
+          : h('p', { class: 'k-note' }, T('Aucun risque connu de niveau avertissement dans ce script.', 'No known warning-level risk in this script.'));
+        const side = h('section', { class: 'k-pan k-ai' },
+          h('div', { class: 'k-ph2' }, h('span', {}, T('POURQUOI IL EST CITÉ', 'WHY IT IS CITED'))), h('div', { class: 'k-box' }, ...s.why.map((l, i) => h('div', { class: i ? 'm' : 's' }, l))),
+          h('div', { class: 'k-ph2' }, h('span', {}, T(`CE QUE PEX RELÈVE${pex && s.src ? ' · ' + s.risks.length : ''}`, `WHAT PEX FINDS${pex && s.src ? ' · ' + s.risks.length : ''}`))), risks,
+          pex ? h('p', { class: 'k-note' }, T('Messages de pex, en anglais dans l’appli. Le niveau « info » est masqué.', 'Messages from pex. The “info” level is hidden.')) : null,
+          h('div', { class: 'k-ph2' }, h('span', {}, T('PROVENANCE', 'ORIGIN'))), h('div', { class: 'k-box' }, s.path ? h('div', { class: 'm' }, cfg.gameDir + s.path) : null, h('div', { class: 's' }, s.prov)));
+        return [head(T('Scripts cités', 'Cited scripts'), T('Source reconstruite et risques relevés par pex, pour chaque script que les logs citent', 'Rebuilt source and risks found by pex, for each script the logs mention'), btn(T('Ouvrir la source…', 'Open the source…'), '', () => openSource(s))),
+          h('div', { class: 'k-grid' }, h('section', { class: 'k-pan k-left' }, h('div', { class: 'k-ph2' }, h('span', {}, `SCRIPTS · ${scripts.length}`)), list), h('section', { class: 'k-pan k-mid' }, center), side)];
       }
+      async function installPex() {
+        if (pexBusy) return; sfx.click();
+        for (const st of [T('Téléchargement…', 'Downloading…'), T('Vérification de l’empreinte…', 'Checking the checksum…')]) { pexBusy = st; paint(); await wait(reduced() ? 0 : 900); if (!alive()) return; }
+        pexBusy = ''; pex = true; paint(); sfx.done();
+        toast({ icon: icon(app.id), title: app.id, body: T('pex 0.99 installé : empreinte vérifiée.', 'pex 0.99 installed: checksum verified.') });
+      }
+      function openSource(s) {
+        if (!s.src || !pex) return info(!s.src ? T('Aucune source à ouvrir pour ce script.', 'No source to open for this script.') : T('Installez d’abord pex pour reconstruire la source.', 'Install pex first to rebuild the source.'));
+        const v = h('div', { class: 'k-view', tabindex: '0', role: 'region', 'aria-label': s.id }, ...s.src.map(l => h('div', { html: pscLine(l) || ' ' })));
+        const sh = sheet(root, { title: s.id + '.psc', width: 720, cls: 'big', body: h('div', { class: 'x-sb' }, h('p', { class: 'k-note' }, T('Dans l’appli, la source s’ouvre dans votre éditeur de texte.', 'In the app, the source opens in your text editor.')), v), foot: [h('button', { class: 'sbtn', 'data-first': '', onclick: () => sh.close() }, T('Fermer', 'Close'))] });
+      }
+
+      /* ---- dessin ---- */
+      function paint(fresh) {
+        segR.classList.toggle('on', view === 'report'); segS.classList.toggle('on', view === 'scripts'); segR.setAttribute('aria-selected', view === 'report'); segS.setAttribute('aria-selected', view === 'scripts');
+        if (view === 'scripts') { page.replaceChildren(...scriptsView()); return; }
+        page.replaceChildren(head(mode === 'audit' ? 'Audit' : T('Rapport', 'Report'), T('Installation : Skyrim NextGen', 'Installation: Skyrim NextGen'),
+          btn(T('Fichier…', 'File…'), '', () => pickFile()), btn(T('Analyser les logs', 'Analyze logs'), '', () => analyze()), btn(T('Audit approfondi', 'Deep audit'), 'acc', () => runAudit())),
+          h('div', { class: 'k-grid' }, logsPanel(fresh), h('section', { class: 'k-pan k-mid' }, reportBody()), assistant));
+      }
+
       function viewLog(l) {
         sfx.tick();
-        const view = h('div', { class: 'k-view', tabindex: '0', role: 'region', 'aria-label': l.n }, ...l.lines.map(t => h('div', { class: /(failed|error|cannot|missing|exception|access violation|null pointer)/i.test(t) ? 'hit' : '' }, t)));
-        const s = sheet(root, { title: T(`Lecture : ${l.n}`, `Reading: ${l.n}`), width: 760, cls: 'big', body: h('div', { class: 'x-sb' }, view), foot: [h('button', { class: 'sbtn', 'data-first': '', onclick: () => s.close() }, T('Fermer', 'Close'))] });
+        const v = h('div', { class: 'k-view', tabindex: '0', role: 'region', 'aria-label': l.n }, ...l.lines.map(t => h('div', { class: /(failed|error|cannot|missing|exception|access violation|null pointer|unable)/i.test(t) ? 'hit' : '' }, t)));
+        const s = sheet(root, { title: T(`Lecture : ${l.n}`, `Reading: ${l.n}`), width: 760, cls: 'big', body: h('div', { class: 'x-sb' }, v), foot: [h('button', { class: 'sbtn', 'data-first': '', onclick: () => s.close() }, T('Fermer', 'Close'))] });
       }
       function simulateCrash() {
         const d = new Date(), name = `crash-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}-${pad(d.getHours())}-${pad(d.getMinutes())}-${pad(d.getSeconds())}.log`;
         const src = makeLogs()[0]; const nl = { ...src, n: name, when: `${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}` };
-        logs.unshift(nl); drawList(nl); sfx.pop();
-        if (cfg.watch) {
-          toast({ icon: icon(app.id), title: app.id, body: T(`Nouveau crash détecté : ${name}`, `New crash detected: ${name}`) });
-          mode = 'scan'; setRep(scanLines()); setTimeout(() => { if (alive() && !auditBusy) runAudit(); }, 1200);
-        }
+        logs.unshift(nl); sfx.pop(); mode = 'scan'; view = 'report'; paint(nl);
+        if (cfg.watch) { toast({ icon: icon(app.id), title: app.id, body: T(`Nouveau crash détecté : ${name}`, `New crash detected: ${name}`) }); setTimeout(() => { if (alive() && !auditBusy) runAudit(); }, 1200); }
       }
-
+      let fileRes = null;
       /* ---- fichier unique ---- */
       function pickFile() {
         const files = EXTRA_FILES(); let sel = 0;
         const lst = h('div', { class: 'x-list' }), draw = () => lst.replaceChildren(...files.map((f, i) => h('button', { class: 'x-li' + (i === sel ? ' on' : ''), onclick: () => { sel = i; sfx.tick(); draw(); } }, h('span', { class: 'n' }, h('b', {}, f.n), h('small', {}, '/Users/Shared/Skyrim/Documents/My Games/Skyrim Special Edition/SKSE')))));
         const s = sheet(root, { title: T('Ouvrir Log', 'Open Log'), width: 560, body: h('div', { class: 'x-sb' }, h('span', { class: 'm' }, '*.log, *.txt'), lst),
-          foot: [h('span', { class: 'x-note' }, T('Fichiers d’exemple : rien n’est lu sur votre ordinateur.', 'Sample files: nothing is read from your computer.')), h('button', { class: 'sbtn', onclick: () => s.close() }, T('Annuler', 'Cancel')), h('button', { class: 'sbtn acc', onclick: () => { s.close(); const f = files[sel]; mode = 'file'; sfx.pop(); setRep([f.err ? [`• ${f.n} : `, [f.err, 'd']] : [['✅ ' + T(`Aucun problème détecté dans ${f.n}.`, `No problem detected in ${f.n}.`), 'o']]]); } }, T('Ouvrir', 'Open'))] });
+          foot: [h('span', { class: 'x-note' }, T('Fichiers d’exemple : rien n’est lu sur votre ordinateur.', 'Sample files: nothing is read from your computer.')), h('button', { class: 'sbtn', onclick: () => s.close() }, T('Annuler', 'Cancel')), h('button', { class: 'sbtn acc', onclick: () => { s.close(); fileRes = files[sel]; mode = 'file'; view = 'report'; sfx.pop(); paint(); } }, T('Ouvrir', 'Open'))] });
         draw();
       }
 
@@ -269,8 +364,8 @@ export function open(app) {
         name.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); s.card.querySelector('.acc').click(); } });
       }
       async function doExport(n) {
-        exportBtn.disabled = true; sfx.click(); await wait(reduced() ? 0 : 700); if (!alive()) return;
-        exportBtn.disabled = false; auditDone = true; mode = 'audit'; setRep(auditLines()); sfx.done();
+        sfx.click(); await wait(reduced() ? 0 : 700); if (!alive()) return;
+        auditDone = true; mode = 'audit'; view = 'report'; paint(); sfx.done();
         toast({ icon: icon(app.id), title: app.id, body: T(`Diagnostic exporté : ${n}`, `Diagnostic exported: ${n}`) });
       }
 
@@ -289,7 +384,7 @@ export function open(app) {
         close => [h('button', { class: 'sbtn', 'data-first': '', onclick: close }, T('Annuler', 'Cancel')), h('button', { class: 'sbtn dgx', onclick: () => { close(); doPurge(n, nCrash); } }, T('Supprimer', 'Delete'))], T('Purger les logs', 'Purge logs'));
       }
       function doPurge(n, k) {
-        logs = []; auditDone = false; sfx.pop(); drawList(); mode = 'scan'; setRep(scanLines());
+        logs = []; auditDone = false; sfx.pop(); mode = 'scan'; paint();
         toast({ icon: icon(app.id), title: app.id, body: T(`${n} fichier(s) supprimé(s). ${k} rapport(s) de plantage archivé(s).`, `${n} file(s) deleted. ${k} crash report(s) archived.`) });
       }
 
@@ -307,7 +402,7 @@ export function open(app) {
         await wait(reduced() ? 0 : 1300); clearInterval(dots); wt.remove(); sendBtn.disabled = false; sendBtn.textContent = T('Envoyer', 'Send'); if (!alive()) return;
         const key = !logs.length ? 'none' : (!crashes().length && ['mem', 'enb', 'pap'].includes(pickAnswer(q)) ? 'none' : pickAnswer(q));
         const body = answerDom(ANSWERS()[key]); const m = msg('ai', T('Assistant', 'Assistant'), body);
-        if (!auditDone && logs.length && key !== 'none') { auditDone = true; mode = 'audit'; setRep(auditLines()); }
+        if (!auditDone && logs.length && key !== 'none') { auditDone = true; mode = 'audit'; paint(); }
         await reveal(body, alive, chat); if (!alive()) return;
         chatBusy = false; explainBtn.disabled = false; sfx.done(); toBottom(); input.focus({ preventScroll: true }); m.classList.add('done');
       }
@@ -338,6 +433,9 @@ export function open(app) {
             set.append(row(T('Langue', 'Language'), lg), row(T('Dossier du jeu', 'Game folder'), fld('gameDir', { ph: T('Auto (CrossOver) — ou dossier contenant SkyrimSE.exe', 'Auto (CrossOver) — or folder containing SkyrimSE.exe'), label: T('Dossier du jeu', 'Game folder') }),
               h('button', { class: 'sbtn', onclick: () => { d.gameDir = d.gameDir === GAME_DIR ? '/Volumes/Games/Skyrim Special Edition/' : GAME_DIR; draw(); sfx.tick(); } }, T('Choisir…', 'Choose…'))),
               row(T('Surveillance', 'Monitoring'), chk('watch', T('Surveiller les dossiers : nouveau crash = notification + audit automatique', 'Watch the folders: new crash = notification + automatic audit'))),
+              row(T('Outils facultatifs', 'Optional tools'), h('div', { class: 'k-tool' }, h('div', {}, h('b', {}, (pex ? 'pex 0.99 · ' : 'pex · ') + T('scripts Papyrus', 'Papyrus scripts')),
+                h('small', {}, pex ? T('Source et audit des scripts cités. Auteur : cecell, licence GPL-3.0. Empreinte vérifiée au téléchargement.', 'Source and audit of the cited scripts. By cecell, GPL-3.0 licence. Checksum verified on download.') : T('Non installé. Source et audit des scripts cités, par cecell (GPL-3.0). Téléchargé seulement si vous le demandez.', 'Not installed. Source and audit of the cited scripts, by cecell (GPL-3.0). Downloaded only if you ask.'))),
+                h('button', { class: 'sbtn', onclick: () => { sfx.click(); if (pex) { pex = false; draw(); paint(); setStat(T('pex est retiré. La vue Scripts propose de le télécharger à nouveau.', 'pex is removed. The Scripts view offers to download it again.')); } else { s.close(); view = 'scripts'; paint(); installPex(); } } }, pex ? T('Retirer', 'Remove') : T('Télécharger', 'Download')))),
               row(T('Échange avec mORTEX', 'Exchange with mORTEX'), chk('mortex', T('Exporter les analyses pour mORTEX (fichier crash_events.jsonl, sans chemin personnel)', 'Export analyses for mORTEX (crash_events.jsonl file, no personal paths)'))));
           } else if (tab === 'folders') {
             const fl = h('div', { class: 'k-fl', role: 'listbox' });
@@ -365,7 +463,7 @@ export function open(app) {
           stat.textContent = status;
         }
         const s = sheet(root, { title: T('Réglages', 'Settings'), width: 680, cls: 'big', body: h('div', { class: 'x-sb' }, bar, set, stat),
-          foot: [h('button', { class: 'sbtn', onclick: () => s.close() }, T('Annuler', 'Cancel')), h('button', { class: 'sbtn act', onclick: () => { s.close(); apply(d); } }, 'OK')] });
+          foot: [h('button', { class: 'sbtn', onclick: () => s.close() }, T('Annuler', 'Cancel')), h('button', { class: 'sbtn acc', onclick: () => { s.close(); apply(d); } }, 'OK')] });
         draw();
       }
       function apply(d) {
@@ -380,7 +478,7 @@ export function open(app) {
         if (e.key.toLowerCase() === 'e') { e.preventDefault(); exportDiag(); } else if (e.key === ',') { e.preventDefault(); settings(); }
       });
 
-      drawKb(); drawChat(); drawList(); setRep(scanLines());
+      drawKb(); drawChat(); drawTheme(); paint();
       return root;
     } });
 }
