@@ -358,14 +358,14 @@
    "kind": "app",
    "desk": false,
    "demo": "eSLIFY",
-   "shots": 3,
+   "shots": 4,
    "download": true,
-   "version": "2.0.2",
+   "version": "2.1.2",
    "tag": {
-    "fr": "Passe les plugins en ESL, seulement quand c'est sans risque.",
-    "en": "Flags plugins as ESL, only when it is safe.",
-    "es": "Marca los plugins como ESL, solo cuando es seguro.",
-    "it": "Segna i plugin come ESL, solo quando è sicuro."
+    "fr": "Passe les plugins en ESL et compacte leurs FormID si besoin, sans xEdit.",
+    "en": "Flags plugins as ESL and compacts their FormIDs when needed, no xEdit.",
+    "es": "Marca los plugins como ESL y compacta sus FormID si hace falta, sin xEdit.",
+    "it": "Segna i plugin come ESL e ne compatta i FormID se serve, senza xEdit."
    }
   },
   {

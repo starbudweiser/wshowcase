@@ -1,198 +1,218 @@
-/* Réplique interactive de eSLIFY (interface Socle) : ajouter des plugins ou un dossier, lire l'éligibilité ESL de chacun, marquer ceux qui peuvent l'être.
-   Les plugins sont des exemples fictifs : aucun fichier n'est lu. Les règles d'éligibilité sont celles de l'appli (FormID propres entre 0x800 et 0xFFF, en-tête 1.71, cellules, dépendants). */
-import { h, brand, T, wm, sfx, icon, toast, css } from './kit.js';
+/* Réplique interactive d'eSLIFY 2.1.2 (modèle sHADEX : bandeau Plugins / Historique, trois panneaux, grain mat, thème Sable / Sombre) :
+   statut de chaque plugin, « Ce qui va changer » avant d'écrire, compactage des FormID avec pex facultatif, vue Fait, Historique avec annulation, réglages.
+   Les plugins sont des exemples fictifs : aucun fichier n'est lu, rien n'est téléchargé. */
+import { h, brand, T, wm, sfx, icon, toast, css, wait, num } from './kit.js';
 import { setLang, lang } from '../i18n.js';
 
-const DIRS = { new: '/Users/Shared/Skyrim/Mods/New plugins', data: '/Users/Shared/Skyrim/Skyrim Special Edition/Data' };
-const DIR_LABEL = { new: 'New plugins', data: 'Data' };
-/* nom, dossier, déjà ESL, nouveaux enregistrements, FormID min, FormID max, version d'en-tête, maîtres, nouvelles cellules, dépendants */
-const FILES = [
-  ['Audio Overhaul Skyrim.esp', 'new', 0, 497, 0x800, 0x693A5, 1.7, 5, 0, []],
-  ['PAN_NPCs.esp', 'new', 0, 174, 0xD6B, 0x7464, 1.7, 3, 0, []],
-  ['PAN_NPCs_DB.esp', 'new', 0, 74, 0x36C9, 0x2C1F, 1.7, 2, 0, []],
-  ['Project Proteus.esp', 'new', 0, 1077, 0xD62, 0x2A3F, 1.7, 4, 0, []],
-  ['SMIM-SE-Merged-All.esp', 'new', 0, 33, 0xD62, 0xAA05, 1.7, 1, 0, []],
-  ['SMPClothing.esp', 'new', 0, 0, null, null, 1.71, 1, 0, []],
-  ['Seasonal Weathers Framework.esp', 'new', 0, 78, 0x800, 0x19D4, 1.7, 2, 0, []],
-  ['Ryn’s Karthspire Cloak.esp', 'new', 0, 12, 0x800, 0x80B, 1.71, 2, 0, []],
-  ['Frostfall Hunters Patch.esp', 'new', 0, 45, 0x800, 0x82C, 1.71, 3, 0, []],
-  ['Immersive Laundry.esp', 'new', 0, 22, 0x800, 0x815, 1.71, 1, 2, []],
-  ['Old Compact Patch.esp', 'new', 0, 9, 0x7F0, 0x7F8, 1.7, 2, 0, []],
-  ['Aetherius.esp', 'new', 1, 73, 0x800, 0x848, 1.71, 2, 0, []],
-  ['Dawnguard.esm', 'data', 0, 93440, 0x800, 0x1AA3F2, 1.7, 1, 412, []],
-  ['Dragonborn.esm', 'data', 0, 178327, 0x800, 0x3D5A19, 1.7, 1, 1203, []],
-  ['ccBGSSSE037-Curios.esl', 'data', 1, 0, null, null, 1.71, 1, 0, []],
-  ['ccQDRSSE001-SurvivalMode.esl', 'data', 1, 38, 0x800, 0x82B, 1.71, 1, 0, []],
-  ['Dragon Rework Patch.esp', 'data', 0, 64, 0x800, 0x83F, 1.71, 2, 0, ['Dragon Rework - Hotfix.esp', 'Dragon Rework - Extras.esp']],
-  ['Companions Dialogue Bundle.esp', 'data', 1, 193, 0x800, 0x8C0, 1.71, 2, 0, []],
-  ['Ascend - Hidden Peaks of Skyrim.esp', 'data', 1, 766, 0x800, 0xDEE, 1.71, 3, 0, []],
-  ['Bounty Hunter - Missives + SRC Patch.esp', 'data', 1, 0, null, null, 1.71, 2, 0, []],
-  ['Evolving Locations - Lucky Shack.esp', 'data', 1, 308, 0x001, 0x134, 1.71, 2, 0, []],
-  ['Warmer Hearth.esp', 'data', 0, 31, 0x800, 0x81E, 1.71, 1, 0, []]
-].map(([n, d, esl, rec, lo, hi, ver, m, cells, deps]) => ({ n, d, esl: !!esl, rec, lo, hi, ver, m, cells, deps, id: d + '/' + n }));
-
-const hx = (v, w) => v.toString(16).toUpperCase().padStart(w, '0');
-const pyFloat = v => (Number.isInteger(v) ? v.toFixed(1) : String(v));
-const span = f => (f.lo == null ? '—' : `${hx(f.lo, 3)} – ${hx(f.hi, 3)}`);
-const eligible = f => !f.esl && !f.cells && !(f.hi > 0xFFF) && !(f.lo != null && f.lo < 0x800 && f.ver < 1.71);
-const statusOf = f => (f.esl ? T('Déjà ESL', 'Already ESL') : eligible(f) ? T('Éligible', 'Eligible') : T('Non éligible', 'Not eligible'));
-const statusCls = f => (f.esl ? 'mut' : eligible(f) ? (f.deps.length ? 'wn' : 'ok') : 'dg');
-const byCode = (a, b) => (a.n < b.n ? -1 : a.n > b.n ? 1 : 0);
-
-/* Verdict d'un plugin, dans l'ordre de vérification de l'appli. */
-function reason(f) {
-  if (f.esl) return T('Déjà marqué ESL.', 'Already flagged ESL.');
-  if (f.cells) return T(`Ajoute ${f.cells} cellule(s) ou worldspace(s) : le jeu gère mal les nouvelles cellules d’un plugin ESL (modifications perdues, objets qui disparaissent).`, `Adds ${f.cells} cell(s) or worldspace(s): the game handles new cells in an ESL plugin badly (lost changes, disappearing objects).`);
-  if (f.hi > 0xFFF) return T(`FormID propre trop élevé (${hx(f.hi, 6)} > FFF). Compactez les FormID dans xEdit avant de le marquer ESL.`, `Own FormID too high (${hx(f.hi, 6)} > FFF). Compact the FormIDs in xEdit before flagging it ESL.`);
-  if (f.lo != null && f.lo < 0x800 && f.ver < 1.71) return T(`FormID propre sous 0x800 (${hx(f.lo, 6)}) avec un en-tête ${pyFloat(f.ver)} : il faut un en-tête 1.71 (xEdit) pour que le jeu l’accepte.`, `Own FormID below 0x800 (${hx(f.lo, 6)}) with header ${pyFloat(f.ver)}: the game needs a 1.71 header (xEdit) to accept it.`);
-  if (f.deps.length) { const names = f.deps.slice(0, 3).join(', ') + (f.deps.length > 3 ? '…' : ''); return T(`Éligible, mais ${f.deps.length} plugin(s) en dépendent (${names}) : ne compactez plus ses FormID après le marquage, ils casseraient.`, `Eligible, but ${f.deps.length} plugin(s) depend on it (${names}): do not compact its FormIDs after flagging, they would break.`); }
-  return T('Éligible.', 'Eligible.');
-}
+const DATA = '/Users/Shared/Skyrim Special Edition/Data';
+const VANILLA = 'Skyrim.esm, Update.esm, Dawnguard.esm, HearthFires.esm, Dragonborn.esm';
+const hx = (v, w = 3) => '0x' + v.toString(16).toUpperCase().padStart(w, '0');
+/* nom, statut (esl, ok, cmp, imp), enregistrements propres, FormID min, max, déplacés, plugins dépendants [nom, références], scripts, appels GetFormFromFile, visages et voix, maîtres en plus */
+const FILES = () => [
+  ['1AncientImperial.esp', 'esl', 26, 0x800, 0x819], ['1FalconerArmor.esp', 'esl', 18, 0x800, 0x811], ['3BBB.esp', 'esl', 40, 0x800, 0x827],
+  ['Biggie Traits - Immersive Interactions.esp', 'esl', 12, 0x800, 0x80B],
+  ['DeadlySpellImpacts.esp', 'ok', 41, 0x800, 0x828],
+  ['FISS.esp', 'cmp', 3, 0x800, 0x1D99, 1],
+  ['HearthfireMultiKid.esp', 'cmp', 214, 0x800, 0x2F1A, 207, [], [], 0, 6],
+  ['ImmersiveInteractions.esp', 'cmp', 98, 0x800, 0x24BC6A, 87, [['Biggie Traits - Immersive Interactions.esp', 64]], ['DPA_PlayerAliasScript.pex', 'LA_PlayerAliasScript.pex', '_Camp_InstinctsEffects.pex', 'simplyknockmainscript.pex'], 7, 0, ', Dynamic Activation Key.esp'],
+  ['Landlord.esp', 'cmp', 70, 0x800, 0x3A41, 66, [], ['LandlordQuestScript.pex', 'LandlordRentScript.pex'], 3],
+  ['Missives.esp', 'imp', 2931, 0x800, 0x1F3C2],
+  ['PC Head Tracking - MCM.esp', 'cmp', 340, 0x800, 0x9C55, 333],
+  ['UIExtensions.esp', 'cmp', 12, 0x800, 0x1A07, 1]
+].map(([n, st, rec, lo, hi, moved = 0, deps = [], scripts = [], calls = 0, faces = 0, more = '']) => ({ n, st, rec, lo, hi, moved, deps, scripts, calls, faces, masters: VANILLA + more, ver: st === 'esl' || st === 'ok' ? '1.71' : '1.70' }));
+const EDIDS = ['AR_Shrines', 'AR_PetDog', 'AR_Bards', 'AR_Innkeeper', 'AR_Sleep', 'AR_Weather'];
+const KIND = () => ({ esl: [T('déjà ESL', 'already ESL'), 'off'], ok: [T('éligible', 'eligible'), 'ok'], cmp: [T('à compacter', 'to compact'), 'wn'], imp: [T('impossible', 'impossible'), 'dg'] });
+const after = f => [0x800, 0x800 + f.rec - 1];
+const pad = n => String(n).padStart(2, '0');
+const now = () => { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
 
 /** Feuille modale plate au-dessus de la fenêtre (Échap ferme, Tab reste dans la feuille). */
-function sheet(root, { title, body, foot, width = 440, label }) {
+function sheet(root, { title, body, foot, width = 440 }) {
   const prev = document.activeElement;
-  const card = h('div', { class: 'x-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': label || title || 'eSLIFY', style: { width: width + 'px' } }, title ? h('div', { class: 'x-st' }, title) : null, body, foot ? h('div', { class: 'x-sf' }, foot) : null);
+  const card = h('div', { class: 'x-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': title || 'eSLIFY', style: { width: width + 'px' } }, title ? h('div', { class: 'x-st' }, title) : null, body, foot ? h('div', { class: 'x-sf' }, foot) : null);
   const back = h('div', { class: 'x-back' }, card);
-  const close = () => { back.remove(); const f = prev && prev.isConnected && prev !== document.body ? prev : root; f.focus({ preventScroll: true }); };
+  const close = () => { back.remove(); (prev && prev.isConnected && prev !== document.body ? prev : root).focus({ preventScroll: true }); };
   back.addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); }
-    else if (e.key === 'Tab') {
-      const f = [...card.querySelectorAll('button:not(:disabled),input,select')]; if (!f.length) return;
-      const i = f.indexOf(document.activeElement);
-      if (e.shiftKey && i <= 0) { f[f.length - 1].focus({ preventScroll: true }); e.preventDefault(); } else if (!e.shiftKey && i === f.length - 1) { f[0].focus({ preventScroll: true }); e.preventDefault(); }
-    }
+    else if (e.key === 'Tab') { const f = [...card.querySelectorAll('button:not(:disabled)')]; if (!f.length) return; const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { f[f.length - 1].focus(); e.preventDefault(); } else if (!e.shiftKey && i === f.length - 1) { f[0].focus(); e.preventDefault(); } }
   });
   root.append(back);
-  (card.querySelector('.acc:not(:disabled)') || card.querySelector('input,select') || card.querySelector('button')).focus({ preventScroll: true });
+  (card.querySelector('.acc:not(:disabled)') || card.querySelector('button')).focus({ preventScroll: true });
   return { close, card };
 }
 
 export function open(app) {
   css('css/demos/eSLIFY.css');
-  return wm.open({ id: 'app:' + app.id, appId: app.id, title: app.id, w: 900, h: 600, minw: 640, minh: 460, bare: true, cls: 'socle', onclose: w => { w.dead = true; },
+  return wm.open({ id: 'app:' + app.id, appId: app.id, title: app.id, w: 1180, h: 720, minw: 980, minh: 580, bare: true, cls: 'socle', onclose: w => { w.dead = true; },
     build: w => {
-      let rows = [], sel = new Set(), anchor = null, backup = true, msg = { text: '', tone: '' };
-      const known = () => new Set(rows.map(r => r.id));
-      const root = h('div', { class: 'eslify', tabindex: '-1' });
-      const hint = () => T('Ajoutez ou glissez-déposez des fichiers .ESP, .ESM, .ESL ou un dossier.', 'Add or drag and drop .ESP, .ESM, .ESL files or a folder.');
-      const msgEl = h('p', { class: 'e-msg', 'aria-live': 'polite' });
-      const rowsEl = h('div', { class: 'e-rows', role: 'grid' });
-      const table = h('div', { class: 'e-table' }, rowsEl);
-      const flagBtn = h('button', { class: 'sbtn acc', onclick: () => askFlag() });
-      const addBtn = h('button', { class: 'sbtn act', onclick: () => pickFiles() }, T('Ajouter des plugins', 'Add plugins'));
-      const chk = h('button', { class: 'e-chk', role: 'checkbox', 'aria-checked': 'true', onclick: () => { backup = !backup; sfx.tick(); drawChk(); } });
-      const drawChk = () => { chk.setAttribute('aria-checked', backup); chk.replaceChildren(h('span', { class: 'cb' + (backup ? ' on' : '') }, backup ? '✓' : ''), T('Créer une copie de sauvegarde (.bak) avant modification', 'Create a backup copy (.bak) before modifying')); };
-      const langBtns = ['fr', 'en'].map(l => h('button', { class: lang() === l ? 'on' : '', 'aria-pressed': lang() === l, onclick: () => setLang(l) }, l.toUpperCase()));
-      root.append(
-        h('div', { class: 'e-tb', 'data-drag': '' }, wm.lights(w), h('div', { class: 'e-tt', html: brand(app.id, app.accent) })),
-        h('div', { class: 'e-body' },
-          h('div', { class: 'e-head' }, h('div', {}, h('b', { html: brand(app.id, app.accent) }), h('small', {}, T('Marque des plugins comme ESL (light master) après avoir vérifié leurs FormID.', 'Flags plugins as ESL (light master) after checking their FormIDs.'))), h('div', { class: 'e-lang', role: 'group', 'aria-label': T('Langue', 'Language') }, langBtns)),
-          h('div', { class: 'e-btns' }, addBtn, h('button', { class: 'sbtn', onclick: () => pickFolder() }, T('Ajouter un dossier', 'Add a folder')), h('button', { class: 'sbtn', onclick: () => clearList() }, T('Vider la liste', 'Clear list'))),
-          table, msgEl, h('div', { class: 'e-foot' }, chk, flagBtn)));
+      let files = FILES(), sel = 'ImmersiveInteractions.esp', view = 'plugins', done = null, busy = false, pex = false, pexBusy = false, backup = true, legible = false, size = 100, showAll = false;
+      let sand = document.documentElement.dataset.theme === 'light';
+      const ops = [];
+      const root = h('div', { class: 'eslify' + (sand ? ' sand' : ' dark'), tabindex: '-1' });
+      const page = h('div', { class: 'e-page' });
+      const segP = h('button', { role: 'tab', onclick: () => go('plugins') }, 'Plugins');
+      const segH = h('button', { role: 'tab', onclick: () => go('history') }, T('Historique', 'History'));
+      const themeBtn = h('button', { class: 'e-tbtn', onclick: () => { sand = !sand; root.classList.toggle('sand', sand); root.classList.toggle('dark', !sand); drawTheme(); sfx.tick(); } });
+      const drawTheme = () => { themeBtn.textContent = sand ? T('☾ Sombre', '☾ Dark') : T('☀ Sable', '☀ Sand'); };
+      root.append(h('div', { class: 'e-band', 'data-drag': '' }, wm.lights(w), h('div', { class: 'e-brand' }, h('b', { html: brand(app.id, app.accent) }), h('small', {}, '2.1.2')),
+        h('div', { class: 'e-seg', role: 'tablist' }, segP, segH), h('div', { class: 'e-bright' }, themeBtn, h('button', { class: 'e-tbtn', onclick: () => settings() }, T('Réglages', 'Settings')))), page);
+      function go(v) { if (view === v) return; view = v; sfx.tick(); paint(); }
 
-      const targets = () => (sel.size ? rows.filter(r => sel.has(r.id)) : rows).filter(eligible);
-      const setMsg = (text, tone = '') => { msg = { text, tone }; msgEl.textContent = text; msgEl.className = 'e-msg ' + tone; };
-      const drawFlag = () => { const n = targets().length; flagBtn.textContent = T('MARQUER ESL', 'FLAG ESL') + (n ? ` (${n})` : ''); flagBtn.disabled = !n; };
-      const paintSel = () => rowsEl.querySelectorAll('.e-r').forEach((el, i) => { const on = sel.has(rows[i].id); el.classList.toggle('on', on); el.setAttribute('aria-selected', on); });
-      const selMsg = () => {
-        if (sel.size === 1) { const f = rows.find(r => sel.has(r.id)); setMsg(T(`${f.n} : ${reason(f)}`, `${f.n}: ${reason(f)}`) + '  ' + T(`En-tête ${pyFloat(f.ver)}, ${f.m} maître(s).`, `Header ${pyFloat(f.ver)}, ${f.m} master(s).`)); }
-        else if (sel.size > 1) setMsg(T(`${sel.size} plugins sélectionnés.`, `${sel.size} plugins selected.`));
-        else setMsg(hint());
-      };
-      const changed = () => { paintSel(); selMsg(); drawFlag(); };
+      const K = KIND();
+      const cur = () => files.find(f => f.n === sel);
+      const ready = f => f.st === 'ok' || (f.st === 'cmp' && (pex || !f.scripts.length));
+      const targets = () => files.filter(ready);
+      const count = st => files.filter(f => f.st === st).length;
+      const btn = (label, cls, fn, dis) => h('button', { class: 'sbtn ' + cls, disabled: !!dis, onclick: fn }, label);
+      const head = (title, sub, ...btns) => h('div', { class: 'e-head' }, h('h2', {}, title), h('span', { class: 'e-sub' }, sub), h('div', { class: 'e-btns' }, ...btns));
+      const step = (i, title, n, body, extra, cls = '') => h('div', { class: 'e-step ' + cls, style: { '--i': i } }, h('i', { class: 'e-num' }, cls.includes('done') ? '✓' : String(i)), h('div', { class: 'e-sb' }, h('div', { class: 'e-stt' }, h('b', {}, title), n != null ? h('em', {}, num(n)) : null), body ? h('p', {}, body) : null, ...(extra || [])));
 
-      function draw(fresh = new Set(), flash = new Set()) {
-        rowsEl.replaceChildren(h('div', { class: 'e-th', role: 'row' }, ...[T('Plugin', 'Plugin'), T('Statut', 'Status'), T('Nouveaux enr.', 'New records'), T('FormID propres', 'Own FormIDs'), T('Dossier', 'Folder')].map(x => h('span', { role: 'columnheader' }, x))));
-        let k = 0;
-        rows.forEach(f => {
-          const r = h('div', { class: 'e-r' + (sel.has(f.id) ? ' on' : '') + (flash.has(f.id) ? ' flash' : fresh.has(f.id) ? '' : ' off'), role: 'row', 'aria-selected': sel.has(f.id), 'data-id': f.id, style: fresh.has(f.id) ? { '--d': Math.min(k++ * 36, 700) + 'ms' } : null },
-            h('span', { title: f.n }, f.n), h('span', { class: 'st ' + statusCls(f) }, statusOf(f)), h('span', { class: 'm' }, String(f.rec)), h('span', { class: 'm' }, span(f)), h('span', { class: 'f', title: DIRS[f.d] }, DIRS[f.d]));
-          rowsEl.append(r);
-        });
-        table.querySelector('.e-empty')?.remove();
-        if (!rows.length) {
-          const sample = h('button', { class: 'e-link', onclick: () => { addFiles(FILES.filter(f => f.d === 'new')); } }, T('Pas de plugins sous la main ? Essayez le dossier d’exemple.', 'No plugins at hand? Try the sample folder.'));
-          table.append(h('div', { class: 'e-empty' }, h('img', { src: icon(app.id), alt: '' }), h('p', {}, hint()), sample));
+      /* ---- page Plugins ---- */
+      function listPanel() {
+        const list = h('div', { class: 'e-list', role: 'listbox', tabindex: '0', 'aria-label': 'Plugins' });
+        files.forEach(f => list.append(h('button', { class: 'e-row' + (f.n === sel ? ' on' : ''), role: 'option', 'aria-selected': f.n === sel, title: f.n, onclick: () => { sel = f.n; showAll = false; sfx.tick(); paint(); } },
+          h('span', { class: 'e-dot ' + K[f.st][1] }), h('span', { class: 'e-n' }, f.n), h('small', {}, K[f.st][0]))));
+        list.addEventListener('keydown', e => { if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault(); const i = files.findIndex(f => f.n === sel), j = Math.max(0, Math.min(files.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1))); sel = files[j].n; sfx.tick(); paint(); page.querySelector('.e-list')?.focus(); });
+        return h('section', { class: 'e-pan e-left' }, h('div', { class: 'e-cap' }, 'Skyrim Special Edition · Data'), list);
+      }
+      function planPanel() {
+        const f = cur(), op = done && f && done.find(o => o.f.n === f.n);
+        if (op) return donePanel(op);
+        const body = h('div', { class: 'e-plan' });
+        if (!f) body.append(h('p', { class: 'e-mut' }, T('Choisissez un plugin dans la liste.', 'Pick a plugin in the list.')));
+        else if (f.st === 'esl') body.append(h('div', { class: 'e-ecard' }, h('b', {}, T('Rien à faire', 'Nothing to do')), h('p', {}, T('Ce plugin est déjà marqué ESL.', 'This plugin is already flagged ESL.'))));
+        else if (f.st === 'imp') body.append(h('div', { class: 'e-ecard dg' }, h('b', {}, T('Ce plugin ne peut pas devenir léger', 'This plugin cannot become light')), h('p', {}, T(`Il a ${num(f.rec)} enregistrements propres : un plugin léger en accepte 2048 au plus.`, `It has ${num(f.rec)} records of its own: a light plugin accepts 2048 at most.`))));
+        else if (f.st === 'ok') body.append(step(1, T('Marquer ESL', 'Flag ESL'), null, T('Drapeau ESL posé dans l’en-tête du plugin. Ses FormID sont déjà dans la plage légère.', 'ESL flag set in the plugin’s header. Its FormIDs are already in the light range.')));
+        else {
+          const [a, b] = after(f), kept = f.rec - f.moved, rows = Array.from({ length: Math.min(f.moved, showAll ? 6 : 3) }, (_, i) => h('div', { class: 'e-map' }, h('span', {}, hx((f.hi > 0xFFFF ? 0x590B : f.hi - f.moved + 1) + i, 4)), h('span', {}, '→ ' + hx(a + kept + i)), h('span', {}, EDIDS[i % EDIDS.length] + ' (GLOB)')));
+          body.append(
+            step(1, T('Renuméroter les FormID du plugin', 'Renumber the plugin’s FormIDs'), f.moved, T(`${num(f.moved)} enregistrements passent dans la plage des plugins légers (${hx(a + kept)} à ${hx(b)}).${kept ? ` Les ${num(kept)} qui y sont déjà gardent leur numéro.` : ''}`, `${num(f.moved)} records move into the light plugin range (${hx(a + kept)} to ${hx(b)}).${kept ? ` The ${num(kept)} already in it keep their numbers.` : ''}`),
+              [h('div', { class: 'e-maps' }, rows), f.moved > 3 && !showAll ? h('button', { class: 'e-link', onclick: () => { showAll = true; sfx.tick(); paint(); } }, T(`Voir les ${num(f.moved)}…`, `Show all ${num(f.moved)}…`)) : null]),
+            step(2, T('Mettre à jour les plugins qui en dépendent', 'Update the plugins that depend on it'), f.deps.length, f.deps.length ? f.deps.map(([n, r]) => T(`${n} : ${r} références`, `${n}: ${r} references`)).join(' · ') : T('Aucun plugin de la liste n’en dépend.', 'No plugin in the list depends on it.')),
+            f.scripts.length ? step(3, T('Mettre à jour les scripts Papyrus', 'Update the Papyrus scripts'), f.scripts.length, pex ? T(`${f.calls} appels GetFormFromFile dans ${f.scripts.length} scripts.`, `${f.calls} GetFormFromFile calls in ${f.scripts.length} scripts.`) : T(`${f.scripts.length} scripts demandent ses FormID par leur numéro. Il faut l’outil facultatif pex pour les corriger : sans lui, ce plugin n’est pas compacté.`, `${f.scripts.length} scripts ask for its FormIDs by number. The optional pex tool is needed to fix them: without it, this plugin is not compacted.`),
+              pex ? [h('div', { class: 'e-maps' }, f.scripts.map(s => h('div', { class: 'e-map one' }, s)))] : [h('div', { class: 'e-row2' }, btn(pexBusy ? T('Téléchargement…', 'Downloading…') : T('Installer pex…', 'Install pex…'), 'acc', () => installPex(), pexBusy), h('small', {}, T('cecell · GPL-3.0 · téléchargé depuis GitHub, empreinte vérifiée', 'cecell · GPL-3.0 · downloaded from GitHub, checksum verified')))], pex ? '' : 'warn')
+              : step(3, T('Scripts Papyrus', 'Papyrus scripts'), 0, T('Aucun script ne demande ses FormID par leur numéro.', 'No script asks for its FormIDs by number.'), null, 'dash'),
+            step(4, T('Fichiers de visage et de voix', 'Faces and voice files'), f.faces, f.faces ? T(`${f.faces} fichiers FaceGen et voix sont renommés d’après les nouveaux FormID.`, `${f.faces} FaceGen and voice files are renamed after the new FormIDs.`) : T('Aucun fichier de visage (FaceGen) ni de voix nommé d’après ces FormID.', 'No face (FaceGen) or voice file is named after these FormIDs.'), null, f.faces ? '' : 'dash'),
+            step(5, T('Marquer ESL', 'Flag ESL'), null, T('Drapeau ESL posé dans l’en-tête du plugin.', 'ESL flag set in the plugin’s header.')));
         }
-        drawFlag();
+        const foot = h('div', { class: 'e-pfoot' });
+        if (f && f.st === 'cmp') foot.append(h('div', { class: 'e-note' }, h('b', {}, T('Avant une nouvelle partie.', 'Before a new game.')), h('p', {}, T('Une sauvegarde où ce mod est déjà actif garde les anciens numéros : ses objets et ses quêtes seraient perdus.', 'A saved game where this mod is already active keeps the old numbers: its items and quests would be lost.'))));
+        const sw = h('button', { class: 'sw' + (backup ? ' on' : ''), role: 'switch', 'aria-checked': backup, 'aria-label': T('Copie de sauvegarde', 'Backup copy'), onclick: () => { backup = !backup; sfx.click(); paint(); } }, h('i'));
+        foot.append(h('label', { class: 'e-bak' }, sw, T('Copie de sauvegarde (.bak) de chaque fichier modifié', 'Backup copy (.bak) of each changed file')));
+        return h('section', { class: 'e-pan e-mid' }, h('div', { class: 'e-cap' }, T('Ce qui va changer', 'What will change')), body, foot);
       }
-      function addFiles(list) {
-        const k = known(), add = list.filter(f => !k.has(f.id)).sort(byCode); if (!add.length) return setMsg(T('Ces plugins sont déjà dans la liste.', 'These plugins are already in the list.'));
-        rows = rows.concat(add); sel.clear(); addBtn.classList.remove('pulse');
-        draw(new Set(add.map(f => f.id))); setMsg(hint()); sfx.pop(); rowsEl.scrollTop = 0;
+      function detailsPanel() {
+        const f = cur(); if (!f) return h('section', { class: 'e-pan e-right' }, h('div', { class: 'e-cap' }, T('Détails', 'Details')));
+        const status = { esl: T('Déjà marqué ESL.', 'Already flagged ESL.'), ok: T('Éligible : ses FormID propres sont déjà dans la plage légère.', 'Eligible: its own FormIDs are already in the light range.'),
+          cmp: T(`FormID propre trop élevé (${f.hi.toString(16).toUpperCase()} > FFF). eSLIFY peut compacter ses FormID, puis le marquer ESL.`, `Own FormID too high (${f.hi.toString(16).toUpperCase()} > FFF). eSLIFY can compact its FormIDs, then flag it ESL.`),
+          imp: T(`Plus de 2048 enregistrements propres (${num(f.rec)}).`, `More than 2048 records of its own (${num(f.rec)}).`) }[f.st];
+        const kv = (k, v, mono) => [h('dt', {}, k), h('dd', { class: mono ? 'm' : '' }, v)];
+        return h('section', { class: 'e-pan e-right' }, h('div', { class: 'e-cap' }, T('Détails', 'Details')), h('dl', { class: 'e-dl' },
+          ...kv(T('Statut', 'Status'), status), ...kv(T('Enregistrements propres', 'Own records'), num(f.rec)), ...kv(T('FormID propres', 'Own FormIDs'), `${hx(f.lo)} — ${hx(f.hi)}`, true),
+          ...(f.st === 'cmp' ? kv(T('Après compactage', 'After compacting'), `${hx(after(f)[0])} — ${hx(after(f)[1])}`, true) : []),
+          ...kv(T('Maîtres', 'Masters'), f.masters), ...kv(T('En-tête', 'Header'), f.ver), ...kv(T('Dossier', 'Folder'), DATA)));
       }
-      function clearList() { if (!rows.length && !sel.size) return; rows = []; sel.clear(); anchor = null; draw(); setMsg(hint()); sfx.click(); }
-
-      rowsEl.addEventListener('click', e => {
-        const el = e.target.closest('.e-r'); if (!el) return;
-        const i = rows.findIndex(r => r.id === el.dataset.id); if (i < 0) return;
-        if (e.shiftKey && anchor != null) { const [a, b] = [Math.min(anchor, i), Math.max(anchor, i)]; sel = new Set(rows.slice(a, b + 1).map(r => r.id)); }
-        else if (e.metaKey || e.ctrlKey) { sel.has(rows[i].id) ? sel.delete(rows[i].id) : sel.add(rows[i].id); anchor = i; }
-        else { sel = new Set([rows[i].id]); anchor = i; }
-        sfx.tick(); changed();
-      });
-
-      /* Feuille « Ouvrir » : liste d'exemples à cocher (remplace le sélecteur de fichiers de macOS). */
-      function pickFiles() {
-        let dir = 'new'; const ch = new Set(); const list = h('div', { class: 'x-list' });
-        const selEl = h('select', { class: 'x-sel', 'aria-label': T('Dossier', 'Folder'), onchange: e => { dir = e.target.value; ch.clear(); redraw(); } }, Object.keys(DIRS).map(d => h('option', { value: d }, DIR_LABEL[d])));
-        const ok = h('button', { class: 'sbtn acc', disabled: true, onclick: () => { const add = FILES.filter(f => ch.has(f.id)); s.close(); addFiles(add); } }, T('Ouvrir', 'Open'));
-        const redraw = () => {
-          list.replaceChildren(...FILES.filter(f => f.d === dir).sort(byCode).map(f => h('button', { class: 'x-li', role: 'checkbox', 'aria-checked': ch.has(f.id), onclick: () => { ch.has(f.id) ? ch.delete(f.id) : ch.add(f.id); sfx.tick(); redraw(); } },
-            h('span', { class: 'cb' + (ch.has(f.id) ? ' on' : '') }, ch.has(f.id) ? '✓' : ''), h('span', { class: 'n' }, f.n), known().has(f.id) ? h('small', {}, T('déjà listé', 'already listed')) : null)));
-          ok.disabled = !ch.size; ok.textContent = T('Ouvrir', 'Open') + (ch.size ? ` (${ch.size})` : '');
-        };
-        const all = h('button', { class: 'e-link', onclick: () => { const here = FILES.filter(f => f.d === dir); const full = here.every(f => ch.has(f.id)); here.forEach(f => (full ? ch.delete(f.id) : ch.add(f.id))); sfx.tick(); redraw(); } }, T('Tout sélectionner', 'Select all'));
-        const s = sheet(root, { title: T('Ajouter des plugins', 'Add plugins'), width: 520,
-          body: h('div', { class: 'x-sb' }, h('span', { class: 'mut' }, T('Plugins Skyrim', 'Skyrim plugins') + ' (*.esp *.esm *.esl)'), h('div', { class: 'x-row' }, selEl, all), list),
-          foot: [h('span', { class: 'x-note' }, T('Fichiers d’exemple : rien n’est lu sur votre ordinateur.', 'Sample files: nothing is read from your computer.')), h('button', { class: 'sbtn', onclick: () => s.close() }, T('Annuler', 'Cancel')), ok] });
-        redraw();
-      }
-      function pickFolder() {
-        let dir = 'new';
-        const list = h('div', { class: 'x-list' }), drawList = () => list.replaceChildren(...Object.keys(DIRS).map(d => h('button', { class: 'x-li', role: 'radio', 'aria-checked': dir === d, onclick: () => { dir = d; sfx.tick(); drawList(); } },
-          h('span', { class: 'rd' + (dir === d ? ' on' : '') }), h('span', { class: 'n' }, DIRS[d]), h('small', {}, T(`${FILES.filter(f => f.d === d).length} plugins`, `${FILES.filter(f => f.d === d).length} plugins`)))));
-        const s = sheet(root, { title: T('Ajouter un dossier', 'Add a folder'), width: 560,
-          body: h('div', { class: 'x-sb' }, h('span', { class: 'mut' }, T('Les plugins du dossier sont ajoutés (sans ses sous-dossiers).', 'The folder’s plugins are added (not its subfolders).')), list),
-          foot: [h('span', { class: 'x-note' }, T('Dossiers d’exemple : rien n’est lu sur votre ordinateur.', 'Sample folders: nothing is read from your computer.')), h('button', { class: 'sbtn', onclick: () => s.close() }, T('Annuler', 'Cancel')), h('button', { class: 'sbtn acc', onclick: () => { s.close(); addFiles(FILES.filter(f => f.d === dir)); } }, T('Ouvrir', 'Open'))] });
-        drawList();
+      function pluginsPage() {
+        const n = targets().length, parts = [T(`${files.length} plugins`, `${files.length} plugins`), T(`${count('ok')} éligible`, `${count('ok')} eligible`), T(`${count('cmp')} à compacter`, `${count('cmp')} to compact`), T(`${count('imp')} impossible`, `${count('imp')} impossible`), T(`${count('esl')} déjà ESL`, `${count('esl')} already ESL`)].filter((x, i) => i === 0 || !/^0 /.test(x));
+        page.append(head('Plugins', parts.join(' · '), btn(T('Ajouter des plugins', 'Add plugins'), '', () => toast({ icon: icon(app.id), title: app.id, body: T('Démo : la liste d’exemple est déjà chargée, rien n’est lu sur votre Mac.', 'Demo: the sample list is already loaded, nothing is read from your Mac.') })),
+          btn(T('Ajouter un dossier', 'Add a folder'), '', () => { files = FILES(); sel = 'ImmersiveInteractions.esp'; sfx.pop(); paint(); }), btn(T('Vider', 'Clear'), '', () => { files = []; sel = null; sfx.click(); paint(); }),
+          btn(T(`Passer en ESL (${n})`, `Make ESL (${n})`), 'acc', () => ask(), !n || busy)),
+          h('div', { class: 'e-grid' }, listPanel(), planPanel(), detailsPanel()));
+        if (!files.length) page.querySelector('.e-left').append(h('div', { class: 'e-none' }, h('img', { src: icon(app.id), alt: '' }), h('p', {}, T('Ajoutez des plugins ou un dossier.', 'Add plugins or a folder.')), h('button', { class: 'e-link', onclick: () => { files = FILES(); sel = 'ImmersiveInteractions.esp'; sfx.pop(); paint(); } }, T('Charger le dossier d’exemple', 'Load the sample folder'))));
       }
 
-      /* Confirmation (alerte), puis marquage. */
-      function askFlag() {
+      /* ---- pex ---- */
+      async function installPex() {
+        if (pex || pexBusy) return; pexBusy = true; paint(); sfx.click();
+        await wait(1400); if (w.dead) return; pexBusy = false; pex = true; sfx.done(); paint();
+        toast({ icon: icon(app.id), title: 'pex 0.99', body: T('Installé. Empreinte SHA-256 vérifiée (démo : rien n’est téléchargé).', 'Installed. SHA-256 checksum verified (demo: nothing is downloaded).') });
+      }
+
+      /* ---- passage en ESL ---- */
+      function ask() {
         const todo = targets(); if (!todo.length) return;
-        const first = todo.slice(0, 15).map(f => f.n).join('\n') + (todo.length > 15 ? '\n…' : '');
-        const yes = h('button', { class: 'sbtn acc', onclick: () => { s.close(); apply(todo); } }, T('Oui', 'Yes'));
-        const s = sheet(root, { width: 440, label: 'eSLIFY',
-          body: h('div', { class: 'x-al' }, h('img', { src: icon(app.id), alt: '' }), h('div', {}, h('b', {}, T(`Marquer ${todo.length} plugin(s) comme ESL ?`, `Flag ${todo.length} plugin(s) as ESL?`)), h('p', { style: { whiteSpace: 'pre-line' } }, first),
-            h('p', {}, backup ? T('Une copie .bak de chaque fichier est créée avant modification.', 'A .bak copy of each file is created before modifying it.') : T('Aucune copie de sauvegarde ne sera créée.', 'No backup copy will be created.')))),
-          foot: [h('button', { class: 'sbtn', onclick: () => s.close() }, T('Non', 'No')), yes] });
+        const cmp = todo.filter(f => f.st === 'cmp'), skip = files.filter(f => f.st === 'cmp' && !ready(f));
+        const s = sheet(root, { width: 460, title: T(`Passer ${todo.length} plugin(s) en ESL ?`, `Make ${todo.length} plugin(s) ESL?`),
+          body: h('div', { class: 'x-sb' }, h('p', {}, todo.map(f => f.n).join(', ')),
+            cmp.length ? h('p', {}, T(`${cmp.length} seront compactés d’abord. Faites-le avant une nouvelle partie.`, `${cmp.length} will be compacted first. Do it before starting a new game.`)) : null,
+            skip.length ? h('p', { class: 'e-wn' }, T(`${skip.length} attendent pex pour leurs scripts : ils sont laissés de côté.`, `${skip.length} wait for pex for their scripts: they are left out.`)) : null,
+            h('p', { class: 'e-mut' }, backup ? T('Une copie .bak de chaque fichier modifié est gardée. Tout s’annule depuis l’Historique.', 'A .bak copy of each changed file is kept. Everything can be undone from History.') : T('Sans copie .bak. Tout s’annule quand même depuis l’Historique.', 'No .bak copy. Everything can still be undone from History.'))),
+          foot: [h('button', { class: 'sbtn', onclick: () => s.close() }, T('Pas maintenant', 'Not now')), h('button', { class: 'sbtn acc', onclick: () => { s.close(); run(todo); } }, T('Passer en ESL', 'Make ESL'))] });
       }
-      function apply(todo) {
-        const ids = new Set(todo.map(f => f.id));
-        todo.forEach(f => { f.esl = true; });
-        sel = new Set(); anchor = null; draw(new Set(), ids);
-        setMsg(T(`${todo.length} plugin(s) marqué(s) ESL.`, `${todo.length} plugin(s) flagged ESL.`), 'ok'); sfx.done();
-        toast({ icon: icon(app.id), title: app.id, body: T(`${todo.length} plugin(s) marqué(s) ESL.`, `${todo.length} plugin(s) flagged ESL.`) + (backup ? ' ' + T('Copies .bak créées.', '.bak copies created.') : '') });
-      }
-
-      /* Clavier : ↑ ↓ pour parcourir, ⌘A pour tout sélectionner. */
-      root.addEventListener('keydown', e => {
-        if (root.querySelector(':scope > .x-back') || e.target.closest('input,select')) return;
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'a') { e.preventDefault(); sel = new Set(rows.map(r => r.id)); changed(); }
-        else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && rows.length && e.target.closest('.e-rows')) {
-          e.preventDefault(); const cur = rows.findIndex(r => sel.has(r.id)), i = Math.max(0, Math.min(rows.length - 1, (cur < 0 ? (e.key === 'ArrowDown' ? -1 : rows.length) : cur) + (e.key === 'ArrowDown' ? 1 : -1)));
-          sel = new Set([rows[i].id]); anchor = i; changed(); const el = rowsEl.children[i + 1]; if (el) { const t = el.offsetTop, b = t + el.offsetHeight; if (t < rowsEl.scrollTop + 32) rowsEl.scrollTop = t - 32; else if (b > rowsEl.scrollTop + rowsEl.clientHeight) rowsEl.scrollTop = b - rowsEl.clientHeight; }
+      async function run(todo) {
+        busy = true; page.replaceChildren(h('div', { class: 'e-busy' }, h('div', { class: 'e-ecard' }, h('span', { class: 'e-spin' }), h('b', {}, T('Passage en ESL…', 'Making ESL…')), h('p', { class: 'e-prog' }, ''))));
+        const prog = page.querySelector('.e-prog'), made = [];
+        for (const f of todo) {
+          for (const t of f.st === 'cmp' ? [T('Renumérotation des FormID', 'Renumbering FormIDs'), f.deps.length ? T('Plugins dépendants', 'Dependent plugins') : null, f.scripts.length ? T('Scripts (pex)', 'Scripts (pex)') : null, T('Vérification', 'Check')].filter(Boolean) : [T('Drapeau ESL', 'ESL flag')]) {
+            prog.textContent = `${f.n} · ${t}`; sfx.tick(); await wait(f.st === 'cmp' ? 420 : 260); if (w.dead) return;
+          }
+          made.push({ f: { ...f }, at: now() }); f.st = 'esl'; f.lo = 0x800; f.hi = 0x800 + f.rec - 1; f.ver = '1.71';
         }
-      });
-      rowsEl.tabIndex = 0; rowsEl.setAttribute('aria-label', T('Plugins', 'Plugins'));
-      /* Dépôt de fichiers du bureau : l'appli le gère, la démo explique qu'elle ne lit rien. */
-      table.addEventListener('dragover', e => { e.preventDefault(); table.classList.add('drag'); });
-      table.addEventListener('dragleave', () => table.classList.remove('drag'));
-      table.addEventListener('drop', e => { e.preventDefault(); table.classList.remove('drag'); setMsg(T('Cette démo ne lit aucun fichier : utilisez « Ajouter des plugins » pour essayer avec des exemples.', 'This demo reads no file: use “Add plugins” to try with samples.')); });
+        made.forEach(o => ops.unshift(o)); busy = false; done = made; if (!made.some(o => o.f.n === sel)) sel = made[0].f.n; sfx.done(); paint();
+        toast({ icon: icon(app.id), title: app.id, body: T(`${made.length} plugin(s) passé(s) en ESL.`, `${made.length} plugin(s) made ESL.`) });
+      }
+      function opTitle(o) { return o.f.st === 'cmp' ? T(`${o.f.n} compacté et marqué ESL`, `${o.f.n} compacted and flagged ESL`) : T('1 plugin marqué ESL', '1 plugin flagged ESL'); }
+      function opSub(o) { return o.f.st === 'cmp' ? T(`${o.at} · ${num(o.f.moved)} FormID renumérotés · ${o.f.deps.length} plugin(s) dépendant(s) · ${o.f.scripts.length} script(s).`, `${o.at} · ${num(o.f.moved)} FormIDs renumbered · ${o.f.deps.length} dependent plugin(s) · ${o.f.scripts.length} script(s).`) : `${o.at} · ${o.f.n}`; }
+      function donePanel(o) {
+        const f = o.f, [a, b] = after(f), kept = f.rec - f.moved, d = 'done', cmp = f.st === 'cmp';
+        const maps = Array.from({ length: Math.min(f.moved, 3) }, (_, i) => h('div', { class: 'e-map' }, h('span', {}, hx((f.hi > 0xFFFF ? 0x590B : f.hi - f.moved + 1) + i, 4)), h('span', {}, '→ ' + hx(a + kept + i)), h('span', {}, EDIDS[i % EDIDS.length] + ' (GLOB)')));
+        const steps = cmp ? [
+          step(1, T('FormID du plugin renumérotés', 'Plugin’s FormIDs renumbered'), f.moved, T(`Plage de ses FormID propres : ${hx(a)} – ${hx(b)}.`, `Range of its own FormIDs: ${hx(a)} – ${hx(b)}.`), [h('div', { class: 'e-maps' }, maps)], d),
+          step(2, T('Plugins dépendants mis à jour', 'Dependent plugins updated'), f.deps.length, f.deps.map(x => x[0]).join(', ') || T('Aucun plugin du dossier n’en dépend.', 'No plugin in the folder depends on it.'), null, f.deps.length ? d : d + ' dash'),
+          step(3, T('Scripts Papyrus corrigés par pex', 'Papyrus scripts fixed by pex'), f.scripts.length, f.scripts.length ? T('Leur journal est gardé dans l’Historique : l’annulation remet chaque octet.', 'Their journal is kept in History: undoing restores every byte.') : T('Aucun script ne demandait ses FormID par leur numéro.', 'No script asked for its FormIDs by number.'), f.scripts.length ? [h('div', { class: 'e-maps' }, f.scripts.map(x => h('div', { class: 'e-map one' }, x)))] : null, f.scripts.length ? d : d + ' dash'),
+          step(4, T('Visages et voix', 'Faces and voice files'), f.faces, f.faces ? T(`${f.faces} fichiers renommés d’après les nouveaux FormID.`, `${f.faces} files renamed after the new FormIDs.`) : T('Aucun fichier de visage (FaceGen) ni de voix nommé d’après ces FormID.', 'No face (FaceGen) or voice file is named after these FormIDs.'), null, f.faces ? d : d + ' dash'),
+          step(5, T('Marqué ESL', 'Flagged ESL'), null, T('Drapeau ESL posé dans l’en-tête du plugin.', 'ESL flag set in the plugin’s header.'), null, d),
+          step(6, T('Vérifié', 'Checked'), null, T('Le plugin se relit sans erreur et ne garde aucun ancien FormID.', 'The plugin reads back without error and keeps no old FormID.'), null, d)]
+          : [step(1, T('Marqué ESL', 'Flagged ESL'), null, T('Drapeau ESL posé dans l’en-tête du plugin. Ses FormID n’ont pas bougé.', 'ESL flag set in the plugin’s header. Its FormIDs did not move.'), null, d)];
+        const sum = cmp ? T(`${num(f.moved)} FormID renumérotés · ${f.deps.length} plugin(s) dépendant(s) · ${f.scripts.length} script(s).`, `${num(f.moved)} FormIDs renumbered · ${f.deps.length} dependent plugin(s) · ${f.scripts.length} script(s).`) : T('Drapeau ESL posé, FormID inchangés.', 'ESL flag set, FormIDs unchanged.');
+        return h('section', { class: 'e-pan e-mid' }, h('div', { class: 'e-cap' }, T('Fait', 'Done')),
+          h('div', { class: 'e-plan' }, h('div', { class: 'e-win' }, h('b', {}, T(`${f.n} est maintenant un plugin léger (ESL)`, `${f.n} is now a light plugin (ESL)`)), h('p', {}, sum)), ...steps),
+          h('div', { class: 'e-dbar' }, h('small', {}, T('Tout se défait depuis ici ou depuis l’Historique.', 'Everything can be undone here or from History.')),
+            btn(cmp ? T('Annuler le compactage', 'Undo compacting') : T('Annuler le marquage', 'Undo flagging'), '', () => { undo(o, true); paint(); toast({ icon: icon(app.id), title: app.id, body: T(`${f.n} : remis comme avant, à l’octet près.`, `${f.n}: restored as it was, byte for byte.`) }); })));
+      }
 
-      drawChk(); setMsg(hint()); draw(); addBtn.classList.add('pulse');
+      /* ---- Historique ---- */
+      function undo(o, quiet) {
+        const i = ops.indexOf(o); if (i < 0) return; ops.splice(i, 1);
+        if (done) { done = done.filter(x => x !== o); if (!done.length) done = null; }
+        const f = files.find(x => x.n === o.f.n); if (f) Object.assign(f, o.f);
+        sfx.click(); if (!quiet) { paint(); toast({ icon: icon(app.id), title: app.id, body: T(`${o.f.n} : remis comme avant, à l’octet près.`, `${o.f.n}: restored as it was, byte for byte.`) }); }
+      }
+      function historyPage() {
+        page.append(head(T('Historique', 'History'), T('Opérations d’eSLIFY sur ce Mac', 'eSLIFY operations on this Mac'), btn(T('Ouvrir le dossier', 'Open the folder'), '', () => toast({ icon: icon(app.id), title: app.id, body: T('Démo : le dossier de l’historique n’existe pas ici.', 'Demo: the history folder does not exist here.') }))));
+        const pan = h('section', { class: 'e-pan e-hist' });
+        if (!ops.length) pan.append(h('div', { class: 'e-none' }, h('p', {}, T('Aucune opération pour l’instant. Passez un plugin en ESL depuis l’onglet Plugins.', 'No operation yet. Make a plugin ESL from the Plugins tab.')), h('button', { class: 'e-link', onclick: () => go('plugins') }, T('Aller aux plugins', 'Go to plugins'))));
+        else pan.append(h('div', { class: 'e-cap' }, T('Aujourd’hui', 'Today')), h('div', { class: 'e-scroll' }, ...ops.map((o, i) => h('div', { class: 'e-op', style: { '--i': i } }, h('div', {}, h('b', {}, opTitle(o)), h('small', {}, opSub(o))), h('button', { class: 'e-tbtn', onclick: () => undo(o) }, T('Annuler', 'Undo'))))));
+        page.append(pan);
+      }
+
+      /* ---- Réglages ---- */
+      function settings() {
+        const body = h('div', { class: 'x-sb' }), draw = () => {
+          const segs = (opts, val, fn) => h('div', { class: 'ssegs' }, opts.map(([v, l]) => h('button', { class: val === v ? 'on' : '', onclick: () => { fn(v); sfx.tick(); draw(); } }, l)));
+          body.replaceChildren(
+            h('div', { class: 'e-srow' }, h('b', {}, T('Langue', 'Language')), segs([['fr', 'Français'], ['en', 'English']], lang(), v => { s.close(); setLang(v); })),
+            h('div', { class: 'e-srow' }, h('b', {}, T('Police très lisible', 'Highly legible font')), h('button', { class: 'sw' + (legible ? ' on' : ''), role: 'switch', 'aria-checked': legible, onclick: () => { legible = !legible; root.classList.toggle('legible', legible); sfx.click(); draw(); } }, h('i'))),
+            h('div', { class: 'e-srow' }, h('b', {}, T('Taille du texte', 'Text size')), segs([[100, '100 %'], [115, '115 %'], [130, '130 %'], [150, '150 %']], size, v => { size = v; root.style.setProperty('--e-fs', v / 100); })),
+            h('div', { class: 'e-srow' }, h('b', {}, T('Copie .bak', '.bak copy')), h('button', { class: 'sw' + (backup ? ' on' : ''), role: 'switch', 'aria-checked': backup, onclick: () => { backup = !backup; sfx.click(); draw(); paint(); } }, h('i'))),
+            h('div', { class: 'e-tool' }, h('div', {}, h('b', {}, pex ? 'pex 0.99 · ' + T('installé', 'installed') : 'pex · ' + T('non installé', 'not installed')),
+              h('small', {}, T('Outil facultatif de cecell (GPL-3.0) pour les scripts Papyrus. eSLIFY le lance comme un programme séparé et n’en contient aucune ligne.', 'Optional tool by cecell (GPL-3.0) for Papyrus scripts. eSLIFY runs it as a separate program and contains none of its code.'))),
+              h('button', { class: 'sbtn', onclick: () => { if (pex) { pex = false; sfx.click(); draw(); paint(); } else { s.close(); view = 'plugins'; installPex(); } } }, pex ? T('Retirer', 'Remove') : T('Installer…', 'Install…'))));
+        };
+        const s = sheet(root, { title: T('Réglages', 'Settings'), width: 520, body, foot: [h('button', { class: 'sbtn acc', onclick: () => s.close() }, 'OK')] });
+        draw(); s.card.querySelector('.acc').focus();
+      }
+
+      function paint() {
+        segP.classList.toggle('on', view === 'plugins'); segH.classList.toggle('on', view === 'history');
+        segP.setAttribute('aria-selected', view === 'plugins'); segH.setAttribute('aria-selected', view === 'history');
+        segH.textContent = T('Historique', 'History') + (ops.length ? ` · ${ops.length}` : '');
+        page.replaceChildren();
+        if (view === 'history') historyPage(); else pluginsPage();
+      }
+      root.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === ',') { e.preventDefault(); settings(); } });
+      drawTheme(); paint();
       return root;
     } });
 }
