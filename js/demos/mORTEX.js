@@ -1,6 +1,6 @@
-/* Réplique interactive de mORTEX (interface Socle) : mods, plugins triés par LOOT, téléchargements et installateur FOMOD,
-   Time Machine (clones APFS), Atelier DXMT. Données fictives : aucun fichier n'est lu, aucun réseau. */
-import { lang } from '../i18n.js';
+/* Réplique interactive de mORTEX 3.1 (interface Flat Mat) : accueil, palette ⌘K, mods, plugins triés par LOOT, téléchargements et installateur FOMOD,
+   Time Machine (clones APFS), Atelier DXMT, réglages d'apparence (thème, couleur d'accent, effets). Données fictives : aucun fichier n'est lu, aucun réseau. */
+import { lang, setLang } from '../i18n.js';
 import { h, brand, esc, wait, reduced, clamp, T, num, sfx, wm, toast, icon, download, css, S } from './kit.js';
 css('css/demos/mORTEX.css');
 
@@ -14,6 +14,9 @@ function tint(el) {
 
 /* ---------- icônes ---------- */
 const P = {
+  home: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6', list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01', user: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',
+  globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18', sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4',
+  flask: 'M9 3h6M10 3v6L4 20h16l-6-11V3', info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01', undo: 'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3', brush: 'M14 4l6 6-9 9H5v-6zM12 6l6 6',
   users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8', layers: 'M12 3l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5',
   box: 'M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12L3 7', plug: 'M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4', wrench: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z',
   sliders: 'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4', save: 'M5 3h12l4 4v14H3V3zM7 3v6h8V3M7 21v-7h10v7', down: 'M12 3v12M7 10l5 5 5-5M4 20h16',
@@ -59,38 +62,41 @@ const FOMOD = () => [
   { t: T('Qualité des textures', 'Texture quality'), multi: 0, opts: [[T('4K (recommandé)', '4K (recommended)'), T('Textures 4096 × 4096 pour un rendu net. Demande 8 Go de mémoire vidéo.', '4096 × 4096 textures for a crisp look. Needs 8 GB of video memory.')], ['2K', T('Équilibré : bon rendu pour une carte graphique modeste.', 'Balanced: a good look on a modest graphics card.')], ['1K', T('Léger : pour les petites configurations.', 'Light: for small setups.')]], def: [0] },
   { t: T('Éclairage', 'Lighting'), multi: 1, opts: [[T('Bougies chaleureuses', 'Warm candlelight'), T('Lumière ambrée dans toutes les maisons.', 'Amber light in every house.')], [T('Feux plus vifs', 'Brighter fires'), T('Les âtres éclairent davantage la pièce.', 'Hearths light the room more.')], [T('Ombres douces (Community Shaders)', 'Soft shadows (Community Shaders)'), T('Utilise le pont d’ombres de Bottled Shaders.', 'Uses the Bottled Shaders shadow bridge.')]], def: [0, 2] },
   { t: T('Patchs de compatibilité', 'Compatibility patches'), multi: 1, opts: [['Amber Realm', T('Intérieurs adaptés aux nouvelles terres.', 'Interiors adapted to the new lands.')], ['Winterfell Quests', T('Corrige deux salles de quête.', 'Fixes two quest rooms.')]], def: [0] }];
-const NAV = () => ({
-  game: [['profiles', 'users'], ['collections', 'layers', 'pur'], ['mods', 'box'], ['plugins', 'plug'], ['tools', 'wrench'], ['gset', 'sliders'], ['saves', 'save'], ['downloads', 'down'], ['dxmt', 'cpu', 'mac'], ['tm', 'hist', 'mac'], ['ini', 'sliders', 'grn']],
-  tools: [['nexus', 'search', 'blu'], ['health', 'pulse']], app: [['dash', 'grid'], ['games', 'pad'], ['ext', 'puzzle'], ['settings', 'gear']] });
-const LAB = { profiles: ['Profils', 'Profiles'], collections: ['Collections', 'Collections'], mods: ['Mods', 'Mods'], plugins: ['Plugins', 'Plugins'], tools: ['Outils', 'Tools'], gset: ['Réglages du jeu', 'Game settings'], saves: ['Sauvegardes', 'Save games'], downloads: ['Téléchargements', 'Downloads'], dxmt: ['Atelier DXMT', 'DXMT workshop'], tm: ['Time Machine', 'Time Machine'], ini: ['Éditeur de réglages', 'Settings editor'], nexus: ['Parcourir Nexus Mods', 'Browse Nexus Mods'], health: ['Contrôle de santé', 'Health check'], dash: ['Tableau de bord', 'Dashboard'], games: ['Jeux', 'Games'], ext: ['Extensions', 'Extensions'], settings: ['Réglages', 'Settings'] };
-const GROUPS = { game: ['JEU', 'GAME'], tools: ['OUTILS', 'TOOLS'], app: ['APPLICATION', 'APPLICATION'] };
+const NAV = () => ({ top: [['home', 'home']],
+  mine: [['mods', 'box'], ['plugins', 'list'], ['collections', 'grid'], ['profiles', 'user'], ['saves', 'save'], ['tools', 'wrench']],
+  nexus: [['nexus', 'globe'], ['downloads', 'down']], mac: [['dxmt', 'sun'], ['tm', 'hist'], ['ini', 'sliders']], app: [['games', 'pad'], ['ext', 'puzzle'], ['settings', 'gear']] });
+const LAB = { home: ['Accueil', 'Home'], profiles: ['Profils', 'Profiles'], collections: ['Collections', 'Collections'], mods: ['Mods', 'Mods'], plugins: ['Plugins', 'Plugins'], tools: ['Outils', 'Tools'], gset: ['Réglages du jeu', 'Game settings'], saves: ['Sauvegardes', 'Save games'], downloads: ['Téléchargements', 'Downloads'], dxmt: ['Atelier DXMT', 'DXMT workshop'], tm: ['Time Machine', 'Time Machine'], ini: ['Éditeur de réglages', 'Settings editor'], nexus: ['Parcourir Nexus Mods', 'Browse Nexus Mods'], health: ['Contrôle de santé', 'Health check'], dash: ['Tableau de bord', 'Dashboard'], games: ['Jeux', 'Games'], ext: ['Extensions', 'Extensions'], settings: ['Réglages', 'Settings'] };
+const GROUPS = { mine: ['Mes mods', 'My mods'], nexus: ['Nexus Mods', 'Nexus Mods'], mac: ['Spécial Mac', 'Mac special'], app: ['Application', 'Application'] };
+const ACCENTS = ['#f59e0b', '#0a84ff', '#8b5cf6', '#e11d74', '#dc2626', '#16a34a', '#6b7280'];
 const lab = id => T(...LAB[id]);
 const CAT = { 'Modders Resources': ['Ressources de moddeurs', 'Modders Resources'], 'Visuals and Graphics': ['Visuels et graphismes', 'Visuals and Graphics'], Utilities: ['Utilitaires', 'Utilities'], 'Models and Textures': ['Modèles et textures', 'Models and Textures'], Patches: ['Correctifs', 'Patches'], Gameplay: ['Gameplay', 'Gameplay'], 'User Interface': ['Interface', 'User Interface'], Armour: ['Armures', 'Armour'], 'Quests and Adventures': ['Quêtes et aventures', 'Quests and Adventures'], 'New Lands': ['Nouvelles terres', 'New Lands'] };
 const catL = c => T(...(CAT[c] || [c, c]));
 
 export function open(app) {
-  return wm.open({ id: 'app:' + app.id, appId: app.id, title: app.id, w: 1100, h: 690, x: 250, y: 88, minw: 940, minh: 600, bare: true, cls: 'socle mtx-win', onclose: w => { w.dead = true; w.cleanup && w.cleanup(); }, build: w => build(app, w) });
+  return wm.open({ id: 'app:' + app.id, appId: app.id, title: app.id, w: 1180, h: 720, x: 210, y: 80, minw: 1000, minh: 620, bare: true, cls: 'socle mtx-win', onclose: w => { w.dead = true; w.cleanup && w.cleanup(); }, build: w => build(app, w) });
 }
 
 function build(app, w) {
   const loc = lang() === 'fr' ? 'fr-FR' : 'en-US';
   const mods = MODS.map(m => ({ ...m, added: Date.now() - 86400000 * 3 })), pls = PL.map(p => ({ ...p }));
-  const st = { page: 'mods', filter: 'all', view: 'all', q: '', dirty: 0, sel: null, exp: new Set(), deploy: 'ok', sorted: false, ruled: false, notif: [], unread: 1, checked: false, dxmt: null, dxbusy: false, running: 0, plsel: 'Skyrim.esm', plq: '', plf: 'all', dropMin: false, lootBanner: true };
+  const st = { page: 'home', theme: 'dark', acc: ACCENTS[0], veil: 'blur', fx: true, aurora: true, dupes: 'none', saved: 0, clones: 0, stab: 'look', filter: 'all', view: 'all', q: '', dirty: 0, sel: null, exp: new Set(), deploy: 'ok', sorted: false, ruled: false, notif: [], unread: 1, checked: false, dxmt: null, dxbusy: false, running: 0, plsel: 'Skyrim.esm', plq: '', plf: 'all', dropMin: false, lootBanner: true };
   const order = NAV(); let ui = {}, pop = null; const timers = new Set(), alive = () => !w.dead;
   const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); if (alive()) fn(); }, ms); timers.add(t); return t; };
   const offs = new Set(); w.cleanup = () => { timers.forEach(clearTimeout); document.removeEventListener('pointermove', dragMove); document.removeEventListener('pointerup', dragEnd); offs.forEach(f => f()); };
   const mine = () => S.active === w && !w.min;
-  const root = h('div', { class: 'mtx', tabindex: '-1' });
+  const root = h('div', { class: 'mtx dark fx', tabindex: '-1' });
+  const rel = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? T('à l’instant', 'just now') : m < 60 ? T(`il y a ${m} min`, `${m} min ago`) : m < 1440 ? T(`il y a ${Math.round(m / 60)} h`, `${Math.round(m / 60)} h ago`) : T('hier', 'yesterday'); };
   const hhmm = d => new Date(d).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
   const installed = () => mods.filter(m => m.inst), enabled = () => mods.filter(m => m.inst && m.en);
   const byId = id => mods.find(m => m.id === id);
   const upd = m => m.inst && m.up;
   const conflict = m => m.inst && m.en && !st.ruled && (m.id === 'drw' || m.id === 'iha') && byId('drw').en && byId('iha').en;
-  const size = mb => (mb >= 1024 ? (mb / 1024).toFixed(1) + ' ' + T('Go', 'GB') : mb + ' ' + T('Mo', 'MB'));
+  const size = mb => (mb >= 1024 ? (mb / 1024).toLocaleString(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' ' + T('Go', 'GB') : mb + ' ' + T('Mo', 'MB'));
   const dirty = () => { st.dirty = 1; if (st.deploy === 'ok') st.deploy = 'pending'; refreshBar(); };
 
   /* ---------- notifications ---------- */
   const notify = (title, body, c) => { st.notif.unshift({ title, body, c: c || 'var(--s-acct)', t: Date.now() }); st.notif.length = Math.min(st.notif.length, 6); st.unread++; refreshBar(); };
+  notify(T('Déploiement terminé', 'Deployment finished'), T('13 mods, 6 512 fichiers liés.', '13 mods, 6,512 files linked.'), 'var(--s-ok)'); st.notif[0].t = Date.now() - 95 * 60000;
   notify(T('LOOT : masterlist à jour', 'LOOT: masterlist up to date'), T('Les règles de tri de 1 214 plugins sont chargées.', 'Sorting rules for 1,214 plugins are loaded.'), 'var(--s-ok)'); st.unread = 1;
 
   /* ---------- Time Machine ---------- */
@@ -135,9 +141,10 @@ function build(app, w) {
   }
   function drawBar() {
     ui.play = h('button', { class: 'sbtn act', onclick: primary }); ui.bell = h('button', { class: 'mtx-bell', 'data-pop': 'bell', 'aria-label': T('Notifications', 'Notifications'), onclick: e => bellMenu(e.currentTarget) }, I('bell'), h('i', { hidden: true }));
-    ui.bar.replaceChildren(wm.lights(w), h('img', { src: icon(app.id), alt: '', style: { width: '24px', height: '24px', marginLeft: '6px', borderRadius: '5px' } }), h('b', { html: brand(app.id, app.accent) }),
-      h('button', { class: 'mtx-game', 'data-pop': 'game', onclick: e => popOver(e.currentTarget, [menuBtn('Skyrim Special Edition', null, { on: 1 }), h('hr'), menuBtn(T('Gérer les jeux', 'Manage games'), () => go('games'))]) }, 'Skyrim Special Edition', I('chev')),
-      h('div', { class: 'mtx-bar' }, h('span', { class: 'mtx-ver' }, 'v1.0.0'), h('span', { class: 'mtx-prem' }, 'PREMIUM'), ui.bell, h('span', { class: 'mtx-av' }), ui.play));
+    ui.bar.replaceChildren(wm.lights(w), h('b', { class: 'mtx-brand', html: brand(app.id, app.accent) }), h('span', { class: 'mtx-ver' }, '3.1.6'),
+      h('button', { class: 'mtx-game', 'data-pop': 'game', onclick: e => popOver(e.currentTarget, [menuBtn('Skyrim Special Edition', null, { on: 1 }), h('hr'), menuBtn(T('Gérer les jeux', 'Manage games'), () => go('games'))]) }, I('pad'), 'Skyrim Special Edition', h('small', {}, T('DEFAULT', 'DEFAULT')), I('chev')),
+      h('button', { class: 'mtx-go', onclick: () => palette() }, I('search'), h('span', {}, T('Aller à…', 'Go to…')), h('kbd', {}, '⌘K')),
+      h('div', { class: 'mtx-bar' }, h('span', { class: 'mtx-sign' }, T('Non connecté', 'Not signed in')), ui.bell, h('button', { class: 'mtx-help', 'aria-label': T('Aide', 'Help'), onclick: helpSheet }, '?'), ui.play));
   }
   function refreshBar() {
     if (!ui.play) return; const d = st.deploy;
@@ -146,9 +153,12 @@ function build(app, w) {
     ui.play.title = d === 'pending' ? T('Déployer les mods (⌘D)', 'Deploy mods (⌘D)') : T('Lancer Skyrim SE', 'Launch Skyrim SE');
     ui.bell.lastChild.hidden = !st.unread;
     const inst = installed().length, en = enabled().length;
-    ui.status.replaceChildren(h('span', {}, h('b', {}, inst), ' ' + T(inst > 1 ? 'mods installés' : 'mod installé', inst > 1 ? 'mods installed' : 'mod installed')), h('span', {}, h('b', {}, en), ' ' + T('activés', 'enabled')),
-      h('span', { class: d === 'ok' ? 'ok' : 'wn' }, T('Déploiement : ', 'Deployment: ') + (d === 'ok' ? T('à jour', 'up to date') : d === 'busy' ? T('en cours', 'in progress') : T('modifications en attente', 'changes pending'))), h('span', { class: 'sp' }), h('span', {}, T('Nexus : connecté (Premium)', 'Nexus: connected (Premium)')), h('button', { class: 'sbtn', style: { height: '18px', padding: '0 10px', fontSize: '10.5px' }, disabled: !app.download, onclick: () => download(app) }, T('Télécharger', 'Download')));
+    ui.status.replaceChildren(h('span', {}, `${inst} mods · ${en} ` + T('activés', 'enabled')),
+      h('span', { class: 'sp' }), h('span', {}, T('Nexus : non connecté', 'Nexus: not connected')), h('span', {}, T('Place gagnée par les clones APFS : ', 'Space saved by APFS clones: ') + (st.saved ? size(st.saved) : '0 ' + T('o', 'B'))));
+    ui.status.prepend(h('span', { class: 'mtx-dep ' + (d === 'ok' ? 'ok' : 'wn') }, T('Déploiement : ', 'Deployment: ') + (d === 'ok' ? T('à jour', 'up to date') : d === 'busy' ? T('en cours', 'in progress') : T('modifications en attente', 'changes pending'))));
     const mc = ui.side && ui.side.querySelector('[data-id="mods"] em'); if (mc) mc.textContent = inst;
+    const pc = ui.side && ui.side.querySelector('[data-id="plugins"] em'); if (pc) pc.textContent = pls.filter(p => act(p) && (!p.m || byId(p.m).inst)).length;
+    if (st.page === 'home' && ui.main && !root.querySelector('.mtx-sheet')) pageHome();
   }
   function primary() {
     if (st.deploy === 'pending') return deploy();
@@ -174,11 +184,12 @@ function build(app, w) {
   /* ---------- barre latérale (ordre personnalisable par glisser) ---------- */
   function drawSide() {
     ui.side.replaceChildren();
-    for (const g of ['game', 'tools', 'app']) {
-      ui.side.append(h('div', { class: 'mtx-gh' }, T(...GROUPS[g])));
+    for (const g of ['top', 'mine', 'nexus', 'mac', 'app']) {
+      if (GROUPS[g]) ui.side.append(h('div', { class: 'mtx-gh' }, T(...GROUPS[g])));
       order[g].forEach(([id, ic, c]) => ui.side.append(h('button', { class: 'mtx-it ' + (c || '') + (st.page === id ? ' on' : ''), 'data-id': id, 'data-g': g, title: T('Glissez pour réordonner', 'Drag to reorder'), onpointerdown: e => dragStart(e, id, g), onclick: e => { if (drag && drag.moved) return; go(id); } },
-        I(ic), h('span', { class: 'l' }, lab(id)), id === 'mods' ? h('em', {}, installed().length) : id === 'downloads' ? h('em', {}, ARCH.length + 6) : null)));
+        I(ic), h('span', { class: 'l' }, lab(id)), id === 'mods' ? h('em', {}, installed().length) : id === 'plugins' ? h('em', {}, pls.filter(p => act(p) && (!p.m || byId(p.m).inst)).length) : id === 'profiles' ? h('em', {}, 1) : null)));
     }
+    ui.side.append(h('div', { class: 'mtx-btl' }, h('b', {}, T('Bouteille prête', 'Bottle ready')), h('span', {}, T('CrossOver 26.3 · DXMT actif', 'CrossOver 26.3 · DXMT active')), h('button', { onclick: () => go('dxmt') }, T('Ouvrir', 'Open'))));
   }
   let drag = null;
   function dragStart(e, id, g) {
@@ -200,8 +211,8 @@ function build(app, w) {
   }
   function go(id) { if (!alive()) return; closePop(); st.page = id; ui.side.querySelectorAll('.mtx-it').forEach(b => b.classList.toggle('on', b.dataset.id === id)); sfx.tick(); drawPage(); }
   function drawPage() {
-    ui.main.replaceChildren(); ui.main.classList.remove('dropping');
-    ({ mods: pageMods, plugins: pagePlugins, downloads: pageDownloads, tm: pageTm, dxmt: pageDxmt }[st.page] || pageStub)(); tint(ui.main);
+    ui.main.replaceChildren(); ui.main.classList.remove('dropping', 'home');
+    ({ home: pageHome, mods: pageMods, plugins: pagePlugins, downloads: pageDownloads, tm: pageTm, dxmt: pageDxmt, settings: pageSettings }[st.page] || pageStub)(); tint(ui.main);
   }
 
   /* ---------- page Mods ---------- */
@@ -212,13 +223,13 @@ function build(app, w) {
   function pageMods() {
     ui.main.replaceChildren();
     const inst = installed(), cnt = { all: inst.length, on: enabled().length, conf: inst.filter(conflict).length, upd: inst.filter(upd).length };
-    ui.segs = {}; const segL = { all: T('Tous', 'All'), on: T('Activés', 'Enabled'), conf: T('Conflits', 'Conflicts'), upd: T('Mises à jour', 'Updates') };
+    ui.segs = {}; const segL = { all: T('Installés', 'Installed'), on: T('Activés', 'Enabled'), conf: T('Conflits', 'Conflicts'), upd: T('Mises à jour', 'Updates') };
     const seg = h('div', { class: 'ssegs', role: 'group' }, Object.keys(segL).map(k => ui.segs[k] = h('button', { class: st.filter === k ? 'on' : '', onclick: () => { st.filter = k; sfx.tick(); pageMods(); } }, segL[k] + (k === 'all' ? '' : ' ' + cnt[k]))));
     const views = h('div', { class: 'mtx-views' }, [['all', T('Tous les mods', 'All mods')], ['status', T('Statut', 'Status')], ['cat', T('Catégories', 'Categories')]].map(([k, n]) => h('button', { class: st.view === k ? 'on' : '', onclick: () => { st.view = k; sfx.tick(); pageMods(); } }, n)));
     const find = h('label', { class: 'mtx-find' }, h('span', { html: svg('search') }), ui.q = h('input', { type: 'search', placeholder: T('Rechercher', 'Search'), 'aria-label': T('Rechercher', 'Search'), value: st.q, oninput: e => { st.q = e.target.value; drawRows(); } }));
     const tb = (ic, t, fn, extra) => h('button', { class: 'sbtn sm ico', title: t, 'aria-label': t, onclick: fn, ...extra }, I(ic));
-    ui.refresh = tb('refresh', T('Rechercher des mises à jour', 'Check for updates'), checkUpdates);
-    ui.main.append(h('div', { class: 'mtx-ph' }, h('h2', {}, I('box'), T('Mods', 'Mods')), h('span', { class: 'sp' }), h('div', { class: 'tools' }, tb('plus', T('Installer depuis un fichier', 'Install from file'), installSheet), ui.refresh,
+    ui.refresh = h('button', { class: 'sbtn sm', onclick: checkUpdates }, I('refresh'), T('Rechercher des mises à jour', 'Check for Updates'));
+    ui.main.append(h('div', { class: 'mtx-ph' }, h('div', { class: 'mtx-pt' }, h('h2', {}, T('Mods', 'Mods')), h('small', {}, T(`${inst.length} installés · ${enabled().length} activés`, `${inst.length} installed · ${enabled().length} enabled`))), h('span', { class: 'sp' }), h('div', { class: 'tools' }, ui.refresh, h('button', { class: 'sbtn sm pri', onclick: installSheet }, I('plus'), T('Ajouter un mod', 'Add a mod')),
       tb('dots', T('Plus d’actions', 'More actions'), e => popOver(e.currentTarget, [menuBtn(T('Tout activer', 'Enable all'), () => setAll(1)), menuBtn(T('Tout désactiver', 'Disable all'), () => setAll(0)), h('hr'), menuBtn(T('Ouvrir le dossier de préparation', 'Open the staging folder'), () => toast({ icon: icon(app.id), title: app.id, body: T('Démo : aucun dossier réel.', 'Demo: no real folder.') }))], '', true), { 'data-pop': 'more' }))),
       h('div', { class: 'mtx-sub' }, seg, h('span', { class: 'sp' }), views, find),
       ui.scroll = h('div', { class: 'mtx-scroll' }), dropZone());
@@ -228,7 +239,7 @@ function build(app, w) {
     if (st.page !== 'mods') return; const list = listMods(), tbl = h('div', { class: 'mtx-tbl mtx-mods' }), inst0 = installed();
     if (ui.segs) { const cn = { on: enabled().length, conf: inst0.filter(conflict).length, upd: inst0.filter(upd).length }, nm = { on: T('Activés', 'Enabled'), conf: T('Conflits', 'Conflicts'), upd: T('Mises à jour', 'Updates') }; Object.keys(cn).forEach(k => { ui.segs[k].textContent = nm[k] + ' ' + cn[k]; }); }
     const all = list.length && list.every(m => m.en);
-    tbl.append(h('div', { class: 'mtx-r h' }, h('span', {}, h('button', { class: 'mtx-cb' + (all ? ' on' : ''), 'aria-label': T('Tout activer', 'Enable all'), onclick: () => setAll(all ? 0 : 1, list) }, all ? '✓' : ''), ''), h('span'), h('span'), h('span', {}, T('Nom ↓', 'Name ↓')), h('span', {}, 'Version'), h('span', {}, T('Statut du mod', 'Mod status')), h('span', {}, T('Catégorie', 'Category')), h('span', { style: { textAlign: 'right' } }, 'Actions')));
+    tbl.append(h('div', { class: 'mtx-r h' }, h('span', {}, h('button', { class: 'mtx-hcb', 'aria-label': all ? T('Tout désactiver', 'Disable all') : T('Tout activer', 'Enable all'), onclick: () => setAll(all ? 0 : 1, list) }, T('Activé', 'Enabled'))), h('span'), h('span'), h('span', {}, T('Nom ↑', 'Name ↑')), h('span', {}, 'Version'), h('span', {}, T('Statut du mod', 'Mod status')), h('span', {}, T('Catégorie', 'Category')), h('span', { style: { textAlign: 'right' } }, 'Actions')));
     if (!list.length) tbl.append(h('div', { class: 'mtx-empty' }, h('span', {}, st.q ? T('Aucun mod ne correspond.', 'No mod matches.') : st.filter === 'upd' ? T('Tous les mods sont à jour.', 'All mods are up to date.') : st.filter === 'conf' ? T('Aucun conflit de fichiers non résolu.', 'No unresolved file conflicts.') : T('Aucun mod activé.', 'No enabled mods.'))));
     const group = st.view === 'cat' ? k => catL(k.cat) : st.view === 'status' ? k => (upd(k) ? T('Mise à jour disponible', 'Update available') : k.en ? T('Activés', 'Enabled') : T('Désactivés', 'Disabled')) : null;
     let last = null;
@@ -242,7 +253,7 @@ function build(app, w) {
     const open = st.exp.has(m.id), c = conflict(m);
     const pill = m.busy ? h('span', { class: 'mtx-pill in' }, T('Installation', 'Installing')) : upd(m) ? h('span', { class: 'mtx-pill wn' }, T('Mise à jour disponible', 'Update available')) : h('span', { class: 'mtx-pill ok' }, T('À jour', 'Up-to-date'));
     const row = h('div', { class: 'mtx-r' + (m.en ? '' : ' off') + (st.sel === m.id ? ' on' : '') + (isNew ? ' new' : ''), 'data-id': m.id, role: 'row', onclick: e => { if (!e.target.closest('button')) { st.sel = m.id; drawRows(); } } },
-      h('span', {}, h('button', { class: 'mtx-cb' + (m.en ? ' on' : ''), role: 'checkbox', 'aria-checked': String(!!m.en), 'aria-label': m.n, onclick: () => toggle(m) }, m.en ? '✓' : '')),
+      h('span', {}, h('button', { class: 'mtx-sw' + (m.en ? ' on' : ''), role: 'switch', 'aria-checked': String(!!m.en), 'aria-label': m.n, onclick: () => toggle(m) }, h('i'))),
       h('button', { class: 'mtx-xb', 'aria-expanded': String(open), 'aria-label': T('Détails', 'Details'), onclick: () => { open ? st.exp.delete(m.id) : st.exp.add(m.id); drawRows(); } }, open ? '−' : '+'),
       h('span', { class: 'mtx-th' }, I('image')),
       h('span', { class: 'mtx-nm' }, h('b', { title: m.n }, m.n), c ? h('button', { class: 'mtx-warn', title: T('Conflit de fichiers : cliquez pour le résoudre', 'File conflict: click to resolve'), 'aria-label': T('Conflit', 'Conflict'), onclick: conflictSheet }, I('warn')) : null),
@@ -329,7 +340,7 @@ function build(app, w) {
     ui.plstat = h('div', { class: 'mtx-stat' }); ui.loot = h('div', { class: 'mtx-loot', hidden: !st.lootBanner });
     const seg = h('div', { class: 'ssegs' }, [['all', T('Tous', 'All')], ['on', T('Activés', 'Enabled')], ['off', T('Désactivés', 'Disabled')], ['warn', T('Alertes', 'Warnings')]].map(([k, n]) => h('button', { class: st.plf === k ? 'on' : '', onclick: () => { st.plf = k; sfx.tick(); pagePlugins(); } }, n)));
     ui.sortBtn = h('button', { class: 'sbtn acc sm', onclick: lootSort, title: T('Trier avec LOOT', 'Sort with LOOT') }, I('tree'), T('Trier avec LOOT', 'Sort with LOOT'));
-    ui.main.append(h('div', { class: 'mtx-ph' }, h('h2', {}, I('plug'), T('Plugins', 'Plugins')), h('span', { class: 'sp' }), ui.plstat), h('div', { class: 'mtx-sub' }, ui.sortBtn, seg, h('span', { class: 'sp' }), find), ui.loot, ui.scroll = h('div', { class: 'mtx-scroll' }), ui.insp = h('div', { class: 'mtx-insp' }));
+    ui.main.append(h('div', { class: 'mtx-ph' }, h('div', { class: 'mtx-pt' }, h('h2', {}, T('Plugins', 'Plugins')), h('small', {}, T('Ordre de chargement, trié par LOOT', 'Load order, sorted by LOOT'))), h('span', { class: 'sp' }), ui.plstat), h('div', { class: 'mtx-sub' }, ui.sortBtn, seg, h('span', { class: 'sp' }), find), ui.loot, ui.scroll = h('div', { class: 'mtx-scroll' }), ui.insp = h('div', { class: 'mtx-insp' }));
     drawLoot(); drawPl();
   }
   function drawLoot(busy) {
@@ -372,7 +383,7 @@ function build(app, w) {
     const rows = ARCH.map(a => { const m = byId(a[1]), done = m.inst && !a[4]; return h('div', { class: 'mtx-r', role: 'row' }, h('span', { class: 'fn', title: a[0] }, a[0]), h('span', { class: 'mtx-ct' }, m.n), h('span', { class: 'sz' }, size(a[2])),
       h('span', {}, h('span', { class: 'mtx-pill ' + (done ? 'ok' : a[4] ? 'wn' : '') }, done ? T('Installé', 'Installed') : a[4] ? T('Mise à jour', 'Update') : T('Non installé', 'Not installed'))),
       h('span', { class: 'mtx-act' }, done ? h('button', { class: 'sbtn', disabled: true }, T('Installé', 'Installed')) : h('button', { class: 'sbtn acc', onclick: () => installArchive(a) }, a[3] ? T('Installer…', 'Install…') : T('Installer', 'Install')))); });
-    ui.main.append(h('div', { class: 'mtx-ph' }, h('h2', {}, I('down'), T('Téléchargements', 'Downloads')), h('span', { class: 'sp' }), h('span', { class: 'mtx-stat' }, h('b', {}, ARCH.length), ' ' + T('archives', 'archives'))),
+    ui.main.append(h('div', { class: 'mtx-ph' }, h('div', { class: 'mtx-pt' }, h('h2', {}, T('Téléchargements', 'Downloads')), h('small', {}, T('Archives prêtes à installer', 'Archives ready to install'))), h('span', { class: 'sp' }), h('span', { class: 'mtx-stat' }, h('b', {}, ARCH.length), ' ' + T('archives', 'archives'))),
       h('div', { class: 'mtx-scroll' }, h('div', { class: 'mtx-tbl mtx-dl' }, h('div', { class: 'mtx-r h' }, h('span', {}, T('ARCHIVE', 'ARCHIVE')), h('span', {}, 'MOD'), h('span', { style: { textAlign: 'right' } }, T('TAILLE', 'SIZE')), h('span', {}, T('STATUT', 'STATUS')), h('span')), rows)), dropZone());
   }
 
@@ -382,16 +393,16 @@ function build(app, w) {
     ui.main.replaceChildren();
     const days = []; const today = new Date().toDateString(), yest = new Date(Date.now() - dayMs).toDateString();
     snaps.forEach(s => { const d = new Date(s.when).toDateString(), lbl = d === today ? T('Aujourd’hui', 'Today') : d === yest ? T('Hier', 'Yesterday') : new Date(s.when).toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' }); if (!days.length || days.at(-1)[0] !== lbl) days.push([lbl, []]); days.at(-1)[1].push(s); });
-    ui.main.append(h('div', { class: 'mtx-tm' }, h('div', { class: 'mtx-ph', style: { padding: '8px 0 0' } }, h('h2', {}, I('hist'), 'Time Machine', h('span', { class: 'mtx-badge' }, T('Exclusif Mac', 'Mac exclusive'))), h('span', { class: 'sp' }), h('button', { class: 'sbtn acc sm', onclick: takeSnap }, I('camera'), T('Prendre un instantané', 'Take a snapshot'))),
+    ui.main.append(h('div', { class: 'mtx-tm' }, h('div', { class: 'mtx-ph', style: { padding: '8px 0 0' } }, h('div', { class: 'mtx-pt' }, h('h2', {}, 'Time Machine'), h('small', {}, T(`${snaps.length} points gardés · clones APFS, aucune copie de vos fichiers`, `${snaps.length} points kept · APFS clones, no copy of your files`))), h('span', { class: 'sp' }), h('button', { class: 'sbtn sm pri', onclick: takeSnap }, I('hist'), T('Créer un point', 'Create a point'))),
       h('p', { class: 'mtx-lead' }, T('Avant chaque déploiement, mORTEX prend un instantané de Data, de vos mods, de l’ordre de chargement et des fichiers INI. Les clones APFS partagent leur contenu avec les originaux : un instantané ne prend presque aucune place. Tous les instantanés des dernières 24 heures sont gardés, puis un par jour pendant deux semaines.', 'Before each deployment, mORTEX takes a snapshot of Data, your mods, the load order and the INI files. APFS clones share their content with the originals, so a snapshot takes almost no space. All snapshots from the last 24 hours are kept, then one per day for two weeks.')),
       ...days.flatMap(([lbl, list]) => [h('h3', {}, lbl), h('div', { class: 'mtx-tl' }, list.map(s => { const c = changes(s), other = s.prof !== 'Default';
         return h('div', { class: 'mtx-sn' + (s.id === newId ? ' new' : ''), 'data-id': s.id }, h('span', { class: 'tm' }, hhmm(s.when)), h('div', { class: 'tx' }, h('b', {}, reasonL(s.reason)), h('span', {}, ' · ' + T('Profil ', 'Profile ') + s.prof), h('small', {}, T(`Mods activés : ${s.en.size} sur ${s.inst.size} · ${c ? c + ' mod(s) modifié(s) depuis' : 'Mêmes mods qu’actuellement'}`, `Mods enabled: ${s.en.size} of ${s.inst.size} · ${c ? c + ' mod(s) changed since' : 'Same mods as now'}`))),
-          h('button', { class: 'sbtn ico', title: T('Supprimer', 'Delete'), 'aria-label': T('Supprimer', 'Delete'), onclick: e => delSnap(s, e.currentTarget.closest('.mtx-sn')) }, I('trash')), h('button', { class: 'sbtn acc', disabled: other, title: other ? T('Passez d’abord au profil de l’instantané', 'Switch to the snapshot’s profile first') : '', onclick: () => backTo(s) }, I('hist'), T('Revenir', 'Go back'))); }))])));
+          h('button', { class: 'sbtn ico', title: T('Supprimer', 'Delete'), 'aria-label': T('Supprimer', 'Delete'), onclick: e => delSnap(s, e.currentTarget.closest('.mtx-sn')) }, I('trash')), h('button', { class: 'sbtn acc', disabled: other, title: other ? T('Passez d’abord au profil de l’instantané', 'Switch to the snapshot’s profile first') : '', onclick: () => backTo(s) }, T('Restaurer…', 'Restore…'))); }))])));
   }
-  function takeSnap() { const s = addSnap('By hand'); sfx.pop(); drawPage(); const el = ui.main.querySelector(`[data-id="${s.id}"]`); if (el) { el.classList.add('new'); } notify(T('Instantané pris', 'Snapshot taken'), T('Clone APFS créé en 0,2 s, 0 Mo utilisé.', 'APFS clone created in 0.2 s, 0 MB used.'), 'var(--s-ok)'); }
+  function takeSnap() { const s = addSnap('By hand'); sfx.pop(); drawPage(); const el = ui.main.querySelector(`[data-id="${s.id}"]`); if (el) { el.classList.add('new'); } notify(T('Point créé', 'Point created'), T('Clone APFS créé en 0,2 s, 0 Mo utilisé.', 'APFS clone created in 0.2 s, 0 MB used.'), 'var(--s-ok)'); }
   function delSnap(s, el) { el.classList.add('gone'); sfx.close(); later(() => { snaps.splice(snaps.indexOf(s), 1); if (st.page === 'tm') drawPage(); }, 280); }
   function backTo(s) {
-    confirm(T('Revenir à cet instantané ?', 'Go back to this snapshot?'), T(`Data, vos mods, l’ordre de chargement et les fichiers INI reviennent au ${new Date(s.when).toLocaleString(loc)}. mORTEX prend d’abord un instantané de l’état actuel : vous pourrez y revenir.`, `Data, your mods, the load order and the INI files go back to ${new Date(s.when).toLocaleString(loc)}. mORTEX takes a snapshot of the current state first, so you can come back to it.`), T('Revenir', 'Go back'), () => {
+    confirm(T('Restaurer ce point ?', 'Restore this point?'), T(`Data, vos mods, l’ordre de chargement et les fichiers INI reviennent au ${new Date(s.when).toLocaleString(loc)}. mORTEX prend d’abord un instantané de l’état actuel : vous pourrez y revenir.`, `Data, your mods, the load order and the INI files go back to ${new Date(s.when).toLocaleString(loc)}. mORTEX takes a snapshot of the current state first, so you can come back to it.`), T('Restaurer', 'Restore'), () => {
       addSnap('Before going back'); mods.forEach(m => { m.inst = s.inst.has(m.id) ? 1 : 0; m.en = m.inst && s.en.has(m.id) ? 1 : 0; }); const ord = s.ord; pls.sort((a, b) => ord.indexOf(a.n) - ord.indexOf(b.n)); st.dirty = 0; st.deploy = 'ok'; sfx.done(); refreshBar(); drawSide(); drawPage();
       notify(T('Retour à l’instantané', 'Back to the snapshot'), T(`Mods et ordre de chargement restaurés (${hhmm(s.when)}).`, `Mods and load order restored (${hhmm(s.when)}).`), 'var(--s-ok)'); toast({ icon: icon(app.id), title: app.id, body: T('Retour à l’instantané effectué.', 'Back to the snapshot.') });
     });
@@ -402,7 +413,7 @@ function build(app, w) {
     ['dups', T('Doublons de Bottled Shaders', 'Bottled Shaders duplicates'), T('Aucun', 'None'), 'ok'], ['cs', T('Version de Community Shaders', 'Community Shaders build'), 'Bottled Shaders 1.1.4', 'ok'], ['shaders', T('Compilation des shaders', 'Shader compilation'), T('Community Shaders 1.1.4 : les shaders se compilent', 'Community Shaders 1.1.4: shaders compile'), 'ok']];
   function pageDxmt() {
     ui.main.replaceChildren();
-    ui.main.append(h('div', { class: 'mtx-ph' }, h('h2', {}, I('cpu'), T('Atelier DXMT', 'DXMT workshop'), h('span', { class: 'mtx-badge' }, T('Exclusif Mac', 'Mac exclusive')), h('span', { class: 'mut', style: { fontSize: '12px', fontWeight: 400 } }, T('Bouteille Skyrim-Mac', 'Bottle Skyrim-Mac'))), h('span', { class: 'sp' }),
+    ui.main.append(h('div', { class: 'mtx-ph' }, h('div', { class: 'mtx-pt' }, h('h2', {}, T('Atelier DXMT', 'DXMT workshop')), h('small', {}, T('Bouteille Skyrim-Mac · CrossOver 26.3', 'Bottle Skyrim-Mac · CrossOver 26.3'))), h('span', { class: 'sp' }),
       ui.chkBtn = h('button', { class: 'sbtn acc sm', onclick: runChecks, title: T('Revérifier la bouteille : rien n’est déplacé ni modifié', 'Check the bottle again: moves nothing, changes nothing') }, I('refresh'), T('Vérifier l’installation', 'Check the installation'))),
       h('div', { class: 'mtx-dx' }, h('p', { class: 'mtx-lead' }, T('Rendu moderne de Skyrim SE sur Mac : Community Shaders et les presets ENB tournent sous CrossOver avec DXMT. Cette page vérifie votre bouteille et explique les pièges déjà résolus.', 'Modern rendering for Skyrim SE on a Mac: Community Shaders and ENB presets run under CrossOver with DXMT. This page checks your bottle and explains the pitfalls we solved.')),
         ui.chk = h('div', { class: 'mtx-chk' }), h('h3', {}, I('route'), T('Le trajet d’une image jusqu’à votre Mac', 'How a frame reaches your Mac')), ui.path = h('div', { class: 'mtx-path' })));
@@ -425,21 +436,103 @@ function build(app, w) {
   async function fixBridge() { sfx.click(); const b = ui.chk.querySelector('.sbtn'); if (b) { b.disabled = true; b.textContent = T('Installation…', 'Installing…'); } if (!reduced()) await wait(1100); if (!alive()) return; st.dxfix = true; sfx.pop(); if (st.page === 'dxmt') drawChecks(); notify(T('Pont mDLSS installé', 'mDLSS bridge installed'), T('d3d11.dll posé à côté de SkyrimSE.exe.', 'd3d11.dll placed next to SkyrimSE.exe.'), 'var(--s-ok)'); }
   function undoFix() { st.dxfix = false; sfx.click(); drawChecks(); }
 
+  /* ---------- Accueil ---------- */
+  const card = (ic, title, sub, kids, cls) => h('section', { class: 'mtx-card ' + (cls || '') }, h('div', { class: 'mtx-ch' }, h('span', { class: 'mtx-ci' }, I(ic)), h('b', {}, title)), sub ? h('p', { class: 'mtx-cs' }, sub) : null, ...kids);
+  function pageHome() {
+    ui.main.replaceChildren(); ui.main.classList.add('home');
+    const confl = !st.ruled && byId('drw').en && byId('iha').en, ups = installed().filter(upd), todo = [];
+    if (confl) todo.push([T('2 conflits à résoudre', '2 conflicts to resolve'), 'Dragon Rework ' + T('et', 'and') + ' Ironhold Armory', T('Résoudre', 'Resolve'), conflictSheet]);
+    if (st.deploy === 'pending') todo.push([T('Modifications à déployer', 'Changes to deploy'), T('Vos mods ont changé depuis le dernier déploiement.', 'Your mods changed since the last deployment.'), T('Déployer', 'Deploy'), deploy]);
+    if (ups.length) todo.push([T(`${ups.length} mises à jour disponibles`, `${ups.length} updates available`), ups.map(m => m.n).join(', '), T('Voir', 'Show'), () => { st.filter = 'upd'; go('mods'); }]);
+    const skse = byId('skse').inst && byId('skse').en && byId('addr').inst && byId('addr').en;
+    const checks = [[st.deploy === 'ok', T('Déploiement à jour', 'Deployment up to date'), deploy], [st.sorted, T('Ordre de chargement trié par LOOT', 'Load order sorted by LOOT'), () => go('plugins')], [skse, T('SKSE64 et Address Library présents', 'SKSE64 and Address Library present'), () => go('mods')], [true, T('Bouteille CrossOver prête, DXMT actif', 'CrossOver bottle ready, DXMT active')]];
+    const ok = checks.filter(c => c[0]).length;
+    const last = snaps[0];
+    const left = h('div', { class: 'mtx-hcol' },
+      card('bell', T('À faire', 'To do'), todo.length ? T(`${todo.length} ${todo.length > 1 ? 'choses demandent' : 'chose demande'} votre attention.`, `${todo.length} thing${todo.length > 1 ? 's need' : ' needs'} your attention.`) : T('Rien à faire.', 'Nothing to do.'),
+        todo.map(([t, d, b, fn]) => h('div', { class: 'mtx-hr' }, h('div', {}, h('b', {}, t), h('small', {}, d)), h('button', { class: 'sbtn sm', onclick: fn }, b)))),
+      card('check', T('Avant de jouer', 'Before you play'), ok === 4 ? T('Quatre vérifications, toutes réussies.', 'Four checks, all passed.') : T(`${ok} vérifications sur 4 réussies.`, `${ok} of 4 checks passed.`),
+        [h('div', { class: 'mtx-chl' }, checks.map(([v, t, fn]) => h('div', { class: v ? 'ok' : 'wn' }, I(v ? 'check' : 'warn'), h('span', {}, t), !v && fn ? h('button', { class: 'mtx-lnk', onclick: fn }, T('Corriger', 'Fix')) : null)))]),
+      card('hist', T('Activité récente', 'Recent activity'), null, st.notif.slice(0, 3).map(n => h('div', { class: 'mtx-hr act' }, h('div', {}, h('b', {}, n.title), h('small', {}, rel(n.t)))))));
+    const tile = (k, v, big) => h('div', { class: 'mtx-tile' + (big ? ' big' : '') }, h('small', {}, k), h('b', {}, v));
+    const dupe = st.dupes === 'busy' ? [h('div', {}, h('small', {}, T('Fichiers en double', 'Duplicate files')), h('b', {}, T('Analyse…', 'Analyzing…'))), h('i', { class: 'mtx-spin' })]
+      : st.dupes === 'found' ? [h('div', {}, h('small', {}, T('Fichiers en double', 'Duplicate files')), h('b', {}, T('1 318 doublons · 2,4 Go à gagner', '1,318 duplicates · 2.4 GB to gain'))), h('button', { class: 'sbtn sm pri', onclick: freeDupes }, T('Cloner', 'Clone'))]
+      : st.dupes === 'done' ? [h('div', {}, h('small', {}, T('Fichiers en double', 'Duplicate files')), h('b', {}, T('Remplacés par des clones APFS', 'Replaced with APFS clones')))]
+      : [h('div', {}, h('small', {}, T('Fichiers en double', 'Duplicate files')), h('b', {}, T('Pas analysés', 'Not analyzed'))), h('button', { class: 'sbtn sm', onclick: analyzeDupes }, T('Analyser', 'Analyze'))];
+    const right = h('div', { class: 'mtx-hcol' },
+      card('flask', T('Bouteille CrossOver', 'CrossOver bottle'), T('Prête, rien à régler.', 'Ready, nothing to adjust.'), [h('div', { class: 'mtx-tiles' }, tile('Version', 'CrossOver 26.3'), tile(T('Rendu', 'Rendering'), T('DXMT actif', 'DXMT active')), tile(T('Place gagnée', 'Space saved'), st.saved ? size(st.saved) : '0 ' + T('o', 'B'), 1), tile(T('Clones APFS', 'APFS clones'), num(st.clones), 1)),
+        h('div', { class: 'mtx-tile row' }, ...dupe), h('button', { class: 'sbtn sm wide', onclick: () => go('dxmt') }, T('Ouvrir l’atelier DXMT', 'Open the DXMT workshop'))]),
+      card('undo', 'Time Machine', last ? T(`Dernier point de restauration ${rel(last.when)}.`, `Last restore point ${rel(last.when)}.`) : T('Aucun point.', 'No point.'),
+        last ? [h('div', { class: 'mtx-hr' }, h('div', {}, h('b', {}, reasonL(last.reason)), h('small', {}, new Date(last.when).toLocaleString(loc, { weekday: 'short', hour: '2-digit', minute: '2-digit' }))), h('button', { class: 'sbtn sm', onclick: () => go('tm') }, T('Restaurer…', 'Restore…')))] : []),
+      card('down', T('Téléchargements', 'Downloads'), T('Rien en cours de téléchargement.', 'Nothing downloading.'), []));
+    ui.main.append(h('div', { class: 'mtx-home' }, h('div', { class: 'mtx-ph' }, h('div', { class: 'mtx-pt' }, h('h2', { class: st.fx && st.aurora ? 'aur' : '' }, T('Accueil', 'Home')), h('small', {}, 'Skyrim Special Edition · ' + T('profil ', 'profile '), h('em', {}, 'Default')))), h('div', { class: 'mtx-hgrid' }, left, right)));
+  }
+  async function analyzeDupes() { st.dupes = 'busy'; sfx.click(); pageHome(); await wait(reduced() ? 0 : 1400); if (!alive()) return; st.dupes = 'found'; sfx.pop(); if (st.page === 'home') pageHome(); }
+  async function freeDupes() { st.dupes = 'done'; st.saved = 2458; st.clones = 1318; sfx.done(); notify(T('Doublons clonés', 'Duplicates cloned'), T('1 318 fichiers remplacés par des clones APFS : 2,4 Go libérés.', '1,318 files replaced with APFS clones: 2.4 GB freed.'), 'var(--s-ok)'); toast({ icon: icon(app.id), title: app.id, body: T('2,4 Go libérés grâce aux clones APFS.', '2.4 GB freed with APFS clones.') }); }
+
+  /* ---------- palette ⌘K ---------- */
+  function palette() {
+    if (root.querySelector('.mtx-pal')) return; closePop();
+    const pages = Object.values(order).flat().map(([id]) => ({ n: lab(id), k: T('Pages', 'Pages'), fn: () => go(id) }));
+    const acts = [{ n: st.deploy === 'pending' ? T('Déployer', 'Deploy') : T('Jouer', 'Play'), k: T('Actions', 'Actions'), fn: primary }, { n: T('Trier avec LOOT', 'Sort with LOOT'), k: T('Actions', 'Actions'), fn: () => { go('plugins'); later(lootSort, 200); } }, { n: T('Rechercher des mises à jour', 'Check for updates'), k: T('Actions', 'Actions'), fn: () => { go('mods'); later(checkUpdates, 200); } }, { n: T('Créer un point Time Machine', 'Create a Time Machine point'), k: T('Actions', 'Actions'), fn: () => { go('tm'); later(takeSnap, 200); } }];
+    let sel = 0, res = [];
+    const inp = h('input', { type: 'text', placeholder: T('Aller à…', 'Go to…'), 'aria-label': T('Aller à', 'Go to'), autocomplete: 'off', spellcheck: 'false' }), list = h('div', { class: 'res' });
+    const close = () => { pal.remove(); w.el.focus({ preventScroll: true }); };
+    const run = r => { close(); sfx.click(); r.fn(); };
+    const draw = () => { const q = inp.value.trim().toLowerCase(); res = [...pages, ...acts].filter(r => !q || r.n.toLowerCase().includes(q)); sel = clamp(sel, 0, Math.max(0, res.length - 1)); let k = null;
+      list.replaceChildren(...(res.length ? res.flatMap((r, i) => [r.k !== k ? h('div', { class: 'k' }, (k = r.k)) : null, h('button', { class: i === sel ? 'on' : '', onmouseenter: () => { sel = i; draw(); }, onclick: () => run(r) }, r.n)].filter(Boolean)) : [h('div', { class: 'none' }, T('Aucun résultat.', 'No result.'))])); };
+    inp.addEventListener('input', () => { sel = 0; draw(); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel += e.key === 'ArrowDown' ? 1 : -1; draw(); } else if (e.key === 'Enter' && res[sel]) { e.preventDefault(); run(res[sel]); } });
+    const pal = h('div', { class: 'mtx-pal ' + st.veil, onpointerdown: e => { if (e.target === pal) close(); } }, h('div', { class: 'box', role: 'dialog', 'aria-label': T('Aller à', 'Go to') }, h('div', { class: 'in' }, I('search'), inp, h('kbd', {}, 'esc')), list, h('div', { class: 'ft' }, h('span', {}, h('kbd', {}, '↵'), T(' Ouvrir', ' Open')), h('span', {}, h('kbd', {}, 'esc'), T(' Fermer', ' Close')))));
+    root.append(pal); draw(); inp.focus({ preventScroll: true }); sfx.tick();
+  }
+  function helpSheet() {
+    const k = (a, b) => h('div', { class: 'mtx-kb' }, h('kbd', {}, a), h('span', {}, b));
+    const s = sheet(T('Raccourcis', 'Shortcuts'), [k('⌘K', T('Aller à une page ou lancer une action', 'Go to a page or run an action')), k('⌘D', T('Déployer, ou jouer quand tout est déployé', 'Deploy, or play when everything is deployed')), k('⌘F', T('Rechercher dans la page', 'Search the page')), k('↑ ↓ ␣', T('Mods : parcourir et activer', 'Mods: browse and enable'))], h('button', { class: 'sbtn', onclick: () => s.close() }, 'OK'));
+  }
+
+  /* ---------- Réglages : apparence ---------- */
+  function applyLook() {
+    const sand = st.theme === 'light' || (st.theme === 'auto' && document.documentElement.dataset.theme === 'light');
+    root.classList.toggle('sand', sand); root.classList.toggle('dark', !sand); root.classList.toggle('fx', st.fx); root.style.setProperty('--mtx-acc', st.acc); root.dataset.veil = st.veil;
+  }
+  function pageSettings() {
+    ui.main.replaceChildren();
+    const segs = (key, opts, fn) => h('div', { class: 'mtx-seg' }, opts.map(([v, l]) => h('button', { class: st[key] === v ? 'on' : '', onclick: () => { st[key] = v; sfx.tick(); applyLook(); fn && fn(); pageSettings(); } }, l)));
+    const sw = (key, fn) => h('button', { class: 'mtx-sw' + (st[key] ? ' on' : ''), role: 'switch', 'aria-checked': String(!!st[key]), onclick: () => { st[key] = !st[key]; sfx.tick(); applyLook(); fn && fn(); pageSettings(); } }, h('i'));
+    const row = (t, d, ctl) => h('div', { class: 'mtx-srow' }, h('div', {}, h('b', {}, t), d ? h('small', {}, d) : null), ctl);
+    const tabs = [['gen', 'gear', T('Général', 'General')], ['look', 'sliders', T('Apparence', 'Appearance')], ['dl', 'down', T('Téléchargements', 'Downloads')], ['dep', 'cube', T('Déploiement', 'Deployment')], ['mac', 'flask', 'Mac'], ['adv', 'wrench', T('Avancé', 'Advanced')]];
+    const lg = h('select', { class: 'mtx-sel', 'aria-label': T('Langue', 'Language'), onchange: e => setLang(e.target.value) }, [['fr', 'Français'], ['en', 'English']].map(([v, l]) => h('option', { value: v, selected: lang() === v }, l)));
+    const body = st.stab !== 'look' ? [h('div', { class: 'mtx-sgrp' }, h('p', { class: 'mtx-cs', style: { padding: '14px 16px', margin: 0 } }, T('Dans la démo, seul l’onglet Apparence est jouable.', 'In the demo, only the Appearance tab is playable.')))] : [
+      h('h3', {}, T('Thème', 'Theme')), h('div', { class: 'mtx-sgrp' },
+        row(T('Apparence', 'Appearance'), T('Le sombre est proposé par défaut.', 'Dark is offered by default.'), segs('theme', [['light', T('Clair', 'Light')], ['dark', T('Sombre', 'Dark')], ['auto', T('Automatique', 'Automatic')]])),
+        row(T('Couleur d’accent', 'Accent colour'), T('Boutons principaux, sélection et liens.', 'Main buttons, selection and links.'), h('div', { class: 'mtx-dots' }, ACCENTS.map(c => h('button', { class: st.acc === c ? 'on' : '', style: { '--c': c }, 'aria-label': c, onclick: () => { st.acc = c; sfx.tick(); applyLook(); pageSettings(); } })))),
+        row(T('Derrière un panneau', 'Behind a panel'), T('Quand un panneau ou une fenêtre s’ouvre, le reste de l’appli se floute légèrement ou s’assombrit.', 'When a panel or a window opens, the rest of the app blurs slightly or darkens.'), segs('veil', [['blur', T('Flou léger', 'Light blur')], ['dark', T('Voile sombre', 'Dark veil')], ['none', T('Aucun effet', 'No effect')]])),
+        row(T('Langue', 'Language'), null, lg)),
+      h('h3', {}, T('Effets expérimentaux', 'Experimental effects')), h('div', { class: 'mtx-sgrp' },
+        row(T('Effets expérimentaux', 'Experimental effects'), T('Lumière, relief et mouvement dans l’interface. Chaque effet se coupe ci-dessous.', 'Light, relief and motion in the interface. Each effect can be turned off below.'), sw('fx')),
+        row(T('Aurore boréale', 'Northern lights'), T('Une aurore derrière le titre de l’accueil. Elle monte cinq secondes, puis reste immobile.', 'An aurora behind the Home title. It rises for five seconds, then stays still.'), sw('aurora')))];
+    ui.main.append(h('div', { class: 'mtx-set' }, h('div', { class: 'mtx-ph' }, h('div', { class: 'mtx-pt' }, h('h2', {}, T('Réglages', 'Settings')), h('small', {}, T('Thème, taille et langue de mORTEX.', 'Theme, size and language of mORTEX.')))),
+      h('div', { class: 'mtx-stabs' }, tabs.map(([k, ic, l]) => h('button', { class: st.stab === k ? 'on' : '', onclick: () => { st.stab = k; sfx.tick(); pageSettings(); } }, I(ic), h('span', {}, l)))), ...body));
+    tint(ui.main);
+  }
+
   /* ---------- pages non reprises dans la démo ---------- */
   function pageStub() {
     ui.main.replaceChildren();
-    const id = st.page; ui.main.append(h('div', { class: 'mtx-stub' }, h('span', { html: svg(order.game.concat(order.tools, order.app).find(x => x[0] === id)[1]) }), h('h2', {}, lab(id)), h('p', {}, T('Cette page existe dans mORTEX mais n’est pas reprise dans la démo. Les pages Mods, Plugins, Téléchargements, Time Machine et Atelier DXMT sont jouables.', 'This page exists in mORTEX but is not part of the demo. The Mods, Plugins, Downloads, Time Machine and DXMT workshop pages are playable.')), h('button', { class: 'sbtn', disabled: !app.download, onclick: () => download(app) }, T('Télécharger', 'Download'))));
+    const id = st.page; ui.main.append(h('div', { class: 'mtx-stub' }, h('span', { html: svg(Object.values(order).flat().find(x => x[0] === id)[1]) }), h('h2', {}, lab(id)), h('p', {}, T('Cette page existe dans mORTEX mais n’est pas reprise dans la démo. Accueil, Mods, Plugins, Téléchargements, Atelier DXMT, Time Machine et Réglages sont jouables.', 'This page exists in mORTEX but is not part of the demo. Home, Mods, Plugins, Downloads, DXMT workshop, Time Machine and Settings are playable.')), h('button', { class: 'sbtn', disabled: !app.download, onclick: () => download(app) }, T('Télécharger', 'Download'))));
   }
 
   /* ---------- clavier ---------- */
   const onKey = e => {
-    if (!mine() || root.querySelector('.mtx-sheet')) return; const mod = e.metaKey || e.ctrlKey, inField = e.target.matches && e.target.matches('input,textarea');
-    if (mod && e.key.toLowerCase() === 'd') { e.preventDefault(); primary(); }
+    if (!mine() || root.querySelector('.mtx-sheet,.mtx-pal')) return; const mod = e.metaKey || e.ctrlKey, inField = e.target.matches && e.target.matches('input,textarea');
+    if (mod && e.key.toLowerCase() === 'k') { e.preventDefault(); palette(); }
+    else if (mod && e.key.toLowerCase() === 'd') { e.preventDefault(); primary(); }
     else if ((mod && e.key.toLowerCase() === 'f') || (!inField && e.key === '/')) { const q = ui.q || ui.main.querySelector('.mtx-find input'); if (q) { e.preventDefault(); q.focus({ preventScroll: true }); } }
     else if (st.page === 'mods' && !inField && ['ArrowDown', 'ArrowUp', ' '].includes(e.key)) { e.preventDefault(); const l = listMods(); const i = l.findIndex(m => m.id === st.sel);
       if (e.key === ' ') { const m = byId(st.sel); m && toggle(m); } else { const n = l[clamp(i + (e.key === 'ArrowDown' ? 1 : -1), 0, l.length - 1)]; if (n) { st.sel = n.id; drawRows(); } } }
   };
   document.addEventListener('keydown', onKey); offs.add(() => document.removeEventListener('keydown', onKey));
-  layout(); setTimeout(() => w.el.focus({ preventScroll: true }), 0);
+  applyLook(); layout(); setTimeout(() => w.el.focus({ preventScroll: true }), 0);
   return root;
 }
