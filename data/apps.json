@@ -306,7 +306,7 @@
    "demo": "mTRANSLATOR",
    "shots": 3,
    "download": true,
-   "version": "2.0.1",
+   "version": "2.0.2",
    "tag": {
     "fr": "Traduisez les mods Bethesda, natif sur macOS.",
     "en": "Translate Bethesda mods, native on macOS.",
