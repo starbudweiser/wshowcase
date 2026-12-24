@@ -378,7 +378,7 @@
    "demo": "fCLEANER",
    "shots": 3,
    "download": true,
-   "version": "2.0.2",
+   "version": "2.1.1",
    "tag": {
     "fr": "Nettoie les résidus d'une installation de mods aplatie.",
     "en": "Cleans the leftovers of a flattened mod setup.",
